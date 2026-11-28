@@ -130,6 +130,9 @@ extra_css = '''
 .spot .t-name .t-star { font-style: normal; color: #FFD21F; font-size: 1.15em; margin-right: .2em; -webkit-text-stroke: 1.2px #5A3A00; paint-order: stroke fill; text-shadow: 0 0 2px rgba(0,0,0,.35); }   /* 2026-11-28: 加星號; outlined so it reads on light, dark and the pink filled shop boxes */
 .star-act { font-size: 19px; line-height: 1; color: #C98F00; }
 .star-act[aria-pressed="true"] { background: #FFF4CC; border-color: #E0A100; }
+.star-act { position: relative; }
+.star-act::after { content: attr(data-tip); position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--ink, #222); color: var(--paper, #fff); font: 600 12px var(--f-body); padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 5; }
+@media (hover: hover) { .star-act:hover::after { opacity: 1; } }
 .spot .t-name .t-menuic, .spot .t-slogan .t-menuic, .menu-blk .t-menuic { font-style: normal; margin-left: .3em; display: inline-flex; vertical-align: -.2em; font-size: 1.25em; color: inherit; }   /* 2026-11-28: fork-and-knife line mark, text colour, no tile (she disliked 📖 and the box) */   /* 2026-11-27: shops with a translated menu */
 /* 2026-11-27: shop boxes are folded to the slogan (she: Venice shop boxes overlapped badly). Computer: hover unfolds the box on top of
    everything, click opens the card. Phone: one tap opens the card (it has everything). The open shop stays unfolded. */

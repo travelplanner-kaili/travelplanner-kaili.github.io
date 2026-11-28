@@ -1340,9 +1340,11 @@ applyStars(true);
     const id = dr && dr.dataset.spot, s = id && SPOTS.find(x => x.id === id), box = dr && dr.querySelector(".d-icons");
     if (!s || !box || s.cat === "base" || box.querySelector("#d-star")) return;
     const b = document.createElement("button"); b.type = "button"; b.className = "icon-act star-act"; b.id = "d-star";
-    const paint = () => { const on = starred.has(s.id); b.textContent = on ? "★" : "☆"; b.setAttribute("aria-pressed", on); b.title = b.dataset.tip = on ? "取消星號" : "加星號"; b.setAttribute("aria-label", b.title); };
+    const paint = () => { const on = starred.has(s.id); b.textContent = on ? "★" : "☆"; b.setAttribute("aria-pressed", on); b.dataset.tip = on ? "取消星號" : "加星號：地圖標籤前面會出現 ★"; b.title = b.dataset.tip; b.setAttribute("aria-label", b.title); };
     paint(); box.prepend(b);
-    b.addEventListener("click", e => { e.stopPropagation(); if (starred.has(s.id)) starred.delete(s.id); else starred.add(s.id); try { localStorage.setItem(SKEY, JSON.stringify([...starred])); } catch (err) {} paint(); applyStars(true); });
+    b.addEventListener("click", e => { e.stopPropagation(); if (starred.has(s.id)) starred.delete(s.id); else starred.add(s.id); try { localStorage.setItem(SKEY, JSON.stringify([...starred])); } catch (err) {} paint(); applyStars(true);
+      const t = toastEl(); t.textContent = starred.has(s.id) ? `已加星號：地圖上「${s.name}」的標籤前面會出現 ★。再按一次就取消。` : "已取消星號。"; t.hidden = false;   // phones have no hover, so say what happened
+      clearTimeout(b._tt); b._tt = setTimeout(() => { t.hidden = true; }, 4500); });
   };
   if (dr) new MutationObserver(addBtn).observe(dr, { childList: true, attributes: true, attributeFilter: ["data-spot", "hidden"] });
 }
