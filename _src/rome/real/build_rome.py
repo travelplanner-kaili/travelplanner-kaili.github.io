@@ -33,7 +33,7 @@ from menu_armando import MENU as _AR_MENU, MENU_NOTE as _AR_NOTE
 from menu_peroni import MENU as _PE_MENU, MENU_NOTE as _PE_NOTE
 import menu_blk as _menu_blk
 SLOGAN = {'s_sordi': '玻璃頂拱廊商場', 's_sermoneta': '手工皮手套', 's_castroni': '高級食材伴手禮', 's_castroni_ott': '便宜 Venchi',
-          's_mercato': '車站美食市集', 's_boccione': '瑞可塔櫻桃派', 's_testaccio_mkt': '在地市場・熟食', 's_pantheonshops': '手工紙品・封蠟', 's_raku': '絕美時鐘', 's_sorpasso': '在地餐酒館・冷盤', 's_miscele': '隱藏版蝦燉飯', 's_pompi': '提拉米蘇老店', 's_armando': '米其林推薦羅馬菜', 's_peroni': '百年啤酒館・免訂位'}
+          's_mercato': '車站美食市集', 's_boccione': '瑞可塔櫻桃派', 's_testaccio_mkt': '在地市場・熟食', 's_pantheonshops': '手工紙品・封蠟', 's_raku': '絕美時鐘', 's_sorpasso': '在地餐酒館・冷盤', 's_miscele': '隱藏版蝦燉飯', 's_pompi': '提拉米蘇老店', 's_armando': '米其林推薦羅馬菜', 's_peroni': '免訂位不午休小酒館'}
 spots = []
 for s in SPOTS:
     w = s.get('week')
