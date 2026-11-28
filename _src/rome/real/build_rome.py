@@ -30,9 +30,10 @@ DROP = {'x', 'y', 'lx', 'ly', 'slx', 'sly', 'ux', 'uy', 'nx', 'ny', 'W', 'mapLin
 # 2026-11-27: shop boxes on the map say what the shop is for (her idea: 「便宜 Venchi」), the name comes small after it
 import sys as _sys; _sys.path.insert(0, '/home/claude/travelplanner-kaili.github.io/_src/rome/real'); _sys.path.insert(0, '/home/claude/travelplanner-kaili.github.io/_src/lucca/real')
 from menu_armando import MENU as _AR_MENU, MENU_NOTE as _AR_NOTE
+from menu_peroni import MENU as _PE_MENU, MENU_NOTE as _PE_NOTE
 import menu_blk as _menu_blk
 SLOGAN = {'s_sordi': '玻璃頂拱廊商場', 's_sermoneta': '手工皮手套', 's_castroni': '高級食材伴手禮', 's_castroni_ott': '便宜 Venchi',
-          's_mercato': '車站美食市集', 's_boccione': '瑞可塔櫻桃派', 's_testaccio_mkt': '在地市場・熟食', 's_pantheonshops': '手工紙品・封蠟', 's_raku': '絕美時鐘', 's_sorpasso': '在地餐酒館・冷盤', 's_miscele': '隱藏版蝦燉飯', 's_pompi': '提拉米蘇老店', 's_armando': '米其林推薦羅馬菜'}
+          's_mercato': '車站美食市集', 's_boccione': '瑞可塔櫻桃派', 's_testaccio_mkt': '在地市場・熟食', 's_pantheonshops': '手工紙品・封蠟', 's_raku': '絕美時鐘', 's_sorpasso': '在地餐酒館・冷盤', 's_miscele': '隱藏版蝦燉飯', 's_pompi': '提拉米蘇老店', 's_armando': '米其林推薦羅馬菜', 's_peroni': '百年啤酒館・免訂位'}
 spots = []
 for s in SPOTS:
     w = s.get('week')
@@ -43,6 +44,7 @@ for s in SPOTS:
         if w.get('keep'): KEEP.append(s['id'])
     t = {k: v for k, v in s.items() if k not in DROP}
     if s['id'] in SLOGAN: t['slogan'] = SLOGAN[s['id']]
+    if s['id'] == 's_peroni': t['menu'] = _PE_MENU; t['menuNote'] = _PE_NOTE; t['menuTitle'] = ['菜單（義中對照）', '展開菜單（照官網菜單翻譯）']
     if s['id'] == 's_armando': t['menu'] = _AR_MENU; t['menuNote'] = _AR_NOTE; t['menuTitle'] = ['菜單（中英對照）', '展開菜單（照官網菜單翻譯）']
     # the hand-drawn map's label spots (top-left corners) for 全覽／簡潔: l = default, u = with 次要 / City Walk, n = 簡潔, sl = name-only, sh = 購物
     lab = {}
