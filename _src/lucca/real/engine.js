@@ -850,6 +850,7 @@ function shareData() {
     days: PDAYS.map(x => ({ date: x.date, wd: x.wd, ...(x.memo ? { memo: x.memo } : {}), items: plan.days[x.k].filter(y => byId(y.id)).map(y => [y.id, y.time || "", y.note || ""]) })),
     mine: MINE.map(m => [m.id, m.name, +m.ll[0].toFixed(6), +m.ll[1].toFixed(6), m.note || "", m.gurl || ""]),
     visited: typeof visited !== "undefined" ? [...visited] : [],
+    starred: typeof starred !== "undefined" ? [...starred] : [],
     hotel: myHotel || null,
     wdays: (() => { try { const v = JSON.parse(localStorage.getItem(DKEY) || "null"); return Array.isArray(v) ? v : null; } catch (e) { return null; } })() };
 }
@@ -904,6 +905,7 @@ function askImport(d) {
       localStorage.setItem(PKEY, JSON.stringify({ cur, days, list }));
       localStorage.setItem(CKEY, JSON.stringify(mine));
       localStorage.setItem(VKEY, JSON.stringify([...vis]));
+      { const st = spots === "replace" ? (d.starred || []) : [...new Set([...(typeof starred !== "undefined" ? starred : []), ...(d.starred || [])])]; localStorage.setItem("trip-star-" + CITY.key, JSON.stringify(st)); }   // ★ goes along like 去過
       localStorage.setItem(PKEY + "-open", "1");
       if (spots === "replace" && Array.isArray(d.wdays) && d.wdays.length) localStorage.setItem(DKEY, JSON.stringify(d.wdays));
       if (spots === "replace" && "hotel" in d) { d.hotel && d.hotel.ll ? localStorage.setItem(HKEY, JSON.stringify(d.hotel)) : localStorage.removeItem(HKEY); }   // 我的住宿: only when replacing   // 星期幾去: only when replacing
@@ -1315,3 +1317,32 @@ document.addEventListener("pointerup", () => {
   if (!hDrag) return; const g = hDrag; hDrag = null; g.r.classList.remove("h-dragging");
   if (g.moved) { const stop = ev => { ev.stopPropagation(); ev.preventDefault(); }; g.r.addEventListener("click", stop, { capture: true, once: true }); setTimeout(() => g.r.removeEventListener("click", stop, { capture: true }), 0); }
 });
+
+/* 2026-11-28 (her ask): ★ 加星號 — any place can be starred from its card (the round ☆ button next to Google Maps);
+   a starred place shows ★ in front of its name on the map box. Kept in this browser (trip-star-<city>) and carried by 匯出整份地圖 */
+const SKEY = "trip-star-" + CITY.key;
+let starred = new Set();
+try { starred = new Set(JSON.parse(localStorage.getItem(SKEY) || "[]")); } catch (e) {}
+function applyStars(relayout) {
+  SPOTS.forEach(s => {
+    if (!s.g) return; const tn = s.g.querySelector(".t-name"); if (!tn) return;
+    const on = starred.has(s.id); let st = tn.querySelector(".t-star");
+    if (on && !st) { st = document.createElement("i"); st.className = "t-star"; st.textContent = "★"; tn.prepend(st); }
+    else if (!on && st) st.remove();
+    s.g.classList.toggle("starred", on);
+  });
+  if (relayout) layoutLabels();
+}
+applyStars(true);
+{
+  const dr = document.getElementById("drawer");
+  const addBtn = () => {
+    const id = dr && dr.dataset.spot, s = id && SPOTS.find(x => x.id === id), box = dr && dr.querySelector(".d-icons");
+    if (!s || !box || s.cat === "base" || box.querySelector("#d-star")) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "icon-act star-act"; b.id = "d-star";
+    const paint = () => { const on = starred.has(s.id); b.textContent = on ? "★" : "☆"; b.setAttribute("aria-pressed", on); b.title = b.dataset.tip = on ? "取消星號" : "加星號"; b.setAttribute("aria-label", b.title); };
+    paint(); box.prepend(b);
+    b.addEventListener("click", e => { e.stopPropagation(); if (starred.has(s.id)) starred.delete(s.id); else starred.add(s.id); try { localStorage.setItem(SKEY, JSON.stringify([...starred])); } catch (err) {} paint(); applyStars(true); });
+  };
+  if (dr) new MutationObserver(addBtn).observe(dr, { childList: true, attributes: true, attributeFilter: ["data-spot", "hidden"] });
+}
