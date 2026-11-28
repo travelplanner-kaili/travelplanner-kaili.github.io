@@ -133,6 +133,7 @@ extra_css = '''
 .star-act { position: relative; }
 .star-act::after { content: attr(data-tip); position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--ink, #222); color: var(--paper, #fff); font: 600 12px var(--f-body); padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 5; }
 @media (hover: hover) { .star-act:hover::after { opacity: 1; } }
+.star-act.tip-show::after { opacity: 1; }
 .spot .t-name .t-menuic, .spot .t-slogan .t-menuic, .menu-blk .t-menuic { font-style: normal; margin-left: .3em; display: inline-flex; vertical-align: -.2em; font-size: 1.25em; color: inherit; }   /* 2026-11-28: document line mark (she: 文件, not 刀叉), text colour, no tile (she disliked 📖 and the box) */   /* 2026-11-27: shops with a translated menu */
 /* 2026-11-27: shop boxes are folded to the slogan (she: Venice shop boxes overlapped badly). Computer: hover unfolds the box on top of
    everything, click opens the card. Phone: one tap opens the card (it has everything). The open shop stays unfolded. */

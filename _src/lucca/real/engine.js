@@ -1343,8 +1343,8 @@ applyStars(true);
     const paint = () => { const on = starred.has(s.id); b.textContent = on ? "★" : "☆"; b.setAttribute("aria-pressed", on); b.dataset.tip = on ? "取消星號" : "加星號：地圖標籤前面會出現 ★"; b.title = b.dataset.tip; b.setAttribute("aria-label", b.title); };
     paint(); box.prepend(b);
     b.addEventListener("click", e => { e.stopPropagation(); if (starred.has(s.id)) starred.delete(s.id); else starred.add(s.id); try { localStorage.setItem(SKEY, JSON.stringify([...starred])); } catch (err) {} paint(); applyStars(true);
-      const t = toastEl(); t.textContent = starred.has(s.id) ? `已加星號：地圖上「${s.name}」的標籤前面會出現 ★。再按一次就取消。` : "已取消星號。"; t.hidden = false;   // phones have no hover, so say what happened
-      clearTimeout(b._tt); b._tt = setTimeout(() => { t.hidden = true; }, 4500); });
+      b.dataset.tip = starred.has(s.id) ? "已加星號：地圖標籤前面出現 ★" : "已取消星號";   // 2026-11-28: the note shows right by the star (phones have no hover)
+      b.classList.add("tip-show"); clearTimeout(b._tt); b._tt = setTimeout(() => { b.classList.remove("tip-show"); paint(); }, 3500); });
   };
   if (dr) new MutationObserver(addBtn).observe(dr, { childList: true, attributes: true, attributeFilter: ["data-spot", "hidden"] });
 }
