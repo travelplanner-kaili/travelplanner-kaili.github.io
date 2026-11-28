@@ -699,6 +699,7 @@ out = out.replace('</head>', '<style>.loc-help { display: block; margin: -2px 0 
 # the test spot sits in the data block and the JS after the drawer, both of which build_rome.py replaces anyway.
 from menu_gastone import MENU as _GA_MENU, MENU_NOTE as _GA_NOTE
 from menu_parlascio import MENU as _PA_MENU, MENU_NOTE as _PA_NOTE
+from menu_rosolo import MENU as _RO_MENU, MENU_NOTE as _RO_NOTE
 # 2026-11-28 her first Lucca shop (replaces the 「test」 placeholder): Da Gastone, Piazza San Michele 45; hours, menu from dagastone.it
 SHOPS = [dict(id='s_gastone', cat='open', tier='購物', shop=True, compact=True, name='Da Gastone', latin='Da Gastone – Bottega Toscana, Piazza San Michele 45',
               slogan='外帶佛卡夏',
@@ -719,7 +720,17 @@ SHOPS = [dict(id='s_gastone', cat='open', tier='購物', shop=True, compact=True
               when='逛圓形競技場廣場時，午餐或晚餐。', stay='約 1 小時',
               links=[['Osteria Parlascio 評論（Tripadvisor）', 'https://www.tripadvisor.com/Restaurant_Review-g187898-d12981583-Reviews-Osteria_Parlascio-Lucca_Province_of_Lucca_Tuscany.html']],
               menu=_PA_MENU, menuNote=_PA_NOTE, menuTitle=['菜單（義中對照）', '展開菜單（網路上的店家菜單）'],
-              ll=[43.845276, 10.505975])]   # sluurpy map pin
+              ll=[43.845276, 10.505975]),   # sluurpy map pin
+         dict(id='s_rosolo', cat='open', tier='購物', shop=True, compact=True, name='Osteria Da Rosolo', latin='Osteria Da Rosolo, Corte Campana 3',
+              slogan='千層麵',   # 2026-11-29 her word
+              feature='聖米迦勒廣場西邊小巷裡的托斯卡尼小館，戶外有十來張桌子、裡面三個小廳。招牌是千層麵和核桃醬瑞可塔菠菜餃，也有盧卡肉餡餃、野豬肉醬寬麵、牛排和海鮮。Tripadvisor 4.5 分（近 3,000 則評論）。',
+              sHours='12:00–14:30、19:00–21:30（週四休）', sTime='用餐', sPrice='€20–30',
+              hours=['週一至三、五至日 12:00–14:30、19:00–21:30', '週四休', '網路上各家寫的時間不一樣，出發前再確認'], price='一人約 €20–30（網路資料）',
+              tips=['評論最推：千層麵、核桃醬瑞可塔菠菜餃、盧卡肉餡餃、野豬肉醬寬麵。', '份量大，只點一道主菜也會飽。', '店家說夏天不用訂位；冬天晚上建議先打電話（0583 312037）。'],
+              when='逛聖米迦勒廣場一帶時，午餐或晚餐。', stay='約 1 小時',
+              links=[['Osteria Da Rosolo 評論（Tripadvisor）', 'https://www.tripadvisor.com/Restaurant_Review-g187898-d2190035-Reviews-Osteria_Da_Rosolo-Lucca_Province_of_Lucca_Tuscany.html']],
+              menu=_RO_MENU, menuNote=_RO_NOTE, menuTitle=['菜單（義中對照）', '展開菜單（評論常點的菜）'],
+              ll=[43.842518, 10.501868])]   # sluurpy map pin
 _shop_js = ''.join('SPOTS.push(%s); LL.%s = %s;\n' % (json.dumps({k: v for k, v in x.items() if k != 'll'}, ensure_ascii=False), x['id'], json.dumps(x['ll'])) for x in SHOPS)
 _a = 'const LAB = '; _i = out.index(_a); _i = out.index('\n', _i) + 1
 out = out[:_i] + _shop_js + out[_i:]
