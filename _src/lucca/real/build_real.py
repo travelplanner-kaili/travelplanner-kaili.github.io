@@ -697,10 +697,18 @@ out = out.replace('</head>', '<style>.loc-help { display: block; margin: -2px 0 
 # ---- 購物 (2026-11-27, she asked for it on Lucca too): the shop button + shops as solid green boxes, like Rome.
 # Lucca-only pieces: buttons (class lucca-only) and <style id="lucca-only"> are dropped by build_rome.py (Rome has its own);
 # the test spot sits in the data block and the JS after the drawer, both of which build_rome.py replaces anyway.
-SHOPS = [dict(id='s_test', cat='open', tier='購物', shop=True, compact=True, name='test', latin='Test shop（暫放）',
-              feature='測試用的暫放店家，之後會換成真的店。', sHours='10:00–19:30', sTime='逛街', sPrice='免費逛',
-              hours=['測試資料'], price='免費逛', tips=['這是暫放的測試店家。'], when='逛街時順路', stay='約 15 分鐘',
-              ll=[43.84460, 10.50432])]   # Via Fillungo
+from menu_gastone import MENU as _GA_MENU, MENU_NOTE as _GA_NOTE
+# 2026-11-28 her first Lucca shop (replaces the 「test」 placeholder): Da Gastone, Piazza San Michele 45; hours, menu from dagastone.it
+SHOPS = [dict(id='s_gastone', cat='open', tier='購物', shop=True, compact=True, name='Da Gastone', latin='Da Gastone – Bottega Toscana, Piazza San Michele 45',
+              slogan='托斯卡尼夾餡佛卡夏',
+              feature='聖米迦勒廣場上的小店，賣托斯卡尼夾餡佛卡夏（schiacciata）。火腿臘腸和醬料都是自己做的，現烤的佛卡夏夾得滿滿，邊走邊吃，在城牆上散步時吃剛好。Tripadvisor 4.8–4.9 分。',
+              sHours='11:30–15:30（週六日到 20:00，週一休）', sTime='用餐', sPrice='一個 €7.5–13',
+              hours=['週二至五 11:30–15:30', '週六、日 11:30–20:00', '週一休', '（官網資料）'], price='一個約 €7.5–13；配三明治的飲料一律 €2',
+              tips=['招牌是 Gastone（生火腿、佩科里諾起司醬、番茄、芝麻葉、青醬）和 Dagli Gas（生火腿、絲綢起司、無花果醬、核桃）。', '份量很大，一個就很飽；外帶為主。', '平日只開到下午 3 點半，晚餐請挑週末。'],
+              when='逛聖米迦勒廣場一帶時，午餐買一個邊走邊吃。', stay='約 15 分鐘',
+              links=[['Da Gastone 官網（菜單）', 'https://dagastone.it/?lang=en']],
+              menu=_GA_MENU, menuNote=_GA_NOTE, menuTitle=['菜單（義中對照）', '展開菜單（照官網翻譯）'],
+              ll=[43.84278, 10.50236])]   # Piazza San Michele 45 (estimated from the address; check on Google Maps)
 _shop_js = ''.join('SPOTS.push(%s); LL.%s = %s;\n' % (json.dumps({k: v for k, v in x.items() if k != 'll'}, ensure_ascii=False), x['id'], json.dumps(x['ll'])) for x in SHOPS)
 _a = 'const LAB = '; _i = out.index(_a); _i = out.index('\n', _i) + 1
 out = out[:_i] + _shop_js + out[_i:]
@@ -748,6 +756,8 @@ _k = out.index('\n</script>', out.index('/* ---- Drawer ---- */'))
 out = out[:_k] + _shop_logic + out[_k:]
 assert 'const REPORT_BUILD = "' in out
 out = re.sub(r'const REPORT_BUILD = "[^"]*";', 'const REPORT_BUILD = "真地圖版 " + MAP_UPDATED;', out, count=1)
+import menu_blk as _menu_blk
+out = _menu_blk.apply(out)
 open(R + 'lucca-real.html', 'w').write(out)
 open(R + 'version.json', 'w').write(json.dumps({'updated': MAP_UPDATED}))
 print('ok', len(out))
