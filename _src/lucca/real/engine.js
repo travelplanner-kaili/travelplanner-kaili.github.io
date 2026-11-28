@@ -1338,6 +1338,7 @@ applyStars(true);
   const dr = document.getElementById("drawer");
   const addBtn = () => {
     const id = dr && dr.dataset.spot, s = id && SPOTS.find(x => x.id === id), box = dr && dr.querySelector(".d-icons");
+    if (s && (s.shop || s.tier === "購物")) { const c = dr.querySelector(".d-top .cat"); if (c) c.remove(); }   // 2026-11-28 (her ask): a shop's card has no 「全天開放」 label at the top
     if (!s || !box || s.cat === "base" || box.querySelector("#d-star")) return;
     const b = document.createElement("button"); b.type = "button"; b.className = "icon-act star-act"; b.id = "d-star";
     const paint = () => { const on = starred.has(s.id); b.textContent = on ? "★" : "☆"; b.setAttribute("aria-pressed", on); b.dataset.tip = on ? "取消星號" : "加星號：地圖標籤前面會出現 ★"; b.title = b.dataset.tip; b.setAttribute("aria-label", b.title); };
