@@ -108,10 +108,10 @@ function makeSpot(s) {
   g.querySelector(".t-name").textContent = s.id === "hotel" ? "HOTEL" : s.name;   // 2026-11-21: the full name is in the card
   if (s.slogan) {   // 2026-11-27: shops lead with what you go there for (e.g. 便宜 Venchi), the shop's name small after it
     const tn = g.querySelector(".t-name"); tn.textContent = ""; const a = document.createElement("b"), n = document.createElement("span");
-    a.className = "t-slogan"; a.textContent = s.slogan; if (s.menu) { const mi = document.createElement("i"); mi.className = "t-menuic"; mi.textContent = "📖"; mi.title = "有翻譯菜單"; a.append(mi); } n.className = "t-shopname"; n.textContent = s.name; tn.append(a, n);
+    a.className = "t-slogan"; a.textContent = s.slogan; if (s.menu) { const mi = document.createElement("i"); mi.className = "t-menuic"; mi.innerHTML = "<svg viewBox='0 0 24 24' width='1em' height='1em' aria-hidden='true'><path d='M5 2v8a3 3 0 0 0 2.5 3V22h3v-9A3 3 0 0 0 13 10V2h-2v7h-1V2H8v7H7V2zM19.5 2C17 2 15 5 15 9v5h2v8h2.5z' fill='currentColor'/></svg>"; mi.title = "有翻譯菜單"; a.append(mi); } n.className = "t-shopname"; n.textContent = s.name; tn.append(a, n);
     g.classList.add("has-slogan");   // 2026-11-27: folded to the slogan; hover (computer) or the open card unfolds it
-  } else if (s.menu) {   // 2026-11-28 rule: every place with a translated menu shows 📖 on its map box, slogan or not
-    const mi = document.createElement("i"); mi.className = "t-menuic"; mi.textContent = "📖"; mi.title = "有翻譯菜單"; g.querySelector(".t-name").append(mi);
+  } else if (s.menu) {   // 2026-11-28 rule: every place with a translated menu shows the fork-and-knife mark on its map box, slogan or not
+    const mi = document.createElement("i"); mi.className = "t-menuic"; mi.innerHTML = "<svg viewBox='0 0 24 24' width='1em' height='1em' aria-hidden='true'><path d='M5 2v8a3 3 0 0 0 2.5 3V22h3v-9A3 3 0 0 0 13 10V2h-2v7h-1V2H8v7H7V2zM19.5 2C17 2 15 5 15 9v5h2v8h2.5z' fill='currentColor'/></svg>"; mi.title = "有翻譯菜單"; g.querySelector(".t-name").append(mi);
   }
   if (g.querySelector(".t-price")) { if (s.id === "hotel") g.querySelector(".t-price").remove(); else g.querySelector(".t-price").textContent = s.sPrice; }
   if (!WEEK[s.id] && s.sHours && g.querySelector(".t-wed")) g.querySelector(".t-wed").textContent = s.sHours;
