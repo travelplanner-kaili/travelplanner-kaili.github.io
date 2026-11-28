@@ -700,7 +700,7 @@ out = out.replace('</head>', '<style>.loc-help { display: block; margin: -2px 0 
 from menu_gastone import MENU as _GA_MENU, MENU_NOTE as _GA_NOTE
 # 2026-11-28 her first Lucca shop (replaces the 「test」 placeholder): Da Gastone, Piazza San Michele 45; hours, menu from dagastone.it
 SHOPS = [dict(id='s_gastone', cat='open', tier='購物', shop=True, compact=True, name='Da Gastone', latin='Da Gastone – Bottega Toscana, Piazza San Michele 45',
-              slogan='托斯卡尼夾餡佛卡夏',
+              slogan='外帶佛卡夏',
               feature='聖米迦勒廣場上的小店，賣托斯卡尼夾餡佛卡夏（schiacciata）。火腿臘腸和醬料都是自己做的，現烤的佛卡夏夾得滿滿，邊走邊吃，在城牆上散步時吃剛好。Tripadvisor 4.8–4.9 分。',
               sHours='11:30–15:30（週六日到 20:00，週一休）', sTime='用餐', sPrice='一個 €7.5–13',
               hours=['週二至五 11:30–15:30', '週六、日 11:30–20:00', '週一休', '（官網資料）'], price='一個約 €7.5–13；配三明治的飲料一律 €2',
