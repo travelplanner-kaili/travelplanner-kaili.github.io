@@ -698,6 +698,7 @@ out = out.replace('</head>', '<style>.loc-help { display: block; margin: -2px 0 
 # Lucca-only pieces: buttons (class lucca-only) and <style id="lucca-only"> are dropped by build_rome.py (Rome has its own);
 # the test spot sits in the data block and the JS after the drawer, both of which build_rome.py replaces anyway.
 from menu_gastone import MENU as _GA_MENU, MENU_NOTE as _GA_NOTE
+from menu_parlascio import MENU as _PA_MENU, MENU_NOTE as _PA_NOTE
 # 2026-11-28 her first Lucca shop (replaces the 「test」 placeholder): Da Gastone, Piazza San Michele 45; hours, menu from dagastone.it
 SHOPS = [dict(id='s_gastone', cat='open', tier='購物', shop=True, compact=True, name='Da Gastone', latin='Da Gastone – Bottega Toscana, Piazza San Michele 45',
               slogan='外帶佛卡夏',
@@ -708,7 +709,17 @@ SHOPS = [dict(id='s_gastone', cat='open', tier='購物', shop=True, compact=True
               when='逛聖米迦勒廣場一帶時，午餐買一個邊走邊吃。', stay='約 15 分鐘',
               links=[['Da Gastone 官網（菜單）', 'https://dagastone.it/?lang=en']],
               menu=_GA_MENU, menuNote=_GA_NOTE, menuTitle=['菜單（義中對照）', '展開菜單（照官網翻譯）'],
-              ll=[43.84278, 10.50236])]   # Piazza San Michele 45 (estimated from the address; check on Google Maps)
+              ll=[43.84278, 10.50236]),   # Piazza San Michele 45 (estimated from the address; check on Google Maps)
+         dict(id='s_parlascio', cat='open', tier='購物', shop=True, compact=True, name='Osteria Parlascio', latin='Osteria Parlascio, Piazza dell\'Anfiteatro 44',
+              slogan='便宜美味可單人',   # 2026-11-29 her words
+              feature='圓形競技場廣場上的托斯卡尼小館，有手工麵、盧卡肉餡餃、佛羅倫斯丁骨牛排，也有披薩。評論說份量大、價格實在，一個人來也方便。',
+              sHours='10:00–24:00', sTime='用餐', sPrice='€10–30',
+              hours=['每日 10:00–24:00（網路資料，出發前再確認）'], price='主菜約 €9–16；丁骨牛排每 100 克 €5',
+              tips=['推薦盧卡肉餡餃（tortelli lucchesi）和起司胡椒粗麵（pici cacio e pepe）。', '廚房中午 12 點就開，比一般餐廳早半小時。', '坐在廣場上吃，晚上有時有現場音樂。'],
+              when='逛圓形競技場廣場時，午餐或晚餐。', stay='約 1 小時',
+              links=[['Osteria Parlascio 評論（Tripadvisor）', 'https://www.tripadvisor.com/Restaurant_Review-g187898-d12981583-Reviews-Osteria_Parlascio-Lucca_Province_of_Lucca_Tuscany.html']],
+              menu=_PA_MENU, menuNote=_PA_NOTE, menuTitle=['菜單（義中對照）', '展開菜單（網路上的店家菜單）'],
+              ll=[43.845276, 10.505975])]   # sluurpy map pin
 _shop_js = ''.join('SPOTS.push(%s); LL.%s = %s;\n' % (json.dumps({k: v for k, v in x.items() if k != 'll'}, ensure_ascii=False), x['id'], json.dumps(x['ll'])) for x in SHOPS)
 _a = 'const LAB = '; _i = out.index(_a); _i = out.index('\n', _i) + 1
 out = out[:_i] + _shop_js + out[_i:]
