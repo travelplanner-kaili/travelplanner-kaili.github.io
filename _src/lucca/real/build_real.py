@@ -703,34 +703,34 @@ from menu_rosolo import MENU as _RO_MENU, MENU_NOTE as _RO_NOTE
 # 2026-11-28 her first Lucca shop (replaces the 「test」 placeholder): Da Gastone, Piazza San Michele 45; hours, menu from dagastone.it
 SHOPS = [dict(id='s_gastone', cat='open', tier='購物', shop=True, compact=True, name='Da Gastone', latin='Da Gastone – Bottega Toscana, Piazza San Michele 45',
               slogan='外帶佛卡夏',
-              feature='聖米迦勒廣場上的小店，賣托斯卡尼夾餡佛卡夏（schiacciata）。火腿臘腸和醬料都是自己做的，現烤的佛卡夏夾得滿滿，邊走邊吃，在城牆上散步時吃剛好。Tripadvisor 4.8–4.9 分。',
-              sHours='11:30–15:30（週六日到 20:00，週一休）', sTime='用餐', sPrice='一個 €7.5–13',
-              hours=['週二至五 11:30–15:30', '週六、日 11:30–20:00', '週一休', '（官網資料）'], price='一個約 €7.5–13；配三明治的飲料一律 €2',
-              tips=['招牌是 Gastone（生火腿、佩科里諾起司醬、番茄、芝麻葉、青醬）和 Dagli Gas（生火腿、絲綢起司、無花果醬、核桃）。', '份量很大，一個就很飽；外帶為主。', '平日只開到下午 3 點半，晚餐請挑週末。'],
+              feature='聖米迦勒廣場上的小店，賣托斯卡尼夾餡佛卡夏（schiacciata）。火腿臘腸和醬料都是自己做的，現烤的佛卡夏夾得滿滿，邊走邊吃，在城牆上散步時吃剛好。Google 評分 4.9。',
+              sHours='11:30–15:30、18:30–21:00', sTime='用餐', sPrice='一個 €7.5–13',
+              hours=['每日 11:30–15:30、18:30–21:00', '週六晚上到 21:30', '（Google 地圖）'], price='一個約 €7.5–13；配三明治的飲料一律 €2',
+              tips=['招牌是 Gastone（生火腿、佩科里諾起司醬、番茄、芝麻葉、青醬）和 Dagli Gas（生火腿、絲綢起司、無花果醬、核桃）。', '份量很大，一個就很飽；外帶為主。', '下午 3 點半到 6 點半中間休息。'],
               when='逛聖米迦勒廣場一帶時，午餐買一個邊走邊吃。', stay='約 15 分鐘',
               links=[['Da Gastone 官網（菜單）', 'https://dagastone.it/?lang=en']],
               menu=_GA_MENU, menuNote=_GA_NOTE, menuTitle=['菜單（義中對照）', '展開菜單（照官網翻譯）'],
-              ll=[43.84278, 10.50236]),   # Piazza San Michele 45 (estimated from the address; check on Google Maps)
+              ll=[43.8426385, 10.502699]),   # Piazza San Michele 45 (estimated from the address; check on Google Maps)
          dict(id='s_parlascio', cat='open', tier='購物', shop=True, compact=True, name='Osteria Parlascio', latin='Osteria Parlascio, Piazza dell\'Anfiteatro 44',
               slogan='便宜美味可單人',   # 2026-11-29 her words
-              feature='圓形競技場廣場上的托斯卡尼小館，有手工麵、盧卡肉餡餃、佛羅倫斯丁骨牛排，也有披薩。評論說份量大、價格實在，一個人來也方便。',
-              sHours='10:00–24:00', sTime='用餐', sPrice='€10–30',
-              hours=['每日 10:00–24:00（網路資料，出發前再確認）'], price='主菜約 €9–16；丁骨牛排每 100 克 €5',
+              feature='圓形競技場廣場上的托斯卡尼小館，有手工麵、盧卡肉餡餃、佛羅倫斯丁骨牛排，也有披薩。評論說份量大、價格實在，一個人來也方便。Google 評分 4.6。',
+              sHours='09:00–23:30', sTime='用餐', sPrice='€10–30',
+              hours=['每日 09:00–23:30（Google 地圖）'], price='麵約 €9–13、佛卡夏 €10–14、漢堡 €13–14、甜點 €5–6（Google 地圖菜單）',
               tips=['推薦盧卡肉餡餃（tortelli lucchesi）和起司胡椒粗麵（pici cacio e pepe）。', '廚房中午 12 點就開，比一般餐廳早半小時。', '坐在廣場上吃，晚上有時有現場音樂。'],
               when='逛圓形競技場廣場時，午餐或晚餐。', stay='約 1 小時',
               links=[['Osteria Parlascio 評論（Tripadvisor）', 'https://www.tripadvisor.com/Restaurant_Review-g187898-d12981583-Reviews-Osteria_Parlascio-Lucca_Province_of_Lucca_Tuscany.html']],
-              menu=_PA_MENU, menuNote=_PA_NOTE, menuTitle=['菜單（義中對照）', '展開菜單（網路上的店家菜單）'],
-              ll=[43.845276, 10.505975]),   # sluurpy map pin
+              menu=_PA_MENU, menuNote=_PA_NOTE, menuTitle=['菜單（中英對照）', '展開菜單（照 Google 地圖菜單翻譯）'],
+              ll=[43.8451621, 10.5058919]),   # sluurpy map pin
          dict(id='s_rosolo', cat='open', tier='購物', shop=True, compact=True, name='Osteria Da Rosolo', latin='Osteria Da Rosolo, Corte Campana 3',
               slogan='千層麵',   # 2026-11-29 her word
-              feature='聖米迦勒廣場西邊小巷裡的托斯卡尼小館，戶外有十來張桌子、裡面三個小廳。招牌是千層麵和核桃醬瑞可塔菠菜餃，也有盧卡肉餡餃、野豬肉醬寬麵、牛排和海鮮。Tripadvisor 4.5 分（近 3,000 則評論）。',
-              sHours='12:00–14:30、19:00–21:30（週四休）', sTime='用餐', sPrice='€20–30',
-              hours=['週一至三、五至日 12:00–14:30、19:00–21:30', '週四休', '網路上各家寫的時間不一樣，出發前再確認'], price='一人約 €20–30（網路資料）',
+              feature='聖米迦勒廣場西邊小巷裡的托斯卡尼小館，戶外有十來張桌子、裡面三個小廳。招牌是千層麵和核桃醬瑞可塔菠菜餃，也有盧卡肉餡餃、野豬肉醬寬麵、牛排和海鮮。Google 評分 4.6。',
+              sHours='晚餐 19:00–21:30（週二三休）', sTime='用餐', sPrice='€20–30',
+              hours=['週一、四、五 19:00–21:30（只有晚餐）', '週六、日 12:00–14:30、19:00–21:30', '週二、三休', '（Google 地圖，冬天的時間；網路上各家寫的不一樣，出發前再確認）'], price='麵 €13–15、主菜 €18–28、一人約 €20–30（Google 地圖菜單）',
               tips=['評論最推：千層麵、核桃醬瑞可塔菠菜餃、盧卡肉餡餃、野豬肉醬寬麵。', '份量大，只點一道主菜也會飽。', '店家說夏天不用訂位；冬天晚上建議先打電話（0583 312037）。'],
               when='逛聖米迦勒廣場一帶時，午餐或晚餐。', stay='約 1 小時',
               links=[['Osteria Da Rosolo 評論（Tripadvisor）', 'https://www.tripadvisor.com/Restaurant_Review-g187898-d2190035-Reviews-Osteria_Da_Rosolo-Lucca_Province_of_Lucca_Tuscany.html']],
-              menu=_RO_MENU, menuNote=_RO_NOTE, menuTitle=['菜單（義中對照）', '展開菜單（評論常點的菜）'],
-              ll=[43.842518, 10.501868])]   # sluurpy map pin
+              menu=_RO_MENU, menuNote=_RO_NOTE, menuTitle=['菜單（中英對照）', '展開菜單（照 Google 地圖菜單翻譯）'],
+              ll=[43.842425, 10.5019677])]   # sluurpy map pin
 _shop_js = ''.join('SPOTS.push(%s); LL.%s = %s;\n' % (json.dumps({k: v for k, v in x.items() if k != 'll'}, ensure_ascii=False), x['id'], json.dumps(x['ll'])) for x in SHOPS)
 _a = 'const LAB = '; _i = out.index(_a); _i = out.index('\n', _i) + 1
 out = out[:_i] + _shop_js + out[_i:]
