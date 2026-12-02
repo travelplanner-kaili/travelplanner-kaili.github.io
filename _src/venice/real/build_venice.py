@@ -179,7 +179,7 @@ EAT += [
        feature='在地人推薦的冰淇淋連鎖店，店內裝潢漂亮、價格便宜。威尼斯有好幾家分店，這家在聖使徒廣場（十二使徒橋旁），Google 評分 4.5。',
        tips=['朋友推薦提拉米蘇和水果口味。', '其他分店：聖雅各伯廣場（Campo San Giacomo dell\'Orio）、聖瑪利亞福爾摩沙廣場、聖馬可廣場旁。'],
        when='從火車站走往里亞托時順路。', week=None, hours=['營業時間請看 Google 地圖'], price='價格便宜（推薦文資料）', sPrice=None, links=[_GEL]),
-  dict(id='s_amorino', ll=[45.4387078, 12.3343289], name='Amorino 冰淇淋', latin='Amorino', slogan='不限口味秤重冰淇淋',
+  dict(id='s_amorino', ll=[45.4387078, 12.3343289], name='Amorino 冰淇淋', latin='Amorino', slogan='不限口味冰淇淋',
        feature='義大利連鎖冰淇淋「小天使」，店員會把冰淇淋堆成玫瑰花瓣的樣子，很好拍。在里亞托橋西邊的 Ruga Vecchia San Giovanni 上。',
        tips=['依份量大小算錢，口味可以隨便混，選幾種都可以。'],
        when='逛里亞托市場一帶時。', week=['12:00–23:00'] * 5 + ['11:00–23:00', '11:00–23:00'], hours=['週一至五 12:00–23:00', '週六、日 11:00–23:00（推薦文資料）'],
@@ -192,7 +192,7 @@ EAT += [
 EAT.append(  # 2026-11-27 she asked to add it (Google 4.2; her own pick, so outside the 4.5 rule)
   dict(id='s_nono', ll=[45.4397051, 12.3313417], name='Al Nono Risorto', latin='Osteria Trattoria Al Nono Risorto', slogan='CP值高好餐廳',
        feature='里亞托市場西邊小巷裡（Sotoportego de Siora Bettina）的老餐館，菜單上寫「1870 年起的老店」。披薩、手工麵和威尼斯菜都有，Google 評分 4.2。',
-       tips=['網誌心得：兩個人吃得很飽，含飲料一人約 €30，在威尼斯算 CP 值高。', '入座費（coperto）每人 €2.50；披薩加料每樣 €1.50，加冷切肉 €3。', '菜單上標 * 的海鮮可能是冷凍的（店家自己註明）。',
+       tips=['入座費（coperto）每人 €2.50；披薩加料每樣 €1.50，加冷切肉 €3。', '菜單上標 * 的海鮮可能是冷凍的（店家自己註明）。',
              'Google 地圖上還有兩組套餐：€29（海鮮義大利麵＋威尼斯式墨魚配玉米糕）、€26（千層麵＋烤牛排配馬鈴薯）。'],
        when='逛里亞托市場一帶時，吃午餐或晚餐。', week=['12:00–15:00、18:00–23:00'] * 5 + ['12:00–22:30', '12:00–22:30'],
        hours=['週一至五 12:00–15:00、18:00–23:00', '週六、日 12:00–22:30', _GH], price='一人約 €20–30（Google 地圖）', sPrice='€20–30',
@@ -227,7 +227,7 @@ EAT += [  # 2026-11-27 her list (text and hours as she gave them)
               ['Fried Land 評論（Tripadvisor）', 'https://www.tripadvisor.com.tw/Restaurant_Review-g187870-d7224041-Reviews-Fried_Land-Venice_Veneto.html']]),
 ]
 EAT.append(  # 2026-11-27 her pick; slogan hers, details from her pasted summary + Google Maps
-  dict(id='s_squero', ll=[45.4301018, 12.3261331], name='Osteria Al Squero', latin='Osteria Al Squero', slogan='2歐海鮮小吃',
+  dict(id='s_squero', ll=[45.4301018, 12.3261331], name='Osteria Al Squero', latin='Osteria Al Squero', slogan='2歐威尼斯小點',
        feature='多爾索杜羅區聖特羅瓦索運河邊的小酒館，以便宜好吃的威尼斯小點 cicchetti 出名，對面就是修貢多拉的造船廠（Squero di San Trovaso）。Google 評分 4.7。',
        tips=['玻璃櫃裡每天有幾十種 cicchetti（麵包片配南瓜泥、莫札瑞拉配帕瑪火腿、青醬起司番茄、海鮮、鹹魚醬等），一塊約 €1.5–2.5，部分可以請店家加熱。',
              '配一杯 Spritz 或在地葡萄酒（單杯 €3–6.5），一人約 €10–20。',

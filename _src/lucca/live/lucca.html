@@ -1277,7 +1277,7 @@ function openSpot(id) {
     <div class="rt-panel" data-panel="tips" hidden>
       ${s.warn ? `<div class="warn">⚠ ${esc(s.warn)}</div>` : ""}
       <dl>
-      ${STRIKE_IDS.includes(s.id) ? `<div><dt>罷工查詢</dt><dd>義大利常有火車、公車罷工，出發前先查：<br><a class="site" href="https://www.theitalystrike.com/" target="_blank" rel="noopener">Italy Strike 罷工查詢 ↗</a><br><small>非官方整理，資料來自義大利交通部與交通業者公告；重要行程請再到官方網站確認</small><ul style="margin-top:8px"><li>罷工特別常見在<b>星期五</b>，其次是<b>星期一</b>，因為跟週末連在一起比較好動員。但這只是傾向，不是固定規則。</li><li>罷工時間的長度有慣例：<ul><li><b>鐵路</b>常是前一天 21:00 到當天 21:00，所以「週五罷工」可能從週四晚上就開始了。</li><li><b>地方交通</b>（羅馬 ATAC、威尼斯 ACTV 等）多是當天 24 小時或 4 小時，中間有保障時段。</li><li><b>航空</b>常是當天 24 小時，或某個時段 4～8 小時。</li></ul></li></ul></dd></div>` : ""}
+      ${STRIKE_IDS.includes(s.id) ? `<div><dt>罷工查詢</dt><dd>義大利常有火車、公車罷工，出發前先查：<br><a class="site" href="https://vialibera.app/" target="_blank" rel="noopener">Via Libera 罷工查詢 ↗</a><br><small>非官方整理，資料來自義大利交通部（MIT）；可以選城市、交通種類，有英文介面；重要行程請再到官方網站確認</small><ul style="margin-top:8px"><li>罷工特別常見在<b>星期五</b>，其次是<b>星期一</b>，因為跟週末連在一起比較好動員。但這只是傾向，不是固定規則。</li><li>罷工時間的長度有慣例：<ul><li><b>鐵路</b>常是前一天 21:00 到當天 21:00，所以「週五罷工」可能從週四晚上就開始了。</li><li><b>地方交通</b>（羅馬 ATAC、威尼斯 ACTV 等）多是當天 24 小時或 4 小時，中間有保障時段。</li><li><b>航空</b>常是當天 24 小時，或某個時段 4～8 小時。</li></ul></li></ul></dd></div>` : ""}
       ${s.hours ? `<div><dt>${s.cat === "base" ? "服務資訊" : "營業時間"}</dt><dd><ul>${s.hours.map(h => `<li>${esc(h)}</li>`).join("")}</ul></dd></div>` : ""}
       ${s.when ? `<div><dt>合適旅遊時段</dt><dd>${esc(s.when)}</dd></div>` : ""}
       ${s.stay ? `<div><dt>建議停留時間</dt><dd>${esc(s.stay)}</dd></div>` : ""}
