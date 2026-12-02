@@ -32,7 +32,7 @@
 4. 如果連得到她的電腦（remote-devices 工具），把成品存到桌面 `C:\Users\alily\OneDrive\桌面\盧卡真地圖版.html` / `羅馬真地圖版.html` / `威尼斯真地圖版.html`，用 md5 核對。
 5. 回報：做了什麼、哪裡要她自己看。網站更新要 1～2 分鐘，叫她看地圖下方「最新更新」時間。
 
-## 目前狀態（2026-11-27 交接時）
+## 目前狀態（2026-11-27 交接時；之後的看下一節）
 - 羅馬：已上線最新版（2026-11-27 13:16），她目前在羅馬地圖上逐項回饋，改一項就上線一次。11-20～11-27 改過的東西都在規格書最後幾節
   （「2026-11-20 使用者回饋」「2026-11-21 晚 使用者回饋」以及之後每條標日期的規則），重點：
   - 眼睛三種模式（自動／全覽／簡潔），按鈕上不加小圓；路名也跟著眼睛（自動＝拉遠收起，全覽、簡潔一律顯示），路名字 10px。
@@ -50,20 +50,21 @@
   購物（11-27）：build_real.py 的 SHOPS（11-28 起是 Da Gastone，test 已拿掉）、按鈕 class lucca-only 和 <style id="lucca-only"> 由 build_rome.py 拿掉；導覽「購物」卡文字是暫擬。
 - 威尼斯：2026-11-27 上線（venice/）。_src/venice/real/build_venice.py（盧卡模板＋羅馬的介紹頁＋venice_extra.js：水上巴士 V、渡船、購物）。
   座標在 coords_raw.json（OSM 查的），大運河 canal.json。容器連不到 OSM，查座標／抓圖塊要透過她電腦 Claude App 的內建瀏覽器（javascript_tool fetch）。
-  預設住宿是聖馬可廣場旁的「範例住宿」，不放她的民宿（安全考量）。購物店家目前只有暫放的 test。
+  預設住宿是聖馬可廣場旁的「範例住宿」，不放她的民宿（安全考量）。
 - 桌面資料夾（OneDrive\桌面）11-27 已連上；三張地圖每次部署後都存到桌面並用 md5 核對（device_commit_files 用新檔名的 stagedPath，同名舊路徑會讀到舊檔）。
 - 隱私（11-27）：她把行蹤看得很重。威尼斯地圖顯示的天數往後推一週（2/12–2/15），拿掉車次、座位、到站時間、【這趟旅程】；
   威尼斯預設住宿是範例位置（她住 BnB，地址＝她的房間，絕對不能放）。GitHub 舊修改紀錄裡還有地址，她決定保留、不改寫。
   公開 repo 的 _src 會被看到：之後不要把她的住址、車次、座位寫進任何檔案或 commit 訊息。
 
-## 待辦／等她決定（2026-11-27 16:50）
-- 11-27 傍晚她決定：羅馬、盧卡不用推日期、不用拿掉【這趟旅程】；匯入框不放「你的地圖更新時間」（已拿掉）。
-- 威尼斯 11-27 傍晚改了：水上巴士站和渡船用 OSM 真實位置（build_venice.py 的 STOP_LL、TRAG_LINE）、站是黃色路線標籤「1／2／1・2」、
-  渡船框虛線＋淡藍綠底、大運河四座橋畫成橋（venice_extra.js BRIDGE_IDS）。
-  同天再改（她說黃色數字標籤「很不 OK」）：1、2 號線畫成點線（OSM 航線 vap_routes_osm.json），站是小圓點；橋名照路名寫法沿橋寫、不放框（engine .nolab／.lbl-obst）。等她看過回饋。
-- 購物店家：三個城市都只有暫放的「test」，等她給真的店家。盧卡、羅馬、威尼斯導覽「購物」卡文字是暫擬。
-- 威尼斯 Q&A 改成「地圖上黃色的點線是什麼？」（回答第一句是我改寫的：圓點線＝1 號線、虛線＝2 號線、小圓點＝站），渡船那句拿掉；她還沒確認字。
-- 她回報「威尼斯篩選沒作用」：實測正常；推測是購物模式開著（購物時類型篩選暫停）。等她再回報。
+## 最新狀態與待辦（2026-12-03 交接）
+- 三張地圖都上線最新版（2026-12-02），桌面三個檔也同步了（md5 核對過）。規格書最後幾節「2026-11-28」「2026-11-29」「2026-12-02」是最近的改動。
+- 購物店家（她一家一家給，Claude 查資料、翻菜單）：
+  - 羅馬：Castroni 兩家、Raku、Il Sorpasso、Miscele e Fuoco、POMPI（特雷維店）、Armando al Pantheon（官網菜單）、Antica Birreria Peroni（官網菜單）＋次要景點特雷維噴泉地下城。
+    新增羅馬店家做法：notes.py 加 _shop＋WEEK、data.json 直接加一筆（照 s_raku 複製，x/y 用 gen.py 的 proj 公式算），跑 build.py → deploy；一句話在 build_rome.py 的 SLOGAN、菜單 rome/real/menu_*.py。
+  - 盧卡：Da Gastone、Osteria Parlascio、Osteria Da Rosolo（都有菜單）。做法：build_real.py 的 SHOPS（dict 直接寫，含 menu）、lucca/real/menu_*.py。
+  - 威尼斯：冰淇淋 6 家（Gallonetto、Suso 本店＋分店有口味表）、Al Nono Risorto、Dal Moro's、Fried Land、Osteria Al Squero（酒單）、I Tre Mercanti、Farini、Bistrot de Venise、Trattoria Bar Pontini 等。做法：build_venice.py 的 EAT（dict），菜單 venice/real/menu_*.py／flavors.py。
+- 查店家資料的順序：Google 地圖（透過她電腦 Claude App 內建瀏覽器，用 javascript_tool 讀 [role=main] 文字、點「菜單」分頁讀每個分類）→ 官網 → 網誌。她電腦沒連上時 WebFetch 可以解開 maps.app.goo.gl 短網址（302 會給店名地址），其他先用網路資料、註明「沒能核對」，連上後再核對。
+- 等她：Claude 擬的店家一句話（羅馬多數、威尼斯 Vagone／Oppa／Saraceno／Zemei／Natura）她說先不改；導覽「購物」卡文字仍是暫擬。
 - 介紹片（羅馬，37 秒）：_src/video/，做法見 README；配樂她自己在 IG／臉書加。
 
 ## 做事的小技巧（11-20～11-27 學到的）
@@ -90,7 +91,8 @@
 - 有翻譯菜單的店（資料有 menu）地圖框一律加文件線條圖示（11-28 她不要 📖、不要底框、不要刀叉），介紹頁菜單標題也加同一個。engine.js 自動加，三張地圖都適用。菜單共用區塊 _src/lucca/real/menu_blk.py（羅馬用；威尼斯 build_venice.py 有自己一份）。
 - 營業時間：網路查得到（Google 地圖／官網）就照網路，不照她貼的文字。
 - 店家一句話（slogan）她給就用她的；沒給是 Claude 擬，回報時說一聲。
-- 加星號（11-28）：engine.js 最後一段（applyStars、#d-star 按鈕、trip-star-<城市>，匯出整份地圖會帶 starred）。
+- 加星號（11-28）：engine.js 最後一段（applyStars、#d-star 按鈕、trip-star-<城市>，匯出整份地圖會帶 starred）；按鈕下方有提示（電腦滑過、手機按下後 3.5 秒）；Q&A「可以標記想去的景點嗎？」（12-02 她定稿）。
+- 購物的介紹頁不顯示「全天開放」分類標籤（11-29）。罷工查詢連 Via Libera（https://vialibera.app/，12-02 她指定）。
 
 ## 她明確不要的東西（別再提）
 點底圖上的 POI、行程時間自動檢查、廁所／超市、日落時間、預約待辦（用備註）、換底圖來源、立體剪紙地標（真地圖不放）、
