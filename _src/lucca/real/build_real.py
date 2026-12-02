@@ -641,6 +641,7 @@ def _faq_fold(out):
     items.append('<li class="faq-item"><p class="faq-q"><span class="n">Q0</span><span>怎麼給別人（別的裝置）「沒有」我資料的地圖？</span></p><p class="faq-a">點 <button type="button" class="faq-copyurl" data-url="https://travelplanner-kaili.github.io/lucca/">travelplanner-kaili.github.io/lucca</button> 直接幫你複製網址，傳給對方。</p></li>')
     items.append('<li class="faq-item"><p class="faq-q"><span class="n">Q0</span><span>可以只匯出某一天的行程嗎？</span></p><p class="faq-a">可以。在「我的行程」按「匯出本日行程」，會把目前打開的這一天做成一個連結。開啟另一個裝置的「我的行程」，選「＋ 匯入本日行程」，會把你的行程加成新的一天。用「匯入地圖」貼上整份地圖的連結時，也可以選「只匯入其中一天」。</p></li>')   # 2026-11-27: one-day share is back
     # 2026-11-27: the 我的行程 tour got 去過 and 這天的筆記; the Q&A says the same
+    items.append('<li class="faq-item"><p class="faq-q"><span class="n">Q0</span><span>可以標記想去的景點嗎？</span></p><p class="faq-a">可以。點開景點，按 Google 地圖圖示前面的「☆」，變成黃色「★」，地圖上這個景點的標籤前面就會出現 ★；再按一次就取消。<br>星號只存在你這個頁面，想帶到別的裝置，用「匯出整份地圖」。</p></li>')   # 2026-12-02 her OK
     items.append('<li class="faq-item"><p class="faq-q"><span class="n">Q0</span><span>行程裡可以標記去過了嗎？</span></p><p class="faq-a">可以。每個景點右邊按「去過」，或按「這天全部去過」一次標好。跟景點介紹裡的「標記為已去過」是同一個，去過的景點會從地圖上隱藏。</p></li>')
     DROP = ['別人能看到我的行程嗎', '為什麼點開同一個地圖，看到的東西不一樣', '沒有網路也能用嗎', '沒有網路時怎麼導航', '為什麼拉遠之後景點框不見了']   # said in 為什麼其他人看不到我的行程
     items = [x for x in items if not any(k in x for k in DROP)]
@@ -654,7 +655,7 @@ def _faq_fold(out):
     items = [x for x in items if x not in planq]
     cov = [x for x in items if any(k in x for k in COVERED)]
     rest = [x for x in items if x not in cov]
-    CUSTQ = ['可以新增景點嗎', '可以刪除景點嗎', '飯店可以改成我的']
+    CUSTQ = ['可以新增景點嗎', '可以刪除景點嗎', '可以標記想去的景點嗎', '飯店可以改成我的']
     custq = []
     for k in CUSTQ:
         for x in rest:
