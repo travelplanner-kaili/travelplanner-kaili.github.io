@@ -111,7 +111,7 @@ let shopOn = false;
     SPOTS.forEach(s => {
       if (s.shopStreet || s.cat === "vap" || s.isLine) { s.g.classList.add("gone"); return; }   // streets are the pink lines, stops are the yellow V
       if (s.id.startsWith("tr_")) { s.g.classList.toggle("gone", !vapOn); s.g.classList.remove("dim"); return; }   // ferries follow 水路交通 only, not 推薦／需購票
-      if (s.tier === "購物") { s.g.classList.toggle("gone", !shopOn); s.g.classList.toggle("shopbox", shopOn); s.g.classList.remove("dim"); }
+      if (s.tier === "購物") { s.g.classList.toggle("gone", !shopOn || !(window.shopKindOk ? shopKindOk(s) : true)); s.g.classList.toggle("shopbox", shopOn); s.g.classList.remove("dim"); }
       else if (shopOn && s.cat !== "base") { if (s.sup) s.g.classList.add("gone"); s.g.classList.remove("dim"); }
     });
     document.querySelectorAll("#f-sup, .chip[data-cat], #f-cold").forEach(c => c.classList.toggle("muted", shopOn));

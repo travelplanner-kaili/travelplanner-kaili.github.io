@@ -247,7 +247,7 @@ function layoutLabels() {
 /* what lies on top of the map (我的行程 panel and its tab, zoom buttons, walk chips): labels and pills keep out of it */
 function coverBoxes(mr) {
   const out = [];
-  ["plan", "route-pick"].map(id => document.getElementById(id)).concat([...document.querySelectorAll(".mapbox .zoom, .plan-tab")]).forEach(el => {
+  ["plan", "route-pick", "shop-pick"].map(id => document.getElementById(id)).concat([...document.querySelectorAll(".mapbox .zoom, .plan-tab")]).forEach(el => {
     if (!el || el.hidden || !el.offsetParent) return; const q = el.getBoundingClientRect(); if (!q.width) return;
     out.push({ x: q.left - mr.left, y: q.top - mr.top, w: q.width, h: q.height });
   });
@@ -1350,3 +1350,43 @@ applyStars(true);
   };
   if (dr) new MutationObserver(addBtn).observe(dr, { childList: true, attributes: true, attributeFilter: ["data-spot", "hidden"] });
 }
+
+/* ---- 2026-12-05 she: 購物下分子分類（餐廳／街頭小吃／外帶／甜點／購物）. A row of chips on the map's top-left while 購物 is on;
+   each chip shows/hides that kind (all on by default, remembered per city in trip-shopk-<city>). Shops get s.kind from _src/ratings.py. ---- */
+(() => {
+  const KINDS = ["餐廳", "街頭小吃", "外帶", "甜點", "購物"];
+  const have = KINDS.filter(k => SPOTS.some(s => s.tier === "購物" && s.kind === k));
+  if (!have.length) return;
+  const KEY = "trip-shopk-" + CITY.key;
+  let off = new Set(); try { off = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (e) {}
+  window.shopKindOk = s => !s.kind || !off.has(s.kind);
+  const box = document.querySelector(".mapbox"); if (!box) return;
+  const pick = document.createElement("div"); pick.className = "shop-pick"; pick.id = "shop-pick"; pick.hidden = true;
+  pick.setAttribute("role", "group"); pick.setAttribute("aria-label", "購物分類");
+  have.forEach(k => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = k; b.dataset.kind = k;
+    b.setAttribute("aria-pressed", !off.has(k));
+    b.addEventListener("click", ev => {
+      ev.stopPropagation();
+      if (off.has(k)) off.delete(k); else { if (have.filter(x => !off.has(x)).length <= 1) return; off.add(k); }   // the last one can't be switched off
+      b.setAttribute("aria-pressed", !off.has(k)); try { localStorage.setItem(KEY, JSON.stringify([...off])); } catch (e) {}
+      if (typeof applySup === "function") applySup();
+    });
+    pick.append(b);
+  });
+  ["pointerdown", "touchstart", "wheel", "dblclick"].forEach(t => pick.addEventListener(t, e => e.stopPropagation(), { passive: true }));
+  box.append(pick);
+  const sync = () => { pick.hidden = !window.SHOP_ON; };
+  document.querySelectorAll(".shop-btn").forEach(b => b.addEventListener("click", () => setTimeout(sync, 0)));
+  const st = document.createElement("style");
+  st.textContent = `.shop-pick { position: absolute; left: max(10px, env(safe-area-inset-left, 0px)); top: 10px; z-index: 720; max-width: calc(100% - 80px); display: flex; flex-wrap: wrap; gap: 6px; }
+.shop-pick[hidden] { display: none !important; }
+.shop-pick button { font: 700 13px var(--f-body); padding: 5px 11px; border-radius: 999px; border: 2px solid var(--shop-street, #C8457F); background: var(--paper); color: var(--shop-street, #C8457F); cursor: pointer; }
+.shop-pick button[aria-pressed="true"] { background: var(--shop-street, #C8457F); color: #fff; }
+.mapbox:has(.route-pick:not([hidden])) .shop-pick { top: 50px; }
+.mapbox.fs .shop-pick { top: calc(var(--fsbar, 56px) + 6px); }
+.mapbox.fs:has(.route-pick:not([hidden])) .shop-pick { top: calc(var(--fsbar, 56px) + 46px); }
+@media (min-width: 641px) { .mapbox:has(.plan:not([hidden])) .shop-pick { left: calc(min(372px, 100% - 80px) + 48px); max-width: calc(100% - min(372px, 100% - 80px) - 120px); } }
+@media (max-width: 640px) { .shop-pick { top: 6px; left: 6px; right: 6px; max-width: none; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; } .shop-pick::-webkit-scrollbar { display: none; } .shop-pick button { flex: none; } .mapbox:has(.route-pick:not([hidden])) .shop-pick { top: 44px; } }`;
+  document.head.append(st);
+})();

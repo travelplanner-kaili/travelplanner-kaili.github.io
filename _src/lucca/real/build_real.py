@@ -733,9 +733,10 @@ SHOPS = [dict(id='s_gastone', cat='open', tier='購物', shop=True, compact=True
               links=[['Osteria Da Rosolo 評論（Tripadvisor）', 'https://www.tripadvisor.com/Restaurant_Review-g187898-d2190035-Reviews-Osteria_Da_Rosolo-Lucca_Province_of_Lucca_Tuscany.html']],
               menu=_RO_MENU, menuNote=_RO_NOTE, menuTitle=['菜單（中英對照）', '展開菜單（照 Google 地圖菜單翻譯）'],
               ll=[43.842425, 10.5019677])]   # sluurpy map pin
-import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..')); from ratings import RATING as _RATING   # 2026-12-05 Google 評分
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..')); from ratings import RATING as _RATING, KIND as _KIND   # 2026-12-05 Google 評分
 for _x in SHOPS:
     if _x['id'] in _RATING: _x['rating'] = _RATING[_x['id']]
+    if _x['id'] in _KIND: _x['kind'] = _KIND[_x['id']]
 _shop_js = ''.join('SPOTS.push(%s); LL.%s = %s;\n' % (json.dumps({k: v for k, v in x.items() if k != 'll'}, ensure_ascii=False), x['id'], json.dumps(x['ll'])) for x in SHOPS)
 _a = 'const LAB = '; _i = out.index(_a); _i = out.index('\n', _i) + 1
 out = out[:_i] + _shop_js + out[_i:]
@@ -767,7 +768,7 @@ let shopOn = false;
   applySup = function () {
     _applySup();
     SPOTS.forEach(s => {
-      if (s.tier === "購物") { s.g.classList.toggle("gone", !shopOn); s.g.classList.toggle("shopbox", shopOn); s.g.classList.remove("dim"); }
+      if (s.tier === "購物") { s.g.classList.toggle("gone", !shopOn || !(window.shopKindOk ? shopKindOk(s) : true)); s.g.classList.toggle("shopbox", shopOn); s.g.classList.remove("dim"); }
       else if (shopOn && s.cat !== "base") { if (s.sup) s.g.classList.add("gone"); s.g.classList.remove("dim"); }
     });
     document.querySelectorAll("#f-sup, .chip[data-cat], #f-cold").forEach(c => c.classList.toggle("muted", shopOn));

@@ -161,7 +161,7 @@ let shopOn = false;
     _applySup();
     SPOTS.forEach(s => {
       if (s.shopStreet) { s.g.classList.add("gone"); return; }   // shopping streets are the pink lines, not pins
-      if (s.tier === "購物") { s.g.classList.toggle("gone", !shopOn); s.g.classList.toggle("shopbox", shopOn); s.g.classList.remove("dim"); }
+      if (s.tier === "購物") { s.g.classList.toggle("gone", !shopOn || !(window.shopKindOk ? shopKindOk(s) : true)); s.g.classList.toggle("shopbox", shopOn); s.g.classList.remove("dim"); }
       else if (shopOn && s.cat !== "base") { if (s.sup) s.g.classList.add("gone"); s.g.classList.remove("dim"); }   // 購物: 主要／推薦 stay as they are, other filters pause
       if (s.g.classList.contains("on-route")) s.g.classList.remove("gone");
     });

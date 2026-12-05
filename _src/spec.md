@@ -475,3 +475,8 @@
 - 2026-12-05 她改：Bacaro del Gelato 一句話「當地人推的小冰淇淋店」（原本 Claude 擬的「鹹味開心果冰淇淋」）。
 - 2026-12-05 她要求：Gallonetto、Suso 一句話前面固定的「★」拿掉（現在有個人加星號功能，不需要固定的星）。Suso 本店也一起拿掉（同樣理由）。取代 11-27「Gallonetto、Suso 的一句話前面加★」。
 - 威尼斯購物新增 Testo – Non chiamatela focaccia（2026-12-05 她給 venicetraveltips.com/best-sandwich-in-venice，文章只推這一家）：Ruga dei Spezieri 374，里亞托魚市場旁（45.4393191, 12.3339051，Google 4.9）。一句話「現烤夾餡三明治」（Claude 擬）。營業時間照 Google：週一至四 10:00–18:30、週五至日 11:00–20:00。菜單照 Google 地圖 12 種夾餡麵包，義英中對照（_src/venice/real/menu_testo.py），標出文章推薦的 Maestro、Soleggiato。小提醒照文章（店小排隊、沒寫座位、QR code 推薦附近吃的地方如 Riva dell'Ogio、海鷗）。相關連結放這篇文章。EAT 的 dict 現在可以帶 remind（小提醒）。
+
+## 2026-12-05 購物的子分類（她要求，三張地圖）
+- 開「購物」時，地圖左上角出現一排粉紅色膠囊：餐廳／街頭小吃／外帶／甜點／購物（跟 City Walk 路線選擇鈕同樣做法，手機單排可左右滑）。按一下隱藏／顯示那一類，預設全開，最後一類不能關；記在 localStorage「trip-shopk-<城市>」。這個城市沒有的分類不出現（羅馬沒有外帶、威尼斯沒有購物、盧卡只有餐廳和外帶）。
+- 每家店一個分類，寫在 _src/ratings.py 的 KIND（Claude 分的，她可以改）：街頭小吃＝站著吃的小點／市集（威尼斯 Zemei、Al Squero；羅馬 Mercato Centrale、泰斯塔西奧市場）；外帶＝帶著走的正餐（Da Gastone、Dal Moro's、Fried Land、Farini、Testo）；甜點＝冰淇淋、提拉米蘇、甜點店；購物＝非吃的店和食材店（Castroni 算購物）。
+- 做法：engine.js 最後一段（#shop-pick、window.shopKindOk），各城市的購物 applySup 多判斷 shopKindOk。City Walk 路線鈕同時開著時，分類列排在它下面。
