@@ -641,7 +641,7 @@ for sid, d in zip(SHOP_IDS, SHOP_PATHS):
     pts = [aff(float(x), float(y)) for x, y in re.findall(r'([\d.]+) ([\d.]+)', d)]
     shop_streets.append(dict(id=sid, name=SHOPL[sid]['name'] + ' ' + SHOPL[sid]['orig'], pts=pts, at=0.5, cls='shop-street', minZoom=16.25))
 
-days = [dict(k='0212', date='2/12', wd=4), dict(k='0213', date='2/13', wd=5), dict(k='0214', date='2/14', wd=6), dict(k='0215', date='2/15', wd=0)]   # shown one week later than her real stay (privacy, 2026-11-27)
+days = [dict(k='0205', date='2/5', wd=4), dict(k='0206', date='2/6', wd=5), dict(k='0207', date='2/7', wd=6), dict(k='0208', date='2/8', wd=0)]   # 2026-12-05 she put her real dates back (her B&B is hidden, so dates are fine); was shifted to 2/12–2/15 since 11-27
 CITY = {
   'key': 'venice', 'name': '威尼斯', 'title': '威尼斯', 'center': [45.4365, 12.3330], 'farKm': 15,
   'bounds': [[45.4255, 12.3150], [45.4470, 12.3530]], 'homeSpot': 'rialto', 'homeZoom': 15.5,
