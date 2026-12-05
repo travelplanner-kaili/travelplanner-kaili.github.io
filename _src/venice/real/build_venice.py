@@ -94,6 +94,9 @@ A['sanmarco']['remind'] = A['sanmarco'].get('remind', []) + [
   '參加彌撒或祈禱免費，從北側小獅廣場（Piazzetta dei Leoncini）的「花門」（Porta dei Fiori）進去；教堂每天 07:30–19:30 開放祈禱（官網）。',
   '彌撒時間・週一至週六：07:40 晨禱、08:00 和 10:00 彌撒（在 Nicopeia 祭壇）；17:45 晚禱、18:15 玫瑰經、18:45 彌撒（週六 18:45 在中殿）；週四 17:00 另有聖體朝拜。',
   '彌撒時間・週日和宗教節日（在中殿）：08:00 彌撒、10:00 莊嚴彌撒（Cappella Marciana 唱詩班演唱）、12:00 管風琴彌撒（Messa d\'Organo）、17:45 晚禱與聖體降福（在 Nicopeia 祭壇）、18:45 彌撒。',
+  '儀式的差別：彌撒（S. Messa）是完整的禮拜，有讀經和聖體聖事；週日 10:00 莊嚴彌撒有唱詩班唱聖樂，最隆重、時間也最長；12:00 管風琴彌撒配管風琴聖樂。晨禱（Lodi）和晚禱（Vespri）以念聖經、聖詠和祈禱為主，不是完整彌撒，比較短、安靜。玫瑰經（Rosario）是大家一起念聖母經的祈禱；聖體降福（Benedizione Eucaristica）接在晚禱後面。',
+  '怎麼參加：從花門進去，不要排付費觀光的隊伍；開始前 10～15 分鐘進去坐好，儀式進行中不要走動或拍照。',
+  '參加時的禮儀：穿著端莊（不露肩、不穿短褲短裙），進去脫帽、手機調靜音。不是天主教徒的話，坐在位子上安靜參與、跟著大家起立坐下就好；領聖體（Comunione）是天主教友的儀式，不領的人留在座位上安靜祈禱。',
   '彌撒時間會因節日和特別禮儀調整，去之前到官網「Servizi liturgici」頁再確認。']
 A['sanmarco']['links'] = (A['sanmarco'].get('links') or []) + [['彌撒與禮儀時間（聖馬可大教堂官網）', 'https://www.basilicasanmarco.it/calendario-liturgico/servizi-liturgici/']]
 for a in ALL: a.pop('rows', None)   # the hand-drawn label rows (not used on the real map)
