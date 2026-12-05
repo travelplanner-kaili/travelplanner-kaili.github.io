@@ -77,6 +77,17 @@ A['tr_ferrovia']['remind'] = A['tr_ferrovia']['remind'] + ['Google 共享地圖 
 for _id in list(_THRS) + ['tr_ferrovia']: A[_id]['tips'] = ['站著搭的公共貢多拉（traghetto），兩位船夫划槳，橫渡大運河約 5 分鐘，一船最多約 10 人；比觀光貢多拉（白天約 €90、晚上約 €110）便宜很多。', '推薦文建議傍晚搭，夕陽照在兩岸宮殿上最漂亮。']
 # 2026-12-05 her rule: a sight that is free to enter and only charges for some parts counts as a free sight (like St Peter's in Rome)
 A['sangiorgio']['cat'] = 'free'; A['sangiorgio']['pl'] = '免費（鐘樓約 €8）'
+# 2026-12-05 her notes for people with an opera ticket (checked against teatrolafenice.it FAQ: admission 45 min before, free cloakroom,
+# intermission bells, last-minute tickets, under-4s); her own seat and show time are left out (public map)
+A['fenice']['remind'] = A['fenice'].get('remind', []) + [
+  '看歌劇：開演前 45 分鐘開放入場（官網）；要在現場取票的話，官網建議至少提早 30 分鐘到。',
+  '看歌劇：準時開演、門關上後，遲到通常要等第一幕結束的中場休息才能入座，不要壓線到。',
+  '看歌劇：憑歌劇票就能看一樓池座（Platea）和劇院大廳；開演前或中場可以上二樓的阿波羅廳（Sale Apollinee）和休息廳逛逛，吧台飲料自費。',
+  '看歌劇：有免費寄物處，可以寄外套和包包；官網規定外套、衣物不能放在欄杆、椅背或空位上。',
+  '看歌劇：中場休息結束前 10 分鐘、5 分鐘會響鈴提醒回座（官網）。',
+  '看歌劇：白天觀光的語音導覽行程、瑪麗亞・卡拉絲紀念展室、別人的包廂，看歌劇時不開放參觀，想看要另外買白天的參觀票。',
+  '看歌劇：開演前 1 小時，還有空位的話可能會賣最後一分鐘的優惠票；4 歲以下兒童不能進觀眾席（官網）。']
+A['fenice']['links'] = A['fenice'].get('links', []) + [['看歌劇須知（鳳凰歌劇院官網）', 'https://teatrolafenice.it/en/faq/acquisto']]
 for a in ALL: a.pop('rows', None)   # the hand-drawn label rows (not used on the real map)
 _left = re.findall(r'2/[5-8](?!\d)|號位|這趟旅程', json.dumps(ALL, ensure_ascii=False)); assert not _left, _left
 
