@@ -473,3 +473,4 @@
 - 不加的（不是餐飲）：羅馬 Galleria Alberto Sordi、Sermoneta、Ceramica Raku、兩家 Castroni（食材店）、萬神殿周邊小店。
 - 不用 ★ 表示評分（★ 是個人加星號）。
 - 2026-12-05 她改：Bacaro del Gelato 一句話「當地人推的小冰淇淋店」（原本 Claude 擬的「鹹味開心果冰淇淋」）。
+- 2026-12-05 她要求：Gallonetto、Suso 一句話前面固定的「★」拿掉（現在有個人加星號功能，不需要固定的星）。Suso 本店也一起拿掉（同樣理由）。取代 11-27「Gallonetto、Suso 的一句話前面加★」。

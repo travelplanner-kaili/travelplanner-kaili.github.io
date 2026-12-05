@@ -151,7 +151,7 @@ EAT = [
   dict(id='s_oppa', ll=[45.4421384, 12.3217142], name='Oppa 韓式中式料理', latin='Oppa Ristorante coreano e cinese', slogan='韓式・中式料理',
        feature='火車站附近的韓國、中式餐廳，Google 評分 4.5。吃膩義大利菜時的選擇。', tips=['想吃米飯、熱湯時可以來。'],
        when='吃膩義大利菜的時候。', week=None, hours=['營業時間請看 Google 地圖'], price='一人約 €10–20（Google 地圖）', sPrice='€10–20'),
-  dict(id='s_suso', ll=[45.4377263, 12.3374098], name='Suso 冰淇淋（本店）', latin='Gelatoteca Suso', slogan='★口味超多冰淇淋',
+  dict(id='s_suso', ll=[45.4377263, 12.3374098], name='Suso 冰淇淋（本店）', latin='Gelatoteca Suso', slogan='口味超多冰淇淋',
        feature='里亞托橋旁小巷裡（Sotoportego de la Bissa）的人氣冰淇淋店，只有威尼斯有。口味二十多種、可以免費試吃，也賣自家做的蛋糕、餅乾和巧克力。Google 評分 4.6。',
        tips=['推薦招牌「雙焦糖」（甜但不膩）；芒果口味偏酸。', '本店常大排長龍，可以走約 3 分鐘到分店（Salizada San Giovanni Grisostomo），人比較少。', '店裡沒有內用座位，附近的 Sant\'Antonio 橋可以拍運河。'],
        when='逛里亞托橋一帶時。', week=['10:00–23:00'] * 7, hours=['每日 10:00–23:00（推薦文資料）'],
@@ -173,7 +173,7 @@ import menu_gelato2 as _G2   # 2026-12-05 gelato shops from venicetraveltips.com
 from flavors import GALLONETTO as _FL_GAL, SUSO as _FL_SUSO, FLAV_NOTE as _FL_NOTE   # gelato flavors from the article (2026-11-27)   # her menu photo, Italian / English / 中文 (2026-11-27)
 # 2026-11-27: the five gelato shops from the article she sent (monicaineurope.com/italy-venice-gelato); Suso is above
 EAT += [
-  dict(id='s_gallonetto', ll=[45.4372522, 12.3393132], name='Gallonetto 冰淇淋', latin='Gelateria Gallonetto', slogan='★被說最好吃冰淇淋',
+  dict(id='s_gallonetto', ll=[45.4372522, 12.3393132], name='Gallonetto 冰淇淋', latin='Gelateria Gallonetto', slogan='被說最好吃冰淇淋',
        feature='聖馬可廣場北邊 Salizada San Lio 上的冰淇淋店，常被稱為威尼斯最好吃的冰淇淋之一，Google 評分 4.9。', 
        tips=['推薦草莓（天然、偏酸，像台灣的雪酪）和焦糖（濃郁滑順）。', '不會講義大利文也沒關係，店員很有耐心，用手指就可以點。', '也有冰沙（granita）和奶昔（frappé）。', '另一篇推薦開心果、絲綢起司（stracciatella）、提拉米蘇；甜筒可以要求內層塗黑巧克力或滾堅果碎。沒有座位，尖峰至少排 10 分鐘。'],
        when='聖馬可廣場和里亞托之間散步時。', week=['11:00–23:00'] * 7, hours=['每日 11:00–23:00（推薦文資料）'],
@@ -209,7 +209,7 @@ EAT.append(  # 2026-11-27 her pick: article monicaineurope.com/venice-dal-moros-
        price='一人約 €10–20（Google 地圖）', sPrice='€10–20',
        links=[["Dal Moro's 食記（Monica in Europe）", 'https://monicaineurope.com/venice-dal-moros-freshpastatogo/']]))
 EAT.append(  # 2026-11-27 she: Suso has two shops (her Google Maps link)
-  dict(id='s_suso2', ll=[45.4389856, 12.3371667], name='Suso 冰淇淋（分店）', latin='Suso – Salizada San Giovanni Grisostomo', slogan='★口味超多冰淇淋',
+  dict(id='s_suso2', ll=[45.4389856, 12.3371667], name='Suso 冰淇淋（分店）', latin='Suso – Salizada San Giovanni Grisostomo', slogan='口味超多冰淇淋',
        feature='Suso 的第二家店，在里亞托橋北邊的 Salizada San Giovanni Grisostomo，離本店走路約 3 分鐘，Google 評分 4.6。口味和本店一樣。',
        tips=['本店排隊太長時來這裡，人比較少（Google 評論）。', '推薦招牌「雙焦糖」；開心果、榛果也常被推薦。'],
        when='逛里亞托橋一帶時。', week=['09:30–22:30'] * 7, hours=['每日 09:30–22:30', _GH],
