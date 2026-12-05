@@ -84,7 +84,7 @@
     const ph = phaseOf(min);
     pane.querySelector(".cp-phase").innerHTML = `<b>${ph.from}～${ph.to === "24:00" ? "深夜" : ph.to}｜${ph.title}</b><span>${ph.short}</span>`;
     const L1 = timed.filter(e => live(e, day, min)), L2 = timed.filter(e => soon(e, day, min));
-    const item = (e, tag) => `<li class="${tag}"><span class="cp-when">${e.slots.map(([a, b]) => a + "–" + b).join("、")}</span><b>${e.tent ? '<i class="cp-tent" title="2027 年還沒公布，照 2026 年推估">預計</i>' : ""}${e.title}</b><span class="cp-where">${e.where.map(placeBtn).join("")}</span></li>`;
+    const item = (e, tag) => `<li class="${tag}"><span class="cp-when">${e.slots.map(([a, b]) => a + "–" + b).join("、")}</span><b>${e.tent ? '<i class="cp-tent" title="2027 年還沒公布，照 2026 年推估">預計</i>' : ""}${e.title}</b><span class="cp-where">${e.route ? e.where.map((id, n) => `<span class="cp-leg"><span class="cp-se">${(e.ends || ["上", "下"])[n] || ""}</span>${placeBtn(id)}</span>`).join("") : e.where.map(placeBtn).join("")}</span></li>`;
     pane.querySelector(".cp-list").innerHTML =
       (L1.length ? `<h5>${isNow ? "現在" : fmt(min)} 正在進行</h5><ul>${L1.map(e => item(e, "is-live")).join("")}</ul>` : `<h5>${isNow ? "現在" : fmt(min)} 沒有排定的活動</h5>`) +
       (L2.length ? `<h5>一小時內開始</h5><ul>${L2.map(e => item(e, "is-soon")).join("")}</ul>` : "");
@@ -120,7 +120,7 @@
       <h4>一天大致怎麼過</h4>
       <div class="ct-phases">${C.phases.map(p => `<section><b>${p.from}～${p.to === "24:00" ? "深夜" : p.to}｜${p.title}</b><ul>${p.points.map(x => `<li>${x}</li>`).join("")}</ul></section>`).join("")}</div>
       <h4>每天的活動　<select class="ct-day" aria-label="哪一天">${DAYS.map(k => `<option value="${k}"${k === day ? " selected" : ""}>${dLabel(k)}${planDayOf(k) ? "・我的行程" : ""}</option>`).join("")}</select></h4>
-      <table><thead><tr><th>時間</th><th>活動</th><th>地點</th></tr></thead><tbody>${rows.map(({ e, sl }) => `<tr><td>${sl[0]}–${sl[1]}</td><td><b>${e.tent ? '<i class="cp-tent" title="2027 年還沒公布，照 2026 年推估">預計</i>' : ""}${e.title}</b>${e.note ? `<small>${e.note}</small>` : ""}</td><td>${e.where.map(id => placeBtn(id) + addBtn(id, day)).join("")}</td></tr>`).join("")}</tbody></table>
+      <table><thead><tr><th>時間</th><th>活動</th><th>地點</th></tr></thead><tbody>${rows.map(({ e, sl }) => `<tr><td>${sl[0]}–${sl[1]}</td><td><b>${e.tent ? '<i class="cp-tent" title="2027 年還沒公布，照 2026 年推估">預計</i>' : ""}${e.title}</b>${e.note ? `<small>${e.note}</small>` : ""}</td><td>${e.where.map((id, n) => (e.route ? `<span class="cp-leg"><span class="cp-se">${(e.ends || ["上", "下"])[n] || ""}</span>${placeBtn(id)}${addBtn(id, day)}</span>` : placeBtn(id) + addBtn(id, day))).join("")}</td></tr>`).join("")}</tbody></table>
       <h4>時間待公布</h4><ul class="ct-tba">${C.events.filter(e => e.tba).map(e => `<li><b>${e.title}</b>：${e.note}　${e.where.map(placeBtn).join("")}</li>`).join("")}</ul>
       <h4>實用小知識</h4><ul>${C.tips.map(x => `<li>${x}</li>`).join("")}</ul>
       <p class="ct-links">${C.links.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join("　")}</p></div>`;
