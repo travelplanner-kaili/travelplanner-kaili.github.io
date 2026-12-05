@@ -498,6 +498,19 @@ SIGHTS = [
        pass_=['雷佐尼科宮', '莫塞尼格宮博物館', '哥爾多尼故居'],
        remind=['Google 地圖寫週一有開，官網寫冬季週一休館，以官網為準。', '「博物館通行證」（Museum Pass，€50）也包含這館。'],
        site='https://mocenigo.visitmuve.it/'),
+  # 2026-12-05 her ask. Position: Google Maps (Campo de la Tana, by the Porta Magna). Open hours: comune.venezia.it
+  # (north Arsenale Mon–Fri 08:00–15:00); the gate and campo outside are always open → all-day open (green).
+  # Carnival water show: carnevale.venezia.it (2026 edition, Darsena Grande, ticketed).
+  dict(id='arsenale', tier='次要', cat='open', ll=[45.4348469, 12.3500799], name='威尼斯兵工廠', latin='Arsenale di Venezia',
+       feature='威尼斯共和國的造船廠，全盛時期可以在很短時間內造好一艘戰船，是海上霸權的基地。現在分成市政府、海軍和雙年展三塊使用。',
+       tips=['大門（Porta Magna）：1460 年完成，常被說是威尼斯第一座文藝復興風格的建築，門前有幾尊石獅子。',
+             '從 Arsenale 水上巴士站沿運河走過去，可以看到兩座塔守著的水門。'],
+       hours=['大門和門前廣場全天可看', '北區公共空間：週一至五 08:00–15:00（市政府網站）', '南區是雙年展場地，只有展期（約 5～11 月）買票才能進'],
+       when='白天經過看大門；狂歡節期間晚上有水上表演。', stay='約 15～30 分鐘（只看大門）', price='看大門免費；狂歡節水上表演要買票。',
+       remind=['狂歡節期間，兵工廠的大水池（Darsena Grande）晚上有水上表演（Arsenale Water Show：噴泉、燈光、火、音樂），要在狂歡節官網買票。2027 年的場次和票價出發前到官網查。',
+               '大部分區域平常不開放（海軍和雙年展用地），沒有展覽時主要就是看大門和外面的運河。',
+               '搭 1 號或 4.1 號水上巴士到 Arsenale 站，或從聖馬可沿斯拉夫人堤岸往東走約 15 分鐘。'],
+       links=[['威尼斯狂歡節官網（水上表演購票）', 'https://www.carnevale.venezia.it/'], ['怎麼參觀兵工廠（威尼斯市政府）', 'https://www.comune.venezia.it/it/node/24843']]),
 ]
 WEEK['rezzonico'] = ['10:00–17:00', '', '10:00–17:00', '10:00–17:00', '10:00–17:00', '10:00–17:00', '10:00–17:00']   # Mon..Sun, closed Tue
 WEEK['mocenigo'] = ['', '10:00–17:00', '10:00–17:00', '10:00–17:00', '10:00–17:00', '10:00–17:00', '10:00–17:00']    # closed Mon
