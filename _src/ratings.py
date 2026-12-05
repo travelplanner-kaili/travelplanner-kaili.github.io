@@ -10,20 +10,26 @@ RATING = {
  's_natura': 4.5, 's_amorino': 3.9, 's_grom': 4.6, 's_nono': 4.2, 's_dalmoro': 4.6, 's_bistrot': 4.6, 's_friedland': 4.5,
  's_squero': 4.7, 's_farini': 4.4, 's_tremercanti': 4.5, 's_pontini': 4.4, 's_melaverde': 4.5, 's_nico': 3.9,
  's_ildoge': 4.5, 's_bacarogelato': 4.8, 's_ducale': 4.9, 's_fantasy': 4.6, 's_testo': 4.9,
+ 's_rosasalva': 4.1, 's_tonolo': 4.6, 's_dalmas': 4.3, 's_rizzardini': 4.7, 's_colussi': 4.7, 's_bonifacio': 4.7, 's_ballarin': 4.4,
+ 's_cicheto': 4.6, 's_cortesconta': 4.3, 's_frasca': 4.6, 's_marisa': 4.3, 's_alcovo': 4.5,
 }
 
-# 2026-12-05 she: 購物下分子分類 — 餐廳／街頭小吃／外帶／甜點／購物. One kind per shop (Claude sorted them; she can move any).
+# 2026-12-05 she: 購物下分子分類. Kinds: 要訂位餐廳／免訂位餐廳／街頭小吃／外帶／甜點／購物／其他 (her rules 5–7: 其他 for anything unclear,
+# a shop can be in several kinds = a list, 餐廳 split by whether you should book). Claude sorts new shops; she can move any.
+_R, _F, _S, _T, _D, _B = '要訂位餐廳', '免訂位餐廳', '街頭小吃', '外帶', '甜點', '購物'
 KIND = {
  # Rome
- 's_sordi': '購物', 's_sermoneta': '購物', 's_castroni': '購物', 's_castroni_ott': '購物', 's_raku': '購物', 's_pantheonshops': '購物',
- 's_sorpasso': '餐廳', 's_miscele': '餐廳', 's_armando': '餐廳', 's_peroni': '餐廳',
- 's_mercato': '街頭小吃', 's_testaccio_mkt': '街頭小吃', 's_boccione': '甜點', 's_pompi': '甜點',
+ 's_sordi': _B, 's_sermoneta': _B, 's_castroni': _B, 's_castroni_ott': _B, 's_raku': _B, 's_pantheonshops': _B,
+ 's_sorpasso': _R, 's_armando': _R, 's_miscele': _F, 's_peroni': _F,
+ 's_mercato': _S, 's_testaccio_mkt': _S, 's_boccione': _D, 's_pompi': [_D, _T],
  # Lucca
- 's_gastone': '外帶', 's_parlascio': '餐廳', 's_rosolo': '餐廳',
+ 's_gastone': _T, 's_parlascio': _F, 's_rosolo': _R,
  # Venice
- 's_vagone': '餐廳', 's_oppa': '餐廳', 's_saraceno': '餐廳', 's_nono': '餐廳', 's_bistrot': '餐廳', 's_pontini': '餐廳',
- 's_zemei': '街頭小吃', 's_squero': '街頭小吃',
- 's_dalmoro': '外帶', 's_friedland': '外帶', 's_farini': '外帶', 's_testo': '外帶',
- 's_suso': '甜點', 's_suso2': '甜點', 's_gallonetto': '甜點', 's_natura': '甜點', 's_amorino': '甜點', 's_grom': '甜點', 's_tremercanti': '甜點',
- 's_melaverde': '甜點', 's_nico': '甜點', 's_ildoge': '甜點', 's_bacarogelato': '甜點', 's_ducale': '甜點', 's_fantasy': '甜點',
+ 's_vagone': _F, 's_oppa': _F, 's_saraceno': _F, 's_nono': _F, 's_bistrot': _R, 's_pontini': _R,
+ 's_zemei': [_F, _S], 's_squero': [_F, _S],
+ 's_dalmoro': _T, 's_friedland': _T, 's_farini': _T, 's_testo': _T,
+ 's_suso': _D, 's_suso2': _D, 's_gallonetto': _D, 's_natura': _D, 's_amorino': _D, 's_grom': _D, 's_tremercanti': _D,
+ 's_melaverde': _D, 's_nico': _D, 's_ildoge': _D, 's_bacarogelato': _D, 's_ducale': _D, 's_fantasy': _D,
+ 's_rosasalva': _D, 's_tonolo': _D, 's_dalmas': _D, 's_rizzardini': _D, 's_colussi': _D, 's_bonifacio': _D, 's_ballarin': _D,
+ 's_cicheto': _R, 's_cortesconta': _R, 's_frasca': _R, 's_marisa': _R, 's_alcovo': _R,
 }

@@ -1354,12 +1354,13 @@ applyStars(true);
 /* ---- 2026-12-05 she: 購物下分子分類（餐廳／街頭小吃／外帶／甜點／購物）. A row of chips on the map's top-left while 購物 is on;
    each chip shows/hides that kind (all on by default, remembered per city in trip-shopk-<city>). Shops get s.kind from _src/ratings.py. ---- */
 (() => {
-  const KINDS = ["餐廳", "街頭小吃", "外帶", "甜點", "購物"];
-  const have = KINDS.filter(k => SPOTS.some(s => s.tier === "購物" && s.kind === k));
+  const KINDS = ["要訂位餐廳", "免訂位餐廳", "街頭小吃", "外帶", "甜點", "購物", "其他"];   // 其他 = anything without a kind
+  const kindsOf = s => s.kind ? [].concat(s.kind) : ["其他"];   // a shop can be in several kinds (her rule 6)
+  const have = KINDS.filter(k => SPOTS.some(s => s.tier === "購物" && !s.shopStreet && kindsOf(s).includes(k)));
   if (!have.length) return;
   const KEY = "trip-shopk-" + CITY.key;
   let off = new Set(); try { off = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (e) {}
-  window.shopKindOk = s => !s.kind || !off.has(s.kind);
+  window.shopKindOk = s => kindsOf(s).some(k => !off.has(k));
   const box = document.querySelector(".mapbox"); if (!box) return;
   const pick = document.createElement("div"); pick.className = "shop-pick"; pick.id = "shop-pick"; pick.hidden = true;
   pick.setAttribute("role", "group"); pick.setAttribute("aria-label", "購物分類");

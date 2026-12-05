@@ -169,6 +169,7 @@ from menu_tremercanti import MENU as _TM_MENU, MENU_NOTE as _TM_NOTE
 from menu_squero import MENU as _SQ_MENU, MENU_NOTE as _SQ_NOTE
 from menu_friedland import MENU as _FL_MENU, MENU_NOTE as _FLM_NOTE
 from menu_dalmoro import MENU as _DM_MENU, MENU_NOTE as _DM_NOTE
+import menu_more as _MM   # 2026-12-05 her rule: every eating place gets a menu
 import menu_testo as _TESTO   # 2026-12-05
 import menu_gelato2 as _G2   # 2026-12-05 gelato shops from venicetraveltips.com, menus from Google Maps
 from flavors import GALLONETTO as _FL_GAL, SUSO as _FL_SUSO, FLAV_NOTE as _FL_NOTE   # gelato flavors from the article (2026-11-27)   # her menu photo, Italian / English / 中文 (2026-11-27)
@@ -307,6 +308,71 @@ EAT += [  # 2026-12-05 her article venicetraveltips.com/best-gelato-in-venice (7
        remind=['店很小，排隊的人越來越多。', '店裡沒寫座位；包裝紙上的 QR code 會推薦附近可以坐著吃的地方，文章推薦大運河邊的 Riva dell\'Ogio。', '在運河邊吃要小心海鷗。'],
        links=[['Best sandwich in Venice（Venice Travel Tips）', 'https://www.venicetraveltips.com/best-sandwich-in-venice/']]),
 ]
+_PAS = ['Best pastry shops in Venice（Venice Travel Tips）', 'https://www.venicetraveltips.com/best-pastry-shops-venice/']   # 2026-12-05 her article, 7 shops
+_HID = ['Best hidden restaurants in Venice（Venice Travel Tips）', 'https://www.venicetraveltips.com/best-hidden-restaurants-venice/']   # 2026-12-05 her article, 5 restaurants
+_C2 = '、'
+def _wk(mon, tue, wed, thu, fri, sat, sun): return [mon, tue, wed, thu, fri, sat, sun]
+EAT += [
+  dict(id='s_rosasalva', ll=[45.4352359, 12.337838], name='Rosa Salva（San Marco 店）', latin='Rosa Salva, Calle Fiubera 950', slogan='百年老字號甜點店',
+       feature='十九世紀就開業的老字號甜點店，聖馬可廣場附近 Calle Fiubera 這家是本店，Google 評分 4.1。另一家在聖若望保祿廣場（Castello 6779）。',
+       tips=['推薦奶油泡芙（bignè）、可頌、迷你提拉米蘇、起司蛋糕、千層派。', '嘉年華期間有季節限定的炸球（frittelle）。', '也有鹹點和午餐（麵、主菜）。'],
+       when='早餐或下午逛聖馬可時。', week=_wk('08:00–20:00', '08:00–20:00', '08:00–20:00', '08:00–20:00', '08:00–20:00', '08:00–20:00', ''), hours=['週一至六 08:00–20:00', '週日休', _GH],
+       price='糕點一個 €1.8 起（Google 地圖菜單）', sPrice=None, links=[_PAS]),
+  dict(id='s_tonolo', ll=[45.435947, 12.325193], name='Pasticceria Tonolo', latin='Pasticceria Tonolo, Calle San Pantalon 3764', slogan='在地人排隊泡芙店',
+       feature='Dorsoduro 區的老牌甜點店，Google 評分 4.6。',
+       tips=['招牌是奶油泡芙（bignè），還有水果塔、可頌、嘉年華的炸球（frittella）。', '早點去選擇最多。', '站在櫃檯吃，價格很在地（濃縮咖啡 €1.3、糕點一個 €1.6）。'],
+       when='早上逛 Dorsoduro、去學院美術館前。', week=_wk('', '07:30–19:00', '07:30–19:00', '07:30–19:00', '07:30–19:00', '07:30–19:00', '07:30–13:00'), hours=['週二至六 07:30–19:00', '週日 07:30–13:00', '週一休', _GH],
+       price='糕點一個 €1.6、咖啡 €1.3（Google 地圖菜單）', sPrice='糕點 €1.6', links=[_PAS], remind=['人很多，嘉年華期間更擠。']),
+  dict(id='s_dalmas', ll=[45.4419932, 12.3233121], name='Pasticceria Dal Mas', latin='Pasticceria Dal Mas, Rio Terà Lista di Spagna 150', slogan='火車站旁甜點早餐',
+       feature='聖露西亞火車站往聖馬可方向的大街上，Google 評分 4.3。剛下火車肚子餓很方便。',
+       tips=['可頌、西西里捲、奶油泡芙、蛋糕、手工餅乾，也有盒裝甜點可以帶走。', '沒有座位，外帶或站在櫃檯吃。', '人多但出餐很快。'],
+       when='剛到威尼斯或要搭火車前。', week=_wk('06:30–19:30', '06:30–19:30', '06:30–19:30', '06:30–19:30', '06:30–19:30', '06:30–19:30', '07:30–19:30'), hours=['週一至六 06:30–19:30', '週日 07:30–19:30', _GH],
+       price='€1–10（Google 地圖）', sPrice=None, links=[_PAS]),
+  dict(id='s_rizzardini', ll=[45.43726, 12.3312241], name='Pasticceria Rizzardini', latin='Pasticceria Rizzardini, Campiello dei Meloni 1415', slogan='1742 年炸球老店',
+       feature='San Polo 區 1742 年開業的小甜點店，Google 評分 4.7。',
+       tips=['很多威尼斯人說它的炸球（frittelle）是全城最好吃。', '店很小，咖啡和甜點只能站在櫃檯吃。'],
+       when='逛里亞托往聖保羅區的路上。', week=_wk('07:00–19:30', '', '07:00–19:30', '07:00–19:30', '07:00–19:30', '07:00–19:30', '08:00–19:30'), hours=['週一、三至六 07:00–19:30', '週日 08:00–19:30', '週二休', _GH],
+       price='€1–10（Google 地圖）', sPrice=None, links=[_PAS]),
+  dict(id='s_colussi', ll=[45.4360947, 12.3354488], name='Colussi', latin='Emilio Colussi, Campo San Luca 4579', slogan='威尼斯甜麵包老店',
+       feature='聖路加廣場上的家族麵包甜點店，Google 評分 4.7。',
+       tips=['招牌是威尼斯甜麵包（focaccia veneziana），還有杏仁膏可頌（kipfel）、傳統威尼斯餅乾、塔類。', '早餐和下午點心都很多人，店員很親切。'],
+       when='早餐或下午點心。', week=_wk('07:30–13:30、16:00–19:00', '07:30–13:30、16:00–19:00', '07:30–13:30、16:00–19:00', '07:30–13:30、16:00–19:00', '07:30–19:00', '08:00–19:00', ''),
+       hours=['週一至四 07:30–13:30、16:00–19:00', '週五 07:30–19:00', '週六 08:00–19:00', '週日休', _GH], price='價格看現場', sPrice=None, links=[_PAS], remind=['平日中午 13:30–16:00 午休。']),
+  dict(id='s_bonifacio', ll=[45.4349238, 12.3415297], name='Pasticceria Bonifacio', latin='Pasticceria Bonifacio, Calle degli Albanesi 4237', slogan='安靜巷弄甜點店',
+       feature='聖馬可廣場東邊小巷裡的甜點店，Google 評分 4.7，比 Tonolo、Dal Mas 安靜。',
+       tips=['推薦可頌、酥皮點心、奶油泡芙；Google 熱門還有「貢多拉之吻」小餅乾（baci in gondola）。', '咖啡可以外帶。'],
+       when='上午逛完聖馬可後休息。', week=_wk('06:00–17:30', '06:00–17:30', '06:00–17:30', '', '06:00–17:30', '06:00–17:30', '06:00–16:00'), hours=['週一至三、五、六 06:00–17:30', '週日 06:00–16:00', '週四休', _GH],
+       price='€1–10（Google 地圖）', sPrice=None, links=[_PAS]),
+  dict(id='s_ballarin', ll=[45.4387681, 12.3371076], name='Pasticceria Ballarin', latin='Bar Pasticceria Ballarin, Salizada San Giovanni Grisostomo 5794', slogan='里亞托旁早餐甜點',
+       feature='里亞托橋附近、往新街（Strada Nova）的熱鬧路上，Google 評分 4.4。',
+       tips=['可頌、塔、奶油泡芙、蛋糕；也有冰淇淋和三明治。', '近中午人很多，早餐時段早點去。'],
+       when='早餐。', week=_wk('07:30–19:00', '07:30–19:00', '07:30–19:00', '07:30–19:00', '07:30–19:00', '07:30–19:00', '08:00–18:00'), hours=['週一至六 07:30–19:00', '週日 08:00–18:00', _GH],
+       price='糕點一個 €3.5（Google 地圖菜單）', sPrice='糕點 €3.5', links=[_PAS]),
+  dict(id='s_cicheto', ll=[45.4423403, 12.3228463], name='Osteria al Cicheto', latin='Osteria al Cicheto, Calle de la Misericordia 367/A', slogan='車站旁小點小館',
+       feature='聖露西亞火車站走幾分鐘的小館，Google 評分 4.6，€20–60。可以只吃威尼斯小點（cicchetti），也可以點當季的正餐。',
+       tips=['酒是威尼托小酒莊的自然酒、有機酒。', '座位很少，推薦文建議先訂位。'],
+       when='午餐或晚餐。', week=_wk(*(['11:00–15:00、17:30–22:30'] * 6), ''), hours=['週一至六 11:00–15:00、17:30–22:30', '週日休', _GH],
+       price='前菜 €14–19、麵 €16–18、主菜 €18–25（Google 地圖菜單）', sPrice=None, links=[_HID], remind=['座位很少，要先訂位。']),
+  dict(id='s_cortesconta', ll=[45.4347585, 12.3479576], name='Corte Sconta', latin='Corte Sconta, Calle del Pestrin 3886', slogan='隱藏庭院海鮮餐廳',
+       feature='城堡區（Castello）的海鮮餐廳，店名意思是「隱藏的庭院」，在花園庭院裡吃，Google 評分 4.3，€40–90。威尼斯菜加一點現代做法，也有肉和素食。',
+       tips=['很多威尼斯本地人來吃。', '午餐比較不擠；午間套餐 €50（鮪魚薄片、墨魚麵或扇貝麵、提拉米蘇、一杯白酒）。'],
+       when='午餐比較不擠。', week=_wk('', *(['12:30–14:00、19:00–22:00'] * 6)), hours=['週二至日 12:30–14:00、19:00–22:00', '週一休', _GH, '推薦文寫週日也休，出發前再確認'],
+       price='前菜 €20–26、麵 €22–24、主菜 €24–30（Google 地圖菜單）', sPrice=None, links=[_HID]),
+  dict(id='s_frasca', ll=[45.4420789, 12.3400766], name='Osteria alla Frasca', latin='Osteria Alla Frasca, Corte de la Carità 5176', slogan='有頂露台的老小館',
+       feature='Fondamenta Nove 水上巴士站附近小廣場裡的老小館，Google 評分 4.6，€20–60。用市場食材做簡單的傳統威尼斯菜，價格實在。',
+       tips=['有屋頂的戶外露台最好坐。', '傍晚去氣氛比較好。'],
+       when='傍晚、晚餐。', week=['12:00–14:30、19:00–22:00'] * 7, hours=['每日 12:00–14:30、19:00–22:00', _GH], price='€20–60（Google 地圖）', sPrice=None, links=[_HID]),
+  dict(id='s_marisa', ll=[45.4457715, 12.320117], name="Trattoria da'a Marisa", latin="Trattoria da'a Marisa, Fondamenta San Giobbe 652", slogan='大份量家常菜',
+       feature='卡納雷吉歐運河邊的家常小館，Google 評分 4.3。份量很大、很熱鬧，學生和在地人很多；推薦文寫價位 €。',
+       tips=['沒有固定菜單，套餐是當天的第一道、第二道加配菜、酒、水和咖啡。', '午餐比較安靜；夏天有運河邊的座位。'],
+       when='午餐。', week=_wk('12:00–14:00', '12:00–14:00、19:30–22:00', '12:00–14:00', '12:00–14:00、19:30–22:00', '12:00–14:00、19:30–22:00', '12:00–14:00、19:30–22:00', '12:00–14:00'),
+       hours=['每日 12:00–14:00', '晚餐只有週二、四、五、六 19:30–22:00', _GH], price='€20–50（Google 地圖）', sPrice=None, links=[_HID], remind=['推薦文說非常建議先訂位。']),
+  dict(id='s_alcovo', ll=[45.4341933, 12.3476131], name='Al Covo', latin='Al Covo, Campiello de la Pescaria 3968', slogan='聖伊拉斯謨島菜園餐廳',
+       feature='城堡區的家族餐廳，Google 評分 4.5，€50–100，不便宜。主廚是「Osti in Orto」計畫的創辦人之一：13 家威尼斯餐廳在聖伊拉斯謨島（Sant’Erasmo）自己種菜。',
+       tips=['用在地食材做的現代菜。', '推薦文建議吃晚餐。', '離聖馬可廣場約 10 分鐘。'],
+       when='晚餐。', week=_wk('12:45–14:00、19:30–22:00', '', '', '12:45–14:00、19:30–22:00', '12:45–14:00、19:30–22:00', '12:45–14:00、19:30–22:00', '12:45–14:00、19:30–22:00'),
+       hours=['週四至一 12:45–14:00、19:30–22:00', '週二、三休', _GH], price='€50–100（Google 地圖）', sPrice=None, links=[_HID]),
+]
 for e in EAT:
     t = dict(id=e['id'], cat='open', tier='購物', shop=True, compact=True, name=e['name'], latin=e['latin'], slogan=e['slogan'], feature=e['feature'],
              tips=e['tips'], when=e['when'], stay='約 30 分鐘～1 小時', hours=e['hours'], price=e['price'], sPrice=e['sPrice'], sTime='用餐')
@@ -316,6 +382,14 @@ for e in EAT:
     if e['id'] == 's_squero': t['menu'] = _SQ_MENU; t['menuNote'] = _SQ_NOTE; t['menuTitle'] = ['酒單（中英對照）', '展開酒單（照 Google 地圖菜單翻譯）']
     if e['id'] == 's_friedland': t['menu'] = _FL_MENU; t['menuNote'] = _FLM_NOTE; t['menuTitle'] = ['菜單（義中對照）', '展開菜單（照店家菜單照片翻譯）']
     if e['id'] == 's_dalmoro': t['menu'] = _DM_MENU; t['menuNote'] = _DM_NOTE; t['menuTitle'] = ['菜單（義中對照）', '展開菜單（照推薦文翻譯）']
+    _mm = {'s_vagone': (_MM.VAGONE, _MM.NOTE), 's_oppa': (_MM.OPPA, _MM.NOTE), 's_saraceno': (_MM.SARACENO, _MM.SARACENO_NOTE), 's_zemei': (_MM.ZEMEI, _MM.NOTE),
+           's_bistrot': (_MM.BISTROT, _MM.BISTROT_NOTE), 's_pontini': (_MM.PONTINI, _MM.PONTINI_NOTE), 's_farini': (_MM.FARINI, _MM.NOTE), 's_natura': (_MM.NATURA, _MM.NATURA_NOTE),
+           's_amorino': (_MM.AMORINO, _MM.NOTE), 's_grom': (_MM.GROM, _MM.GROM_NOTE), 's_rosasalva': (_MM.ROSASALVA, _MM.NOTE), 's_tonolo': (_MM.TONOLO, _MM.TONOLO_NOTE),
+           's_dalmas': (_MM.DALMAS, ['Google 地圖菜單沒有標價格，以現場為準。']), 's_rizzardini': (_MM.RIZZARDINI, ['Google 地圖只有熱門品項、沒有價格。']),
+           's_colussi': (_MM.COLUSSI, ['Google 地圖只有品項、沒有價格。']), 's_bonifacio': (_MM.BONIFACIO, ['Google 地圖只有熱門品項、沒有價格。']), 's_ballarin': (_MM.BALLARIN, _MM.NOTE),
+           's_cicheto': (_MM.CICHETO, _MM.NOTE), 's_cortesconta': (_MM.CORTE, _MM.CORTE_NOTE), 's_frasca': (_MM.FRASCA, ['Google 地圖菜單沒有標價格，菜色看當天市場。']),
+           's_marisa': (_MM.MARISA, _MM.MARISA_NOTE)}.get(e['id'])
+    if _mm: t['menu'], t['menuNote'] = _mm; t['menuTitle'] = ['菜單（中英對照）', '展開菜單（照 Google 地圖菜單翻譯）']
     if e['id'] == 's_testo': t['menu'] = _TESTO.MENU; t['menuNote'] = _TESTO.NOTE; t['menuTitle'] = ['菜單（義英中對照）', '展開菜單（照 Google 地圖菜單翻譯）']
     if e['id'] in _RATING: t['rating'] = _RATING[e['id']]
     if e['id'] in _KIND: t['kind'] = _KIND[e['id']]
