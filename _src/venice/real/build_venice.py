@@ -83,6 +83,13 @@ PRIV = [
 for x in PRIV: _sub(*x)
 for id in ('tr_dogana', 'tr_giglio', 'v_ferrovia'):
     A[id]['remind'] = [x for x in A[id]['remind'] if not x.startswith('【這趟旅程】')]
+# 2026-12-05 her text: how to get from the station to the main places (shown as 看點 in the station card)
+A['station']['remind'] = [x.replace('或步行約 40～50 分鐘', '或步行約 27 分鐘').replace('從聖馬可走到火車站約 40～50 分鐘', '從聖馬可走到火車站約 27 分鐘') for x in A['station']['remind']]   # match her walking time
+A['station']['tips'] = ['往聖馬可廣場：步行 27 分鐘（2 公里）；水上巴士 1、2、4.1、5.1、N 線 18 分鐘。',
+                        '往里亞托橋：步行 21 分鐘（1.6 公里）；水上巴士 1、2、N 線 19 分鐘。',
+                        '往學院橋：步行 25 分鐘（1.9 公里）；水上巴士 1、2、N 線 21 分鐘。',
+                        '往麗都島（Lido）：水上巴士 1、2（季節性）、5.1、5.2、N 線，不到一小時。',
+                        '往穆拉諾島（Murano）：水上巴士 3、4.2、N 線 17 分鐘。']
 for a in ALL: a.pop('rows', None)   # the hand-drawn label rows (not used on the real map)
 _left = re.findall(r'2/[5-8](?!\d)|14:55|Italo|號位|這趟旅程', json.dumps(ALL, ensure_ascii=False)); assert not _left, _left
 
