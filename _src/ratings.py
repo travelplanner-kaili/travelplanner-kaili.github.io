@@ -9,5 +9,5 @@ RATING = {
  's_vagone': 4.6, 's_oppa': 4.5, 's_suso': 4.6, 's_suso2': 4.6, 's_saraceno': 4.6, 's_zemei': 4.5, 's_gallonetto': 4.9,
  's_natura': 4.5, 's_amorino': 3.9, 's_grom': 4.6, 's_nono': 4.2, 's_dalmoro': 4.6, 's_bistrot': 4.6, 's_friedland': 4.5,
  's_squero': 4.7, 's_farini': 4.4, 's_tremercanti': 4.5, 's_pontini': 4.4, 's_melaverde': 4.5, 's_nico': 3.9,
- 's_ildoge': 4.5, 's_bacarogelato': 4.8, 's_ducale': 4.9, 's_fantasy': 4.6,
+ 's_ildoge': 4.5, 's_bacarogelato': 4.8, 's_ducale': 4.9, 's_fantasy': 4.6, 's_testo': 4.9,
 }

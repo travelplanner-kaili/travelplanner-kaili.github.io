@@ -169,6 +169,7 @@ from menu_tremercanti import MENU as _TM_MENU, MENU_NOTE as _TM_NOTE
 from menu_squero import MENU as _SQ_MENU, MENU_NOTE as _SQ_NOTE
 from menu_friedland import MENU as _FL_MENU, MENU_NOTE as _FLM_NOTE
 from menu_dalmoro import MENU as _DM_MENU, MENU_NOTE as _DM_NOTE
+import menu_testo as _TESTO   # 2026-12-05
 import menu_gelato2 as _G2   # 2026-12-05 gelato shops from venicetraveltips.com, menus from Google Maps
 from flavors import GALLONETTO as _FL_GAL, SUSO as _FL_SUSO, FLAV_NOTE as _FL_NOTE   # gelato flavors from the article (2026-11-27)   # her menu photo, Italian / English / 中文 (2026-11-27)
 # 2026-11-27: the five gelato shops from the article she sent (monicaineurope.com/italy-venice-gelato); Suso is above
@@ -298,6 +299,13 @@ EAT += [  # 2026-12-05 her article venicetraveltips.com/best-gelato-in-venice (7
        feature='聖馬可廣場旁 Calle dei Fabbri 上的冰淇淋店，Google 評分 4.6。在聖馬可、聖保羅區、城堡區還有幾家分店。',
        tips=['經典口味和花俏口味都有，也有純素和無糖的選擇。', '以這一帶來說份量很大方。', '住聖馬可附近最方便。'],
        when='逛聖馬可廣場時。', week=['10:00–23:00'] * 7, hours=['每日 10:00–23:00', _GH], price='一球約 €2–3（推薦文資料）', sPrice=None, links=[_VTT]),
+  dict(id='s_testo', ll=[45.4393191, 12.3339051], name='Testo', latin='Testo – Non chiamatela focaccia, Ruga dei Spezieri 374', slogan='現烤夾餡三明治',
+       feature='里亞托魚市場旁幾步路的三明治店，Google 評分 4.9。Venice Travel Tips 那篇「威尼斯最好吃的三明治」只推這一家。',
+       tips=['在櫃檯點，看著店員把麵包放上鐵板現烤再夾料。', '文章推薦 Maestro（肉腸、開心果、布拉塔起司）和 Soleggiato（豬頸肉、奶油起司絲、脆餅碎）。', '一份就是一餐，比坐下來吃午餐便宜很多。'],
+       when='逛里亞托市場的時候，午餐外帶。', week=['10:00–18:30'] * 4 + ['11:00–20:00'] * 3, hours=['週一至四 10:00–18:30', '週五至日 11:00–20:00', _GH],
+       price='一個 €10.5–15.5（Google 地圖菜單）', sPrice='€10.5 起',
+       remind=['店很小，排隊的人越來越多。', '店裡沒寫座位；包裝紙上的 QR code 會推薦附近可以坐著吃的地方，文章推薦大運河邊的 Riva dell\'Ogio。', '在運河邊吃要小心海鷗。'],
+       links=[['Best sandwich in Venice（Venice Travel Tips）', 'https://www.venicetraveltips.com/best-sandwich-in-venice/']]),
 ]
 for e in EAT:
     t = dict(id=e['id'], cat='open', tier='購物', shop=True, compact=True, name=e['name'], latin=e['latin'], slogan=e['slogan'], feature=e['feature'],
@@ -308,6 +316,7 @@ for e in EAT:
     if e['id'] == 's_squero': t['menu'] = _SQ_MENU; t['menuNote'] = _SQ_NOTE; t['menuTitle'] = ['酒單（中英對照）', '展開酒單（照 Google 地圖菜單翻譯）']
     if e['id'] == 's_friedland': t['menu'] = _FL_MENU; t['menuNote'] = _FLM_NOTE; t['menuTitle'] = ['菜單（義中對照）', '展開菜單（照店家菜單照片翻譯）']
     if e['id'] == 's_dalmoro': t['menu'] = _DM_MENU; t['menuNote'] = _DM_NOTE; t['menuTitle'] = ['菜單（義中對照）', '展開菜單（照推薦文翻譯）']
+    if e['id'] == 's_testo': t['menu'] = _TESTO.MENU; t['menuNote'] = _TESTO.NOTE; t['menuTitle'] = ['菜單（義英中對照）', '展開菜單（照 Google 地圖菜單翻譯）']
     if e['id'] in _RATING: t['rating'] = _RATING[e['id']]
     if e['id'] == 's_nono': t['menu'] = _NONO_MENU; t['menuNote'] = _NONO_NOTE
     _g2 = {'s_melaverde': _G2.MELAVERDE, 's_nico': _G2.NICO, 's_ildoge': _G2.ILDOGE, 's_ducale': _G2.DUCALE, 's_fantasy': _G2.FANTASY}.get(e['id'])
@@ -315,6 +324,7 @@ for e in EAT:
     if e['id'] in ('s_gallonetto', 's_suso', 's_suso2'): t['menu'] = _FL_GAL if e['id'] == 's_gallonetto' else _FL_SUSO; t['menuNote'] = _FL_NOTE; t['menuTitle'] = ['口味（義中對照）', '展開口味（照推薦文翻譯）']
     if e.get('links'): t['links'] = e['links']
     if e.get('warn'): t['warn'] = e['warn']
+    if e.get('remind'): t['remind'] = e['remind']
     spots.append(t); LL[e['id']] = e['ll']; GQ[e['id']] = e['latin'] + ', Venezia'
 SIGHTS = [
   dict(id='guglie', tier='推薦', cat='open', ll=[45.44363, 12.32546], name='尖塔橋', latin='Ponte delle Guglie',

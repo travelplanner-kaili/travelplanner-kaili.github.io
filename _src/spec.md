@@ -474,3 +474,4 @@
 - 不用 ★ 表示評分（★ 是個人加星號）。
 - 2026-12-05 她改：Bacaro del Gelato 一句話「當地人推的小冰淇淋店」（原本 Claude 擬的「鹹味開心果冰淇淋」）。
 - 2026-12-05 她要求：Gallonetto、Suso 一句話前面固定的「★」拿掉（現在有個人加星號功能，不需要固定的星）。Suso 本店也一起拿掉（同樣理由）。取代 11-27「Gallonetto、Suso 的一句話前面加★」。
+- 威尼斯購物新增 Testo – Non chiamatela focaccia（2026-12-05 她給 venicetraveltips.com/best-sandwich-in-venice，文章只推這一家）：Ruga dei Spezieri 374，里亞托魚市場旁（45.4393191, 12.3339051，Google 4.9）。一句話「現烤夾餡三明治」（Claude 擬）。營業時間照 Google：週一至四 10:00–18:30、週五至日 11:00–20:00。菜單照 Google 地圖 12 種夾餡麵包，義英中對照（_src/venice/real/menu_testo.py），標出文章推薦的 Maestro、Soleggiato。小提醒照文章（店小排隊、沒寫座位、QR code 推薦附近吃的地方如 Riva dell'Ogio、海鷗）。相關連結放這篇文章。EAT 的 dict 現在可以帶 remind（小提醒）。
