@@ -67,6 +67,14 @@
 - 等她：Claude 擬的店家一句話（羅馬多數、威尼斯 Vagone／Oppa／Saraceno／Zemei／Natura）她說先不改；導覽「購物」卡文字仍是暫擬。
 - 介紹片（羅馬，37 秒）：_src/video/，做法見 README；配樂她自己在 IG／臉書加。
 
+## 2026-12-05 更新（她定的購物／餐飲規則，詳見規格書「2026-12-05 晚」）
+- 餐飲店：地圖框一句話後面有「Google 4.6」評分；評分和子分類都在 `_src/ratings.py`（RATING、KIND，三個城市共用）。
+- 購物子分類（engine.js 最後一段 #shop-pick）：訂位餐廳／餐廳／街頭小吃／外帶／甜點／購物／其他；一家可多類（KIND 值用 list），沒分類＝其他；只顯示有店的分類。不寫進 Q&A／導覽。
+- 新增店家一律：自動分類、找 Google 地圖菜單做中英對照（菜單檔：羅馬 rome/real/menu_more.py、威尼斯 venice/real/menu_more.py）、網頁來源附在相關連結、查 Google 評分加進 ratings.py。
+- 查 Google 地圖用她電腦內建瀏覽器：localStorage.__G / __B 存了抓「座標、評分、時間、菜單」的腳本（`await eval(localStorage.__G)`；__B 不濾掉酒類）。
+- 威尼斯渡船：兩岸座標照她給的 Google 共享地圖（TRAG_LINE），介紹頁附兩岸 Google 地圖連結。
+- 隱私（12-05）：她要求連原始碼也刪掉私人行程，已改手繪原檔和 build_venice.py；任何檔案都不寫她的威尼斯真實日期、車次、座位、到站時間、住址。
+
 ## 做事的小技巧（11-20～11-27 學到的）
 - Playwright 在 `/opt/npm-tools/node_modules/playwright`（測試檔用 `NODE_PATH=/opt/npm-tools/node_modules`）。手機觸控要用 CDP
   `Input.dispatchTouchEvent` 才測得到真的滑動／長按。底圖圖磚、步行路線、Overpass 都連不到，屬正常。
