@@ -110,6 +110,9 @@ A['sanmarco']['fold'] = dict(
         ['晨禱（Lodi）、晚禱（Vespri）', '念聖經、聖詠和祈禱，不是完整彌撒，比較短、安靜。'],
         ['玫瑰經（Rosario）', '大家一起念聖母經、默想的祈禱，節奏固定。'],
         ['聖體降福（Benedizione Eucaristica）', '接在晚禱後面，向聖體致敬、領受降福。']],
+  more=[['想聽唱詩班或管風琴', ['週日 10:00 莊嚴彌撒：由聖馬可唱詩班（Cappella Marciana）演唱，想聽合唱、唱詩，這場最有代表性。',
+                             '週日 12:00 管風琴彌撒：以管風琴聖樂為主，想聽管風琴，這場最直接。',
+                             '其他時段的彌撒和晨禱、晚禱，有時也會有吟唱、聖詠或簡單伴奏，只是不像這兩場是以唱詩班或管風琴為主的專場。']]],
   steps=['從花門進去，不要排付費觀光的隊伍。',
          '開始前 10～15 分鐘進去坐好；儀式進行中不要走動或拍照。',
          '穿著端莊（不露肩、不穿短褲短裙），進去脫帽、手機調靜音。',
@@ -991,7 +994,8 @@ css = '''<style>
 #drawer .fold-blk dl { display: block; margin: 0; }
 #drawer .fold-blk dt { font: 700 14px/1.5 var(--f-body); color: var(--ink); text-transform: none; letter-spacing: 0; margin: 8px 0 0; }
 #drawer .fold-blk dd { font-size: 14px; line-height: 1.55; margin: 1px 0 0; color: var(--ink); }
-.fold-blk ol { margin: 0; padding-left: 20px; }
+.fold-blk ol, .fold-blk .fb-ul { margin: 0; padding-left: 20px; }
+.fold-blk .fb-ul li { margin: 3px 0; }
 .fold-blk ol li { margin: 3px 0; }
 .mapbox.fs .carn-pane { top: calc(var(--fsbar, 56px) + 6px); max-height: calc(100% - var(--fsbar, 56px) - 80px); }
 @media (max-width: 640px) { .carn-pane { width: calc(100% - 20px); max-height: 46%; font-size: 13.5px; } .carn-table { padding: 0; } .carn-table .ct-box { border-radius: 0; min-height: 100%; padding: 14px 14px 22px; } .carn-table th:nth-child(3), .carn-table td:nth-child(3) { min-width: 120px; } }

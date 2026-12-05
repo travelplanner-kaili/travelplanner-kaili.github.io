@@ -135,6 +135,7 @@ applyDays(); applySup(); applyVap();
       ${f.intro ? `<p>${esc(f.intro)}</p>` : ""}
       ${f.rows ? `<h5>時間表</h5><table><thead><tr>${f.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${f.rows.map(r => `<tr>${r.map(cell).join("")}</tr>`).join("")}</tbody></table>${f.note ? `<small>${esc(f.note)}</small>` : ""}` : ""}
       ${f.defs ? `<h5>各種儀式的差別</h5><dl>${f.defs.map(([t, x]) => `<dt>${esc(t)}</dt><dd>${esc(x)}</dd>`).join("")}</dl>` : ""}
+      ${(f.more || []).map(([t, xs]) => `<h5>${esc(t)}</h5><ul class="fb-ul">${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}
       ${f.steps ? `<h5>怎麼參加</h5><ol>${f.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}</div>`;
     d.addEventListener("click", e => e.stopPropagation());   // phone: a tap inside does not close the card
     const host = dr.querySelector('.rt-panel[data-panel="tips"]') || dr; host.append(d);
