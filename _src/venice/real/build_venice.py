@@ -75,6 +75,8 @@ A['tr_sofia']['name'] = '渡船・聖索菲亞（最美）'   # her: 這個航�
 A['tr_sofia']['feature'] = '【最美航段】從聖索菲亞碼頭出發，途經聖保羅區的里亞托市場，到達卡納雷吉歐區，距離新街僅幾步之遙的這段旅程。途中有美麗的黃金宮和佩薩羅宮。'
 A['tr_ferrovia']['remind'] = A['tr_ferrovia']['remind'] + ['Google 共享地圖 Venice Traghetti da Parada 沒有列這條，可能已經沒開，出發前再確認。']
 for _id in list(_THRS) + ['tr_ferrovia']: A[_id]['tips'] = ['站著搭的公共貢多拉（traghetto），兩位船夫划槳，橫渡大運河約 5 分鐘，一船最多約 10 人；比觀光貢多拉（白天約 €90、晚上約 €110）便宜很多。', '推薦文建議傍晚搭，夕陽照在兩岸宮殿上最漂亮。']
+# 2026-12-05 her rule: a sight that is free to enter and only charges for some parts counts as a free sight (like St Peter's in Rome)
+A['sangiorgio']['cat'] = 'free'; A['sangiorgio']['pl'] = '免費（鐘樓約 €8）'
 for a in ALL: a.pop('rows', None)   # the hand-drawn label rows (not used on the real map)
 _left = re.findall(r'2/[5-8](?!\d)|號位|這趟旅程', json.dumps(ALL, ensure_ascii=False)); assert not _left, _left
 
