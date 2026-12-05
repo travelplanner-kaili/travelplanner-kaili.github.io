@@ -142,6 +142,7 @@ LL['hotel'] = [45.43430, 12.33810]; GQ['hotel'] = 'Piazza San Marco, Venezia'
 # Each shop has a slogan for its box (her rule: a name alone says nothing). Replaces the 「test」 placeholder shop.
 _GH = '（Google 地圖資料）'
 _GEL = ['威尼斯冰淇淋推薦（Monica in Europe）', 'https://monicaineurope.com/italy-venice-gelato/']
+_VTT = ['Best gelato in Venice（Venice Travel Tips）', 'https://www.venicetraveltips.com/best-gelato-in-venice/']   # 2026-12-05 her article, 7 shops
 EAT = [
   dict(id='s_vagone', ll=[45.4418996, 12.3220173], name='Trattoria Il Vagone', latin='Trattoria Il Vagone', slogan='車站旁人氣小館',
        feature='聖露西亞火車站附近的義大利家常小館，Google 評分 4.6。', tips=['離火車站走路幾分鐘，剛到威尼斯或要離開前順路吃一頓。'],
@@ -172,9 +173,9 @@ from flavors import GALLONETTO as _FL_GAL, SUSO as _FL_SUSO, FLAV_NOTE as _FL_NO
 EAT += [
   dict(id='s_gallonetto', ll=[45.4372522, 12.3393132], name='Gallonetto 冰淇淋', latin='Gelateria Gallonetto', slogan='★被說最好吃冰淇淋',
        feature='聖馬可廣場北邊 Salizada San Lio 上的冰淇淋店，常被稱為威尼斯最好吃的冰淇淋之一，Google 評分 4.9。', 
-       tips=['推薦草莓（天然、偏酸，像台灣的雪酪）和焦糖（濃郁滑順）。', '不會講義大利文也沒關係，店員很有耐心，用手指就可以點。', '也有冰沙（granita）和奶昔（frappé）。'],
+       tips=['推薦草莓（天然、偏酸，像台灣的雪酪）和焦糖（濃郁滑順）。', '不會講義大利文也沒關係，店員很有耐心，用手指就可以點。', '也有冰沙（granita）和奶昔（frappé）。', '另一篇推薦開心果、絲綢起司（stracciatella）、提拉米蘇；甜筒可以要求內層塗黑巧克力或滾堅果碎。沒有座位，尖峰至少排 10 分鐘。'],
        when='聖馬可廣場和里亞托之間散步時。', week=['11:00–23:00'] * 7, hours=['每日 11:00–23:00（推薦文資料）'],
-       price='一球 €1.6、兩球 €2.5、三球 €3.5；加鮮奶油或巧克力醬另計，可以刷卡（推薦文資料）', sPrice='一球 €1.6', links=[_GEL]),
+       price='一球 €1.6、兩球 €2.5、三球 €3.5；加鮮奶油或巧克力醬另計，可以刷卡（推薦文資料）', sPrice='一球 €1.6', links=[_GEL, _VTT]),
   dict(id='s_natura', ll=[45.4401139, 12.3366705], name='Gelato di Natura（聖使徒廣場店）', latin='Gelato di Natura – Campo Santi Apostoli', slogan='在地人推薦冰淇淋',
        feature='在地人推薦的冰淇淋連鎖店，店內裝潢漂亮、價格便宜。威尼斯有好幾家分店，這家在聖使徒廣場（十二使徒橋旁），Google 評分 4.5。',
        tips=['朋友推薦提拉米蘇和水果口味。', '其他分店：聖雅各伯廣場（Campo San Giacomo dell\'Orio）、聖瑪利亞福爾摩沙廣場、聖馬可廣場旁。'],
@@ -268,6 +269,34 @@ EAT.append(  # 2026-11-28 her pick (slogan hers); written from the Monica in Eur
        when='傍晚看日落吃晚餐（記得先訂位）。', week=['07:30–22:30', '', '07:30–22:30', '07:30–22:30', '07:30–22:30', '07:30–22:30', '10:00–22:30'],
        hours=['週二至六 07:30–22:30', '週日 10:00–22:30', '週一休', _GH], price='一人約 €20–30（Google 地圖）', sPrice='€20–30',
        links=[['Trattoria Bar Pontini 食記（Monica in Europe）', 'https://monicaineurope.com/venice-restaurant-trattoria-bar-pontini/']]))
+EAT += [  # 2026-12-05 her article venicetraveltips.com/best-gelato-in-venice (7 shops; Gallonetto was already here). Hours, positions from Google Maps.
+  dict(id='s_melaverde', ll=[45.4355981, 12.3440083], name='La Mela Verde 冰淇淋', latin='La Mela Verde, Fondamenta de l\'Osmarin', slogan='開心果無花果冰淇淋',
+       feature='聖馬可廣場後面安靜河岸邊的冰淇淋店，走路幾分鐘。Google 評分 4.5。', 
+       tips=['推薦開心果和無花果，水果雪酪也很好，季節口味值得點。', '常常要排隊。', '是季節性營業的店（大約嘉年華到秋天），冬天出發前先確認有沒有開。'],
+       when='逛完聖馬可廣場往東走時。', week=['11:00–22:00', '11:00–21:30', '', '11:00–21:30', '11:00–22:00', '11:00–22:00', '11:00–22:00'],
+       hours=['週五至一 11:00–22:00', '週二、四 11:00–21:30', '週三休', _GH], price='一球約 €2–3（推薦文資料）', sPrice=None, links=[_VTT]),
+  dict(id='s_nico', ll=[45.4296112, 12.3261576], name='Gelateria Nico', latin='Gelateria Nico, Zattere', slogan='運河邊露台冰淇淋',
+       feature='扎泰雷河岸（Zattere）上的老牌冰淇淋店，有威尼斯數一數二大的露台，對著朱代卡運河。Google 評分 3.9。',
+       tips=['招牌是 gianduiotto：榛果巧克力冰淇淋加鮮奶油，裝在小杯裡。', '傍晚去，坐在木頭露台上吃，很划算的小享受。'],
+       when='傍晚逛扎泰雷河岸看夕陽時。', week=['07:00–22:00', '07:00–22:00', '07:00–22:00', '', '07:00–22:00', '07:00–22:00', '07:30–22:00'],
+       hours=['週一至三、五、六 07:00–22:00', '週日 07:30–22:00', '週四休', _GH], price='一球約 €2–3（推薦文資料）', sPrice=None, links=[_VTT]),
+  dict(id='s_ildoge', ll=[45.4338559, 12.3240379], name='Gelateria Il Doge', latin='Gelateria Il Doge, Rio Terà Canal', slogan='總督奶油冰淇淋',
+       feature='聖瑪加利大廣場（Campo Santa Margherita）旁的冰淇淋店，Google 評分 4.5。聖托馬廣場附近還有一家分店。',
+       tips=['招牌 Crema del Doge：沙巴雍風味的奶油冰淇淋，加糖漬水果和巧克力。', '夏天有新鮮水果做的冰沙（granita）。', '學在地人，拿著甜筒坐在廣場的台階上吃。'],
+       when='逛聖瑪加利大廣場、學院美術館一帶時。', week=['10:00–21:00'] * 7, hours=['每日 10:00–21:00', _GH], price='一球約 €2–3（推薦文資料）', sPrice=None, links=[_VTT]),
+  dict(id='s_bacarogelato', ll=[45.4440787, 12.3330303], name='Bacaro del Gelato', latin='Bacaro del Gelato, Fondamenta de la Misericordia', slogan='鹹味開心果冰淇淋',
+       feature='卡納雷吉歐區小酒館（bacaro）一帶的冰淇淋店，離聖馬可走路約 20 分鐘。Google 評分 4.8。', warn='Google 地圖目前顯示「暫時關閉」，出發前再確認有沒有開。',
+       tips=['推薦卡士達配餅乾的組合、鹹味開心果、季節水果口味。', '份量實在，比聖馬可附近便宜。', '小酒館巡禮的最後一站剛好。'],
+       when='晚上在卡納雷吉歐吃 cicchetti 之後。', week=None, hours=['Google 地圖顯示暫時關閉', '推薦文寫每日 10:00–22:00'], price='比聖馬可附近便宜（推薦文資料）', sPrice=None, links=[_VTT]),
+  dict(id='s_ducale', ll=[45.439678, 12.340704], name='Gelateria Ducale', latin='Gelateria Ducale, Calle Larga Giacinto Gallina', slogan='季節口味冰淇淋',
+       feature='聖若望保祿大殿（Santi Giovanni e Paolo）附近安靜小巷裡的冰淇淋店，Google 評分 4.9。',
+       tips=['只用當季水果和天然食材，口味常常換，例如桃子羅勒、蘭姆巧克力、春天有聖伊拉斯謨島的朝鮮薊口味。', '店員會介紹今天有什麼新鮮的。', '價格公道。'],
+       when='逛聖若望保祿大殿一帶時。', week=['12:00–20:00'] * 7, hours=['每日 12:00–20:00', _GH], price='價格公道（推薦文資料）', sPrice=None, links=[_VTT]),
+  dict(id='s_fantasy', ll=[45.435017, 12.3371013], name='Gelato Fantasy', latin='Gelato Fantasy, Calle dei Fabbri (San Marco 929)', slogan='聖馬可旁冰淇淋',
+       feature='聖馬可廣場旁 Calle dei Fabbri 上的冰淇淋店，Google 評分 4.6。在聖馬可、聖保羅區、城堡區還有幾家分店。',
+       tips=['經典口味和花俏口味都有，也有純素和無糖的選擇。', '以這一帶來說份量很大方。', '住聖馬可附近最方便。'],
+       when='逛聖馬可廣場時。', week=['10:00–23:00'] * 7, hours=['每日 10:00–23:00', _GH], price='一球約 €2–3（推薦文資料）', sPrice=None, links=[_VTT]),
+]
 for e in EAT:
     t = dict(id=e['id'], cat='open', tier='購物', shop=True, compact=True, name=e['name'], latin=e['latin'], slogan=e['slogan'], feature=e['feature'],
              tips=e['tips'], when=e['when'], stay='約 30 分鐘～1 小時', hours=e['hours'], price=e['price'], sPrice=e['sPrice'], sTime='用餐')
@@ -280,6 +309,7 @@ for e in EAT:
     if e['id'] == 's_nono': t['menu'] = _NONO_MENU; t['menuNote'] = _NONO_NOTE
     if e['id'] in ('s_gallonetto', 's_suso', 's_suso2'): t['menu'] = _FL_GAL if e['id'] == 's_gallonetto' else _FL_SUSO; t['menuNote'] = _FL_NOTE; t['menuTitle'] = ['口味（義中對照）', '展開口味（照推薦文翻譯）']
     if e.get('links'): t['links'] = e['links']
+    if e.get('warn'): t['warn'] = e['warn']
     spots.append(t); LL[e['id']] = e['ll']; GQ[e['id']] = e['latin'] + ', Venezia'
 SIGHTS = [
   dict(id='guglie', tier='推薦', cat='open', ll=[45.44363, 12.32546], name='尖塔橋', latin='Ponte delle Guglie',
