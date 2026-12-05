@@ -29,7 +29,8 @@
 1. 改 `_src/`，跑 build，用 Playwright 在電腦（1280）和手機（390）寬度都測，截圖自己看。
 2. `_src/deploy.sh rome|lucca|venice|all` 複製成品 → `git commit`（訊息寫原因）→ `git -c push.negotiate=true push origin main`，用 `gh run watch` 等上線。
 3. 上傳 Project：`claude/羅馬真地圖版.html` / `claude/盧卡真地圖版.html` / `claude/威尼斯真地圖版.html`（成品）、`claude/旅遊地圖製作規格.md`（規格）。
-4. 如果連得到她的電腦（remote-devices 工具），把成品存到桌面 `C:\Users\alily\OneDrive\桌面\盧卡真地圖版.html` / `羅馬真地圖版.html` / `威尼斯真地圖版.html`，用 md5 核對。
+4. 如果連得到她的電腦（remote-devices 工具），把三張成品存一份備份到她電腦（盧卡真地圖版.html / 羅馬真地圖版.html / 威尼斯真地圖版.html），用 md5 核對。
+   2026-12-05 起存到她 Dropbox 的旅遊資料夾（不是桌面了）；資料夾名稱含她的行程日期，**完整路徑不要寫進這個公開 repo**，問她或用 get_device_info／device_request_folder_access 找「私人\旅遊」底下羅馬威尼斯那個資料夾。備份只是她安心用，不影響網站。
 5. 回報：做了什麼、哪裡要她自己看。網站更新要 1～2 分鐘，叫她看地圖下方「最新更新」時間。
 
 ## 目前狀態（2026-11-27 交接時；之後的看下一節）
