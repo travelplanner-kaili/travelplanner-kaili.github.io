@@ -90,14 +90,30 @@ A['fenice']['remind'] = A['fenice'].get('remind', []) + [
 A['fenice']['links'] = A['fenice'].get('links', []) + [['看歌劇須知（鳳凰歌劇院官網）', 'https://teatrolafenice.it/en/faq/acquisto']]
 # 2026-12-06 her mass times, checked against the basilica's own 「Servizi liturgici」 page (official wins: adoration is Thursday,
 # the rosary is every day Mon–Sat, Lauds 07:40, free entry for prayer by the Porta dei Fiori)
-A['sanmarco']['remind'] = A['sanmarco'].get('remind', []) + [
-  '參加彌撒或祈禱免費，從北側小獅廣場（Piazzetta dei Leoncini）的「花門」（Porta dei Fiori）進去；教堂每天 07:30–19:30 開放祈禱（官網）。',
-  '彌撒時間・週一至週六：07:40 晨禱、08:00 和 10:00 彌撒（在 Nicopeia 祭壇）；17:45 晚禱、18:15 玫瑰經、18:45 彌撒（週六 18:45 在中殿）；週四 17:00 另有聖體朝拜。',
-  '彌撒時間・週日和宗教節日（在中殿）：08:00 彌撒、10:00 莊嚴彌撒（Cappella Marciana 唱詩班演唱）、12:00 管風琴彌撒（Messa d\'Organo）、17:45 晚禱與聖體降福（在 Nicopeia 祭壇）、18:45 彌撒。',
-  '儀式的差別：彌撒（S. Messa）是完整的禮拜，有讀經和聖體聖事；週日 10:00 莊嚴彌撒有唱詩班唱聖樂，最隆重、時間也最長；12:00 管風琴彌撒配管風琴聖樂。晨禱（Lodi）和晚禱（Vespri）以念聖經、聖詠和祈禱為主，不是完整彌撒，比較短、安靜。玫瑰經（Rosario）是大家一起念聖母經的祈禱；聖體降福（Benedizione Eucaristica）接在晚禱後面。',
-  '怎麼參加：從花門進去，不要排付費觀光的隊伍；開始前 10～15 分鐘進去坐好，儀式進行中不要走動或拍照。',
-  '參加時的禮儀：穿著端莊（不露肩、不穿短褲短裙），進去脫帽、手機調靜音。不是天主教徒的話，坐在位子上安靜參與、跟著大家起立坐下就好；領聖體（Comunione）是天主教友的儀式，不領的人留在座位上安靜祈禱。',
-  '彌撒時間會因節日和特別禮儀調整，去之前到官網「Servizi liturgici」頁再確認。']
+# 2026-12-06 she: put the mass items in one fold-out block, laid out to be easy to read (table / list / steps) instead of 7 bullets
+A['sanmarco']['fold'] = dict(
+  title='彌撒與祈禱：時間、差別、怎麼參加',
+  intro='參加彌撒或祈禱免費，從北側小獅廣場（Piazzetta dei Leoncini）的「花門」（Porta dei Fiori）進去，不用排付費觀光的隊伍。教堂每天 07:30–19:30 開放祈禱。',
+  head=['時間', '週一至週六', '週日、宗教節日'],
+  rows=[['07:40', '晨禱（Nicopeia 祭壇）', '—'],
+        ['08:00', '彌撒（Nicopeia 祭壇）', '彌撒（中殿）'],
+        ['10:00', '彌撒（Nicopeia 祭壇）', '莊嚴彌撒，唱詩班演唱（中殿）'],
+        ['12:00', '—', '管風琴彌撒（中殿）'],
+        ['17:00', '聖體朝拜（只有週四）', '—'],
+        ['17:45', '晚禱', '晚禱與聖體降福（Nicopeia 祭壇）'],
+        ['18:15', '玫瑰經', '—'],
+        ['18:45', '彌撒（週六在中殿）', '彌撒（中殿）']],
+  note='時間照官網「Servizi liturgici」頁；節日和特別禮儀會調整，去之前再確認。',
+  defs=[['彌撒（S. Messa）', '完整的禮拜，有讀經和聖體聖事。'],
+        ['莊嚴彌撒（Messa Solenne）', '週日 10:00，聖馬可唱詩班（Cappella Marciana）唱聖樂，最隆重，時間也最長。'],
+        ['管風琴彌撒（Messa d\'Organo）', '週日 12:00，配管風琴聖樂。'],
+        ['晨禱（Lodi）、晚禱（Vespri）', '念聖經、聖詠和祈禱，不是完整彌撒，比較短、安靜。'],
+        ['玫瑰經（Rosario）', '大家一起念聖母經、默想的祈禱，節奏固定。'],
+        ['聖體降福（Benedizione Eucaristica）', '接在晚禱後面，向聖體致敬、領受降福。']],
+  steps=['從花門進去，不要排付費觀光的隊伍。',
+         '開始前 10～15 分鐘進去坐好；儀式進行中不要走動或拍照。',
+         '穿著端莊（不露肩、不穿短褲短裙），進去脫帽、手機調靜音。',
+         '不是天主教徒的話，坐在位子上安靜參與、跟著大家起立坐下就好；領聖體（Comunione）是天主教友的儀式，不領的人留在座位上安靜祈禱。'])
 A['sanmarco']['links'] = (A['sanmarco'].get('links') or []) + [['彌撒與禮儀時間（聖馬可大教堂官網）', 'https://www.basilicasanmarco.it/calendario-liturgico/servizi-liturgici/']]
 for a in ALL: a.pop('rows', None)   # the hand-drawn label rows (not used on the real map)
 _left = re.findall(r'2/[5-8](?!\d)|號位|這趟旅程', json.dumps(ALL, ensure_ascii=False)); assert not _left, _left
@@ -957,6 +973,26 @@ css = '''<style>
 .d-carn h4 { margin: 0 0 4px; color: var(--carn); font-size: 14px; }
 .d-carn ul { margin: 0; padding-left: 18px; font-size: 14px; }
 .d-carn small { display: block; color: var(--muted); }
+.fold-blk { margin: 14px 0 4px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--paper); }
+.fold-blk > summary { cursor: pointer; padding: 10px 12px; font-weight: 700; color: var(--route, #B5541C); list-style: none; display: flex; justify-content: space-between; gap: 8px; }
+.fold-blk > summary::-webkit-details-marker { display: none; }
+.fold-blk > summary::after { content: "展開 ▾"; font-size: 12.5px; font-weight: 600; white-space: nowrap; color: var(--muted); }
+.fold-blk[open] > summary::after { content: "收起 ▴"; }
+.fold-blk .fb-in { padding: 0 12px 12px; font-size: 14.5px; line-height: 1.6; }
+.fold-blk p { margin: 0 0 8px; }
+.fold-blk h5 { margin: 14px 0 6px; font-size: 14px; color: var(--ink); border-left: 4px solid var(--route, #B5541C); padding-left: 8px; }
+.fold-blk table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.fold-blk th { text-align: left; font-weight: 700; background: color-mix(in srgb, var(--route, #B5541C) 10%, var(--paper)); padding: 5px 6px; }
+.fold-blk td { padding: 5px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.fold-blk td:first-child { font-weight: 700; white-space: nowrap; }
+.fold-blk td.none { color: var(--muted); text-align: center; }
+.fold-blk small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+.fold-blk dl { margin: 0; }
+#drawer .fold-blk dl { display: block; margin: 0; }
+#drawer .fold-blk dt { font: 700 14px/1.5 var(--f-body); color: var(--ink); text-transform: none; letter-spacing: 0; margin: 8px 0 0; }
+#drawer .fold-blk dd { font-size: 14px; line-height: 1.55; margin: 1px 0 0; color: var(--ink); }
+.fold-blk ol { margin: 0; padding-left: 20px; }
+.fold-blk ol li { margin: 3px 0; }
 .mapbox.fs .carn-pane { top: calc(var(--fsbar, 56px) + 6px); max-height: calc(100% - var(--fsbar, 56px) - 80px); }
 @media (max-width: 640px) { .carn-pane { width: calc(100% - 20px); max-height: 46%; font-size: 13.5px; } .carn-table { padding: 0; } .carn-table .ct-box { border-radius: 0; min-height: 100%; padding: 14px 14px 22px; } .carn-table th:nth-child(3), .carn-table td:nth-child(3) { min-width: 120px; } }
 .icon-btn.shop-btn[aria-pressed="true"] { background: var(--shop-street); color: var(--paper); }

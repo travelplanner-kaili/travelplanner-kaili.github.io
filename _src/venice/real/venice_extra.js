@@ -122,3 +122,21 @@ document.querySelectorAll(".shop-btn").forEach(b => b.addEventListener("click", 
   shopOn = !shopOn; window.SHOP_ON = shopOn; document.querySelectorAll(".shop-btn").forEach(x => x.setAttribute("aria-pressed", shopOn)); applySup();
 }));
 applyDays(); applySup(); applyVap();
+
+/* ---- 2026-12-06 she: long how-to info as one fold-out block (s.fold: intro, table, terms, steps), at the end of 實用資訊 ---- */
+{
+  const _openF = openSpot;
+  openSpot = function (id) {
+    _openF.apply(this, arguments);
+    const s = byId(id), dr = document.getElementById("drawer"); if (!s || !s.fold || !dr || dr.querySelector(".fold-blk")) return;
+    const f = s.fold, d = document.createElement("details"); d.className = "fold-blk";
+    const cell = c => c === "—" ? '<td class="none">—</td>' : `<td>${esc(c)}</td>`;
+    d.innerHTML = `<summary>${esc(f.title)}</summary><div class="fb-in">
+      ${f.intro ? `<p>${esc(f.intro)}</p>` : ""}
+      ${f.rows ? `<h5>時間表</h5><table><thead><tr>${f.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${f.rows.map(r => `<tr>${r.map(cell).join("")}</tr>`).join("")}</tbody></table>${f.note ? `<small>${esc(f.note)}</small>` : ""}` : ""}
+      ${f.defs ? `<h5>各種儀式的差別</h5><dl>${f.defs.map(([t, x]) => `<dt>${esc(t)}</dt><dd>${esc(x)}</dd>`).join("")}</dl>` : ""}
+      ${f.steps ? `<h5>怎麼參加</h5><ol>${f.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}</div>`;
+    d.addEventListener("click", e => e.stopPropagation());   // phone: a tap inside does not close the card
+    const host = dr.querySelector('.rt-panel[data-panel="tips"]') || dr; host.append(d);
+  };
+}
