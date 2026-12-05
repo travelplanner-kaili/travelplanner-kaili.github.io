@@ -525,6 +525,7 @@ for e in SIGHTS:
 # the 2027 programme is not out yet, so the day pattern and the times below are her research (web, general pattern), worded
 # without anything personal. carnival.js draws the button / time bar / 活動表 and removes it all from 2027-02-10 00:00 Venice time.
 _CARN_OFF = '威尼斯面具節官網'; _CARN_URL = 'https://www.carnevale.venezia.it/'
+_CARN_GUIDE = ['第一次看威尼斯嘉年華必讀（venicewalk 中文攻略）', 'https://venicewalk.com/2025/12/14/first-time-venice-carnival-what-changed-and-what-to-see/']   # 2026-12-05 her link
 CARN_SPOTS = [
   dict(id='c_piazzetta', name='聖馬可小廣場水岸', latin='Piazzetta San Marco – Molo', ll=[45.4331816, 12.3392193],
        feature='聖馬可小廣場靠潟湖的水岸，貢多拉停靠處。面具節清晨常有穿華服、戴面具的人在這裡拍照，背景是潟湖和聖喬治馬焦雷島。'),
@@ -558,13 +559,13 @@ CARN_SPOTS = [
 ]
 for e in CARN_SPOTS:
     t = {k: v for k, v in e.items() if k != 'll'}
-    t.update(tier='面具節', cat='open', carn=True); t['links'] = t.get('links', []) + [[_CARN_OFF, _CARN_URL]]
+    t.update(tier='面具節', cat='open', carn=True); t['links'] = t.get('links', []) + [[_CARN_OFF, _CARN_URL], _CARN_GUIDE]
     t.setdefault('hours', ['面具節期間（2027/1/23～2/9），活動時間看「面具節」的時間軸和活動表'])
     t.setdefault('price', '免費。')
     spots.append(t); LL[e['id']] = e['ll']; GQ[e['id']] = e['latin'] + ', Venezia'
 CARN = dict(start='2027-01-23', last='2027-02-09', end='2027-02-10T00:00:00+01:00',
   srcNote='時間是網路整理的一般情況，不是 2027 官方節目表；官網公布後會更新。',
-  links=[[_CARN_OFF, _CARN_URL]],
+  links=[[_CARN_OFF, _CARN_URL], _CARN_GUIDE],
   phases=[
     dict(**{'from': '06:00', 'to': '10:00'}, title='安靜的華服時段', short='華服面具玩家趁人少出來拍照，可以近距離看服裝細節。', points=[
       '觀光客和街頭活動還沒開始，聖馬可廣場、柱廊、小橋邊常看到穿戴精緻面具和華服的人拍照、走動。',
