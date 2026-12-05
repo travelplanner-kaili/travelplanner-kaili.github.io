@@ -133,6 +133,7 @@ applyDays(); applySup(); applyVap();
     const cell = c => c === "—" ? '<td class="none">—</td>' : `<td>${esc(c)}</td>`;
     d.innerHTML = `<summary>${esc(f.title)}</summary><div class="fb-in">
       ${f.intro ? `<p>${esc(f.intro)}</p>` : ""}
+      ${f.img ? `<figure class="fb-fig"><img src="${f.img}" alt="${esc(f.img_alt || "")}" loading="lazy"><figcaption>${esc(f.img_cap || "")}</figcaption></figure>` : ""}
       ${f.rows ? `<h5>時間表</h5><table><thead><tr>${f.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${f.rows.map(r => `<tr>${r.map(cell).join("")}</tr>`).join("")}</tbody></table>${f.note ? `<small>${esc(f.note)}</small>` : ""}` : ""}
       ${f.defs ? `<h5>各種儀式的差別</h5><dl>${f.defs.map(([t, x]) => `<dt>${esc(t)}</dt><dd>${esc(x)}</dd>`).join("")}</dl>` : ""}
       ${(f.more || []).map(([t, xs]) => `<h5>${esc(t)}</h5><ul class="fb-ul">${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}

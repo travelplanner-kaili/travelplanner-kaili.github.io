@@ -94,6 +94,8 @@ A['fenice']['links'] = A['fenice'].get('links', []) + [['看歌劇須知（鳳�
 A['sanmarco']['fold'] = dict(
   title='彌撒與祈禱：時間、差別、怎麼參加',
   intro='參加彌撒或祈禱免費，從北側小獅廣場（Piazzetta dei Leoncini）的「花門」（Porta dei Fiori）進去，不用排付費觀光的隊伍。教堂每天 07:30–19:30 開放祈禱。',
+  img='data:image/jpeg;base64,' + __import__('base64').b64encode(open(OUT + 'porta_fiori.jpg', 'rb').read()).decode(),   # 2026-12-06 her floor plan
+  img_alt='聖馬可大教堂平面圖，紅色箭頭指著花門（Porta dei Fiori）', img_cap='紅色箭頭就是花門：在教堂北側、小獅廣場那一面（不是正面的大門）。',
   head=['時間', '週一至週六', '週日、宗教節日'],
   rows=[['07:40', '晨禱（Nicopeia 祭壇）', '—'],
         ['08:00', '彌撒（Nicopeia 祭壇）', '彌撒（中殿）'],
@@ -119,7 +121,7 @@ A['sanmarco']['fold'] = dict(
          '不是天主教徒的話，坐在位子上安靜參與、跟著大家起立坐下就好；領聖體（Comunione）是天主教友的儀式，不領的人留在座位上安靜祈禱。'])
 A['sanmarco']['links'] = (A['sanmarco'].get('links') or []) + [['彌撒與禮儀時間（聖馬可大教堂官網）', 'https://www.basilicasanmarco.it/calendario-liturgico/servizi-liturgici/']]
 for a in ALL: a.pop('rows', None)   # the hand-drawn label rows (not used on the real map)
-_left = re.findall(r'2/[5-8](?!\d)|號位|這趟旅程', json.dumps(ALL, ensure_ascii=False)); assert not _left, _left
+_left = re.findall(r'2/[5-8](?!\d)|號位|這趟旅程', re.sub(r'data:image/[^"]*', '', json.dumps(ALL, ensure_ascii=False))); assert not _left, _left   # (image data skipped)
 
 # drawn x,y → lat,lng (least squares on well-known landmarks)
 CORE = ['sanmarco', 'ducale', 'piazza', 'campanile', 'sospiri', 'rialto', 'accademia', 'salute', 'guggenheim', 'sangiorgio', 'frari', 'sanrocco',
@@ -983,6 +985,9 @@ css = '''<style>
 .fold-blk[open] > summary::after { content: "收起 ▴"; }
 .fold-blk .fb-in { padding: 0 12px 12px; font-size: 14.5px; line-height: 1.6; }
 .fold-blk p { margin: 0 0 8px; }
+.fold-blk .fb-fig { margin: 4px 0 10px; }
+.fold-blk .fb-fig img { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; border-radius: 8px; background: #fff; border: 1px solid var(--line); }
+.fold-blk .fb-fig figcaption { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 4px; }
 .fold-blk h5 { margin: 14px 0 6px; font-size: 14px; color: var(--ink); border-left: 4px solid var(--route, #B5541C); padding-left: 8px; }
 .fold-blk table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .fold-blk th { text-align: left; font-weight: 700; background: color-mix(in srgb, var(--route, #B5541C) 10%, var(--paper)); padding: 5px 6px; }
