@@ -746,10 +746,17 @@ while k < len(L2):
     else: _new += L2[k:e + 1]
     k = e + 1
 L2 = _new
-VAP_ROUTES = []
-for ref, line, other, sign, marks in (('1', L1, L2, 1, [[45.4415, 12.3315], [45.4312, 12.3308]]), ('2', L2, L1, -1, [[45.4423, 12.3270], [45.4311, 12.3335], [45.4297, 12.3225], [45.4310, 12.3425]])):
-    VAP_ROUTES.append(dict(ref=ref, pts=[[round(p[0], 6), round(p[1], 6)] for p in line], sign=sign,
-                           sh=[1 if _dseg(p, other) < 40 else 0 for p in line], badges=[line[_near(line, m)] for m in marks]))
+# 2026-12-06 she asked for the N night line: it runs the same loop as line 2 (Giudecca Canal + Grand Canal, main stops only) late at
+# night, so it is drawn on line 2's own path as a third lane. Lanes (screen offset, in units of VGAP): where all three run together
+# 1 = +1.7, 2 = 0, N = -1.7; where only 2 and N run (Giudecca Canal) 2 = +0.85, N = -0.85.
+LN = [list(p) for p in L2]
+_w1 = [_dseg(p, L2) < 40 for p in L1]; _w2 = [_dseg(p, L1) < 40 for p in L2]
+VAP_ROUTES = [dict(ref='1', pts=[[round(p[0], 6), round(p[1], 6)] for p in L1], off=[1.7 if w else 0 for w in _w1]),
+              dict(ref='2', pts=[[round(p[0], 6), round(p[1], 6)] for p in L2], off=[0 if w else 0.85 for w in _w2]),
+              dict(ref='N', pts=[[round(p[0], 6), round(p[1], 6)] for p in LN], off=[-1.7 if w else -0.85 for w in _w2])]
+_ordN = ['v_zaccaria', 'v_sangiorgio', 'v_zattere', 'v_proma', 'v_ferrovia', 'v_sanstae', 'v_rmercato', 'v_rialto', 'v_santoma', 'v_accademia', 'v_vallaresso']
+for _k in _ordN:
+    if 'N' not in VAPL[_k]['lines']: VAPL[_k]['lines'] = list(VAPL[_k]['lines']) + ['N']
 
 # cards for the two lines (2026-11-27, she asked to open an introduction by tapping a line): built from the stops' own card
 # text (hours, prices, reminders), cat 'base' (住宿與交通: no 去過 / 加入行程); hidden as pins, opened from the line
@@ -769,6 +776,13 @@ for ref, order, feat, hrs, extra in (
                       hours=[hrs, _h2], price=_vr['price'], remind=[_tip_dock, _tip_pass] + extra, site=_vr['site'] if isinstance(_vr['site'], list) else [urlparse(_vr['site']).netloc.replace('www.', ''), _vr['site']],
                       isLine=True, links=[_ACTV_TT]))
     LL['vline' + ref] = LL['v_rialto']; GQ['vline' + ref] = 'ACTV Linea %s, Venezia' % ref
+spots.append(dict(id='vlineN', cat='base', name='水上巴士 N 號夜間線', latin='ACTV Linea N (notturna)',
+                  feature='深夜代替 1、2 號線的夜間線，路線跟 2 號線差不多，繞一大圈：聖撒迦利亞 → 朱代卡運河 → Tronchetto → 羅馬廣場 → 火車站 → 大運河（只停主要站）→ 聖馬可，再往麗都島。地圖上的站：' + ' → '.join(_nm[k] for k in _ordN) + '。',
+                  hours=['大約 23:30～04:00，每 30 分鐘一班', '班次以 ACTV 官方時刻表為準'], price=_vr['price'],
+                  remind=['大運河上只停主要站：安康聖母、Ca\' Rezzonico 不停。', '聖喬治島站要停的話，先跟船員說。', '另外兩條夜間線 NLN、NMU 是往北邊島嶼（穆拉諾、布拉諾等），從新堤岸出發，地圖上沒有畫。', _tip_dock, _tip_pass],
+                  site=_vr['site'] if isinstance(_vr['site'], list) else [urlparse(_vr['site']).netloc.replace('www.', ''), _vr['site']],
+                  isLine=True, links=[_ACTV_TT]))
+LL['vlineN'] = LL['v_rialto']; GQ['vlineN'] = 'ACTV Linea N, Venezia'
 
 # water-bus stops (yellow V) and traghetto crossings
 VAP = [dict(id=a['id'], ll=LL[a['id']], name=VAPL[a['id']]['name'], lines=VAPL[a['id']]['lines']) for a in ALL if a['cat'] == 'vap']
@@ -892,7 +906,7 @@ shop_q = faq_item('想逛街買東西要去哪裡？'); vap_q = faq_item('地圖
 assert '地圖上橘色的路' in shop_q; shop_q = shop_q.replace('地圖上橘色的路', '地圖上粉紅色的路')
 # 2026-11-27: lines 1/2 drawn as dotted lines; no ferry sentence (she: 不用 Q&A 再解釋)
 assert '旁邊的數字是停靠的路線' in vap_q and '藍綠色小船則是 €2 的過河渡船（traghetto），兩種不一樣。' in vap_q
-vap_q = re.sub(r'是水上巴士（vaporetto）站，旁邊的數字是停靠的路線，例如「1・2」就是 1 號、2 號線都停。點一下', '是水上巴士（vaporetto）的路線：圓點線是 1 號線、虛線是 2 號線，線上寫 1、2 的圓圈是停靠站。點線看路線介紹，點站', vap_q); assert '圓點線是 1 號線' in vap_q
+vap_q = re.sub(r'是水上巴士（vaporetto）站，旁邊的數字是停靠的路線，例如「1・2」就是 1 號、2 號線都停。點一下', '是水上巴士（vaporetto）的路線：圓點線是 1 號線、虛線是 2 號線、藍色點虛線是 N 號夜間線（深夜約 23:30～04:00），線上寫 1、2、N 的圓圈是停靠站。點線看路線介紹，點站', vap_q); assert '圓點線是 1 號線' in vap_q
 vap_q = vap_q.replace('藍綠色小船則是 €2 的過河渡船（traghetto），兩種不一樣。', '')
 assert '不想看可以在篩選列關掉「水上巴士站」。' in vap_q; vap_q = vap_q.replace('不想看可以在篩選列關掉「水上巴士站」。', '不想看可以在篩選列關掉「水路交通」（水上巴士和渡船一起關）。')
 fi = out.index('<section class="faq"'); fj = out.index('</ol></section>\n</div>', fi) + len('</ol></section>')
@@ -915,9 +929,9 @@ out = out[:fi] + faq + out[fj:]
 # ---- styles: Venice colours, canal, water bus, ferries, shops (Rome's 購物 look) ----
 css = '''<style>
 /* ===== Venice ===== */
-:root { --shop-street: #C8457F; --ferry: #0E7C86; --vap: #E2B007; --vap2: #A86F00; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --shop-street: #F08CBA; --ferry: #3FB6C0; --vap: #F2C230; --vap2: #D9962B; } }
-:root[data-theme="dark"] { --shop-street: #F08CBA; --ferry: #3FB6C0; --vap: #F2C230; --vap2: #D9962B; }
+:root { --shop-street: #C8457F; --ferry: #0E7C86; --vap: #E2B007; --vap2: #A86F00; --vapN: #2E4A9E; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --shop-street: #F08CBA; --ferry: #3FB6C0; --vap: #F2C230; --vap2: #D9962B; --vapN: #9FB4FF; } }
+:root[data-theme="dark"] { --shop-street: #F08CBA; --ferry: #3FB6C0; --vap: #F2C230; --vap2: #D9962B; --vapN: #9FB4FF; }
 .icon-btn.shop-btn { border-color: var(--shop-street); color: var(--shop-street); }
 :root { --carn: #5B3FD0; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --carn: #A898FF; } }
@@ -1024,9 +1038,11 @@ css = '''<style>
 .leaflet-pane path.vap-route { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .leaflet-pane path.vap-r1 { stroke: var(--vap); stroke-width: 4.5; stroke-dasharray: 0 8; }
 .leaflet-pane path.vap-r2 { stroke: var(--vap2); stroke-width: 3; stroke-dasharray: 9 6; stroke-linecap: butt; }
+.leaflet-pane path.vap-rN { stroke: var(--vapN); stroke-width: 3; stroke-dasharray: 10 4 2 4; stroke-linecap: butt; }
 .vap-mark .vc { --d: calc(19px * var(--vs, 1)); position: absolute; left: 0; top: 0; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; font: 800 calc(11.5px * var(--vs, 1))/1 var(--f-body); border: calc(2px * var(--vs, 1)) solid var(--paper); box-shadow: 0 1px 3px rgba(0,0,0,.4); cursor: pointer; }
 .vap-mark .vc1 { background: var(--vap); color: #2A2000; }
 .vap-mark .vc2 { background: var(--vap2); color: #fff; }
+.vap-mark .vcN { background: var(--vapN); color: #fff; }
 .vap-mark .vc0 { --d: calc(14px * var(--vs, 1)); background: var(--paper); border: calc(3.5px * var(--vs, 1)) solid #8A6A00; }
 .vap-mark .vl { position: absolute; left: var(--lx, 12px); top: var(--ly, 0px); transform: translateY(-50%); white-space: nowrap; font: 700 12.5px/1.2 var(--f-body); color: var(--ink); background: var(--paper); border: 1.5px solid #8A6A00; border-radius: 999px; padding: 2px 7px; box-shadow: 0 1px 3px rgba(0,0,0,.25); cursor: pointer; }
 .vap-mark[data-al="r"] .vl { transform: translate(-100%, -50%); }

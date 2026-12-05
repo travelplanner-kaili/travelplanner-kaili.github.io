@@ -45,7 +45,7 @@ VAP_ROUTES.forEach(r => {
   vapHits[r.ref] = L.polyline(r.pts, { pane: "vap", className: "vap-hit", weight: 2 * VGAP - 2, opacity: 0 }).on("click", vapHit(r.ref)).addTo(vapLayer);
 });
 const vapMarks = VAP.map(v => {
-  const own = ["1", "2"].filter(x => v.lines.includes(x));
+  const own = ["1", "2", "N"].filter(x => v.lines.includes(x));
   const circles = own.length ? own.map(x => `<span class="vc vc${x}">${x}</span>`).join("") : '<span class="vc vc0"></span>';
   const m = L.marker(v.ll, { icon: L.divIcon({ className: "vap-mark", html: `<span class="v" title="${esc(v.name)}（水上巴士站）">V</span>${circles}<span class="vl lbl-obst">${esc((SPOTS.find(x => x.id === v.id) || {}).name || v.name)} <i>${esc(v.name)}</i></span>`, iconSize: [0, 0] }), keyboard: false, zIndexOffset: 500 });   // above the place pins and the lines
   m.on("click", e => { L.DomEvent.stopPropagation(e); if (picking || distMode) return; openSpot(v.id); });
@@ -54,27 +54,28 @@ const vapMarks = VAP.map(v => {
 const nearOn = (pts, p) => { let best = null; for (let i = 0; i + 1 < pts.length; i++) { const q = L.LineUtil.closestPointOnSegment(p, pts[i], pts[i + 1]), d = q.distanceTo(p); if (!best || d < best.d) best = { d, q, i }; } return best; };
 function layoutVap() {
   const vs = Math.min(1, Math.max(.5, Math.pow(2, (map.getZoom() - 16) * .6))); VGAP = VGAP0 * vs; mapEl.style.setProperty("--vs", vs.toFixed(3));
-  Object.values(vapHits).forEach(h => h.setStyle({ weight: Math.max(8, 2 * VGAP - 2) }));
+  Object.values(vapHits).forEach(h => h.setStyle({ weight: Math.max(8, 1.6 * VGAP) }));
   VAP_ROUTES.forEach(r => {
     const P = r.pts.map(x => map.latLngToLayerPoint(x));
-    const O = P.map((p, i) => { if (!r.sh[i]) return p; const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1;
-      return L.point(p.x - dy / l * VGAP * r.sign, p.y + dx / l * VGAP * r.sign); });
+    const O = P.map((p, i) => { if (!r.off[i]) return p; const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1;
+      return L.point(p.x - dy / l * VGAP * r.off[i], p.y + dx / l * VGAP * r.off[i]); });
     vapOffPts[r.ref] = O; const ll = O.map(p => map.layerPointToLatLng(p));
     vapLines[r.ref].setLatLngs(ll); vapHits[r.ref].setLatLngs(ll);
   });
   VAP.forEach((v, k) => {
-    const el = vapMarks[k].getElement(), raw = map.latLngToLayerPoint(v.ll), own = ["1", "2"].filter(x => v.lines.includes(x));
+    const el = vapMarks[k].getElement(), raw = map.latLngToLayerPoint(v.ll), own = ["1", "2", "N"].filter(x => v.lines.includes(x));
     if (!own.length) { vapMarks[k].setLatLng(v.ll); if (el) { el.style.setProperty("--lx", "12px"); el.style.setProperty("--ly", "0px"); el.dataset.al = "l"; } return; }
-    const pa = nearOn(vapOffPts[own[0]], raw), a = pa.q, b = own[1] ? nearOn(vapOffPts[own[1]], a).q : a, mid = L.point((a.x + b.x) / 2, (a.y + b.y) / 2);
+    const pa = nearOn(vapOffPts[own[0]], raw), a = pa.q, qs = [a].concat(own.slice(1).map(x => nearOn(vapOffPts[x], a).q));   // 2026-12-06: up to 3 lines (1, 2, N)
+    const mid = L.point(qs.reduce((t, q) => t + q.x, 0) / qs.length, qs.reduce((t, q) => t + q.y, 0) / qs.length);
     vapMarks[k].setLatLng(map.layerPointToLatLng(mid));
     if (!el) return;
     const cs = el.querySelectorAll(".vc");
-    [a, b].slice(0, cs.length).forEach((q, n) => { cs[n].style.left = (q.x - mid.x) + "px"; cs[n].style.top = (q.y - mid.y) + "px"; });
+    qs.slice(0, cs.length).forEach((q, n) => { cs[n].style.left = (q.x - mid.x) + "px"; cs[n].style.top = (q.y - mid.y) + "px"; });
     // the name: across the line(s), on the bank side of the real stop, clear of the circles
     const O = vapOffPts[own[0]], s0 = O[pa.i], s1 = O[pa.i + 1], tl = Math.hypot(s1.x - s0.x, s1.y - s0.y) || 1;
     let nx = -(s1.y - s0.y) / tl, ny = (s1.x - s0.x) / tl;
     const side = (raw.x - mid.x) * nx + (raw.y - mid.y) * ny; if (side < 0) { nx = -nx; ny = -ny; }
-    const far = Math.max((a.x - mid.x) * nx + (a.y - mid.y) * ny, (b.x - mid.x) * nx + (b.y - mid.y) * ny) + 16;
+    const far = Math.max(...qs.map(q => (q.x - mid.x) * nx + (q.y - mid.y) * ny)) + 16;
     el.style.setProperty("--lx", (nx * far).toFixed(1) + "px"); el.style.setProperty("--ly", (ny * far).toFixed(1) + "px");
     el.dataset.al = Math.abs(nx) < .4 ? (ny > 0 ? "b" : "t") : nx > 0 ? "l" : "r";
   });
