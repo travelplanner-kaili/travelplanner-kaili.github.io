@@ -461,3 +461,8 @@
 - Claude 擬的店家一句話：她說先不改。
 - 加星號 Q&A（2026-12-02 她 OK）：「客製你的地圖」組，排在「可以刪除景點嗎？」和「飯店可以改成我的嗎？」中間。題目「可以標記想去的景點嗎？」，回答：「可以。點開景點，按 Google 地圖圖示前面的「☆」，變成黃色「★」，地圖上這個景點的標籤前面就會出現 ★；再按一次就取消。星號只存在你這個頁面，想帶到別的裝置，用「匯出整份地圖」。」三張地圖。
 - 威尼斯冰淇淋再加 6 家（2026-12-05 她給 venicetraveltips.com/best-gelato-in-venice「七家都加」；Gallonetto 原本就有，補上這篇的推薦和連結）：La Mela Verde「開心果無花果冰淇淋」、Gelateria Nico「運河邊露台冰淇淋」、Gelateria Il Doge「總督奶油冰淇淋」、Bacaro del Gelato「鹹味開心果冰淇淋」、Gelateria Ducale「季節口味冰淇淋」、Gelato Fantasy（Calle dei Fabbri 店）「聖馬可旁冰淇淋」（一句話都是 Claude 擬）。座標、營業時間照 Google 地圖；Bacaro del Gelato Google 顯示「暫時關閉」，用橘底提醒寫出發前確認；La Mela Verde 是季節性營業。相關連結放這篇文章。
+
+## 2026-12-05 威尼斯冰淇淋店菜單
+- venicetraveltips 那篇的冰淇淋店：La Mela Verde、Gelateria Nico、Il Doge、Ducale、Gelato Fantasy 照 Google 地圖菜單翻成義英中對照（_src/venice/real/menu_gelato2.py），地圖框自動有文件圖示。
+- Bacaro del Gelato 的 Google 地圖沒有價目菜單（只有照片），先不放。Gallonetto 維持原本的口味表。
+- 七家的「相關連結」都附了那篇文章網址。

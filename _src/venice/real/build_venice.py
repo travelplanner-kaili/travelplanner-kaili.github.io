@@ -168,6 +168,7 @@ from menu_tremercanti import MENU as _TM_MENU, MENU_NOTE as _TM_NOTE
 from menu_squero import MENU as _SQ_MENU, MENU_NOTE as _SQ_NOTE
 from menu_friedland import MENU as _FL_MENU, MENU_NOTE as _FLM_NOTE
 from menu_dalmoro import MENU as _DM_MENU, MENU_NOTE as _DM_NOTE
+import menu_gelato2 as _G2   # 2026-12-05 gelato shops from venicetraveltips.com, menus from Google Maps
 from flavors import GALLONETTO as _FL_GAL, SUSO as _FL_SUSO, FLAV_NOTE as _FL_NOTE   # gelato flavors from the article (2026-11-27)   # her menu photo, Italian / English / 中文 (2026-11-27)
 # 2026-11-27: the five gelato shops from the article she sent (monicaineurope.com/italy-venice-gelato); Suso is above
 EAT += [
@@ -307,6 +308,8 @@ for e in EAT:
     if e['id'] == 's_friedland': t['menu'] = _FL_MENU; t['menuNote'] = _FLM_NOTE; t['menuTitle'] = ['菜單（義中對照）', '展開菜單（照店家菜單照片翻譯）']
     if e['id'] == 's_dalmoro': t['menu'] = _DM_MENU; t['menuNote'] = _DM_NOTE; t['menuTitle'] = ['菜單（義中對照）', '展開菜單（照推薦文翻譯）']
     if e['id'] == 's_nono': t['menu'] = _NONO_MENU; t['menuNote'] = _NONO_NOTE
+    _g2 = {'s_melaverde': _G2.MELAVERDE, 's_nico': _G2.NICO, 's_ildoge': _G2.ILDOGE, 's_ducale': _G2.DUCALE, 's_fantasy': _G2.FANTASY}.get(e['id'])
+    if _g2: t['menu'] = _g2; t['menuNote'] = _G2.NOTE; t['menuTitle'] = ['菜單（義英中對照）', '展開菜單（照 Google 地圖菜單翻譯）']
     if e['id'] in ('s_gallonetto', 's_suso', 's_suso2'): t['menu'] = _FL_GAL if e['id'] == 's_gallonetto' else _FL_SUSO; t['menuNote'] = _FL_NOTE; t['menuTitle'] = ['口味（義中對照）', '展開口味（照推薦文翻譯）']
     if e.get('links'): t['links'] = e['links']
     if e.get('warn'): t['warn'] = e['warn']
