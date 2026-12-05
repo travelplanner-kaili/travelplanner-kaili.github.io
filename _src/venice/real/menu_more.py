@@ -176,3 +176,50 @@ FRASCA = [['Google 地圖菜單（沒有標價格）', _e([('Venetian-style whip
    ('Ravioli with radicchio & calamari', '紅菊苣魷魚義大利餃', ''), ('Mixed grilled fish & crustaceans', '綜合烤海鮮', '')])]]
 MARISA = [['套餐 Menù turistico（Google 地圖只列套餐組成，沒有價格；菜色每天換）', _i([('I piatto', '第一道（麵或湯）', ''), ('II piatto + contorno', '第二道主菜＋配菜', ''), ('1/4 vino · 1/2 acqua · caffè', '四分之一瓶酒、半瓶水、咖啡', '')])]]
 MARISA_NOTE = ['推薦文說份量很大、家常威尼斯菜、價位 €；菜色每天由店家決定，沒有固定菜單。']
+
+# ---- 2026-12-05 new: venicetraveltips cicchetti + must-eat ----
+ALMERCA = [['杯裝酒 Vino al bicchiere（Google 地圖只列酒單；小點和迷你三明治看櫃檯）', _i([('Prosecco brut "Col San Giacomo"', '普羅賽克氣泡酒', '3.00'),
+   ('Prosecco sur-lie', '瓶中發酵氣泡酒', '3.50'), ('Franciacorta', '傳統法氣泡酒', '6.00')])]]
+DOMORI = [['杯裝白酒 Vini bianchi（Google 地圖只列酒單；小點看櫃檯）', _i([('Prosecco', '普羅賽克氣泡酒', '4.50'), ('Soave · Custoza · Garganega · Lugana · Pinot grigio', '威尼托一帶的白酒', '5.50'),
+   ('Ribolla · Moscato giallo · Gewürztraminer', '白酒（香氣型）', '7.00'), ('Cartizze', '頂級普羅賽克', '7.00'), ('Riesling', '麗絲玲', '8.00')])]]
+BANCOGIRO = [
+ ['今日菜 Piatti del giorno · Primi', _i([("Tagliatelle al tartufo bianco d'Alba", '白松露寬麵（季節）', '34.80'), ('Le telle nere', '墨魚寬麵配辣淡菜、烏魚子', ''), ('I bigoli al pesto', '青醬粗麵配鹹瑞可塔', '')])],
+ ['飲料 Bar', _i([('Spritz · Bellini · Negroni', '開胃酒、貝里尼、內格羅尼', ''), ('Caffè · Cappuccino', '咖啡、卡布奇諾', '')])],
+]
+BANCOGIRO_NOTE = ['Google 地圖菜單只有部分價格；小點每天現做，看櫃檯。']
+ALLARCO = [
+ ['夾餡麵包 Le nostre schiacciate', _i([('William: what are you doing?', '煙燻火腿、焦糖洋蔥、奶油起司絲、開心果', '13.00'), ('La Buriana', '豬頸肉、布里起司、芝麻葉、焦糖洋蔥', '13.00'),
+   ('Il Magnifico', '火腿、美乃滋、焦糖洋蔥、生菜', '10.00'), ('Venezia', '生火腿、鱈魚泥、芝麻葉、焦糖洋蔥', '14.00'), ('Bufalo Bill', '臘腸、瑞可塔、芝麻葉、核桃', '11.00'), ('Verdi', '肉腸、青醬、番茄、莫札瑞拉', '12.00')])],
+ ['杯裝酒 Vino', _i([('Prosecco DOCG', '普羅賽克氣泡酒', '3.50'), ('Garganega · Malvasia · Fiano', '白酒', '4.00'), ('Chiaretto', '粉紅酒', '4.00')])],
+]
+ALLARCO_NOTE = ['推薦文推的鱈魚泥小點（baccalà mantecato）和醋漬沙丁魚（sarde in saor）在櫃檯，價格看現場。']
+GISLON = [['Google 地圖熱門品項（沒有價目表）', _i([('Mozzarella in carrozza (acciuga / prosciutto)', '炸莫札瑞拉三明治（鯷魚／火腿）', ''), ('Frittura mista di pesce', '綜合炸海鮮', ''), ('Arancini', '炸飯糰', ''),
+   ('Lasagna di pesce', '海鮮千層麵', ''), ('Seppie alla veneziana con polenta', '墨汁燉墨魚配玉米糕', ''), ('Spaghetti al nero di seppia', '墨魚汁麵', ''), ('Bigoli in salsa', '洋蔥鯷魚粗麵', ''),
+   ('Baccalà mantecato / alla vicentina', '鱈魚泥／維琴察燉鱈魚', ''), ('Insalata di piovra', '章魚沙拉', ''), ('Tiramisù', '提拉米蘇', '')])]]
+SCHIAVI = [['小點、咖啡 Cicchetti · Caffè', _i([('Cicchetti al pezzo', '小點（一個）', '1.60'), ('Panini con affettati o formaggi', '冷肉或起司小三明治', '4.00'), ('Panini con pesce', '海鮮小三明治', '5.50'),
+   ('Aggiunte sui panini', '加料', '1.00'), ('Caffè', '濃縮咖啡', '1.40'), ('Cappuccino', '卡布奇諾', '1.80'), ('Caffelatte', '咖啡拿鐵', '3.00')])]]
+TIMON = [['杯裝酒 Vini al calice', _i([('Bio Soave', '有機索阿維白酒', '4.50'), ('Friulano · Arneis · Albana', '白酒', '5.00'), ('Rosé', '粉紅酒', '5.00'), ('Franciacorta / Trento DOC', '傳統法氣泡酒', '8.00'),
+   ('Champagne grand cru', '香檳', '14.00'), ('Recioto (vino dolce)', '甜酒', '6.00'), ('Lilo: aperitivo Timon', '店家開胃酒', '5.00')])]]
+TIMON_NOTE = ['Google 地圖只有酒單；小點、牛排看現場。']
+LELE = [['Google 地圖品項（沒有價目表）', _i([('Panino con prosciutto crudo', '生火腿小三明治（招牌，一個 €1 多）', ''), ('Ombra di vino bianco', '一小杯白酒', ''), ('Cappuccino', '卡布奇諾', '')])]]
+LELE_NOTE = ['價格看現場，推薦文說是威尼斯最便宜的小酒館之一。']
+RICCIO = [['Google 地圖熱門品項（沒有價目表）', _i([('Panino scrocchio', '招牌：大蒜奶油鹹可頌夾臘腸醬（推薦文推）', ''), ('Cicchetti', '威尼斯小點', ''), ('Mozzarella in carrozza', '炸莫札瑞拉三明治', ''),
+   ('Polpette', '炸肉丸', ''), ('Moscardini al pomodoro e polenta', '番茄小章魚配玉米糕', ''), ('Tiramisù alla veneziana', '威尼斯提拉米蘇', ''), ('Aperol spritz', '開胃酒', '')])]]
+VEDOVA = [
+ ['前菜、小點 Antipasti · Cicchetti', _e([('La polpetta della Vedova', '招牌炸肉丸（一顆）', '2.50'), ('Baccalà mantecato con polenta', '鱈魚泥配玉米糕', '16.00'), ('Sarde e gamberi in saor', '醋漬沙丁魚和蝦', '17.00'),
+   ('Selezione mista di pesce', '綜合海鮮前菜', '25.00'), ('Selezione di verdure di stagione', '季節蔬菜', '12.00')])],
+ ['麵 Primi', _e([("Tagliolini al ragù d'anatra", '鴨肉醬細麵', '19.00'), ('Spaghetti alla busara', '番茄辣蝦麵', '18.00'), ('Spaghetti alle vongole', '蛤蜊麵', '18.00'), ('Bavette al nero di seppia', '墨魚汁麵', '18.00'),
+   ('Bigoli in salsa', '洋蔥鯷魚粗麵', '18.00'), ("Bucatini all'amatriciana", '阿瑪翠斯麵', '17.00'), ('Bavette al pesto', '青醬麵', '17.00')])],
+ ['主菜 Secondi', _e([('Frittura mista della casa', '綜合炸海鮮', '23.00'), ('Polpette in umido con polenta', '番茄燉肉丸配玉米糕', '19.00'), ('Seppie alla veneziana', '墨汁燉墨魚', '19.00'),
+   ('Fegato alla veneziana', '威尼斯洋蔥炒肝', '21.00'), ('Moscardini in umido', '燉小章魚', '22.00')])],
+ ['甜點 Dessert', _e([('Tiramisù', '提拉米蘇', '7.00'), ('Biscotti e vin santo', '杏仁餅配甜酒', '7.00'), ('Strudel di mele', '蘋果捲', '7.00'), ('Pannacotta ai frutti di bosco', '莓果奶酪', '6.50')])],
+]
+DIAVOLO = [
+ ['小點拼盤 Le nostre proposte', _i([('Cichetti misti', '綜合小點', '15.00'), ('Cichetti di mare', '海鮮小點', '20.00')])],
+ ['麵 Primi', _i([('Lasagna gamberi e rucola', '鮮蝦芝麻葉千層麵', '18.00'), ('Risotto capesante e radicchio', '扇貝紅菊苣燉飯', '18.00'), ('Pappardelle ragù bianco e funghi', '白醬肉末蘑菇寬麵', '18.00'), ('Gnocchi salmone e zucchine', '鮭魚櫛瓜麵疙瘩', '18.00')])],
+ ['主菜 Secondi', _i([('Seppie in nero con polenta', '墨汁燉墨魚配玉米糕', '20.00'), ('Fegato alla veneziana', '威尼斯洋蔥炒肝', '22.00'), ("Fritto misto dell'Adriatico", '綜合炸海鮮', '22.00'),
+   ('Pesce alla griglia', '烤魚（鯛魚、鱸魚、鰈魚或鮟鱇）', '22.00'), ('Ossobuco con piselli', '燉小牛膝配豌豆', '18.00'), ('Bollito della casa', '綜合燉雜肉（牛頭肉、牛肚、豬嘴）', '20.00'),
+   ('Tagliata di filetto di manzo', '牛菲力切片', '28.00'), ('Grigliata di pesce (min. 2 persone)', '綜合烤海鮮（兩人起）', '45.00')])],
+ ['配菜 Contorni', _i([('Verdure di stagione / Insalata mista / Patate fritte', '季節蔬菜／沙拉／薯條', '8.00')])],
+]
+DIAVOLO_NOTE = ['推薦文推「炸莫札瑞拉三明治」（mozzarella in carrozza，夾鯷魚或火腿），在小點櫃檯，價格看現場。']

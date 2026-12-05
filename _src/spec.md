@@ -480,3 +480,21 @@
 - 開「購物」時，地圖左上角出現一排粉紅色膠囊：餐廳／街頭小吃／外帶／甜點／購物（跟 City Walk 路線選擇鈕同樣做法，手機單排可左右滑）。按一下隱藏／顯示那一類，預設全開，最後一類不能關；記在 localStorage「trip-shopk-<城市>」。這個城市沒有的分類不出現（羅馬沒有外帶、威尼斯沒有購物、盧卡只有餐廳和外帶）。
 - 每家店一個分類，寫在 _src/ratings.py 的 KIND（Claude 分的，她可以改）：街頭小吃＝站著吃的小點／市集（威尼斯 Zemei、Al Squero；羅馬 Mercato Centrale、泰斯塔西奧市場）；外帶＝帶著走的正餐（Da Gastone、Dal Moro's、Fried Land、Farini、Testo）；甜點＝冰淇淋、提拉米蘇、甜點店；購物＝非吃的店和食材店（Castroni 算購物）。
 - 做法：engine.js 最後一段（#shop-pick、window.shopKindOk），各城市的購物 applySup 多判斷 shopKindOk。City Walk 路線鈕同時開著時，分類列排在它下面。
+
+## 2026-12-05 晚 她定的購物／餐飲規則（以後新增店家照做）
+1. 新增的購物點自動歸到正確的子分類；那個城市原本沒有的分類，有店了就自動出現在分類列（engine 只列有店的分類）。
+2. 餐飲類一律自動找菜單、做中英對照：先找 Google 地圖「菜單」分頁，再官網。只有熱門品項或沒價格的也照列、註明；完全找不到就在回報裡說。
+3. （12-05 做了）現有餐飲店補菜單：羅馬 Il Sorpasso、Miscele e Fuoco、POMPI、Boccione、Mercato Centrale；威尼斯 Il Vagone、Oppa、Saraceno、Zemei、Bistrot de Venise、Pontini、Farini、Gelato di Natura、Amorino、GROM。找不到的：Bacaro del Gelato（Google 沒菜單）、泰斯塔西奧市場（市場）、Al Covo（Google 菜單是別家的）、Bar Rialto da Lollo（Google 沒菜單）。
+4. 她給的購物點來源是網頁時，網址一定附在介紹頁「相關連結」。
+5. 子分類多一個「其他」：不知道放哪的都歸「其他」（沒有 kind 的店自動算其他）。
+6. 子分類可以複選：一家店可以同時屬於好幾類（_src/ratings.py 的 KIND 值可以是清單），分類鈕任一類開著就顯示。
+7. 「餐廳」再分「要訂位餐廳」「免訂位餐廳」。目前分類列順序：要訂位餐廳、免訂位餐廳、街頭小吃、外帶、甜點、購物、其他。
+- 子分類不寫進使用方式 Q&A 和導覽（她說很簡單，看得懂）。
+- 威尼斯新增（12-05，全部照 Google 地圖查座標、時間、評分、菜單）：
+  - venicetraveltips 甜點店 7 家：Rosa Salva（San Marco 店）、Tonolo、Dal Mas、Rizzardini、Colussi、Bonifacio、Ballarin（甜點）。
+  - 隱藏餐廳 5 家：Al Cicheto、Corte Sconta、Alla Frasca、Da'a Marisa、Al Covo（要訂位餐廳）。
+  - cicchetti 小酒館 9 家（她說放免訂位餐廳）：Al Mercà、Cantina Do Mori、Bancogiro、All'Arco、Gislon、Cantine del Vino già Schiavi、Al Timon（Google 暫時關閉，橘底提醒）、Bacareto da Lele、Riccio Peoco（免訂位餐廳＋街頭小吃）；文章裡的 Al Squero、Zemei 原本就有，加連結。
+  - must-eat 文章：Ca' d'Oro alla Vedova、Il Diavolo e l'Acqua Santa（免訂位）；Al Cicheto、Da'a Marisa、Tonolo 原本就有，加連結。
+  - street food 文章：Bar Rialto da Lollo「威尼斯最好吃三明治」（她定）；這篇連結加在所有威尼斯街頭小吃／外帶／甜點的店。
+  - 有賣 frittella 的店（Rosa Salva、Tonolo、Rizzardini、Bonifacio）小提醒加她的話：「狂歡節期間可以買經典的威尼斯甜點「frittella」（經典口味是葡萄乾和松子 raisins and pine nuts）。」
+- 新店的一句話都是 Claude 擬的（Lollo 除外）。

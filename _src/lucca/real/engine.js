@@ -1377,7 +1377,7 @@ applyStars(true);
   });
   ["pointerdown", "touchstart", "wheel", "dblclick"].forEach(t => pick.addEventListener(t, e => e.stopPropagation(), { passive: true }));
   box.append(pick);
-  const sync = () => { pick.hidden = !window.SHOP_ON; };
+  const sync = () => { pick.hidden = !window.SHOP_ON; if (typeof layoutLabels === "function") layoutLabels(); };   // boxes move out from under the chips
   document.querySelectorAll(".shop-btn").forEach(b => b.addEventListener("click", () => setTimeout(sync, 0)));
   const st = document.createElement("style");
   st.textContent = `.shop-pick { position: absolute; left: max(10px, env(safe-area-inset-left, 0px)); top: 10px; z-index: 720; max-width: calc(100% - 80px); display: flex; flex-wrap: wrap; gap: 6px; }

@@ -373,6 +373,65 @@ EAT += [
        when='晚餐。', week=_wk('12:45–14:00、19:30–22:00', '', '', '12:45–14:00、19:30–22:00', '12:45–14:00、19:30–22:00', '12:45–14:00、19:30–22:00', '12:45–14:00、19:30–22:00'),
        hours=['週四至一 12:45–14:00、19:30–22:00', '週二、三休', _GH], price='€50–100（Google 地圖）', sPrice=None, links=[_HID]),
 ]
+_CIC = ['Cicchetti in Venice（Venice Travel Tips）', 'https://www.venicetraveltips.com/cicchetti-in-venice/']   # 2026-12-05 her article
+_MUST = ['Must-eat food in Venice（Venice Travel Tips）', 'https://www.venicetraveltips.com/must-eat-food-in-venice/']   # 2026-12-05 her article
+_L1, _L2 = '10:00–14:30、18:00–21:00', '11:30–14:30、18:30–22:30'
+EAT += [
+  dict(id='s_almerca', ll=[45.4389887, 12.3350065], name='Al Mercà', latin='Al Mercà, Campo Bella Vienna 213', slogan='站著吃的人氣小酒館',
+       feature='威尼斯最有名的小酒館（bacaro）之一，離里亞托市場不遠，Google 評分 4.7，€1–10。', tips=['小點和迷你三明治，站在街上吃（沒有座位）。', '一杯氣泡酒 €3 起。'],
+       when='中午或傍晚喝一杯。', week=_wk(_L1, _L1, _L1, _L1, '10:00–14:30、18:00–21:30', '10:00–21:30', ''), hours=['週一至四 10:00–14:30、18:00–21:00', '週五 到 21:30', '週六 10:00–21:30', '週日休', _GH],
+       price='€1–10（Google 地圖）', sPrice=None, links=[_CIC]),
+  dict(id='s_domori', ll=[45.438995, 12.3340309], name='Cantina Do Mori', latin='Cantina Do Mori, Calle Do Mori 429', slogan='最古老的小酒館',
+       feature='威尼斯最古老的小酒館之一，里亞托橋旁幾條小巷裡，Google 評分 4.4。', tips=['吃小點（cicchetti）的老字號。', '白酒一杯 €4.5–8。'],
+       when='逛里亞托時。', week=_wk('', '08:00–19:30', '08:00–19:30', '08:00–19:30', '08:00–19:30', '08:00–15:00', ''), hours=['週二至五 08:00–19:30', '週六 08:00–15:00', '週日、一休', _GH],
+       price='€10–20（Google 地圖）', sPrice=None, links=[_CIC]),
+  dict(id='s_bancogiro', ll=[45.4387161, 12.3354529], name='Osteria Bancogiro', latin='Osteria Bancogiro, Campo San Giacometto 122', slogan='大運河邊小點',
+       feature='里亞托市場旁的小酒館，小點種類多、每天現做，Google 評分 4.2，€10–60。', tips=['一定要坐外面面對大運河的桌子。'],
+       when='傍晚。', week=_wk('', *(['09:00–24:00'] * 6)), hours=['週二至日 09:00–24:00', '週一休', _GH], price='€10–60（Google 地圖）', sPrice=None, links=[_CIC]),
+  dict(id='s_allarco', ll=[45.438892, 12.3340577], name="Bar All'Arco", latin="Bar All'Arco, San Polo 436", slogan='鱈魚泥小點名店',
+       feature='里亞托市場旁的小酒館，Google 評分 4.7。', tips=['推薦文推經典小點：鱈魚泥（baccalà mantecato）和醋漬沙丁魚（sarde in saor）。', '還有夾餡麵包 €10–14。'],
+       when='上午到中午（只開到 14:30）。', week=_wk(*(['10:00–14:30'] * 6), ''), hours=['週一至六 10:00–14:30', '週日休', _GH], price='€10–20（Google 地圖）', sPrice=None, links=[_CIC]),
+  dict(id='s_gislon', ll=[45.4377382, 12.3372608], name='Rosticceria Gislon', latin='Rosticceria Gislon, Calle de la Bissa 5424/A', slogan='平價熟食小館',
+       feature='不是小酒館，是熟食店兼小餐廳，Google 評分 4.4，€10–20。冷熱食很多，可以便宜吃威尼斯菜，也有小點。', tips=['樓上有座位，樓下可以找位子站著吃。', 'Google 熱門：炸莫札瑞拉三明治、綜合炸海鮮、海鮮千層麵、墨魚麵。'],
+       when='午餐、晚餐。', week=['09:00–21:30'] * 7, hours=['每日 09:00–21:30', _GH], price='€10–20（Google 地圖）', sPrice=None, links=[_CIC]),
+  dict(id='s_schiavi', ll=[45.4309335, 12.3267112], name='Cantine del Vino già Schiavi', latin='Cantine del Vino già Schiavi, Fondamenta Nani 992', slogan='€1.6 小點酒窖',
+       feature='Dorsoduro 區的小酒館兼酒窖，就在 Osteria Al Squero 斜對面，Google 評分 4.7。', tips=['在吧台挑小點，配一杯酒。', '小點一個 €1.6、小三明治 €4–5.5（Google 地圖菜單）。'],
+       when='逛學院美術館一帶時。', week=_wk(*(['08:30–14:00、16:00–20:30'] * 5), '09:30–14:30', ''), hours=['週一至五 08:30–14:00、16:00–20:30', '週六 09:30–14:30', '週日休', _GH],
+       price='小點一個 €1.6（Google 地圖菜單）', sPrice='小點 €1.6', links=[_CIC]),
+  dict(id='s_timon', ll=[45.4455545, 12.3284179], name='Al Timon', latin='Al Timon, Fondamenta dei Ormesini 2754', slogan='大學生最愛小酒館',
+       feature='卡納雷吉歐區、猶太區附近的小酒館，大學生很愛，Google 評分 4.4。', tips=['下午 5 點後人很多。'],
+       when='傍晚。', week=None, hours=['Google 地圖顯示暫時關閉'], price='€20–60（Google 地圖）', sPrice=None, links=[_CIC],
+       warn='Google 地圖目前顯示「暫時關閉」，出發前再確認有沒有開。'),
+  dict(id='s_lele', ll=[45.4375571, 12.3212678], name='Bacareto da Lele', latin='Bacareto da Lele, Fondamenta dei Tolentini 183', slogan='最便宜的小酒館',
+       feature='在地人和觀光客都愛、威尼斯最便宜的小酒館之一，Google 評分 4.7，€1–10。', tips=['開胃酒時間很多人，常排長隊，但出得很快。', '點一小杯酒配小三明治，坐在運河邊的岸上吃。'],
+       when='早上或開胃酒時間（週六只開到 14:00）。', week=_wk(*(['06:00–20:00'] * 5), '06:00–14:00', ''), hours=['週一至五 06:00–20:00', '週六 06:00–14:00', '週日休', _GH],
+       price='€1–10（Google 地圖）', sPrice=None, links=[_CIC]),
+  dict(id='s_riccio', ll=[45.4402657, 12.3368408], name='Osteria dal Riccio Peoco', latin='Osteria dal Riccio Peoco, Campo Santi Apostoli 4462', slogan='大蒜可頌小點',
+       feature='聖使徒廣場上平價的開胃酒小館，Google 評分 4.1，€1–10。', tips=['招牌小點 panino scrocchio：大蒜奶油鹹可頌夾特製臘腸醬。', '小點配 Aperol Spritz。'],
+       when='開胃酒時間。', week=['08:00–03:00'] * 7, hours=['每日 08:00–03:00', _GH], price='€1–10（Google 地圖）', sPrice=None, links=[_CIC]),
+  dict(id='s_vedova', ll=[45.4413942, 12.3345202], name="Ca' d'Oro alla Vedova", latin="Cà D'oro alla Vedova, Ramo Ca' d'Oro 3912", slogan='招牌炸肉丸',
+       feature='掛滿銅鍋的溫馨小酒館，黃金宮附近，Google 評分 4.1，€20–30。', tips=['招牌炸肉丸（一顆 €2.5）。', '威尼托的酒選擇很好。'],
+       when='午餐、晚餐。', week=_wk(_L2, _L2, '18:30–22:30', '', _L2, _L2, '12:00–14:30、18:30–22:30'), hours=['週一、二、五、六 11:30–14:30、18:30–22:30', '週三只有晚餐', '週日 12:00 開', '週四休', _GH],
+       price='€20–30（Google 地圖）', sPrice=None, links=[_MUST]),
+  dict(id='s_diavolo', ll=[45.4384534, 12.3343054], name="Il Diavolo e l'Acqua Santa", latin="Il Diavolo e l'Acqua Santa, Calle de la Madonna 561", slogan='炸莫札瑞拉三明治',
+       feature='San Polo 區、里亞托附近的新式小酒館，Google 評分 4.2，€20–30。', tips=['推薦文推炸莫札瑞拉三明治（mozzarella in carrozza），夾鯷魚或火腿。'],
+       when='午餐、晚餐。', week=_wk('09:30–22:30', '09:30–22:30', '', '', '', '09:30–22:30', '09:30–22:30'), hours=['週六至二 09:30–22:30', '週三至五休（Google 地圖，可能是冬季時間）', _GH],
+       price='€20–30（Google 地圖）', sPrice=None, links=[_MUST]),
+]
+for _e2 in EAT:   # her articles also name shops already on the map: add the article link
+    if _e2['id'] in ('s_squero', 's_zemei'): _e2['links'] = (_e2.get('links') or []) + [_CIC]
+    if _e2['id'] in ('s_cicheto', 's_marisa', 's_tonolo'): _e2['links'] = (_e2.get('links') or []) + [_MUST]
+_STF = ['Venice street food（Venice Travel Tips）', 'https://www.venicetraveltips.com/venice-street-food/']   # 2026-12-05 her article
+_FRIT = '狂歡節期間可以買經典的威尼斯甜點「frittella」（經典口味是葡萄乾和松子 raisins and pine nuts）。'   # 2026-12-05 her note, verbatim
+EAT += [
+  dict(id='s_lollo', ll=[45.4391129, 12.3344111], name='Bar Rialto da Lollo', latin='Bar Rialto da Lollo, Ruga dei Spezieri 234', slogan='威尼斯最好吃三明治',
+       feature='里亞托橋附近的小吧，Google 評分 4.4，€1–10。Venice Travel Tips 的作者最推這裡的威尼斯三角三明治（tramezzini）。',
+       tips=['作者建議午餐時間去。', '威尼斯三角三明治是軟白吐司切三角，夾很滿，例如鮪魚醃洋蔥、蟹肉水煮蛋。'],
+       when='午餐。', week=_wk(*(['07:30–18:00'] * 6), '09:00–17:00'), hours=['週一至六 07:30–18:00', '週日 09:00–17:00', _GH], price='€1–10（Google 地圖）', sPrice=None, links=[_STF]),
+]
+for _e3 in EAT:
+    if _e3['id'] in ('s_tonolo', 's_rosasalva', 's_rizzardini', 's_bonifacio'):   # shops that sell frittelle (her note)
+        _e3['remind'] = (_e3.get('remind') or []) + [_FRIT]
 for e in EAT:
     t = dict(id=e['id'], cat='open', tier='購物', shop=True, compact=True, name=e['name'], latin=e['latin'], slogan=e['slogan'], feature=e['feature'],
              tips=e['tips'], when=e['when'], stay='約 30 分鐘～1 小時', hours=e['hours'], price=e['price'], sPrice=e['sPrice'], sTime='用餐')
@@ -388,7 +447,10 @@ for e in EAT:
            's_dalmas': (_MM.DALMAS, ['Google 地圖菜單沒有標價格，以現場為準。']), 's_rizzardini': (_MM.RIZZARDINI, ['Google 地圖只有熱門品項、沒有價格。']),
            's_colussi': (_MM.COLUSSI, ['Google 地圖只有品項、沒有價格。']), 's_bonifacio': (_MM.BONIFACIO, ['Google 地圖只有熱門品項、沒有價格。']), 's_ballarin': (_MM.BALLARIN, _MM.NOTE),
            's_cicheto': (_MM.CICHETO, _MM.NOTE), 's_cortesconta': (_MM.CORTE, _MM.CORTE_NOTE), 's_frasca': (_MM.FRASCA, ['Google 地圖菜單沒有標價格，菜色看當天市場。']),
-           's_marisa': (_MM.MARISA, _MM.MARISA_NOTE)}.get(e['id'])
+           's_marisa': (_MM.MARISA, _MM.MARISA_NOTE),
+           's_almerca': (_MM.ALMERCA, _MM.NOTE), 's_domori': (_MM.DOMORI, _MM.NOTE), 's_bancogiro': (_MM.BANCOGIRO, _MM.BANCOGIRO_NOTE), 's_allarco': (_MM.ALLARCO, _MM.ALLARCO_NOTE),
+           's_gislon': (_MM.GISLON, ['Google 地圖只有熱門品項、沒有價格。']), 's_schiavi': (_MM.SCHIAVI, _MM.NOTE), 's_timon': (_MM.TIMON, _MM.TIMON_NOTE), 's_lele': (_MM.LELE, _MM.LELE_NOTE),
+           's_riccio': (_MM.RICCIO, ['Google 地圖只有熱門品項、沒有價格。']), 's_vedova': (_MM.VEDOVA, _MM.NOTE), 's_diavolo': (_MM.DIAVOLO, _MM.DIAVOLO_NOTE)}.get(e['id'])
     if _mm: t['menu'], t['menuNote'] = _mm; t['menuTitle'] = ['菜單（中英對照）', '展開菜單（照 Google 地圖菜單翻譯）']
     if e['id'] == 's_testo': t['menu'] = _TESTO.MENU; t['menuNote'] = _TESTO.NOTE; t['menuTitle'] = ['菜單（義英中對照）', '展開菜單（照 Google 地圖菜單翻譯）']
     if e['id'] in _RATING: t['rating'] = _RATING[e['id']]
@@ -398,6 +460,9 @@ for e in EAT:
     if _g2: t['menu'] = _g2; t['menuNote'] = _G2.NOTE; t['menuTitle'] = ['菜單（義英中對照）', '展開菜單（照 Google 地圖菜單翻譯）']
     if e['id'] in ('s_gallonetto', 's_suso', 's_suso2'): t['menu'] = _FL_GAL if e['id'] == 's_gallonetto' else _FL_SUSO; t['menuNote'] = _FL_NOTE; t['menuTitle'] = ['口味（義中對照）', '展開口味（照推薦文翻譯）']
     if e.get('links'): t['links'] = e['links']
+    _k = _KIND.get(e['id'], []); _k = [_k] if isinstance(_k, str) else _k
+    if set(_k) & {'街頭小吃', '外帶', '甜點'}:
+        if _STF not in t.get('links', []): t['links'] = t.get('links', []) + [_STF]   # 2026-12-05 her street-food article
     if e.get('warn'): t['warn'] = e['warn']
     if e.get('remind'): t['remind'] = e['remind']
     spots.append(t); LL[e['id']] = e['ll']; GQ[e['id']] = e['latin'] + ', Venezia'

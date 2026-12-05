@@ -12,6 +12,7 @@ RATING = {
  's_ildoge': 4.5, 's_bacarogelato': 4.8, 's_ducale': 4.9, 's_fantasy': 4.6, 's_testo': 4.9,
  's_rosasalva': 4.1, 's_tonolo': 4.6, 's_dalmas': 4.3, 's_rizzardini': 4.7, 's_colussi': 4.7, 's_bonifacio': 4.7, 's_ballarin': 4.4,
  's_cicheto': 4.6, 's_cortesconta': 4.3, 's_frasca': 4.6, 's_marisa': 4.3, 's_alcovo': 4.5,
+ 's_almerca': 4.7, 's_domori': 4.4, 's_bancogiro': 4.2, 's_allarco': 4.7, 's_gislon': 4.4, 's_schiavi': 4.7, 's_timon': 4.4, 's_lele': 4.7, 's_riccio': 4.1, 's_vedova': 4.1, 's_diavolo': 4.2, 's_lollo': 4.4,
 }
 
 # 2026-12-05 she: 購物下分子分類. Kinds: 要訂位餐廳／免訂位餐廳／街頭小吃／外帶／甜點／購物／其他 (her rules 5–7: 其他 for anything unclear,
@@ -31,5 +32,6 @@ KIND = {
  's_suso': _D, 's_suso2': _D, 's_gallonetto': _D, 's_natura': _D, 's_amorino': _D, 's_grom': _D, 's_tremercanti': _D,
  's_melaverde': _D, 's_nico': _D, 's_ildoge': _D, 's_bacarogelato': _D, 's_ducale': _D, 's_fantasy': _D,
  's_rosasalva': _D, 's_tonolo': _D, 's_dalmas': _D, 's_rizzardini': _D, 's_colussi': _D, 's_bonifacio': _D, 's_ballarin': _D,
+ **{k: [_F, _S] for k in ('s_almerca', 's_domori', 's_bancogiro', 's_allarco', 's_gislon', 's_schiavi', 's_timon', 's_lele', 's_riccio', 's_vedova')}, 's_diavolo': _F, 's_lollo': [_T, _S],
  's_cicheto': _R, 's_cortesconta': _R, 's_frasca': _R, 's_marisa': _R, 's_alcovo': _R,
 }
