@@ -498,3 +498,4 @@
   - street food 文章：Bar Rialto da Lollo「威尼斯最好吃三明治」（她定）；這篇連結加在所有威尼斯街頭小吃／外帶／甜點的店。
   - 有賣 frittella 的店（Rosa Salva、Tonolo、Rizzardini、Bonifacio）小提醒加她的話：「狂歡節期間可以買經典的威尼斯甜點「frittella」（經典口味是葡萄乾和松子 raisins and pine nuts）。」
 - 新店的一句話都是 Claude 擬的（Lollo 除外）。
+- 2026-12-05 她改：Farini 一句話「大家都推的佛卡夏」（原本「早午餐店」）。

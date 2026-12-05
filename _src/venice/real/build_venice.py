@@ -244,7 +244,7 @@ EAT.append(  # 2026-11-27 her pick; slogan hers, details from her pasted summary
        price='cicchetti 一塊約 €1.5–2.5；一人約 €10–20（Google 地圖）', sPrice='€10–20',
        links=[['Osteria Al Squero 評論（Tripadvisor）', 'https://www.tripadvisor.com.tw/Restaurant_Review-g187870-d3226055-Reviews-Osteria_Al_Squero-Venice_Veneto.html']]))
 EAT.append(  # 2026-11-27 her pick (「早午餐店推薦」), details from her text; hours from Google Maps (her rule)
-  dict(id='s_farini', ll=[45.4375254, 12.33825], name='Farini', latin='Farini', slogan='早午餐店',
+  dict(id='s_farini', ll=[45.4375254, 12.33825], name='Farini', latin='Farini', slogan='大家都推的佛卡夏',
        feature='平價、快速、從早開到晚的烘焙坊，賣切片披薩（pizza al taglio）、佛卡夏、可頌和咖啡，是早餐、早午餐或快速簡餐的好選擇。這家（Calle Seconda de la Fava）最熱門，附近還有兩家分店。Google 評分 4.4。',
        tips=['店內有廁所，沒有管制，臨時找不到廁所可以來借。',
              '切片披薩是羅馬式厚片、發酵久、口感蓬鬆，一片約 €4.90–5.40 起；也有夾餡佛卡夏。',
