@@ -521,6 +521,72 @@ for e in SIGHTS:
     t.setdefault('hours', ['全天開放']); t.setdefault('price', '免費。')
     spots.append(t); LL[e['id']] = e['ll']; GQ[e['id']] = e['latin'] + ', Venezia'
 
+# ---- 2026-12-05 she: 2027 面具節 (Carnevale di Venezia). Official dates from carnevale.venezia.it (2027-01-23 … 02-09);
+# the 2027 programme is not out yet, so the day pattern and the times below are her research (web, general pattern), worded
+# without anything personal. carnival.js draws the button / time bar / 活動表 and removes it all from 2027-02-10 00:00 Venice time.
+_CARN_OFF = '威尼斯面具節官網'; _CARN_URL = 'https://www.carnevale.venezia.it/'
+CARN_SPOTS = [
+  dict(id='c_piazzetta', name='聖馬可小廣場水岸', latin='Piazzetta San Marco – Molo', ll=[45.4331816, 12.3392193],
+       feature='聖馬可小廣場靠潟湖的水岸，貢多拉停靠處。面具節清晨常有穿華服、戴面具的人在這裡拍照，背景是潟湖和聖喬治馬焦雷島。'),
+  dict(id='c_paglia', name='麥稈橋', latin='Ponte della Paglia', ll=[45.4336381, 12.3410121],
+       feature='總督宮旁的石橋，站在橋上可以看嘆息橋。面具節清晨是華服面具玩家常拍照的地方。'),
+  dict(id='c_cassiano', name='聖卡西亞諾廣場', latin='Campo San Cassiano', ll=[45.4396017, 12.3319135],
+       feature='里亞托市場附近的小廣場，面具節期間是街頭表演的廣場之一（2027 年以官網節目表為準）。'),
+  dict(id='c_darsena', name='兵工廠大水池（水上表演）', latin='Arsenale – Darsena Grande', ll=[45.4359252, 12.3539721],
+       feature='兵工廠裡的大水池。面具節期間晚上的水上表演（Arsenale Water Show）在這裡，有噴泉、燈光、火和音樂，要買票。', price='要買票（2027 年票價待公布）。'),
+]
+for e in CARN_SPOTS:
+    t = {k: v for k, v in e.items() if k != 'll'}
+    t.update(tier='面具節', cat='open', carn=True, hours=['面具節期間（2027/1/23～2/9），活動時間看「面具節」的時間軸和活動表'],
+             links=[[_CARN_OFF, _CARN_URL]])
+    t.setdefault('price', '免費。')
+    spots.append(t); LL[e['id']] = e['ll']; GQ[e['id']] = e['latin'] + ', Venezia'
+CARN = dict(start='2027-01-23', last='2027-02-09', end='2027-02-10T00:00:00+01:00',
+  srcNote='時間是網路整理的一般情況，不是 2027 官方節目表；官網公布後會更新。',
+  links=[[_CARN_OFF, _CARN_URL]],
+  phases=[
+    dict(**{'from': '06:00', 'to': '10:00'}, title='安靜的華服時段', short='華服面具玩家趁人少出來拍照，可以近距離看服裝細節。', points=[
+      '觀光客和街頭活動還沒開始，聖馬可廣場、柱廊、小橋邊常看到穿戴精緻面具和華服的人拍照、走動。',
+      '大約 07:00～08:30 最多（2 月日出約 07:20～07:30），攝影師也會趁天剛亮出來。',
+      '集中在聖馬可廣場、總督宮一樓柱廊、聖馬可小廣場靠潟湖的水岸（貢多拉停靠處），以及嘆息橋旁的麥稈橋。',
+      '09:30～10:00 觀光人潮湧入後，這批華服玩家通常就陸續離開休息。']),
+    dict(**{'from': '10:00', 'to': '14:00'}, title='廣場暖場與街頭表演', short='各廣場街頭表演第一波開始，人潮增加但還走得動。', points=[
+      '各廣場（例如聖斯德望廣場、聖瑪格麗特廣場、聖卡西亞諾廣場）的街頭劇場、音樂、雜耍，多半在 10:30～13:00 上演第一波；聖馬可廣場也有面具和服裝展示。',
+      '官網會在節慶前公布每天的街頭表演（Venice Carnival Street Show）時間和廣場；節目之外，也有很多人自己戴面具走動、拍照。',
+      '人潮明顯增加，但還算走得動，適合邊走邊看，找個廣場坐一下。']),
+    dict(**{'from': '14:00', 'to': '19:00'}, title='全天最高峰', short='節目最密、人最多；主幹道和里亞托橋一帶很擠。', points=[
+      '聖馬可廣場主舞台通常在 14:30～17:30 有最美面具服裝競賽（Concorso della Maschera più Bella）和主題巡遊。',
+      '各廣場的街頭表演在 15:00～18:30 最密集，照官方時刻表輪流上演。',
+      '週末常有大型傳統活動（例如瑪麗亞節 Festa delle Marie 的遊行），日期看官網節目表。',
+      '主幹道、里亞托橋和熱門碼頭會非常擠；不想人擠人可以往巷子走，或先回住處休息。']),
+    dict(**{'from': '19:00', 'to': '24:00'}, title='街頭收場，換成定點大秀與舞會', short='街頭表演結束；晚上的重心是要買票的水上表演、歌劇和面具舞會。', points=[
+      '戶外廣場的街頭表演多半在傍晚到 19:00 左右結束；一日遊旅客離開後，街道比下午安靜很多。',
+      '聖馬可廣場和主幹道（Mercerie、新街 Strada Nova）還有餐廳、酒吧客人，不會變成空城；沒有餐廳的住宅小巷，20:30～21:00 以後就很安靜。',
+      '晚上的重心是要買票的活動：兵工廠水上表演、鳳凰歌劇院、宮殿面具舞會；散場時人潮會集中往特定碼頭或出口，回程路線可以先看熟。',
+      '晚上沿著燈光亮的主要道路走，或搭水上巴士回住處。']),
+  ],
+  events=[
+    dict(id='dawn', title='華服面具玩家拍照', slots=[['07:00', '09:30']], where=['piazza', 'ducale', 'c_piazzetta', 'c_paglia'],
+         note='天剛亮、觀光客還沒進島時最多，可以近距離看服裝細節。'),
+    dict(id='piazza_show', title='聖馬可廣場面具與服裝展示', slots=[['10:00', '13:00']], where=['piazza'], note=''),
+    dict(id='street_am', title='廣場街頭表演（上午場）', slots=[['10:30', '13:00']], where=['stefano', 'margherita', 'c_cassiano'],
+         note='雜技、喜劇、音樂、偶戲輪流上演；2027 年的廣場和時間以官網節目表為準。'),
+    dict(id='contest', title='最美面具服裝競賽與主題巡遊', slots=[['14:30', '17:30']], where=['piazza'],
+         note='Concorso della Maschera più Bella，在聖馬可廣場主舞台。'),
+    dict(id='street_pm', title='廣場街頭表演（下午場）', slots=[['15:00', '18:30']], where=['stefano', 'margherita', 'c_cassiano'],
+         note='一天中表演最密集的時段。'),
+    dict(id='water', tba=True, title='兵工廠水上表演（Arsenale Water Show）', slots=[], where=['c_darsena', 'arsenale'],
+         note='要買票。2026 年是在部分日期的晚上 18:45、21:00 各一場；2027 年的日期和場次出發前到官網查。'),
+    dict(id='weekend', tba=True, title='週末大型傳統活動（例如瑪麗亞節遊行）', slots=[], where=['piazza'], note='日期和路線看官網節目表。'),
+  ],
+  tips=[
+    '一般商店、服飾店、工藝品和面具店多半 19:00～19:30 打烊；聖馬可、里亞托主幹道的部分觀光商店，面具節期間可能開到 20:00 左右。',
+    '超市（Coop、Conad、Despar）大型門市通常開到 20:00～20:30，週日部分分店 19:30～20:00 就關。',
+    '餐廳和小酒館（bacari）晚餐多從 19:00 開到 22:00～23:00；紀念品和日用品最好在 19:00 前買好。',
+    '出發前 2～3 週上面具節官網，下載當天的 PDF 節目表存在手機裡。'])
+for _e in CARN['events']:
+    for _w in _e['where']: assert _w in LL, _w
+
 # water-bus lines 1 and 2 (2026-11-27, she asked for the stops joined into lines): OSM route relations ACTV Linea 1 / Linea 2,
 # chained in order; on the Grand Canal the two lines run side by side (offset 7 m each way) so both stay visible.
 def _chain(pieces, start=None):
@@ -671,6 +737,13 @@ out = T
 # (the hand-drawn Venice uses Lucca's label sizes, 19 / 14.5, so <style id="geo-city"> stays)
 out = re.sub(r'<style id="lucca-only">.*?</style>\n?', '', out, count=1, flags=re.S)
 out, _n = re.subn(r'<button class="icon-btn shop-btn lucca-only"', '<button class="icon-btn shop-btn"', out); assert _n == 2   # Venice keeps the 購物 buttons
+_carn_btn = lambda i: ('<button class="icon-btn carn-btn" id="%s" type="button" aria-pressed="false" aria-label="2027 面具節：活動時間軸和活動表" data-tip="面具節">'
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5c3-1.6 6-1.6 9 0 3-1.6 6-1.6 9 0 0 5-2.4 8.5-5.6 8.5-1.6 0-2.6-1.4-3.4-2.8-.8 1.4-1.8 2.8-3.4 2.8C5.4 16 3 12.5 3 7.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>'
+  '<ellipse cx="8" cy="10.3" rx="1.9" ry="1.2" fill="currentColor"/><ellipse cx="16" cy="10.3" rx="1.9" ry="1.2" fill="currentColor"/></svg></button>') % i
+out, _n = re.subn(r'(<button class="icon-btn shop-btn" id="(f-shop|fs-shop-btn)"[^>]*>.*?</button>)',
+                  lambda m: m.group(1) + _carn_btn('f-carn' if m.group(2) == 'f-shop' else 'fs-carn-btn'), out, flags=re.S); assert _n == 2, _n
+_n0 = out.count('["plan", "route-pick", "shop-pick"]'); assert _n0 == 1, _n0
+out = out.replace('["plan", "route-pick", "shop-pick"]', '["plan", "route-pick", "shop-pick", "carn-pane"]')
 # ---- data, days, city ----
 i = out.index('<script>\nconst CAT = {'); j = out.index('const DKEY = ', i)
 out = out[:i] + data + out[j:]
@@ -703,7 +776,7 @@ for k in ('planToggle', 'h-change', 'hotelFromLine', 'bindMineEdit', 'bindHotel'
 dj = dj.replace('例如：Hotel Ilaria', '例如：你的旅館或民宿名稱')
 dj, _n = re.subn(r'\n\s*\$\{s\.stars \? `<p class="stars".*?</p>` : ""\}', '', dj, count=1); assert _n == 1
 i = out.index('/* ---- Drawer ---- */'); j = out.index('</script>', i)
-out = out[:i] + dj + '\n' + open(OUT + 'venice_extra.js').read() + out[j:]
+out = out[:i] + dj + '\n' + open(OUT + 'venice_extra.js').read() + '\nwindow.CARN = ' + json.dumps(CARN, ensure_ascii=False) + ';\n' + open(OUT + 'carnival.js').read() + out[j:]
 
 # ---- page text ----
 rep = [
@@ -768,6 +841,71 @@ css = '''<style>
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --shop-street: #F08CBA; --ferry: #3FB6C0; --vap: #F2C230; --vap2: #D9962B; } }
 :root[data-theme="dark"] { --shop-street: #F08CBA; --ferry: #3FB6C0; --vap: #F2C230; --vap2: #D9962B; }
 .icon-btn.shop-btn { border-color: var(--shop-street); color: var(--shop-street); }
+:root { --carn: #5B3FD0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --carn: #A898FF; } }
+:root[data-theme="dark"] { --carn: #A898FF; }
+.icon-btn.carn-btn { border-color: var(--carn); color: var(--carn); }
+.icon-btn.carn-btn[aria-pressed="true"] { background: var(--carn); color: var(--paper); }
+.spot.carn-dim { opacity: .3; }
+.spot.carn-live .tab { border-color: var(--carn); border-width: 3px; }
+.spot.carn-live .pin { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--carn), 0 2px 8px rgba(0,0,0,.45); }
+.spot.carn-live .pin::after { content: ""; position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; box-sizing: border-box; border-radius: 50%; border: 3px solid var(--carn); pointer-events: none; animation: pin-glow 1.3s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .spot.carn-live .pin::after { animation: none; opacity: .8; } }
+.spot.carn-soon .pin { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px color-mix(in srgb, var(--carn) 55%, transparent); }
+.carn-pane { position: absolute; left: max(10px, env(safe-area-inset-left, 0px)); top: 10px; z-index: 730; width: min(360px, calc(100% - 80px)); max-height: calc(100% - 90px); overflow: auto; background: var(--paper); color: var(--ink); border: 2px solid var(--carn); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.22); font: 14px/1.5 var(--f-body); }
+.carn-pane[hidden] { display: none !important; }
+.carn-pane .cp-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: color-mix(in srgb, var(--carn) 12%, var(--paper)); position: sticky; top: 0; }
+.carn-pane .cp-head b { color: var(--carn); font-size: 15px; white-space: nowrap; }
+.carn-pane .cp-range { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.carn-pane .cp-table { margin-left: auto; font: 700 13px var(--f-body); padding: 4px 10px; border-radius: 999px; border: 2px solid var(--carn); background: var(--paper); color: var(--carn); cursor: pointer; white-space: nowrap; }
+.carn-pane .cp-fold { border: 0; background: none; font-size: 16px; color: var(--carn); cursor: pointer; padding: 2px 4px; }
+.carn-pane.folded .cp-body { display: none; }
+.carn-pane .cp-body { padding: 8px 10px 10px; }
+.carn-pane .cp-row { display: flex; gap: 8px; align-items: center; }
+.carn-pane .cp-day { flex: 1; font: 600 14px var(--f-body); padding: 5px 6px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); }
+.carn-pane .cp-now { font: 700 13px var(--f-body); padding: 5px 12px; border-radius: 999px; border: 2px solid var(--carn); background: var(--paper); color: var(--carn); cursor: pointer; }
+.carn-pane .cp-now[aria-pressed="true"] { background: var(--carn); color: var(--paper); }
+.carn-pane .cp-trow { margin-top: 6px; }
+.carn-pane .cp-time { flex: 1; accent-color: var(--carn); }
+.carn-pane .cp-tlab { font: 700 18px var(--f-body); color: var(--carn); min-width: 52px; text-align: right; }
+.carn-pane .cp-note { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); }
+.carn-pane .cp-phase { margin-top: 8px; padding: 6px 8px; border-radius: 8px; background: color-mix(in srgb, var(--carn) 10%, var(--paper)); }
+.carn-pane .cp-phase b { display: block; color: var(--carn); }
+.carn-pane .cp-phase span { font-size: 13px; }
+.carn-pane h5 { margin: 10px 0 4px; font-size: 13px; color: var(--muted); }
+.carn-pane ul { list-style: none; margin: 0; padding: 0; }
+.carn-pane li { padding: 5px 0; border-bottom: 1px dashed var(--line); }
+.carn-pane li.is-live b { color: var(--carn); }
+.carn-pane .cp-when { display: block; font-size: 12px; color: var(--muted); }
+.carn-pane .cp-where { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.cp-place { font: 600 12.5px var(--f-body); padding: 2px 8px; border-radius: 999px; border: 1.5px solid var(--carn); background: var(--paper); color: var(--carn); cursor: pointer; }
+.cp-add { font: 600 12px var(--f-body); padding: 2px 8px; margin-left: 4px; border-radius: 999px; border: 1.5px dashed var(--route, #D97706); background: var(--paper); color: var(--route, #D97706); cursor: pointer; }
+.cp-add.on { border-style: solid; background: var(--route, #D97706); color: var(--paper); }
+.carn-pane .cp-src, .d-carn .cp-src { margin: 8px 0 0; font-size: 11.5px; color: var(--muted); }
+.carn-table { position: fixed; inset: 0; z-index: 3000; background: rgba(0,0,0,.45); display: flex; align-items: flex-start; justify-content: center; overflow: auto; padding: 24px 12px; }
+.carn-table[hidden] { display: none !important; }
+.carn-table .ct-box { position: relative; background: var(--paper); color: var(--ink); max-width: 760px; width: 100%; border-radius: 14px; border-top: 6px solid var(--carn); padding: 18px 20px 22px; font: 15px/1.6 var(--f-body); }
+.carn-table h3 { margin: 0 34px 4px 0; color: var(--carn); }
+.carn-table h4 { margin: 18px 0 6px; }
+.carn-table .ct-x { position: absolute; right: 10px; top: 8px; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--line); background: var(--paper); font-size: 20px; cursor: pointer; color: var(--ink); }
+.carn-table .ct-src { font-size: 13px; color: var(--muted); margin: 0; }
+.carn-table .ct-phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+.carn-table .ct-phases section { padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--carn) 8%, var(--paper)); }
+.carn-table .ct-phases b { color: var(--carn); }
+.carn-table .ct-phases ul { margin: 4px 0 0; padding-left: 18px; font-size: 14px; }
+.carn-table table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.carn-table th, .carn-table td { text-align: left; vertical-align: top; padding: 6px 6px; border-bottom: 1px solid var(--line); }
+.carn-table td:first-child { white-space: nowrap; font-weight: 700; color: var(--carn); }
+.carn-table td small { display: block; color: var(--muted); font-size: 12.5px; }
+.carn-table td .cp-place { margin: 2px 2px 2px 0; }
+.carn-table .ct-day { font: 600 14px var(--f-body); margin-left: 6px; padding: 3px 6px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); }
+.carn-table .ct-links a { color: var(--carn); font-weight: 700; }
+.d-carn { margin: 0 0 12px; padding: 8px 10px; border-left: 4px solid var(--carn); border-radius: 6px; background: color-mix(in srgb, var(--carn) 8%, var(--paper)); }
+.d-carn h4 { margin: 0 0 4px; color: var(--carn); font-size: 14px; }
+.d-carn ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.d-carn small { display: block; color: var(--muted); }
+.mapbox.fs .carn-pane { top: calc(var(--fsbar, 56px) + 6px); max-height: calc(100% - var(--fsbar, 56px) - 80px); }
+@media (max-width: 640px) { .carn-pane { width: calc(100% - 20px); max-height: 46%; font-size: 13.5px; } .carn-table { padding: 0; } .carn-table .ct-box { border-radius: 0; min-height: 100%; padding: 14px 14px 22px; } .carn-table th:nth-child(3), .carn-table td:nth-child(3) { min-width: 120px; } }
 .icon-btn.shop-btn[aria-pressed="true"] { background: var(--shop-street); color: var(--paper); }
 .ic.ic-shop { border-color: var(--shop-street); color: var(--shop-street); }
 .spot.shopbox .tab { background: var(--c); }
