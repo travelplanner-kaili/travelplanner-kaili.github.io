@@ -41,6 +41,7 @@ SHOP_IDS = [a['id'] for a in ALL if a['cat'] == 'shop']
 assert len(SHOP_PATHS) == len(SHOP_IDS) == 5
 A = {a['id']: a for a in ALL}
 
+_ACTV_TT = ['水上巴士官方時刻表（ACTV，每條線可下載 PDF）', 'https://avm.avmspa.it/it/content/orari-servizio-di-navigazione-0']   # 2026-12-06 her link
 # ---- privacy (2026-11-27 / 2026-12-05): she asked not to expose where she is. The public map shows 2/12–2/15; her real trip
 # details were scrubbed from the hand-drawn source itself on 2026-12-05 (she keeps them herself), so nothing private is written here.
 for id in ('tr_dogana', 'tr_giglio', 'v_ferrovia'):
@@ -121,6 +122,8 @@ A['sanmarco']['fold'] = dict(
          '穿著端莊（不露肩、不穿短褲短裙），進去脫帽、手機調靜音。',
          '不是天主教徒的話，坐在位子上安靜參與、跟著大家起立坐下就好；領聖體（Comunione）是天主教友的儀式，不領的人留在座位上安靜祈禱。'])
 A['sanmarco']['links'] = (A['sanmarco'].get('links') or []) + [['彌撒與禮儀時間（聖馬可大教堂官網）', 'https://www.basilicasanmarco.it/calendario-liturgico/servizi-liturgici/']]
+for _a in ALL:
+    if _a['cat'] == 'vap': _a['links'] = (_a.get('links') or []) + [_ACTV_TT]
 for a in ALL: a.pop('rows', None)   # the hand-drawn label rows (not used on the real map)
 _left = re.findall(r'2/[5-8](?!\d)|號位|這趟旅程', re.sub(r'data:image/[^"]*', '', json.dumps(ALL, ensure_ascii=False))); assert not _left, _left   # (image data skipped)
 
@@ -553,8 +556,9 @@ SIGHTS = [
        when='白天經過看大門；狂歡節期間晚上有水上表演。', stay='約 15～30 分鐘（只看大門）', price='看大門免費；狂歡節水上表演要買票。',
        remind=['狂歡節期間，兵工廠的大水池（Darsena Grande）晚上有水上表演（Arsenale Water Show：噴泉、燈光、火、音樂），要在狂歡節官網買票。2027 年的場次和票價出發前到官網查。',
                '大部分區域平常不開放（海軍和雙年展用地），沒有展覽時主要就是看大門和外面的運河。',
-               '搭 1 號或 4.1 號水上巴士到 Arsenale 站，或從聖馬可沿斯拉夫人堤岸往東走約 15 分鐘。'],
-       links=[['兵工廠水上表演的地點和走法（容易迷路，臉書社團分享）', 'https://www.facebook.com/groups/584408401736023/posts/3462254523951382/'], ['威尼斯狂歡節官網（水上表演購票）', 'https://www.carnevale.venezia.it/'], ['怎麼參觀兵工廠（威尼斯市政府）', 'https://www.comune.venezia.it/it/node/24843']]),
+               '搭 1 號或 4.1 號水上巴士到 Arsenale 站，或從聖馬可沿斯拉夫人堤岸往東走約 15 分鐘。',
+               '去看狂歡節水上表演不要在 Arsenale 站下船：表演入口在兵工廠北側，要搭 4.1、4.2、5.1、5.2 號線到「Bacini – Arsenale Nord」站，班次看 ACTV 官方時刻表。'],
+       links=[['兵工廠水上表演的地點和走法（容易迷路，臉書社團分享）', 'https://www.facebook.com/groups/584408401736023/posts/3462254523951382/'], ['威尼斯狂歡節官網（水上表演購票）', 'https://www.carnevale.venezia.it/'], _ACTV_TT, ['怎麼參觀兵工廠（威尼斯市政府）', 'https://www.comune.venezia.it/it/node/24843']]),
 ]
 WEEK['rezzonico'] = ['10:00–17:00', '', '10:00–17:00', '10:00–17:00', '10:00–17:00', '10:00–17:00', '10:00–17:00']   # Mon..Sun, closed Tue
 WEEK['mocenigo'] = ['', '10:00–17:00', '10:00–17:00', '10:00–17:00', '10:00–17:00', '10:00–17:00', '10:00–17:00']    # closed Mon
@@ -593,10 +597,10 @@ CARN_SPOTS = [
                '晚上潟湖水邊風很冷，要穿防風保暖的衣服；大型嘉年華禮服或蓬裙會占位子、不好走動，最好不要穿去。',
                '小雨、霧、風照常演出；天氣太差可能延後、修改或取消，取消時官網會公布退票方式。',
                '有火焰和巨響，官網強烈建議不要帶狗（包括裝在包包裡的小狗）。'],
-       links=[['兵工廠水上表演的地點和走法（容易迷路，臉書社團分享）', 'https://www.facebook.com/groups/584408401736023/posts/3462254523951382/'], ['水上表演購票與交通（面具節官網）', 'https://carnevale.venezia.it/en/arsenale-water-show/']]),
+       links=[['兵工廠水上表演的地點和走法（容易迷路，臉書社團分享）', 'https://www.facebook.com/groups/584408401736023/posts/3462254523951382/'], ['水上表演購票與交通（面具節官網）', 'https://carnevale.venezia.it/en/arsenale-water-show/'], _ACTV_TT]),
   dict(id='c_bacini', name='Bacini 水上巴士站（水上表演入口）', latin='Bacini – Arsenale Nord', ll=[45.439226, 12.3573109],
        feature='兵工廠北區的水上巴士站（4.1、4.2、5.1、5.2 號線），離水上表演的入口最近。注意不是「Arsenale」站，那站要再走約 30 分鐘。',
-       remind=['散場時這裡的碼頭常要排隊，官網建議搭專屬接駁船回聖撒迦利亞。'], links=[['兵工廠水上表演的地點和走法（容易迷路，臉書社團分享）', 'https://www.facebook.com/groups/584408401736023/posts/3462254523951382/']]),
+       remind=['散場時這裡的碼頭常要排隊，官網建議搭專屬接駁船回聖撒迦利亞。', '班次看 ACTV 官方時刻表（4.1、4.2、5.1、5.2 號線）。'], links=[_ACTV_TT, ['兵工廠水上表演的地點和走法（容易迷路，臉書社團分享）', 'https://www.facebook.com/groups/584408401736023/posts/3462254523951382/']]),
   dict(id='c_zacc_ca', name='聖撒迦利亞 A 碼頭（水上表演接駁船）', latin='San Zaccaria – pontile A', ll=[45.43335, 12.34300],
        feature='水上表演的專屬接駁船（CA 線）從這裡出發，只限有水上表演門票的人：18:45 場 17:45 開、21:00 場 20:00 開，散場後回到這裡。上船要水上表演門票，再加 ACTV 船票（例如 CA 來回票 €5）。（2026 年官網資料）',
        remind=['聖撒迦利亞有好幾個碼頭，接駁船是 A 碼頭，到了看碼頭上的字母。']),
@@ -763,7 +767,7 @@ for ref, order, feat, hrs, extra in (
     spots.append(dict(id='vline' + ref, cat='base', name='水上巴士 %s 號線' % ref, latin='ACTV Linea %s' % ref,
                       feature=feat + '地圖上的站：' + ' → '.join(_nm[k] for k in order) + '。',
                       hours=[hrs, _h2], price=_vr['price'], remind=[_tip_dock, _tip_pass] + extra, site=_vr['site'] if isinstance(_vr['site'], list) else [urlparse(_vr['site']).netloc.replace('www.', ''), _vr['site']],
-                      isLine=True))
+                      isLine=True, links=[_ACTV_TT]))
     LL['vline' + ref] = LL['v_rialto']; GQ['vline' + ref] = 'ACTV Linea %s, Venezia' % ref
 
 # water-bus stops (yellow V) and traghetto crossings
