@@ -88,6 +88,14 @@ A['fenice']['remind'] = A['fenice'].get('remind', []) + [
   '看歌劇：白天觀光的語音導覽行程、瑪麗亞・卡拉絲紀念展室、別人的包廂，看歌劇時不開放參觀，想看要另外買白天的參觀票。',
   '看歌劇：開演前 1 小時，還有空位的話可能會賣最後一分鐘的優惠票；4 歲以下兒童不能進觀眾席（官網）。']
 A['fenice']['links'] = A['fenice'].get('links', []) + [['看歌劇須知（鳳凰歌劇院官網）', 'https://teatrolafenice.it/en/faq/acquisto']]
+# 2026-12-06 her mass times, checked against the basilica's own 「Servizi liturgici」 page (official wins: adoration is Thursday,
+# the rosary is every day Mon–Sat, Lauds 07:40, free entry for prayer by the Porta dei Fiori)
+A['sanmarco']['remind'] = A['sanmarco'].get('remind', []) + [
+  '參加彌撒或祈禱免費，從北側小獅廣場（Piazzetta dei Leoncini）的「花門」（Porta dei Fiori）進去；教堂每天 07:30–19:30 開放祈禱（官網）。',
+  '彌撒時間・週一至週六：07:40 晨禱、08:00 和 10:00 彌撒（在 Nicopeia 祭壇）；17:45 晚禱、18:15 玫瑰經、18:45 彌撒（週六 18:45 在中殿）；週四 17:00 另有聖體朝拜。',
+  '彌撒時間・週日和宗教節日（在中殿）：08:00 彌撒、10:00 莊嚴彌撒（Cappella Marciana 唱詩班演唱）、12:00 管風琴彌撒（Messa d\'Organo）、17:45 晚禱與聖體降福（在 Nicopeia 祭壇）、18:45 彌撒。',
+  '彌撒時間會因節日和特別禮儀調整，去之前到官網「Servizi liturgici」頁再確認。']
+A['sanmarco']['links'] = (A['sanmarco'].get('links') or []) + [['彌撒與禮儀時間（聖馬可大教堂官網）', 'https://www.basilicasanmarco.it/calendario-liturgico/servizi-liturgici/']]
 for a in ALL: a.pop('rows', None)   # the hand-drawn label rows (not used on the real map)
 _left = re.findall(r'2/[5-8](?!\d)|號位|這趟旅程', json.dumps(ALL, ensure_ascii=False)); assert not _left, _left
 
