@@ -126,6 +126,7 @@ extra_css = '''
 .leaflet-marker-icon:has(.spot.active) { z-index: 100000 !important; }
 .scrim { background: rgba(10,12,14,.12) !important; }   /* lighter, so the glowing place still shows above the phone card */
 .spot .t-name { font: 700 14px var(--f-body); }
+.spot .t-slogan .t-rate { margin-left: .35em; font-size: .78em; font-weight: 700; white-space: nowrap; opacity: .85; }   /* 2026-12-05 Google rating after the slogan */
 .spot .t-name .t-shopname { margin-left: .4em; font-size: .78em; font-weight: 600; opacity: .8; }   /* shops: slogan first, the name small */
 .spot .t-name .t-star { font-style: normal; color: #FFD21F; font-size: 1.15em; margin-right: .2em; -webkit-text-stroke: 1.2px #5A3A00; paint-order: stroke fill; text-shadow: 0 0 2px rgba(0,0,0,.35); }   /* 2026-11-28: 加星號; outlined so it reads on light, dark and the pink filled shop boxes */
 .star-act { font-size: 19px; line-height: 1; color: #C98F00; }
@@ -732,6 +733,9 @@ SHOPS = [dict(id='s_gastone', cat='open', tier='購物', shop=True, compact=True
               links=[['Osteria Da Rosolo 評論（Tripadvisor）', 'https://www.tripadvisor.com/Restaurant_Review-g187898-d2190035-Reviews-Osteria_Da_Rosolo-Lucca_Province_of_Lucca_Tuscany.html']],
               menu=_RO_MENU, menuNote=_RO_NOTE, menuTitle=['菜單（中英對照）', '展開菜單（照 Google 地圖菜單翻譯）'],
               ll=[43.842425, 10.5019677])]   # sluurpy map pin
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..')); from ratings import RATING as _RATING   # 2026-12-05 Google 評分
+for _x in SHOPS:
+    if _x['id'] in _RATING: _x['rating'] = _RATING[_x['id']]
 _shop_js = ''.join('SPOTS.push(%s); LL.%s = %s;\n' % (json.dumps({k: v for k, v in x.items() if k != 'll'}, ensure_ascii=False), x['id'], json.dumps(x['ll'])) for x in SHOPS)
 _a = 'const LAB = '; _i = out.index(_a); _i = out.index('\n', _i) + 1
 out = out[:_i] + _shop_js + out[_i:]

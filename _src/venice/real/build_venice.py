@@ -7,6 +7,7 @@ places it could not find (water-bus stops, traghetti, the Ghetto) use the hand-d
 import json, re, math, subprocess, datetime as dt
 from urllib.parse import urlparse
 import numpy as np
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..')); from ratings import RATING as _RATING   # 2026-12-05 Google 評分
 
 LR = '/home/claude/lucca/real/'
 VR = '/home/claude/venice/'
@@ -307,6 +308,7 @@ for e in EAT:
     if e['id'] == 's_squero': t['menu'] = _SQ_MENU; t['menuNote'] = _SQ_NOTE; t['menuTitle'] = ['酒單（中英對照）', '展開酒單（照 Google 地圖菜單翻譯）']
     if e['id'] == 's_friedland': t['menu'] = _FL_MENU; t['menuNote'] = _FLM_NOTE; t['menuTitle'] = ['菜單（義中對照）', '展開菜單（照店家菜單照片翻譯）']
     if e['id'] == 's_dalmoro': t['menu'] = _DM_MENU; t['menuNote'] = _DM_NOTE; t['menuTitle'] = ['菜單（義中對照）', '展開菜單（照推薦文翻譯）']
+    if e['id'] in _RATING: t['rating'] = _RATING[e['id']]
     if e['id'] == 's_nono': t['menu'] = _NONO_MENU; t['menuNote'] = _NONO_NOTE
     _g2 = {'s_melaverde': _G2.MELAVERDE, 's_nico': _G2.NICO, 's_ildoge': _G2.ILDOGE, 's_ducale': _G2.DUCALE, 's_fantasy': _G2.FANTASY}.get(e['id'])
     if _g2: t['menu'] = _g2; t['menuNote'] = _G2.NOTE; t['menuTitle'] = ['菜單（義英中對照）', '展開菜單（照 Google 地圖菜單翻譯）']

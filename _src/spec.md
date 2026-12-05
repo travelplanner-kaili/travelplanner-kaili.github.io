@@ -466,3 +466,9 @@
 - venicetraveltips 那篇的冰淇淋店：La Mela Verde、Gelateria Nico、Il Doge、Ducale、Gelato Fantasy 照 Google 地圖菜單翻成義英中對照（_src/venice/real/menu_gelato2.py），地圖框自動有文件圖示。
 - Bacaro del Gelato 的 Google 地圖沒有價目菜單（只有照片），先不放。Gallonetto 維持原本的口味表。
 - 七家的「相關連結」都附了那篇文章網址。
+
+## 2026-12-05 餐飲店家框加 Google 評分（她要求，三張地圖）
+- 餐飲類店家（餐廳、冰淇淋、甜點、市集美食）地圖框的一句話後面加小一號的「Google 4.6」（再後面才是菜單文件圖示）。
+- 評分照 Google 地圖（2026-12-05 查），集中在 _src/ratings.py（RATING，id → 分數），三個城市的 build 都讀它；engine.js 的 s.rating。
+- 不加的（不是餐飲）：羅馬 Galleria Alberto Sordi、Sermoneta、Ceramica Raku、兩家 Castroni（食材店）、萬神殿周邊小店。
+- 不用 ★ 表示評分（★ 是個人加星號）。

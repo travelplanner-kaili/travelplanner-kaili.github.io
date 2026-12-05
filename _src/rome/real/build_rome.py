@@ -2,6 +2,7 @@
 Rome's data, drawer, City Walk and shopping replace the Lucca-only parts."""
 import json, re, subprocess, datetime as dt
 import numpy as np
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..')); from ratings import RATING as _RATING   # 2026-12-05 Google 評分
 
 LR = '/home/claude/lucca/real/'
 RR = '/home/claude/rome/'
@@ -44,6 +45,7 @@ for s in SPOTS:
         if w.get('keep'): KEEP.append(s['id'])
     t = {k: v for k, v in s.items() if k not in DROP}
     if s['id'] in SLOGAN: t['slogan'] = SLOGAN[s['id']]
+    if s['id'] in _RATING: t['rating'] = _RATING[s['id']]
     if s['id'] == 's_peroni': t['menu'] = _PE_MENU; t['menuNote'] = _PE_NOTE; t['menuTitle'] = ['菜單（義中對照）', '展開菜單（照官網菜單翻譯）']
     if s['id'] == 's_armando': t['menu'] = _AR_MENU; t['menuNote'] = _AR_NOTE; t['menuTitle'] = ['菜單（中英對照）', '展開菜單（照官網菜單翻譯）']
     # the hand-drawn map's label spots (top-left corners) for 全覽／簡潔: l = default, u = with 次要 / City Walk, n = 簡潔, sl = name-only, sh = 購物
