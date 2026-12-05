@@ -499,3 +499,4 @@
   - 有賣 frittella 的店（Rosa Salva、Tonolo、Rizzardini、Bonifacio）小提醒加她的話：「狂歡節期間可以買經典的威尼斯甜點「frittella」（經典口味是葡萄乾和松子 raisins and pine nuts）。」
 - 新店的一句話都是 Claude 擬的（Lollo 除外）。
 - 2026-12-05 她改：Farini 一句話「大家都推的佛卡夏」（原本「早午餐店」）。
+- 2026-12-05 她改分類名稱：「要訂位餐廳」→「訂位餐廳」、「免訂位餐廳」→「餐廳」。分類列順序：訂位餐廳、餐廳、街頭小吃、外帶、甜點、購物、其他。

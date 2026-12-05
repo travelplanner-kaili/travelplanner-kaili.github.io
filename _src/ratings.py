@@ -17,7 +17,7 @@ RATING = {
 
 # 2026-12-05 she: 購物下分子分類. Kinds: 要訂位餐廳／免訂位餐廳／街頭小吃／外帶／甜點／購物／其他 (her rules 5–7: 其他 for anything unclear,
 # a shop can be in several kinds = a list, 餐廳 split by whether you should book). Claude sorts new shops; she can move any.
-_R, _F, _S, _T, _D, _B = '要訂位餐廳', '免訂位餐廳', '街頭小吃', '外帶', '甜點', '購物'
+_R, _F, _S, _T, _D, _B = '訂位餐廳', '餐廳', '街頭小吃', '外帶', '甜點', '購物'
 KIND = {
  # Rome
  's_sordi': _B, 's_sermoneta': _B, 's_castroni': _B, 's_castroni_ott': _B, 's_raku': _B, 's_pantheonshops': _B,
