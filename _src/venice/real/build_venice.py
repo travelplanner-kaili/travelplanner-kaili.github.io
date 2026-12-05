@@ -40,47 +40,8 @@ SHOP_IDS = [a['id'] for a in ALL if a['cat'] == 'shop']
 assert len(SHOP_PATHS) == len(SHOP_IDS) == 5
 A = {a['id']: a for a in ALL}
 
-# ---- privacy (2026-11-27, she asked not to expose where she is): the public map shows 2/12–2/15, and her real arrival
-# (train, seat, time), departure and 【這趟旅程】 notes are taken out. Museum free days are said generally (每月第一個週日).
-def _sub(id, field, old, new):
-    a = A[id]; v = a[field]
-    if isinstance(v, list):
-        hit = [k for k, x in enumerate(v) if old in x]; assert hit, (id, field, old)
-        for k in hit: v[k] = v[k].replace(old, new)
-        a[field] = [x for x in v if x.strip()]
-    else:
-        assert old in v, (id, field, old); a[field] = v.replace(old, new)
-PRIV = [
-  ('sanmarco', 'when', '；週五 14:55 才到站，當天來不及', ''),
-  ('rialto', 'remind', '，2/5 下午才抵達、週日休市，只能排在週六（2/6）早上', ''),
-  ('mercato', 'when', '只能排週六（2/6）08:00～10:00：週五下午才抵達、週日休市，11:00 後攤販開始收攤。', '週二至週六 08:00～10:00 最熱鬧，11:00 後攤販開始收攤。'),
-  ('frari', 'when', '週五下午從火車站走往市區時也順路', '從火車站走往市區時也順路'),
-  ('ghetto', 'remind', '2/5（五）14:55 到站後可以直接從這區開始：', ''),
-  ('tr_ferrovia', 'when', '只有週六（2/6）上午能搭：週五 14:55 到站時已收班、週日停駛。', '只有週一至週六上午能搭，下午和週日停駛。'),
-  ('tr_carbon', 'when', '只能排週六上午：週五下午才到、14:00 收，週日不開。', '週一至週六上午，14:00 收班，週日不開。'),
-  ('piazza', 'remind', '2/5～2/7 正逢 2027 威尼斯嘉年華（官方日期 1/23～2/9），週末是人潮最高峰', '2027 威尼斯嘉年華官方日期 1/23～2/9，週末是人潮最高峰'),
-  ('accademia', 'when', '或週五下午抵達後（開到 19:15）；2/7（週日）是當月第一個週日免費入場', '或平日傍晚（開到 19:15）；每月第一個週日免費入場'),
-  ('accademia', 'price', '2/7 是二月第一個週日，', '每月第一個週日'),
-  ('accademia', 'remind', '2/7（週日）看完', '第一個週日看完'),
-  ('accademia', 'remind', '2/7（週日）免費日人潮多', '第一個週日免費日人潮多'),
-  ('accademia', 'remind', '，或週五傍晚抵達後去（開到 19:15）', '，或平日傍晚去（開到 19:15）'),
-  ('accademia', 'pl', '€15（2/7 免費）', '€15（首週日免費）'),
-  ('correr', 'remind', '2/7（第一個週日）', '每月第一個週日'),
-  ('correr', 'pl', '2/7 考古館免費', '首週日考古館免費'),
-  ('zattere', 'remind', '2/7（日）建議接在學院美術館後面', '第一個週日建議接在學院美術館後面'),
-  ('grimani', 'when', '2/7（週日）免費日上午', '每月第一個週日（免費）上午'),
-  ('grimani', 'price', '2/7 是當月第一個週日，', '每月第一個週日'),
-  ('grimani', 'remind', '2/7 免費是依往年', '第一個週日免費是依往年'),
-  ('grimani', 'pl', '2/7 免費', '首週日免費'),
-  ('oriente', 'when', '2/7 下午', '每月第一個週日下午（免費）'),
-  ('oriente', 'price', '2/7 國立部分免費', '每月第一個週日國立部分免費'),
-  ('oriente', 'pl', '2/7 免費', '首週日免費'),
-  ('station', 'feature', '我們 2/5（週五）從佛羅倫斯搭 Italo 8910，12:39 開、14:55 抵達這裡（6 車 9 號位）。', ''),
-  ('station', 'remind', '抵達：2/5（五）14:55，Italo 8910（佛羅倫斯 S.M.N. 12:39 開）。', ''),
-  ('station', 'remind', '週五下午抵達後還來得及', '下午抵達後還來得及'),
-  ('station', 'remind', '離開時 2/8 一早出發，要先確認', '一早離開的話，要先確認'),
-]
-for x in PRIV: _sub(*x)
+# ---- privacy (2026-11-27 / 2026-12-05): she asked not to expose where she is. The public map shows 2/12–2/15; her real trip
+# details were scrubbed from the hand-drawn source itself on 2026-12-05 (she keeps them herself), so nothing private is written here.
 for id in ('tr_dogana', 'tr_giglio', 'v_ferrovia'):
     A[id]['remind'] = [x for x in A[id]['remind'] if not x.startswith('【這趟旅程】')]
 # 2026-12-05 her text: how to get from the station to the main places (shown as 看點 in the station card)
@@ -91,7 +52,7 @@ A['station']['tips'] = ['往聖馬可廣場：步行 27 分鐘（2 公里）；�
                         '往麗都島（Lido）：水上巴士 1、2（季節性）、5.1、5.2、N 線，不到一小時。',
                         '往穆拉諾島（Murano）：水上巴士 3、4.2、N 線 17 分鐘。']
 for a in ALL: a.pop('rows', None)   # the hand-drawn label rows (not used on the real map)
-_left = re.findall(r'2/[5-8](?!\d)|14:55|Italo|號位|這趟旅程', json.dumps(ALL, ensure_ascii=False)); assert not _left, _left
+_left = re.findall(r'2/[5-8](?!\d)|號位|這趟旅程', json.dumps(ALL, ensure_ascii=False)); assert not _left, _left
 
 # drawn x,y → lat,lng (least squares on well-known landmarks)
 CORE = ['sanmarco', 'ducale', 'piazza', 'campanile', 'sospiri', 'rialto', 'accademia', 'salute', 'guggenheim', 'sangiorgio', 'frari', 'sanrocco',

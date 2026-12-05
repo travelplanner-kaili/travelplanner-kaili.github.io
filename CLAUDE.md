@@ -3,7 +3,7 @@
 使用者（travelplanner-kaili）用繁體中文溝通，自稱「電腦白痴」：技術步驟要一步一步、用白話講，不要丟指令給她跑。
 她做 2027 義大利自助旅行的互動景點地圖，會公開分享連結（Threads）。出發前持續更新，2027 年 2 月後停止。
 
-- 行程：羅馬 1/26–2/3（Hotel Nazionale Roma）→ 盧卡 2/3–2/5（Hotel Ilaria）→ 威尼斯 2/5–2/8。
+- 行程：羅馬 1/26–2/3（Hotel Nazionale Roma）→ 盧卡 2/3–2/5（Hotel Ilaria）→ 威尼斯（真實日期不寫進任何檔案，她自己記著）。
 - 網站：https://travelplanner-kaili.github.io/ （本 repo，GitHub Pages，main 分支一推就上線，約 1 分鐘）
   - `lucca/`、`rome/`、`venice/`：已上線的真地圖版（Leaflet 真街道底圖 + 全部功能）。
   - `index.html`：地圖目錄頁。
