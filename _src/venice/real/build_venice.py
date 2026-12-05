@@ -286,7 +286,7 @@ EAT += [  # 2026-12-05 her article venicetraveltips.com/best-gelato-in-venice (7
        feature='聖瑪加利大廣場（Campo Santa Margherita）旁的冰淇淋店，Google 評分 4.5。聖托馬廣場附近還有一家分店。',
        tips=['招牌 Crema del Doge：沙巴雍風味的奶油冰淇淋，加糖漬水果和巧克力。', '夏天有新鮮水果做的冰沙（granita）。', '學在地人，拿著甜筒坐在廣場的台階上吃。'],
        when='逛聖瑪加利大廣場、學院美術館一帶時。', week=['10:00–21:00'] * 7, hours=['每日 10:00–21:00', _GH], price='一球約 €2–3（推薦文資料）', sPrice=None, links=[_VTT]),
-  dict(id='s_bacarogelato', ll=[45.4440787, 12.3330303], name='Bacaro del Gelato', latin='Bacaro del Gelato, Fondamenta de la Misericordia', slogan='鹹味開心果冰淇淋',
+  dict(id='s_bacarogelato', ll=[45.4440787, 12.3330303], name='Bacaro del Gelato', latin='Bacaro del Gelato, Fondamenta de la Misericordia', slogan='當地人推的小冰淇淋店',
        feature='卡納雷吉歐區小酒館（bacaro）一帶的冰淇淋店，離聖馬可走路約 20 分鐘。Google 評分 4.8。', warn='Google 地圖目前顯示「暫時關閉」，出發前再確認有沒有開。',
        tips=['推薦卡士達配餅乾的組合、鹹味開心果、季節水果口味。', '份量實在，比聖馬可附近便宜。', '小酒館巡禮的最後一站剛好。'],
        when='晚上在卡納雷吉歐吃 cicchetti 之後。', week=None, hours=['Google 地圖顯示暫時關閉', '推薦文寫每日 10:00–22:00'], price='比聖馬可附近便宜（推薦文資料）', sPrice=None, links=[_VTT]),

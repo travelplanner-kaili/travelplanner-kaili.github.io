@@ -472,3 +472,4 @@
 - 評分照 Google 地圖（2026-12-05 查），集中在 _src/ratings.py（RATING，id → 分數），三個城市的 build 都讀它；engine.js 的 s.rating。
 - 不加的（不是餐飲）：羅馬 Galleria Alberto Sordi、Sermoneta、Ceramica Raku、兩家 Castroni（食材店）、萬神殿周邊小店。
 - 不用 ★ 表示評分（★ 是個人加星號）。
+- 2026-12-05 她改：Bacaro del Gelato 一句話「當地人推的小冰淇淋店」（原本 Claude 擬的「鹹味開心果冰淇淋」）。
