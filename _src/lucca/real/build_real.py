@@ -786,6 +786,11 @@ assert 'const REPORT_BUILD = "' in out
 out = re.sub(r'const REPORT_BUILD = "[^"]*";', 'const REPORT_BUILD = "真地圖版 " + MAP_UPDATED;', out, count=1)
 import menu_blk as _menu_blk
 out = _menu_blk.apply(out)
+# 2026-12-05 fix: the card's Google Maps pin searched "<name> Lucca" in every city (Rome's 「Colosseo Lucca」). Add the map's own city,
+# and nothing when the search text already names a city (Venice's 「…, Venezia」).
+_old = '+ " Lucca");'
+assert out.count(_old) == 1
+out = out.replace(_old, '+ ((GQ[s.id] || "").includes(",") ? "" : " " + ({ rome: "Roma", venice: "Venezia" }[CITY.key] || "Lucca")));')
 open(R + 'lucca-real.html', 'w').write(out)
 open(R + 'version.json', 'w').write(json.dumps({'updated': MAP_UPDATED}))
 print('ok', len(out))

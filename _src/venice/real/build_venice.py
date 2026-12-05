@@ -25,9 +25,10 @@ STOP_LL = {'v_proma': [45.43888, 12.31895], 'v_ferrovia': [45.44030, 12.32130], 
            'v_rialto': [45.43730, 12.33510], 'v_santoma': [45.43517, 12.32792], 'v_accademia': [45.43174, 12.32853], 'v_salute': [45.43118, 12.33437],
            'v_vallaresso': [45.43209, 12.33730], 'v_zaccaria': [45.43335, 12.34300], 'v_sangiorgio': [45.42947, 12.34222], 'v_zattere': [45.42913, 12.32679],
            'v_fnove': [45.44300, 12.34094]}
-TRAG_LINE = {'tr_giglio': [[45.43155, 12.33290], [45.43107, 12.33311]], 'tr_sofia': [[45.43998, 12.33431], [45.44039, 12.33450]],
-             'tr_toma': [[45.43532, 12.32941], [45.43547, 12.32841]], 'tr_dogana': [[45.43230, 12.33722], [45.43112, 12.33628]],
-             'tr_carbon': [[45.43711, 12.33396], [45.43675, 12.33425]]}
+# 2026-12-05: both ends of each crossing from the Google My Maps she sent ("Venice Traghetti da Parada", linked from venicetraveltips.com).
+TRAG_LINE = {'tr_giglio': [[45.4316051, 12.3330936], [45.430992, 12.3331726]], 'tr_sofia': [[45.4400137, 12.3342228], [45.4405252, 12.3343075]],
+             'tr_toma': [[45.4353115, 12.3294466], [45.4355168, 12.3283379]], 'tr_dogana': [[45.4323538, 12.3371636], [45.4310046, 12.3362616]],
+             'tr_carbon': [[45.4367763, 12.334295], [45.4371567, 12.3339281]]}
 C.update(STOP_LL)
 C.update({k: [round((v[0][0] + v[1][0]) / 2, 6), round((v[0][1] + v[1][1]) / 2, 6)] for k, v in TRAG_LINE.items()})   # pin in the middle of the crossing
 
@@ -51,6 +52,29 @@ A['station']['tips'] = ['往聖馬可廣場：步行 27 分鐘（2 公里）；�
                         '往學院橋：步行 25 分鐘（1.9 公里）；水上巴士 1、2、N 線 21 分鐘。',
                         '往麗都島（Lido）：水上巴士 1、2（季節性）、5.1、5.2、N 線，不到一小時。',
                         '往穆拉諾島（Murano）：水上巴士 3、4.2、N 線 17 分鐘。']
+# ---- 2026-12-05 her ask: check the traghetti against the shared Google My Map; both ends get a Google Maps link ----
+_GM = lambda ll: 'https://www.google.com/maps/search/?api=1&query=%s,%s' % (ll[0], ll[1])
+_TRAG_MAP = ['渡船位置與時間（Google 共享地圖 Venice Traghetti da Parada）', 'https://www.google.com/maps/d/viewer?mid=1wvA7oCvmuNUqkSodr26iIDJLztWLbDw']
+_TRAG_ART = ['Cheapest gondola ride in Venice（Venice Travel Tips）', 'https://www.venicetraveltips.com/cheapest-gondola-ride-venice/']
+_TEND = {'tr_dogana': ('聖馬可這側碼頭（San Marco Vallaresso 旁）', '海關角這側碼頭（Dorsoduro）'), 'tr_giglio': ('聖馬可這側碼頭（百合聖母）', 'Dorsoduro 這側碼頭（San Gregorio）'),
+         'tr_toma': ('聖馬可這側碼頭（Ca’ Garzon）', '聖保羅這側碼頭（聖托馬）'), 'tr_carbon': ('聖馬可這側碼頭（Riva del Carbon）', '聖保羅這側碼頭（Riva del Vin）'),
+         'tr_sofia': ('聖保羅這側碼頭（里亞托市場）', '卡納雷吉歐這側碼頭（聖索菲亞）')}
+_THRS = {'tr_dogana': (['每日 09:00–18:00'], ['09:00–18:00'] * 7), 'tr_giglio': (['每日 09:00–18:00'], ['09:00–18:00'] * 7),
+         'tr_toma': (['週一至五 08:30–19:00', '週六、日、假日 09:00–18:30'], ['08:30–19:00'] * 5 + ['09:00–18:30'] * 2),
+         'tr_carbon': (['週一至五 09:00–12:00', '週六、日、假日停駛'], ['09:00–12:00'] * 5 + ['', '']),
+         'tr_sofia': (['週一至五 08:30–19:00', '週六、日、假日 09:00–18:00'], ['08:30–19:00'] * 5 + ['09:00–18:00'] * 2)}
+for _id, (_h, _w) in _THRS.items():
+    _a = A[_id]
+    _a['hours'] = _h + ['（Google 共享地圖 Venice Traghetti da Parada 的資料，現場碼頭木樁上通常貼有時刻表，以現場為準）']; WEEK[_id] = _w
+    _a['links'] = [['%s・Google 地圖' % _TEND[_id][k], _GM(TRAG_LINE[_id][k])] for k in (0, 1)] + [_TRAG_MAP, _TRAG_ART]
+    _a['remind'] = [x for x in _a['remind'] if '14:00 準時收班' not in x]
+    _a['remind'] = [x.replace('比海關渡船開得久（冬季到 17:00），但離聖馬可廣場遠一點', '離聖馬可廣場遠一點') for x in _a['remind']]
+A['tr_dogana']['when'] = '從聖馬可過去看安康聖母大殿、海關角。'
+A['tr_carbon']['when'] = '平日上午（09:00–12:00），週末不開。'
+A['tr_sofia']['name'] = '渡船・聖索菲亞（最美）'   # her: 這個航段註明最美
+A['tr_sofia']['feature'] = '【最美航段】從聖索菲亞碼頭出發，途經聖保羅區的里亞托市場，到達卡納雷吉歐區，距離新街僅幾步之遙的這段旅程。途中有美麗的黃金宮和佩薩羅宮。'
+A['tr_ferrovia']['remind'] = A['tr_ferrovia']['remind'] + ['Google 共享地圖 Venice Traghetti da Parada 沒有列這條，可能已經沒開，出發前再確認。']
+for _id in list(_THRS) + ['tr_ferrovia']: A[_id]['tips'] = ['站著搭的公共貢多拉（traghetto），兩位船夫划槳，橫渡大運河約 5 分鐘，一船最多約 10 人；比觀光貢多拉（白天約 €90、晚上約 €110）便宜很多。', '推薦文建議傍晚搭，夕陽照在兩岸宮殿上最漂亮。']
 for a in ALL: a.pop('rows', None)   # the hand-drawn label rows (not used on the real map)
 _left = re.findall(r'2/[5-8](?!\d)|號位|這趟旅程', json.dumps(ALL, ensure_ascii=False)); assert not _left, _left
 
