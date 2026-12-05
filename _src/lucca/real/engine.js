@@ -132,9 +132,9 @@ function makeSpot(s) {
 const HKEY = "trip-hotel-" + CITY.key;
 const HOTEL0 = (() => { const h = byId("hotel"); return h ? { name: h.name, latin: h.latin, feature: h.feature, hours: h.hours, sPrice: h.sPrice, ll: LL.hotel } : null; })();
 let myHotel = null; try { myHotel = JSON.parse(localStorage.getItem(HKEY) || "null"); } catch (e) {}
-function applyHotelData() {
+function applyHotelData() {   // 2026-12-06 she: the hotel card is hers to write (multi-line 我的筆記 replaces the one-line 備註)
   const h = byId("hotel"); if (!h || !HOTEL0) return;
-  if (myHotel && myHotel.ll) Object.assign(h, { sPrice: "我的住宿", name: myHotel.name, latin: "你設定的住宿", feature: "你設定的住宿。" + (myHotel.note ? "備註：" + myHotel.note : ""), hours: null, ll: myHotel.ll, gurl: myHotel.gurl || "", myHotel: true });
+  if (myHotel && myHotel.ll) Object.assign(h, { sPrice: "我的住宿", name: myHotel.name, latin: "你設定的住宿", feature: myHotel.note || "（還沒有筆記。按上面的「修改」就能寫，例如 check-in 時間、房東聯絡方式、怎麼拿鑰匙。）", hours: null, ll: myHotel.ll, gurl: myHotel.gurl || "", myHotel: true });
   else Object.assign(h, { sPrice: HOTEL0.sPrice, name: HOTEL0.name, latin: HOTEL0.latin, feature: HOTEL0.feature, hours: HOTEL0.hours, ll: HOTEL0.ll, gurl: "", myHotel: false });
 }
 applyHotelData();
