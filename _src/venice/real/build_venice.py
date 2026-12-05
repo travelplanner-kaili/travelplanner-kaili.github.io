@@ -524,7 +524,7 @@ for e in SIGHTS:
 # ---- 2026-12-05 she: 2027 面具節 (Carnevale di Venezia). Official dates from carnevale.venezia.it (2027-01-23 … 02-09);
 # the 2027 programme is not out yet, so the day pattern and the times below are her research (web, general pattern), worded
 # without anything personal. carnival.js draws the button / time bar / 活動表 and removes it all from 2027-02-10 00:00 Venice time.
-_CARN_OFF = '威尼斯面具節官網'; _CARN_URL = 'https://www.carnevale.venezia.it/'
+_CARN_OFF = '2027 完整節目表（威尼斯面具節官網）'; _CARN_URL = 'https://carnevale.venezia.it/programma-completo/'   # 2026-12-05 her link (was the home page)
 _CARN_GUIDE = ['第一次看威尼斯嘉年華必讀（venicewalk 中文攻略）', 'https://venicewalk.com/2025/12/14/first-time-venice-carnival-what-changed-and-what-to-see/']   # 2026-12-05 her link
 CARN_SPOTS = [
   dict(id='c_piazzetta', name='聖馬可小廣場水岸', latin='Piazzetta San Marco – Molo', ll=[45.4331816, 12.3392193],
