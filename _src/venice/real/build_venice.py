@@ -533,12 +533,32 @@ CARN_SPOTS = [
   dict(id='c_cassiano', name='聖卡西亞諾廣場', latin='Campo San Cassiano', ll=[45.4396017, 12.3319135],
        feature='里亞托市場附近的小廣場，面具節期間是街頭表演的廣場之一（2027 年以官網節目表為準）。'),
   dict(id='c_darsena', name='兵工廠大水池（水上表演）', latin='Arsenale – Darsena Grande', ll=[45.4359252, 12.3539721],
-       feature='兵工廠裡的大水池。面具節期間晚上的水上表演（Arsenale Water Show）在這裡，有噴泉、燈光、火和音樂，要買票。', price='要買票（2027 年票價待公布）。'),
+       feature='兵工廠北側的大水池（Darsena Grande）。面具節晚上的水上表演（Arsenale Water Show）在這裡：每場約 30 分鐘，以潟湖水面當舞台，水上藝術家、舞者搭配高空水柱、雷射光雕和火焰特效說故事（2026 年主題是向奧林匹亞致敬的《Echoes of Olympia》）。',
+       tips=['水上浮台（Floating Platforms）：蓋在水面上的看台，離表演最近、臨場感最強。', '岸邊階梯看台（Grandstands）：碼頭邊的高架座位，視野開闊，不容易被前排擋住。'],
+       hours=['2026 年：2/6–2/8、2/12–2/17 每晚 18:45、21:00 兩場（各約 30 分鐘）', '2027 年日期和場次還沒公布'],
+       when='晚上；21:00 場建議 20:15 左右到步行入口，或搭 20:00 的專屬接駁船。', stay='約 30 分鐘（加上進出場約 1.5 小時）',
+       price='2026 年官網全票：18:45 場浮台第一區 €50、第二區 €40、第三區 €20，看台第一區 €45、第二區 €40；21:00 場浮台第一區 €45、第二區 €40，看台第一區 €40、第二區 €35。未滿 18 歲、家庭票另有優惠。',
+       warn='全部對號入座、實名、不能退換，現場不賣票；2027 年的日期和場次還沒公布',
+       remind=['不要搭到「Arsenale」站：要搭 ACTV 水上巴士 4.1、4.2、5.1、5.2 到「Bacini – Arsenale Nord」站。在 Arsenale 站下船的話，還要走約 30 分鐘。',
+               '走路去的話，從 Celestia 人行橋進兵工廠北區，入口在 Tesa 105；從聖馬可走約 30 分鐘。',
+               '專屬接駁船（CA 線，只限有票的人）：從聖撒迦利亞（San Zaccaria）A 碼頭出發，18:45 場 17:45 開、21:00 場 20:00 開；散場後有回程船回聖撒迦利亞。上船要水上表演門票，再加 ACTV 船票（例如 CA 來回票 €5，或時段票）。散場時 Bacini 碼頭常要排隊，官網建議搭接駁船。（2026 年官網資料）',
+               '官網沒寫幾點開放入場，只說遲到可能不能進場，或被安排到別的位置（可能要站著），而且不退費。21:00 場建議 20:15 左右到步行入口。',
+               '視野好的區域越接近演出越容易賣完，開賣後盡早買。除了官網，也可以帶證件到 Venezia Unica 售票點買（羅馬廣場、Tronchetto、里亞托、聖馬可廣場 IAT Correr 等）。',
+               '晚上潟湖水邊風很冷，要穿防風保暖的衣服；大型嘉年華禮服或蓬裙會占位子、不好走動，最好不要穿去。',
+               '小雨、霧、風照常演出；天氣太差可能延後、修改或取消，取消時官網會公布退票方式。',
+               '有火焰和巨響，官網強烈建議不要帶狗（包括裝在包包裡的小狗）。'],
+       links=[['水上表演購票與交通（面具節官網）', 'https://carnevale.venezia.it/en/arsenale-water-show/']]),
+  dict(id='c_bacini', name='Bacini 水上巴士站（水上表演入口）', latin='Bacini – Arsenale Nord', ll=[45.439226, 12.3573109],
+       feature='兵工廠北區的水上巴士站（4.1、4.2、5.1、5.2 號線），離水上表演的入口最近。注意不是「Arsenale」站，那站要再走約 30 分鐘。',
+       remind=['散場時這裡的碼頭常要排隊，官網建議搭專屬接駁船回聖撒迦利亞。']),
+  dict(id='c_zacc_ca', name='聖撒迦利亞 A 碼頭（水上表演接駁船）', latin='San Zaccaria – pontile A', ll=[45.43335, 12.34300],
+       feature='水上表演的專屬接駁船（CA 線）從這裡出發，只限有水上表演門票的人：18:45 場 17:45 開、21:00 場 20:00 開，散場後回到這裡。上船要水上表演門票，再加 ACTV 船票（例如 CA 來回票 €5）。（2026 年官網資料）',
+       remind=['聖撒迦利亞有好幾個碼頭，接駁船是 A 碼頭，到了看碼頭上的字母。']),
 ]
 for e in CARN_SPOTS:
     t = {k: v for k, v in e.items() if k != 'll'}
-    t.update(tier='面具節', cat='open', carn=True, hours=['面具節期間（2027/1/23～2/9），活動時間看「面具節」的時間軸和活動表'],
-             links=[[_CARN_OFF, _CARN_URL]])
+    t.update(tier='面具節', cat='open', carn=True); t['links'] = t.get('links', []) + [[_CARN_OFF, _CARN_URL]]
+    t.setdefault('hours', ['面具節期間（2027/1/23～2/9），活動時間看「面具節」的時間軸和活動表'])
     t.setdefault('price', '免費。')
     spots.append(t); LL[e['id']] = e['ll']; GQ[e['id']] = e['latin'] + ', Venezia'
 CARN = dict(start='2027-01-23', last='2027-02-09', end='2027-02-10T00:00:00+01:00',
@@ -575,8 +595,16 @@ CARN = dict(start='2027-01-23', last='2027-02-09', end='2027-02-10T00:00:00+01:0
          note='Concorso della Maschera più Bella，在聖馬可廣場主舞台。'),
     dict(id='street_pm', title='廣場街頭表演（下午場）', slots=[['15:00', '18:30']], where=['stefano', 'margherita', 'c_cassiano'],
          note='一天中表演最密集的時段。'),
-    dict(id='water', tba=True, title='兵工廠水上表演（Arsenale Water Show）', slots=[], where=['c_darsena', 'arsenale'],
-         note='要買票。2026 年是在部分日期的晚上 18:45、21:00 各一場；2027 年的日期和場次出發前到官網查。'),
+    dict(id='water_e', tent=True, days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='兵工廠水上表演（18:45 場）', slots=[['18:45', '19:15']], where=['c_darsena'],
+         note='要買票、對號入座。2027 年還沒公布：先照 2026 年的排法推估（面具節第一個週末和最後一週，每晚兩場）。'),
+    dict(id='water_e_go', tent=True, days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='水上表演 18:45 場：接駁船出發、入場', slots=[['17:45', '18:45']], where=['c_zacc_ca', 'c_bacini'],
+         note='專屬接駁船 17:45 從聖撒迦利亞 A 碼頭開；走路或搭水上巴士的話，提早到 Bacini 這邊的入口。'),
+    dict(id='water_l', tent=True, days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='兵工廠水上表演（21:00 場）', slots=[['21:00', '21:30']], where=['c_darsena'],
+         note='要買票、對號入座。2027 年還沒公布：先照 2026 年的排法推估。'),
+    dict(id='water_l_go', tent=True, days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='水上表演 21:00 場：接駁船出發、入場', slots=[['20:00', '21:00']], where=['c_zacc_ca', 'c_bacini'],
+         note='專屬接駁船 20:00 從聖撒迦利亞 A 碼頭開；走路的話建議 20:15 左右到入口。'),
+    dict(id='water_back', tent=True, days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='水上表演散場、回程接駁船', slots=[['19:15', '19:45'], ['21:30', '22:00']], where=['c_darsena', 'c_bacini', 'c_zacc_ca'],
+         note='回程接駁船回聖撒迦利亞；Bacini 碼頭常要排隊。'),
     dict(id='weekend', tba=True, title='週末大型傳統活動（例如瑪麗亞節遊行）', slots=[], where=['piazza'], note='日期和路線看官網節目表。'),
   ],
   tips=[
@@ -876,6 +904,7 @@ css = '''<style>
 .carn-pane ul { list-style: none; margin: 0; padding: 0; }
 .carn-pane li { padding: 5px 0; border-bottom: 1px dashed var(--line); }
 .carn-pane li.is-live b { color: var(--carn); }
+.cp-tent { font-style: normal; font-size: 11px; font-weight: 700; padding: 0 6px; margin-right: 4px; border-radius: 999px; border: 1.5px dashed var(--carn); color: var(--carn); vertical-align: 1px; white-space: nowrap; }
 .carn-pane .cp-when { display: block; font-size: 12px; color: var(--muted); }
 .carn-pane .cp-where { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
 .cp-place { font: 600 12.5px var(--f-body); padding: 2px 8px; border-radius: 999px; border: 1.5px solid var(--carn); background: var(--paper); color: var(--carn); cursor: pointer; }
