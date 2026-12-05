@@ -589,14 +589,19 @@ CARN_SPOTS = [
        when='晚上；21:00 場建議 20:15 左右到步行入口，或搭 20:00 的專屬接駁船。', stay='約 45 分鐘（加上進出場約 1.5～2 小時）',
        price='2026 年官網全票：18:45 場浮台第一區 €50、第二區 €40、第三區 €20，看台第一區 €45、第二區 €40；21:00 場浮台第一區 €45、第二區 €40，看台第一區 €40、第二區 €35。未滿 18 歲、家庭票另有優惠。',
        warn='全部對號入座、實名、不能退換，現場不賣票；2027 年的日期和場次還沒公布',
-       remind=['不要搭到「Arsenale」站：要搭 ACTV 水上巴士 4.1、4.2、5.1、5.2 到「Bacini – Arsenale Nord」站。在 Arsenale 站下船的話，還要走約 30 分鐘。',
-               '走路去的話，從 Celestia 人行橋進兵工廠北區，入口在 Tesa 105；從聖馬可走約 30 分鐘。',
-               '專屬接駁船（CA 線，只限有票的人）：從聖撒迦利亞（San Zaccaria）A 碼頭出發，18:45 場 17:45 開、21:00 場 20:00 開；散場後有回程船回聖撒迦利亞。上船要水上表演門票，再加 ACTV 船票（例如 CA 來回票 €5，或時段票）。散場時 Bacini 碼頭常要排隊，官網建議搭接駁船。（2026 年官網資料）',
-               '官網沒寫幾點開放入場，只說遲到可能不能進場，或被安排到別的位置（可能要站著），而且不退費。21:00 場建議 20:15 左右到步行入口。',
+       remind=['官網沒寫幾點開放入場，只說遲到可能不能進場，或被安排到別的位置（可能要站著），而且不退費。21:00 場建議 20:15 左右到步行入口。',
                '視野好的區域越接近演出越容易賣完，開賣後盡早買。除了官網，也可以帶證件到 Venezia Unica 售票點買（羅馬廣場、Tronchetto、里亞托、聖馬可廣場 IAT Correr 等）。',
                '晚上潟湖水邊風很冷，要穿防風保暖的衣服；大型嘉年華禮服或蓬裙會占位子、不好走動，最好不要穿去。',
                '小雨、霧、風照常演出；天氣太差可能延後、修改或取消，取消時官網會公布退票方式。',
                '有火焰和巨響，官網強烈建議不要帶狗（包括裝在包包裡的小狗）。'],
+       fold=dict(title='怎麼去水上表演：水上巴士、接駁船、走路',
+                 intro='一般水上巴士和專屬接駁船下船的地方不一樣：水上巴士停「Bacini – Arsenale Nord」站，接駁船開到兵工廠北側的 Porta Nuova 塔（Torre di Porta Nuova）。兩個都在表演場地附近。',
+                 cards_title='三種去法', cards=[
+                   ['一般水上巴士（ACTV）', [['搭', '4.1、4.2、5.1、5.2 號線'], ['下船', 'Bacini – Arsenale Nord 站'], ['注意', '不要在名字很像的「Arsenale」站下船：那站在南邊的斯拉夫人堤岸，離會場要走約 30 分鐘。散場時 Bacini 碼頭常要排隊。']]],
+                   ['專屬接駁船（CA 線）', [['上船', '聖撒迦利亞（San Zaccaria）A 碼頭；18:45 場 17:45 開、21:00 場 20:00 開'], ['下船', 'Torre di Porta Nuova（兵工廠北側大塔）'], ['票', '只限有表演門票的人，還要 ACTV 船票（CA 來回 €5、時段票或 Rete Unica 票）'], ['回程', '散場後有回程船回聖撒迦利亞，官網推薦搭這個']]],
+                   ['走路', [['時間', '從聖馬可約 30 分鐘'], ['進場', 'Celestia 人行橋 → 兵工廠北區 Tesa 105 入口'], ['注意', '只有持票的人能進，現場不賣票']]]],
+                 note='2026 年面具節官網資料；2027 年出發前再到官網確認。',
+                 steps=None),
        links=[['兵工廠水上表演的地點和走法（容易迷路，臉書社團分享）', 'https://www.facebook.com/groups/584408401736023/posts/3462254523951382/'], ['水上表演購票與交通（面具節官網）', 'https://carnevale.venezia.it/en/arsenale-water-show/'], _ACTV_TT]),
   dict(id='c_bacini', name='Bacini 水上巴士站（水上表演入口）', latin='Bacini – Arsenale Nord', ll=[45.439226, 12.3573109],
        feature='兵工廠北區的水上巴士站（4.1、4.2、5.1、5.2 號線），離水上表演的入口最近。注意不是「Arsenale」站，那站要再走約 30 分鐘。',
@@ -1020,6 +1025,10 @@ css = '''<style>
 #drawer .fold-blk dd { font-size: 14px; line-height: 1.55; margin: 1px 0 0; color: var(--ink); }
 .fold-blk ol, .fold-blk .fb-ul { margin: 0; padding-left: 20px; }
 .fold-blk .fb-ul li { margin: 3px 0; }
+.fold-blk .fb-card { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 0 0 8px; }
+.fold-blk .fb-card > b { display: block; color: var(--route, #B5541C); margin-bottom: 4px; }
+.fold-blk .fb-row { display: grid; grid-template-columns: 3.2em 1fr; gap: 6px; font-size: 14px; line-height: 1.55; padding: 2px 0; }
+.fold-blk .fb-row > span:first-child { font-weight: 700; color: var(--muted); }
 .fold-blk ol li { margin: 3px 0; }
 .mapbox.fs .carn-pane { top: calc(var(--fsbar, 56px) + 6px); max-height: calc(100% - var(--fsbar, 56px) - 80px); }
 @media (max-width: 640px) { .carn-pane { width: calc(100% - 20px); max-height: 46%; font-size: 13.5px; } .carn-table { padding: 0; } .carn-table .ct-box { border-radius: 0; min-height: 100%; padding: 14px 14px 22px; } .carn-table th:nth-child(3), .carn-table td:nth-child(3) { min-width: 120px; } }

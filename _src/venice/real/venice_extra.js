@@ -135,7 +135,8 @@ applyDays(); applySup(); applyVap();
     d.innerHTML = `<summary>${esc(f.title)}</summary><div class="fb-in">
       ${f.intro ? `<p>${esc(f.intro)}</p>` : ""}
       ${f.img ? `<figure class="fb-fig"><img src="${f.img}" alt="${esc(f.img_alt || "")}" loading="lazy"><figcaption>${esc(f.img_cap || "")}</figcaption></figure>` : ""}
-      ${f.rows ? `<h5>時間表</h5><table><thead><tr>${f.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${f.rows.map(r => `<tr>${r.map(cell).join("")}</tr>`).join("")}</tbody></table>${f.note ? `<small>${esc(f.note)}</small>` : ""}` : ""}
+      ${f.rows ? `<h5>${esc(f.table_title || "時間表")}</h5><table><thead><tr>${f.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${f.rows.map(r => `<tr>${r.map(cell).join("")}</tr>`).join("")}</tbody></table>${f.note ? `<small>${esc(f.note)}</small>` : ""}` : ""}
+      ${f.cards ? `<h5>${esc(f.cards_title || "")}</h5>${f.cards.map(([t, rs]) => `<div class="fb-card"><b>${esc(t)}</b>${rs.map(([k, v]) => `<div class="fb-row"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("")}</div>`).join("")}${f.note && !f.rows ? `<small>${esc(f.note)}</small>` : ""}` : ""}
       ${f.defs ? `<h5>各種儀式的差別</h5><dl>${f.defs.map(([t, x]) => `<dt>${esc(t)}</dt><dd>${esc(x)}</dd>`).join("")}</dl>` : ""}
       ${(f.more || []).map(([t, xs]) => `<h5>${esc(t)}</h5><ul class="fb-ul">${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}
       ${f.steps ? `<h5>怎麼參加</h5><ol>${f.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}</div>`;
