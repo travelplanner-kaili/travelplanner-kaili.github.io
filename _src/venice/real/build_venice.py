@@ -474,9 +474,35 @@ SIGHTS = [
   dict(id='bartolomeo', tier='次要', cat='open', ll=[45.43768, 12.33681], name='聖巴托洛梅奧廣場', latin='Campo San Bartolomeo',
        feature='里亞托橋聖馬可這一側橋下的小廣場，中間有劇作家哥爾多尼（Carlo Goldoni）的雕像，在地人常約在這裡碰面。',
        tips=['旁邊的小巷裡有 Suso 冰淇淋。'], when='逛里亞托橋時順路。', stay='約 10 分鐘'),
+  # 2026-12-05 her list of museums to add (the other 9 on it were already on the map). Hours/prices: visitmuve.it official pages
+  # (Google Maps showed Mocenigo open on Mondays; the official page says closed Mondays in winter — official wins).
+  # Positions: Google Maps (her browser).
+  dict(id='rezzonico', tier='次要', cat='paid', ll=[45.4335405, 12.3268258], name='雷佐尼科宮', latin="Ca' Rezzonico", sPrice='€15',
+       feature='大運河旁的 18 世紀貴族宅邸，現在是市立「18 世紀威尼斯博物館」，整棟保留當年的廳堂、家具和天頂壁畫。',
+       tips=['提埃坡羅（Tiepolo）畫的天頂壁畫。', '隆吉（Pietro Longhi）描繪威尼斯貴族日常生活的小幅畫作。', '頂樓重建的 18 世紀藥局。'],
+       hours=['11/1–3/31 10:00–17:00（最後入場 16:00）', '週二休館'],
+       when='上午參觀，接著走到聖瑪格麗特廣場或學院美術館。', stay='約 1～1.5 小時',
+       price='全票 €15、優待票 €7.50（6–14 歲、15–25 歲學生、65 歲以上）。「18 世紀威尼斯三館聯票」€20，3 個月內三館各進一次。',
+       pass_=['雷佐尼科宮', '莫塞尼格宮博物館', '哥爾多尼故居'],
+       warn='舞廳修復中搭了鷹架，可以通過但看不到牆面和天頂壁畫；一樓圖書室暫時關閉（官網公告，沒寫結束日期）',
+       remind=['搭 1 號水上巴士到 Ca’ Rezzonico 站，下船就到。', '「博物館通行證」（Museum Pass，€50）也包含這館，6 個月內可進總督宮、柯雷爾等市立博物館各一次。'],
+       site='https://carezzonico.visitmuve.it/'),
+  dict(id='mocenigo', tier='次要', cat='paid', ll=[45.4406552, 12.3298576], name='莫塞尼格宮博物館', latin='Museo di Palazzo Mocenigo', sPrice='€15',
+       feature='聖斯塔埃（San Stae）附近的莫塞尼格家族宅邸，現在是市立紡織、服裝與香水歷史博物館，可以看到 18 世紀貴族的居家擺設和衣著。',
+       tips=['18 世紀的男女服裝與布料。', '香水展區：介紹威尼斯的香水歷史，可以聞各種香料。'],
+       hours=['11/1–3/31 10:00–17:00（最後入場 16:00）', '週一休館'],
+       when='搭 1 號水上巴士到 San Stae 站，可以和東方藝術博物館（佩薩羅宮）排同一天。', stay='約 1 小時',
+       price='全票 €15、優待票 €7.50；包含在「18 世紀威尼斯三館聯票」（€20，票價見雷佐尼科宮）。',
+       pass_=['雷佐尼科宮', '莫塞尼格宮博物館', '哥爾多尼故居'],
+       remind=['Google 地圖寫週一有開，官網寫冬季週一休館，以官網為準。', '「博物館通行證」（Museum Pass，€50）也包含這館。'],
+       site='https://mocenigo.visitmuve.it/'),
 ]
+WEEK['rezzonico'] = ['10:00–17:00', '', '10:00–17:00', '10:00–17:00', '10:00–17:00', '10:00–17:00', '10:00–17:00']   # Mon..Sun, closed Tue
+WEEK['mocenigo'] = ['', '10:00–17:00', '10:00–17:00', '10:00–17:00', '10:00–17:00', '10:00–17:00', '10:00–17:00']    # closed Mon
 for e in SIGHTS:
-    t = {k: v for k, v in e.items() if k != 'll'}
+    t = {k: v for k, v in e.items() if k not in ('ll', 'pass_', 'site')}
+    if e.get('pass_'): t['pass'] = e['pass_']
+    if e.get('site'): t['site'] = [urlparse(e['site']).netloc.replace('www.', ''), e['site']]
     t.setdefault('hours', ['全天開放']); t.setdefault('price', '免費。')
     spots.append(t); LL[e['id']] = e['ll']; GQ[e['id']] = e['latin'] + ', Venezia'
 
