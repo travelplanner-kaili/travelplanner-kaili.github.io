@@ -112,12 +112,12 @@ main.vmode{max-width:none;padding:0!important}
 .vdrawer{position:absolute;top:0;left:0;bottom:0;width:min(370px,64vw);z-index:7;background:var(--bg);box-shadow:4px 0 18px rgba(0,0,0,.25);transform:translateX(-100%);transition:transform .22s}
 .vdrawer.open{transform:none}
 .vd-in{height:100%;overflow:auto;padding:10px 10px 70px;touch-action:pan-y}
-.vd-tab{position:absolute;top:12px;left:100%;border:0;background:var(--brand);color:#fff;font-weight:700;font-size:13.5px;padding:10px 10px;border-radius:0 10px 10px 0;box-shadow:3px 2px 10px rgba(0,0,0,.25);white-space:nowrap}
+.vd-tab{position:absolute;top:62px;left:100%;border:0;background:var(--brand);color:#fff;font-weight:700;font-size:13.5px;padding:10px 10px;border-radius:0 10px 10px 0;box-shadow:3px 2px 10px rgba(0,0,0,.25);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.vdrawer{transition:none}}
 .ia-head{font-weight:800;font-size:15px;margin:2px 4px 6px}
 .ia-head small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
 .ia-bg{font-size:14px;padding:2px 6px 8px}
-.vbg-tab{position:absolute;top:62px;left:100%;border:0;background:var(--card);color:var(--brand);font-weight:800;font-size:13.5px;padding:10px 10px;border-radius:0 10px 10px 0;box-shadow:3px 2px 10px rgba(0,0,0,.25);white-space:nowrap}
+.vbg-tab{position:absolute;top:12px;left:100%;border:0;background:var(--card);color:var(--brand);font-weight:800;font-size:13.5px;padding:10px 10px;border-radius:0 10px 10px 0;box-shadow:3px 2px 10px rgba(0,0,0,.25);white-space:nowrap}
 .vbg{position:absolute;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column}
 .vbg[hidden]{display:none!important}
 .vbg-top{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);font-size:17px}
@@ -926,7 +926,7 @@ function home(){
 }
 
 function itemsAccordion(r){
-  let h=`<div class="ia-head">解說</div>`;
+  let h=`<div class="ia-head">畫作解說</div>`;
   if(r.intro) h+=`<p class="acc-intro">${esc(r.intro)}</p>`;
   let k=0;
   const tags=r.groups.every(g=>g.tag);
@@ -963,7 +963,7 @@ function roomVisual(id,z,r){
     h+=`</details>`;
   }
   h+=`<div class="ilist">${itemsAccordion(r)}</div></div>
-     <button class="vd-tab" aria-expanded="${drawerOpen}">${drawerOpen?"◀":"解說 ▶"}</button>${r.bg?`<button class="vbg-tab">背景知識</button>`:""}</aside>`;
+     <button class="vd-tab" aria-expanded="${drawerOpen}">${drawerOpen?"◀":"畫作解說 ▶"}</button>${r.bg?`<button class="vbg-tab">背景知識</button>`:""}</aside>`;
   if(r.bg) h+=`<div class="vbg" id="vbg" hidden><div class="vbg-top"><b>背景知識</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in ia-bg">${r.bg.qa.map(x=>`<details class="bq"><summary><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></summary><ul>${x.list.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`).join("")}</div></div>`;
   return h+`</div>`;
 }
@@ -1009,7 +1009,7 @@ function bindVisual(){
   });
   // 解說抽屜
   const tab=drawer.querySelector(".vd-tab");
-  const setDrawer=o=>{drawer.classList.toggle("open",o); tab.textContent=o?"◀":"解說 ▶"; tab.setAttribute("aria-expanded",o); try{if(window.innerWidth>=900)localStorage.setItem("vat-drawer",o?"1":"0")}catch(e){}};
+  const setDrawer=o=>{drawer.classList.toggle("open",o); tab.textContent=o?"◀":"畫作解說 ▶"; tab.setAttribute("aria-expanded",o); try{if(window.innerWidth>=900)localStorage.setItem("vat-drawer",o?"1":"0")}catch(e){}};
   tab.onclick=()=>setDrawer(!drawer.classList.contains("open"));
   const vbg=document.getElementById("vbg");
   if(vbg){ app.querySelector(".vbg-tab").onclick=()=>{vbg.hidden=false; vbg.querySelector(".vbg-in").scrollTop=0;}; vbg.querySelector(".vbg-x").onclick=()=>vbg.hidden=true; }
