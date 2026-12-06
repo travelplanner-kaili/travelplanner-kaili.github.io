@@ -189,15 +189,22 @@ function layoutLabels() {
     STREETS.forEach(st => { const el = st.label && st.label.getElement(); if (!el || el.classList.contains("off")) return; const r = el.querySelector("span").getBoundingClientRect(); if (r.width) gb.push({ x: r.left - mr0.left, y: r.top - mr0.top, w: r.width, h: r.height }); });
     if (window.extraObstacles) window.extraObstacles().forEach(b => gb.push(b));
     mapEl.querySelectorAll(".lbl-obst").forEach(el => { const r = el.getBoundingClientRect(); if (r.width && el.offsetParent) gb.push({ x: r.left - mr0.left, y: r.top - mr0.top, w: r.width, h: r.height }); });
+    coverBoxes(mr0).forEach(b => gb.push(b));   // 2026-12-06: the 購物 kind pills (and plan panel, zoom buttons) are obstacles too
     const hit = (r) => gb.some(b => r.x < b.x + b.w && r.x + r.w > b.x && r.y < b.y + b.h && r.y + r.h > b.y);
+    /* 2026-12-06 her screenshot (全覽 + 購物): many shops in the crowded centre showed only a dot. 全覽 means every box shows, so
+       in 全覽 a shop with no free spot (farther rings tried too) goes where it covers the least; 簡潔 keeps "no room = just the dot". */
+    const over = (r) => gb.reduce((t, b) => t + Math.max(0, Math.min(r.x + r.w, b.x + b.w) - Math.max(r.x, b.x)) * Math.max(0, Math.min(r.y + r.h, b.y + b.h) - Math.max(r.y, b.y)), 0);
+    const fullMode = LMODE === "full";
     free.sort((a, b) => ORDER(a) - ORDER(b)).forEach(s => {
-      const W = s.tab.offsetWidth, H = s.tab.offsetHeight; let got = null;
-      for (const d of [12, 30, 52, 80]) {
+      const W = s.tab.offsetWidth, H = s.tab.offsetHeight; let got = null, best = null;
+      for (const d of fullMode ? [12, 30, 52, 80, 115, 155] : [12, 30, 52, 80]) {
         for (const [dx, dy] of [[d, -H / 2], [-d - W, -H / 2], [-W / 2, -d - H], [-W / 2, d], [d, -d - H], [d, d], [-d - W, -d - H], [-d - W, d]]) {
           const r = { x: s.p.x + dx, y: s.p.y + dy, w: W, h: H }; if (!hit(r)) { got = [dx, dy, r]; break; }
+          if (fullMode && d <= 80) { const o = over(r) + d * 2; if (!best || o < best[3]) best = [dx, dy, r, o]; }
         }
         if (got) break;
       }
+      if (!got && best) got = best;
       if (!got) { s.g.classList.add("lbl-off"); return; }
       setTab(s, got[0], got[1]); gb.push(got[2]);
     });
