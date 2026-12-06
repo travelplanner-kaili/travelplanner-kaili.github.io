@@ -270,6 +270,13 @@ main.vmode{max-width:none;padding:0!important}
 .mi-go{flex:none;display:flex;align-items:center;font-size:12.5px;font-weight:700;color:var(--brand);text-decoration:none;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);margin:3px 0}
 .mi-go:hover{background:#F7E3E5}
 .mi-t{min-width:0}
+.rk{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.rkc{display:inline-block;font-size:11.5px;font-weight:700;line-height:1;padding:3px 7px;border-radius:999px;white-space:nowrap}
+.rkc.hot{background:#ffe3cc;color:#a14a00}
+.rkc.jam{background:#fde0e0;color:#b3262d}
+.rkc.pic{background:#dcecfb;color:#1f5f99}
+@media (prefers-color-scheme:dark){.rkc.hot{background:#5a3214;color:#ffcf9e}.rkc.jam{background:#5a1f22;color:#ffb3b3}.rkc.pic{background:#173a5a;color:#b9dcff}}
+.rkn{margin:4px 0;font-size:13px}
 .chev{margin-left:auto;color:var(--mute);font-size:13px;padding-left:4px}
 .mi{flex-direction:column;align-items:stretch}
 .mi.open{background:var(--bg);border:1px solid var(--line);margin:4px 0}
@@ -936,6 +943,7 @@ function summaryHTML(z){
   if(z.done) chips+=`<span class="chip done">導覽已完成</span>`;
   if(z.opt) chips+=`<span class="chip opt">時間不夠可略過</span>`;
   let h=`<div class="acc"><div class="acc-it">${esc(z.it)}</div>`;
+  (RANK[z.id]||[]).filter(x=>x[2]).forEach(([c,t,w])=>h+=`<div class="rkn"><span class="rkc ${c}">${esc(t)}</span> ${esc(w)}</div>`);
   if(z.br) h+=`<div class="brn">支線：從 ${parseInt(stopNo(z.id))} 號旁邊岔出去，看完走回正路</div>`;
   if(z.sub) h+=`<p class="acc-sub">${esc(z.sub)}</p>`;
   if(chips) h+=`<div class="chips">${chips}</div>`;
@@ -946,13 +954,22 @@ function summaryHTML(z){
   }
   return h+`</div>`;
 }
+// 熱門、塞車排名與拍照點（她定，2026-12-06）
+const RANK={
+  sistina:[["hot","熱門 NO.1"],["jam","塞車 NO.2"]],
+  raffaello:[["hot","熱門 NO.2"],["jam","塞車 NO.1"]],
+  pio:[["hot","熱門 NO.3"],["jam","塞車 NO.3","八角中庭的四個角落壁龕"]],
+  carte:[["pic","📷 拍照點"]],
+  uscita:[["pic","📷 拍照點"]]
+};
+const rankHTML=id=>RANK[id]?`<span class="rk">${RANK[id].map(([c,t,w])=>`<span class="rkc ${c}"${w?` title="${esc(w)}"`:""}>${esc(t)}</span>`).join("")}</span>`:"";
 function sideList(cur){
   let h=`<ol class="mlist" aria-label="參觀順序">`;
   for(const z of ZONES){
     if(z.seg){ h+=`<li class="ms">${esc(z.seg)}</li>`; continue; }
     const on=cur?true:floorOf(z.id)===floorK, op=openId===z.id;
     h+=`<li class="mi${z.br?" br":""}${on?"":" off"}${(cur||selId)===z.id?" sel":""}${z.key?" key":""}${op?" open":""}">
-      <div class="mi-r"><button class="mi-b" data-id="${z.id}" aria-expanded="${op}"><span class="no${z.br?" br":""}">${stopNo(z.id)}</span><span class="mi-t">${esc(z.zh)}</span><span class="chev">${op?"▾":"▸"}</span></button>
+      <div class="mi-r"><button class="mi-b" data-id="${z.id}" aria-expanded="${op}"><span class="no${z.br?" br":""}">${stopNo(z.id)}</span><span class="mi-t">${esc(z.zh)}${rankHTML(z.id)}</span><span class="chev">${op?"▾":"▸"}</span></button>
       <a class="mi-go" href="#${z.id}" aria-label="進入${esc(z.zh)}"${cur===z.id?' aria-current="page"':""}>進入 ›</a></div>
       ${op?summaryHTML(z):""}</li>`;
   }
