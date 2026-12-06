@@ -135,7 +135,8 @@ main.vmode{max-width:none;padding:0!important}
 .hlw{margin:0 0 8px 34px;color:var(--mute);font-size:13.5px}
 .hlc ul{margin:6px 0 8px 14px;padding-left:18px;line-height:1.7}
 .hlc .ia-img{margin-left:34px}
-.hl-pic{flex:none;border:0;padding:0;background:#222;border-radius:8px;overflow:hidden;cursor:zoom-in}
+.hl-pic{flex:none;border:0;padding:0;background:#222;border-radius:8px;overflow:hidden;cursor:zoom-in;position:relative}
+.hl-pic span{position:absolute;left:0;right:0;bottom:0;font-size:12px;color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;text-align:left}
 .hl-pic img{display:block;height:150px;width:auto}
 .hl-go{margin-left:34px;border:1px solid var(--brand);background:none;color:var(--brand);font-weight:700;border-radius:999px;padding:6px 12px;font-size:13.5px}
 .vbg-tab{position:absolute;top:12px;left:100%;border:0;background:var(--card);color:var(--brand);font-weight:800;font-size:13.5px;padding:10px 10px;border-radius:0 10px 10px 0;box-shadow:3px 2px 10px rgba(0,0,0,.25);white-space:nowrap}
@@ -190,7 +191,7 @@ main.vmode{max-width:none;padding:0!important}
 .ceil .mring.d2{animation-delay:1s}
 @keyframes mr{0%{transform:scale(1);opacity:.95}100%{transform:scale(2.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){.ceil .mring{animation:none;opacity:.6;transform:scale(1.4)}}
-.ceil .badge.gone{opacity:0;pointer-events:none;transition:opacity .2s}
+.ceil .badge.gone{opacity:.3;transition:opacity .2s}
 .cdir{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-bottom:4px}
 .cscroll{overflow-x:auto;border-radius:8px}
 
@@ -405,24 +406,24 @@ const ROOMS = {
  sistina: {
   img:true,
   hl:[
-   {t:"九格是倒著畫的：越往祭壇，人越大", w:"天花板中間 9 格", ref:"4", imgs:["8","4"], pts:[
+   {t:"九格是倒著畫的：越往祭壇，人越大", w:"天花板中間 9 格（1–9）", ref:"", imgs:["8","4"], pts:[
      "米開朗基羅從出口那頭（挪亞的故事）開始，往祭壇畫。",
      "畫到一半，他發現站在地上看，人畫太小根本看不清楚。",
-     "所以靠出口的〈挪亞醉酒〉〈大洪水〉人物又小又多；越往祭壇越簡單，到〈創造亞當〉〈分開光暗〉，人物大到快撐滿畫框。",
-     "看〈創造亞當〉：上帝和亞當的手指沒有碰到，中間留了一點空隙，比直接碰到更有張力。"]},
+     "所以靠出口的〈9 挪亞醉酒〉〈8 大洪水〉人物又小又多；越往祭壇越簡單，到〈4 創造亞當〉〈1 分開光暗〉，人物大到快撐滿畫框。",
+     "看〈4 創造亞當〉：上帝和亞當的手指沒有碰到，中間留了一點空隙，比直接碰到更有張力。"]},
    {t:"20 個裸體青年：畫出來的雕像", w:"中間 5 個小格的四個角，坐在畫出來的假建築上", ref:"", pics:[["https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Ignudo_%28Michelangelo%29.jpg/1280px-Ignudo_%28Michelangelo%29.jpg","裸體青年（Ignudo）"]], pts:[
      "他是雕刻家，不靠輪廓線，而是用強烈的明暗和扭轉的姿勢，把人體「刻」出來。",
      "有一說：假建築和人物的受光方向，配合禮拜堂高窗實際照進來的光，所以看起來像浮出天花板。"]},
-   {t:"〈交付天國之鑰〉：地磚線全指向中間的門", w:"右牆（面向祭壇的右手邊）第 5 幅，佩魯吉諾畫", ref:"C5", imgs:["C5"], pts:[
+   {t:"〈交付天國之鑰〉：地磚線全指向中間的門", w:"右牆（面向祭壇的右手邊）第 5 幅，佩魯吉諾畫（C5）", ref:"", imgs:["C5"], pts:[
      "跟頭上米開朗基羅的激動相反，這幅很安靜、很有秩序。",
      "耶穌把金、銀兩把鑰匙交給跪著的彼得；鑰匙代表教宗的權力。",
      "看廣場的地磚線：全部收到遠方八角形聖殿的門口，牆面一下子往後延伸出很深的空間。",
      "這麼穩的構圖，也在說羅馬教廷是正統。"]},
-   {t:"《最後的審判》：以耶穌為中心的大漩渦", w:"祭壇整面牆", ref:"A", imgs:["A"], pts:[
+   {t:"《最後的審判》：以耶穌為中心的大漩渦", w:"祭壇整面牆（A）", ref:"", imgs:["A"], pts:[
      "沒有建築、沒有地平線，整面是一片青金石藍的天空。",
      "人體排成一個順時針的大漩渦：左邊（耶穌的右手邊）得救的人往上升，右邊（耶穌的左手邊）受罰的人被往下拖進地獄。",
      "看正中間的耶穌：沒有長髮長鬍子，年輕壯碩，像希臘的太陽神阿波羅；右手一舉，整個漩渦就轉起來。"]},
-   {t:"聖巴多羅買手上的人皮，是米開朗基羅的臉", w:"耶穌腳邊，你看過去的右下方雲上", ref:"A1", imgs:["A1"], pts:[
+   {t:"聖巴多羅買手上的人皮，是米開朗基羅的臉", w:"耶穌腳邊，你看過去的右下方雲上（A1）", ref:"", imgs:["A1"], pts:[
      "巴多羅買是被活活剝皮殉道的，畫裡他一手拿刀，一手拎著一張空人皮。",
      "人皮上那張扭曲、下垂的臉，一般認為是米開朗基羅的自畫像。",
      "當時他六十多歲，宗教改革讓教會很動盪；有人解讀，他是在說自己像被剝了一層皮。"]}
@@ -1056,7 +1057,7 @@ function roomVisual(id,z,r){
   }
   h+=`<div class="ilist">${itemsAccordion(r)}</div></div>
      <button class="vd-tab" aria-expanded="${drawerOpen}">${drawerOpen?"◀":"畫作解說 ▶"}</button>${r.bg?`<button class="vbg-tab">背景知識</button>`:""}${r.hl?`<button class="vhl-tab">本廳亮點</button>`:""}</aside>`;
-  if(r.hl) h+=`<div class="vbg vhl" id="vhl" hidden><div class="vbg-top"><b>本廳亮點</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in">${r.hl.map((x,i)=>{const pics=x.pics||(x.imgs||[]).flatMap(k=>(IMGS[k]||[]).map(v=>v));return `<section class="hlc"><h3><span class="hln">${i+1}</span>${esc(x.t)}</h3><p class="hlw">📍 ${esc(x.w)}</p>${pics.length?`<div class="ia-img">${pics.map(([u,c],ii)=>`<button class="hl-pic" data-h="${i}" data-i="${ii}"><img loading="lazy" src="${u}" alt=""></button>`).join("")}</div>`:""}<ul>${x.pts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${x.ref?`<button class="hl-go" data-ref="${x.ref}">在照片上看 ${x.ref} ›</button>`:""}</section>`;}).join("")}</div></div>`;
+  if(r.hl) h+=`<div class="vbg vhl" id="vhl" hidden><div class="vbg-top"><b>本廳亮點</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in">${r.hl.map((x,i)=>{const ttl=k=>{for(const g of r.groups)for(const it of g.items)if(it.n===k)return k+" "+it.t;return k;};const pics=x.pics||(x.imgs||[]).flatMap(k=>(IMGS[k]||[]).map(v=>[v[0],v[1]||ttl(k)]));return `<section class="hlc"><h3><span class="hln">${i+1}</span>${esc(x.t)}</h3><p class="hlw">📍 ${esc(x.w)}</p>${pics.length?`<div class="ia-img">${pics.map(([u,c],ii)=>`<button class="hl-pic" data-h="${i}" data-i="${ii}"><img loading="lazy" src="${u}" alt=""><span>${esc(c)}</span></button>`).join("")}</div>`:""}<ul>${x.pts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${x.ref?`<button class="hl-go" data-ref="${x.ref}">在照片上看 ${x.ref} ›</button>`:""}</section>`;}).join("")}</div></div>`;
   if(r.img) h+=`<div class="lb" id="lb" hidden><div class="lb-top"><span class="lb-t"></span><button class="lb-x">✕ 關閉</button></div><div class="lb-st"><img alt=""></div><div class="lb-nav"><button class="lb-p">‹</button><span class="lb-c"></span><button class="lb-n">›</button></div><div class="lb-cr">圖：Wikimedia Commons（公有領域）　雙指或滾輪放大，拖曳移動</div></div>`;
   if(r.bg) h+=`<div class="vbg" id="vbg" hidden><div class="vbg-top"><b>背景知識</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in ia-bg">${r.bg.qa.map(x=>`<details class="bq"><summary><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></summary><ul>${x.list.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`).join("")}</div></div>`;
   return h+`</div>`;
@@ -1113,7 +1114,7 @@ function bindVisual(){
     const all=[]; app.querySelectorAll(".ia").forEach(el=>{const n=el.dataset.ref; if(IMGS[n]) IMGS[n].forEach(v=>all.push({n,v,t:n+" "+el.querySelector(".ia-t").childNodes[0].textContent}));});
     app.querySelectorAll(".ia-pic").forEach(b=>b.onclick=()=>{L=all; k=all.findIndex(q=>q.n===b.dataset.ref)+(+b.dataset.i); lb.hidden=false; show();});
     const H=(ROOMS.sistina||{}).hl||[];
-    app.querySelectorAll(".hl-pic").forEach(b=>b.onclick=()=>{const x=H[+b.dataset.h]; const pics=x.pics||(x.imgs||[]).flatMap(q=>IMGS[q]||[]); L=pics.map(v=>({v,t:x.t})); k=+b.dataset.i; lb.hidden=false; show();});
+    app.querySelectorAll(".hl-pic").forEach(b=>b.onclick=()=>{const x=H[+b.dataset.h]; const pics=[...b.parentNode.querySelectorAll(".hl-pic")].map(e=>[e.querySelector("img").src,e.querySelector("span").textContent]); L=pics.map(v=>({v,t:x.t})); k=+b.dataset.i; lb.hidden=false; show();});
     lb.querySelector(".lb-x").onclick=()=>{lb.hidden=true; im.src="";};
     lb.querySelector(".lb-p").onclick=()=>{k=(k-1+L.length)%L.length;show();};
     lb.querySelector(".lb-n").onclick=()=>{k=(k+1)%L.length;show();};
