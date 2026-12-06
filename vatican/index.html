@@ -251,6 +251,9 @@ main.vmode{max-width:none;padding:0!important}
 @media (prefers-color-scheme: dark){ .mz.grn .mb{fill:#3B4A2A} .mz.key .mb{fill:#4A2A2E} }
 .zbtn{display:flex;gap:6px;margin-top:8px}
 .zbtn button{flex:1;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-weight:700}
+.slw{display:flex;flex-direction:column;min-height:0}
+.slw .mlist{flex:1;height:0;min-height:0}
+@media (max-width:700px){.slw .mlist{height:auto;flex:none}}
 .mgrid{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:10px;align-items:stretch}
 .mlist{list-style:none;margin:0;padding:2px 2px 2px 0;height:0;min-height:100%;overflow:auto;overscroll-behavior:contain}
 .ms{font-size:11.5px;color:var(--mute);font-weight:700;margin:8px 0 3px 2px}
@@ -293,6 +296,20 @@ main.vmode{max-width:none;padding:0!important}
 .acc-where{display:block;font-size:12.5px;color:var(--mute)}
 .acc-y{display:block;font-size:12.5px}
 .rside-l{display:none}
+.rtabs{display:flex;gap:6px;margin:4px 4px 8px}
+.rtabs button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 8px;font-weight:700;font-size:13.5px;cursor:pointer}
+.rtabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.rtabs button[data-m="short"].on{background:#e07b1f;border-color:#e07b1f}
+.no.scn2{background:#e07b1f!important;color:#fff}
+.scd{display:block;font-size:12px;color:var(--mute);font-weight:400;margin-top:2px}
+.scnote{color:#c2620b}
+.rs-tab{display:none}
+@media (max-width:979px){
+  .rlay:not(.vis) .rside{position:fixed;top:0;bottom:0;left:0;width:86vw;max-width:360px;z-index:60;transform:translateX(-100%);transition:transform .25s}
+  .rlay:not(.vis) .rside.open{transform:none;box-shadow:4px 0 18px rgba(0,0,0,.3)}
+  .rlay:not(.vis) .rside-l{display:block;height:100%;overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:8px 6px 40px;box-sizing:border-box}
+  .rlay:not(.vis) .rs-tab{display:block;position:absolute;left:100%;top:64px;border:0;background:var(--brand);color:#fff;font-weight:800;font-size:13.5px;padding:10px 10px;border-radius:0 10px 10px 0;box-shadow:3px 2px 10px rgba(0,0,0,.25);white-space:nowrap;cursor:pointer}
+}
 .rhead .rno{display:flex;align-items:center;gap:8px;margin-bottom:2px}
 .rhead .no{margin-right:0}
 .mi-o{margin-left:auto;font-size:11px;color:var(--mute);border:1px dashed var(--line);border-radius:8px;padding:0 5px;flex:none}
@@ -358,7 +375,7 @@ main.wide{max-width:1280px;padding-bottom:80px}
 .nb.br text{fill:var(--mute)}
 .mleg .lsc{border-top-color:#e07b1f!important}
 .rt.sc{stroke:#e07b1f;stroke-dasharray:4 3;opacity:1}
-.scb rect{fill:#e07b1f;stroke:#fff;stroke-width:1px;vector-effect:non-scaling-stroke}
+.scb circle{fill:#e07b1f;stroke:#fff;stroke-width:1px;vector-effect:non-scaling-stroke}
 .scb text{fill:#fff;font-weight:800;pointer-events:none}
 .scn{fill:#c2620b;font-weight:800;pointer-events:none}
 .svc{pointer-events:auto}
@@ -616,7 +633,7 @@ const ROOMS = {
 /* ===== 各區重要作品（2026-12 依館方網站等資料整理；館方會換展、修復，以現場為準）===== */
 const W=(t,it,w,y,must)=>({t,it,w,y,must});
 Object.assign(ROOMS,{
- entrance:{intro:"這一區是驗票、安檢、寄物和租語音導覽的地方，沒有必看的作品。大背包和長雨傘通常要先寄放。", alert:`<div class="box sc-box"><h3>⚡ 趕時間的走法</h3><ul><li>進館後只找寫著「CAPPELLA SISTINA」的指標走，可以跳過埃及館、基亞拉蒙蒂、庇護-克里門提諾（八角庭院），直接上樓到燭台廊。</li><li>跳過的展廳之後能不能再回頭看，以現場為準。</li><li>地圖廊走到底還有一條捷徑，可以跳過拉斐爾畫室，請看 7 號地圖廊的說明。</li><li><b>最快的走法</b>（地圖上的橘色虛線和「捷」號碼）：捷1 入口 → 捷2 四門前廳上樓 → 捷3 燭台廊 → 捷4 掛毯陳列室 → 捷5 地圖廊 → 捷6 走到底的小廳，正前方的門 → 捷7 西斯汀。想看拉斐爾畫室，就在捷6 的小廳往左走。</li></ul></div>`, groups:[]},
+ entrance:{intro:"這一區是驗票、安檢、寄物和租語音導覽的地方，沒有必看的作品。大背包和長雨傘通常要先寄放。", alert:`<div class="box sc-box"><h3>⚡ 趕時間的走法</h3><ul><li>進館後只找寫著「CAPPELLA SISTINA」的指標走，可以跳過埃及館、基亞拉蒙蒂、庇護-克里門提諾（八角庭院），直接上樓到燭台廊。</li><li>跳過的展廳之後能不能再回頭看，以現場為準。</li><li>地圖廊走到底還有一條捷徑，可以跳過拉斐爾畫室，請看 7 號地圖廊的說明。</li><li><b>最快的走法</b>（地圖上的橘色虛線和橘色號碼，左邊選單按「⚡ 捷徑」也看得到）：1 入口 → 2 四門前廳上樓 → 3 燭台廊 → 4 掛毯陳列室 → 5 地圖廊 → 6 走到底的小廳，正前方的門 → 7 西斯汀。想看拉斐爾畫室，就在 6 的小廳往左走。</li></ul></div>`, groups:[]},
  egizio:{intro:"九個展廳，很多房間的牆面還保留 19 世紀仿埃及風格的裝飾。最後一間是半圓形的大廳，外面是松果庭院的大壁龕露台。",
   groups:[{name:"重要作品",items:[
    W("奧西里斯－安提諾烏斯像","Osiride-Antinoo","第 III 廳（照哈德良別墅埃及神廟重建的展廳）","安提諾烏斯是哈德良皇帝的寵臣，在尼羅河溺死後被神化；整間展廳照哈德良別墅的埃及神廟布置。",true),
@@ -685,7 +702,7 @@ Object.assign(ROOMS,{
 <text x="282" y="46" font-size="12" fill="#b3262d" text-anchor="middle">直達西斯汀（捷徑）</text>
 <path d="M250,52 L192,120" stroke="#b3262d" stroke-width="1.5" stroke-dasharray="3 2"/>
 </svg>
-<ul><li>地圖廊（7）走到底，會進到一個有天窗的小廳（地圖上的捷6）。</li>
+<ul><li>地圖廊（7）走到底，會進到一個有天窗的小廳（地圖上橘色的 6）。</li>
 <li><b>左邊</b>的指標牌寫著「Stanze di Raffaello」：往左是完整路線，先看拉斐爾畫室（9），再到西斯汀。</li>
 <li><b>正前方</b>的門上小牌寫「Cappella Sistina」：直接到西斯汀，跳過 8、9、10。</li>
 <li>拉斐爾畫室是必看，除非真的趕時間，不要走錯門。</li></ul></div>`, intro:"長 120 公尺、寬 6 公尺，40 幅義大利各地的大地圖，1580–1583 年由天文學家丹蒂設計。地圖沿著亞平寧山脈分兩邊。",
@@ -877,7 +894,7 @@ const FLOORS=[
   brr:["-40,-132 0,-150 18,-170"],
   route:["-45,-127 -34,-128 -31,-50 -27,-6 -22,166 -18,180 -8,193 18,191 40,191 60,181"],
   notes:[["↑ 從主樓層上來",-60,-120,"end"],["↓ 下樓往西斯汀",70,170,"start"]],
-  sc:["-47,-127 -36,-126 -33,-50 -29,-6 -24,166 -40,190 -36,222"], scn:[["⚡ 捷徑：直達西斯汀",-40,232,"middle"],["⚡ 捷徑從樓下上來",-62,-108,"end"]], scb:[["捷3",-33,-75],["捷4",-30,30],["捷5",-27,125],["捷6",-8,168]],
+  sc:["-47,-127 -36,-126 -33,-50 -29,-6 -24,166 -40,190 -36,222"], scn:[["⚡ 捷徑：直達西斯汀",-40,232,"middle"],["⚡ 捷徑從樓下上來",-62,-108,"end"]], scb:[[3,-33,-75],[4,-30,30],[5,-27,125],[6,-8,168]],
   svc:[["wc",72,200]]},
  {k:"1", name:"主樓層", sub:"官方地圖的 1 樓：雕像區、西斯汀、圖書館走廊、畫廊",
   z:[
@@ -898,7 +915,7 @@ const FLOORS=[
          "40,192 12,210 -8,222",
          "15,232 40,222 58,190 58,40 54,-30 48,-128 40,-142 -20,-146 -34,-168"],
   notes:[["↑ 上樓到馬車廳",62,-150,"start"],["↓ 從樓上下來",70,184,"start"],["地圖上的路線是大致走法",-200,232,"start"]],
-  sc:["-150,-152 -95,-142 -55,-132 -46,-122"], scn:[["⚡ 捷徑從樓上下來",-34,232,"end"],["⚡ 捷徑：四門前廳上樓到燭台廊",-84,-168,"end"]], scb:[["捷1",-120,-147],["捷2",-46,-122],["捷7",-22,212]],
+  sc:["-150,-152 -95,-142 -55,-132 -46,-122"], scn:[["⚡ 捷徑從樓上下來",-34,232,"end"],["⚡ 捷徑：四門前廳上樓到燭台廊",-84,-168,"end"]], scb:[[1,-120,-147],[2,-46,-122],[7,-22,212]],
   svc:[["bag",-172,-152,"寄物處"],["post",-60,-182,"郵局"],["wc",-68,-152],["cafe",30,-104,"Bistrot"],["cafe",-72,-62,"自助餐廳"],["wc",-58,-72],["wc",68,206]]},
  {k:"0", name:"地下", sub:"官方地圖的地下層：民族誌、馬車館、郵票錢幣（不在重點路線上）",
   z:[], pins:[["民族誌博物館 Anima Mundi",-107,-149],["馬車館",-62,-56]],
@@ -967,7 +984,7 @@ function planMuseum(fk,hl,view){
   (F.notes||[]).forEach(([tx,x,y,an])=>s+=`<text class="nt" x="${x}" y="${y}" text-anchor="${an}" font-size="5.5">${esc(tx)}</text>`);
   (F.sc||[]).forEach(r=>s+=`<polyline points="${r}" class="rt sc" marker-end="url(#ar)"/>`);
   (F.scn||[]).forEach(([tx,x,y,an])=>s+=`<text class="scn" x="${x}" y="${y}" text-anchor="${an}" font-size="6">${esc(tx)}</text>`);
-  (F.scb||[]).forEach(([t,x,y])=>s+=`<g class="scb"><rect x="${x-8}" y="${y-4.6}" width="16" height="9.2" rx="4.6"/><text x="${x}" y="${y+2.2}" text-anchor="middle" font-size="5.6">${t}</text></g>`);
+  (F.scb||[]).forEach(([t,x,y])=>s+=`<g class="scb"><circle cx="${x}" cy="${y}" r="4.8"/><text x="${x}" y="${y+2.2}" text-anchor="middle" font-size="6">${t}</text></g>`);
   const SV={wc:["🚻","廁所"],cafe:["☕","咖啡、簡餐"],bag:["🧳","寄物處"],post:["✉️","梵蒂岡郵局"]};
   (F.svc||[]).forEach(([t,x,y,l])=>s+=`<g class="svc"><title>${esc(l||SV[t][1])}</title><circle cx="${x}" cy="${y}" r="5.2"/><text x="${x}" y="${y+2.4}" text-anchor="middle" font-size="6.5">${SV[t][0]}</text>${l?`<text class="svl" x="${x}" y="${y+11}" text-anchor="middle" font-size="4.2">${esc(l)}</text>`:""}</g>`);
   s+=nbs;
@@ -998,6 +1015,9 @@ function miniMap(id){
 }
 let selId=null;
 let openId=null;
+let routeMode=(()=>{try{return localStorage.getItem("vat-rmode")||"official"}catch(e){return "official"}})();
+// 捷徑（她定，2026-12-06）：[號碼, 展廳 id, 名稱, 說明]
+const SHORT=[[1,"entrance","入口","驗票、安檢後，只找 CAPPELLA SISTINA 的指標"],[2,"entrance","四門前廳上樓","不進埃及館、八角庭院，直接上樓"],[3,"candelabri","燭台廊",""],[4,"arazzi","掛毯陳列室",""],[5,"carte","地圖廊",""],[6,"carte","地圖廊盡頭的小廳","走正前方的門；往左是拉斐爾畫室"],[7,"sistina","西斯汀禮拜堂",""]];
 function worksHTML(id){
   const r=ROOMS[id]; if(!r) return `<p class="acc-none">作品清單還沒做。</p>`;
   let h=r.intro?`<p class="acc-intro">${esc(r.intro)}</p>`:"";
@@ -1035,7 +1055,14 @@ const RANK={
 };
 const rankHTML=id=>RANK[id]?`<span class="rk">${RANK[id].map(([c,t,w])=>`<span class="rkc ${c}"${w?` title="${esc(w)}"`:""}>${esc(t)}</span>`).join("")}</span>`:"";
 function sideList(cur){
-  let h=`<ol class="mlist" aria-label="參觀順序">`;
+  let h=`<div class="rtabs"><button data-m="official" class="${routeMode==="official"?"on":""}">官方路線</button><button data-m="short" class="${routeMode==="short"?"on":""}">⚡ 捷徑</button></div>`;
+  if(routeMode==="short"){
+    h+=`<ol class="mlist" aria-label="捷徑"><li class="ms">最快到西斯汀（地圖上的橘色虛線）</li>`;
+    for(const [n,id,t,d] of SHORT){ const z=stops.find(q=>q.id===id);
+      h+=`<li class="mi scx${(cur||selId)===id?" sel":""}"><div class="mi-r"><button class="mi-b" data-id="${id}" data-noexp="1"><span class="no scn2">${n}</span><span class="mi-t">${esc(t)}${d?`<small class="scd">${esc(d)}</small>`:""}</span></button><a class="mi-go" href="#${id}" aria-label="進入${esc(z?z.zh:t)}">進入 ›</a></div></li>`; }
+    return h+`<li class="ms scnote">想看拉斐爾畫室：在 6 的小廳往左走，就回到官方路線。</li></ol>`;
+  }
+  h+=`<ol class="mlist" aria-label="參觀順序">`;
   for(const z of ZONES){
     if(z.seg){ h+=`<li class="ms">${esc(z.seg)}</li>`; continue; }
     const on=cur?true:floorOf(z.id)===floorK, op=openId===z.id;
@@ -1046,6 +1073,11 @@ function sideList(cur){
   }
   return h+`</ol>`;
 }
+document.addEventListener("click",e=>{const b=e.target.closest(".rtabs button"); if(!b||b.dataset.m===routeMode) return;
+  routeMode=b.dataset.m; try{localStorage.setItem("vat-rmode",routeMode)}catch(_){}
+  const w=app.querySelector(".mapwrap"); if(w){ w.innerHTML=mapBlock(); bindMap(); return; }
+  const L2=app.querySelector(".rside-l"); if(L2){ L2.innerHTML=sideList(location.hash.slice(1)); app._rebind&&app._rebind(); }
+});
 function selectZone(id){
   openId=(openId===id&&selId===id)?null:id;
   selId=id;
@@ -1064,7 +1096,7 @@ function mapBlock(){
   const F=FLOORS.find(f=>f.k===floorK)||FLOORS[1];
   return `<div class="floors">${FLOORS.map(f=>`<button data-f="${f.k}" class="${f.k===floorK?"on":""}">${f.name}</button>`).join("")}</div>
    <p class="fsub">${esc(F.sub)}</p>
-   <div class="mgrid">${sideList()}<div class="mright"><div class="mbox">${planMuseum()}</div><div class="zbtn"><button data-z="in" aria-label="放大">＋ 放大</button><button data-z="out" aria-label="縮小">－ 縮小</button><button data-z="all" aria-label="看整張">看整張</button></div></div></div>
+   <div class="mgrid"><div class="slw">${sideList()}</div><div class="mright"><div class="mbox">${planMuseum()}</div><div class="zbtn"><button data-z="in" aria-label="放大">＋ 放大</button><button data-z="out" aria-label="縮小">－ 縮小</button><button data-z="all" aria-label="看整張">看整張</button></div></div></div>
    <div class="mleg"><span><b class="lk"></b>你框起來的重點</span><span><b class="ld"></b>導覽已完成</span><span><b class="lr"></b>正路（大致）</span><span><b class="lr lb"></b>支線</span><span><b class="lr lsc"></b>捷徑</span><span>🚻 廁所</span><span>☕ 咖啡、簡餐</span><span>🧳 寄物</span><span>✉️ 郵局</span><span>~ 範圍是大概的</span></div>
    <p class="gh">照實際比例畫，入口在下、往前走就是往上（北在下）。單指拖曳、雙指或＋－縮放，點展廳看導覽。</p>`;
 }
@@ -1256,7 +1288,7 @@ function room(id){
   const z=stops.find(s=>s.id===id); if(!z) return home();
   back.hidden=false; app.classList.add("wide"); openId=null;
   const r=ROOMS[id], i=stops.indexOf(z), prev=stops[i-1], next=stops[i+1];
-  let h=`<div class="rlay"><aside class="rside"><div class="rside-l">${sideList(id)}</div></aside><div class="rmain">`;
+  let h=`<div class="rlay"><aside class="rside"><div class="rside-l">${sideList(id)}</div><button class="rs-tab">☰ 展廳</button></aside><div class="rmain">`;
   const tn=(q,dir)=>q?`<a class="tn ${dir}" href="#${q.id}" title="${dir==="prev"?"上一區":"下一區"}：${esc(q.zh)}" aria-label="${dir==="prev"?"上一區":"下一區"}：${esc(q.zh)}">${dir==="prev"?`<span class="ar">‹</span><span class="no${q.br?" br":""}">${stopNo(q.id)}</span>`:""}<span class="tn-n">${esc(q.zh)}</span>${dir==="next"?`<span class="no${q.br?" br":""}">${stopNo(q.id)}</span><span class="ar">›</span>`:""}</a>`:"";
   document.getElementById("hprev").innerHTML=tn(prev,"prev"); document.getElementById("hnext").innerHTML=tn(next,"next");
   ttl.innerHTML=`<span class="no${z.br?" br":""}">${stopNo(id)}</span><span class="h-zh">${esc(z.zh)}</span><span class="h-it">${esc(z.it)}</span>`;
@@ -1320,7 +1352,9 @@ function room(id){
     openId=openId===b.dataset.id?null:b.dataset.id;
     L2.innerHTML=sideList(id); L2.scrollTop=st; bindSide();
   });
-  bindSide();
+  bindSide(); app._rebind=bindSide;
+  const rs=app.querySelector(".rside"), rst=app.querySelector(".rs-tab");
+  if(rst) rst.onclick=()=>{const o=rs.classList.toggle("open"); rst.textContent=o?"◀":"☰ 展廳";};
   const cur=app.querySelector(".rside .mi.sel"), L=app.querySelector(".rside-l"); if(cur&&L) L.scrollTop=Math.max(0,cur.offsetTop-L.offsetTop-80);
   const mini=document.getElementById("mini");
   if(mini){
