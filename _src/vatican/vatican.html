@@ -1079,9 +1079,12 @@ function sideList(cur){
     h+=`<div class="sctip">⚡ ${esc(SHORT_TIP)}</div><ol class="mlist" aria-label="捷徑">`;
     for(const [n,id,t,d,big] of SHORT){
       const bn=id?stopNo(id):"";
-      h+=`<li class="mi scx${id&&(cur||selId)===id?" sel":""}${big?" scbig":""}"><div class="mi-r"><button class="mi-b"${id?` data-id="${id}"`:""} data-noexp="1"><span class="nos">${bn?`<span class="no">${bn}</span>`:`<span class="no nob"></span>`}<span class="no scn2">${n}</span></span><span class="mi-t">${esc(t)}${d?`<small class="scd">${esc(d)}</small>`:""}</span></button></div>${big?`<div class="scbig-t">${big}</div>`:""}</li>`;
+      h+=`<li class="mi scx${id&&(cur||selId)===id?" sel":""}${big?" scbig":""}"><div class="mi-r"><button class="mi-b"${id?` data-id="${id}"`:""} data-noexp="1"><span class="no scn2">${n}</span><span class="mi-t">${esc(t)}${d?`<small class="scd">${esc(d)}</small>`:""}</span></button></div>${big?`<div class="scbig-t">${big}</div>`:""}</li>`;
     }
-    h+=`</ol><details class="bq scqa"><summary><span class="bq-q">拉斐爾畫室和西斯汀很近嗎？可以先衝西斯汀，再回頭看拉斐爾畫室嗎？</span><span class="bq-a">很近，但不能回頭：要先看拉斐爾畫室（橘 7），再到西斯汀（橘 8）。</span></summary><ul>
+    h+=`</ol><details class="bq scqa"><summary><span class="bq-q">什麼時候去人比較少？</span><span class="bq-a">一般來說，下午 15:30 以後明顯變空。</span></summary><ul>
+      <li>上午 09:00–13:00 是大型旅行團和郵輪團的高峰；14:00–15:30 次之；15:30–16:00 以後人明顯變少。</li>
+      <li>地圖廊靠兩側窗戶的自然光，天亮的時候看得最清楚。</li>
+      <li>西斯汀 2014 年起改用 LED 照明，天色對它的影響比較小。</li></ul></details><details class="bq scqa"><summary><span class="bq-q">拉斐爾畫室和西斯汀很近嗎？可以先衝西斯汀，再回頭看拉斐爾畫室嗎？</span><span class="bq-a">很近，但不能回頭：要先看拉斐爾畫室（橘 7），再到西斯汀（橘 8）。</span></summary><ul>
       <li>拉斐爾畫室出來，往下穿過博吉亞居所和現代宗教藝術展區，就到西斯汀。</li>
       <li>這段路是單向管制，警衛不讓人從西斯汀逆向走回拉斐爾畫室。</li>
       <li>一旦離開西斯汀，只能走回程路線回到入口一帶，再重新走一次三條長廊，才能再到拉斐爾畫室。</li>
