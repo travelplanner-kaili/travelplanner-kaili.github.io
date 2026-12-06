@@ -654,17 +654,17 @@ CARN = dict(start='2027-01-23', last='2027-02-09', end='2027-02-10T00:00:00+01:0
     dict(id='street_pm', title='廣場街頭表演（下午場）', slots=[['15:00', '18:30']], where=['stefano', 'margherita', 'c_cassiano'],
          note='一天中表演最密集的時段。'),
     dict(id='water_e_go', tent=True, days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='水上表演 18:45 場：怎麼去', slots=[['17:45', '18:45']], where=['c_zacc_ca', 'c_portanuova', 'c_bacini'],
-         legs=[['接駁船（CA 線）', '17:45 開船', 'c_zacc_ca', 'c_portanuova', '下船後走到大水池'], ['水上巴士 4.1／4.2／5.1／5.2', '', '各站', 'c_bacini', '下船後走到入口；不要在「Arsenale」站下']],
-         note='18:45 開演。官網沒寫幾點開放入場，遲到可能不能進場，建議 18:00 前後到。接駁船只限有表演門票的人，另要 ACTV 船票。'),
+         legs=[['接駁船（CA 線）', '17:45 開船', 'c_zacc_ca', 'c_portanuova', '再走到大水池'], ['水上巴士 4.1／4.2／5.1／5.2', '', '各站', 'c_bacini', '別在 Arsenale 站下']],
+         note='18:45 開演，建議 18:00 前到。接駁船限有門票的人，另付 ACTV 船票。'),
     dict(id='water_e', tent=True, days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='兵工廠水上表演（18:45 場，約 45 分鐘）', slots=[['18:45', '19:30']], where=['c_darsena'],
          note='要買票、對號入座。2027 年還沒公布：先照 2026 年的排法推估（面具節第一個週末和最後一週，每晚兩場）。'),
     dict(id='water_l_go', tent=True, days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='水上表演 21:00 場：怎麼去', slots=[['20:00', '21:00']], where=['c_zacc_ca', 'c_portanuova', 'c_bacini'],
-         legs=[['接駁船（CA 線）', '20:00 開船', 'c_zacc_ca', 'c_portanuova', '下船後走到大水池'], ['水上巴士 4.1／4.2／5.1／5.2', '', '各站', 'c_bacini', '下船後走到入口；不要在「Arsenale」站下']],
-         note='21:00 開演。官網沒寫幾點開放入場，建議 20:15 前後到。接駁船只限有表演門票的人，另要 ACTV 船票。'),
+         legs=[['接駁船（CA 線）', '20:00 開船', 'c_zacc_ca', 'c_portanuova', '再走到大水池'], ['水上巴士 4.1／4.2／5.1／5.2', '', '各站', 'c_bacini', '別在 Arsenale 站下']],
+         note='21:00 開演，建議 20:15 前到。接駁船限有門票的人，另付 ACTV 船票。'),
     dict(id='water_l', tent=True, days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='兵工廠水上表演（21:00 場，約 45 分鐘）', slots=[['21:00', '21:45']], where=['c_darsena'],
          note='要買票、對號入座。2027 年還沒公布：先照 2026 年的排法推估。'),
     dict(id='water_back', tent=True, days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='水上表演散場：怎麼回去', slots=[['19:30', '20:00'], ['21:45', '22:15']], where=['c_portanuova', 'c_zacc_ca', 'c_bacini'],
-         legs=[['接駁船（CA 線）', '散場後開', 'c_portanuova', 'c_zacc_ca', '官網推薦搭這個'], ['水上巴士 4.1／4.2／5.1／5.2', '', 'c_bacini', '各站', 'Bacini 碼頭常要排隊']],
+         legs=[['接駁船（CA 線）', '散場後開', 'c_portanuova', 'c_zacc_ca', '官網推薦'], ['水上巴士 4.1／4.2／5.1／5.2', '', 'c_bacini', '各站', '常要排隊']],
          note='官網推薦搭接駁船回去。'),
     dict(id='weekend', tba=True, title='週末大型傳統活動（例如瑪麗亞節遊行）', slots=[], where=['piazza'], note='日期和路線看官網節目表。'),
   ],
@@ -1012,7 +1012,7 @@ css = '''<style>
 .cp-legrow { border-left: 3px solid var(--carn); padding: 2px 0 2px 8px; }
 .cp-legrow > b { display: block; font-size: 13px; color: var(--ink); }
 .cp-legrow > b i { font-style: normal; color: var(--carn); margin-left: 6px; }
-.cp-legafter { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
+.cp-legafter { font-size: 12px; color: var(--muted); margin-left: 2px; }
 .cp-legline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 2px; }
 .cp-legline .cp-arrow { font-weight: 800; color: var(--carn); }
 .cp-legline small { display: block; width: 100%; color: var(--muted); font-size: 12px; }
@@ -1026,6 +1026,7 @@ css = '''<style>
 .cp-add { font: 600 12px var(--f-body); padding: 2px 8px; margin-left: 4px; border-radius: 999px; border: 1.5px dashed var(--route, #D97706); background: var(--paper); color: var(--route, #D97706); cursor: pointer; }
 .cp-add.on { border-style: solid; background: var(--route, #D97706); color: var(--paper); }
 .carn-pane .cp-src, .d-carn .cp-src { margin: 8px 0 0; font-size: 11.5px; color: var(--muted); }
+@media (max-width: 640px) { .carn-pane .cp-src { display: none; } }   /* 2026-12-06 she: the gray notes made the phone panel long; the 活動表 keeps this line */
 .carn-table { position: fixed; inset: 0; z-index: 3000; background: rgba(0,0,0,.45); display: flex; align-items: flex-start; justify-content: center; overflow: auto; padding: 24px 12px; }
 .carn-table[hidden] { display: none !important; }
 .carn-table .ct-box { position: relative; background: var(--paper); color: var(--ink); max-width: 760px; width: 100%; border-radius: 14px; border-top: 6px solid var(--carn); padding: 18px 20px 22px; font: 15px/1.6 var(--f-body); }
