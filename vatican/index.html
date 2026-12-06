@@ -116,6 +116,11 @@ main.vmode{max-width:none;padding:0!important}
 @media (prefers-reduced-motion:reduce){.vdrawer{transition:none}}
 .ia-head{font-weight:800;font-size:15px;margin:2px 4px 6px}
 .ia-head small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.ia-tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 2px 8px}
+.ia-tag{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.ia-tag b{margin-right:5px;color:var(--brand)}
+.ia-tag.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.ia-tag.on b{color:#fff}
 .ia-g{font-size:12.5px;font-weight:800;color:var(--mute);margin:12px 4px 4px}
 .ia-g small{display:block;font-weight:400}
 .ia{border-radius:10px;margin:2px 0;border:1px solid transparent}
@@ -358,7 +363,7 @@ const ROOMS = {
   ],
   enter:"進來的門在《最後的審判》這一頭。先轉身面向《最後的審判》，再看下面的圖：天花板的畫要面向它看才是正的。",
   groups:[
-   {name:"祭壇牆", note:"米開朗基羅，1536–1541 年", items:[
+   {name:"祭壇牆", tag:"祭壇牆", code:"A", note:"米開朗基羅，1536–1541 年", items:[
      {n:"A", c:C_M, must:true, t:"最後的審判", it:"Giudizio Universale",
       w:"整面祭壇牆",
       y:"耶穌在上方正中間舉起右手審判，左邊是聖母。左下角是死者從墳墓裡爬起來、往上升；右下角是被打入地獄的人。"},
@@ -372,7 +377,7 @@ const ROOMS = {
       w:"最上面的兩個半圓",
       y:"左邊是十字架，右邊是鞭打耶穌的柱子。"}
    ]},
-   {name:"天花板中央九格", note:"米開朗基羅，1508–1512 年；從祭壇這頭往出口排", items:[
+   {name:"天花板中央九格", tag:"天花板中央", code:"1–9", note:"米開朗基羅，1508–1512 年；從祭壇這頭往出口排", items:[
      {n:"1", c:C_M, t:"分開光暗", w:"最靠祭壇", y:"他最後畫的一格，上帝只用幾筆就畫成。"},
      {n:"2", c:C_M, t:"創造日、月與草木", w:"", y:"同一格裡上帝出現兩次：一次正面，一次背影飛走。"},
      {n:"3", c:C_M, t:"分開水陸", w:"", y:""},
@@ -383,7 +388,7 @@ const ROOMS = {
      {n:"8", c:C_M, t:"大洪水", w:"", y:"他最早畫的幾格之一，人物畫得很小很多；之後越畫人越大。"},
      {n:"9", c:C_M, t:"挪亞醉酒", w:"最靠出口", y:""}
    ]},
-   {name:"天花板其他", note:"米開朗基羅", items:[
+   {name:"天花板其他", tag:"天花板其他", code:"J Z S K", note:"米開朗基羅", items:[
      {n:"J", c:C_M, t:"先知約拿", w:"《最後的審判》正上方", y:"身體往後仰、抬頭看上帝，旁邊有一條大魚。"},
      {n:"Z", c:C_M, t:"先知撒迦利亞", w:"出口那面牆的正上方", y:""},
      {n:"S", c:C_M, t:"先知和女先知", w:"九格兩側的大座位上，左右各五位",
@@ -391,7 +396,7 @@ const ROOMS = {
      {n:"K", c:C_M, t:"四個角落", w:"天花板四角的三角形",
       y:"祭壇這頭：銅蛇、哈曼受刑；出口這頭：大衛與歌利亞、猶滴斬首何樂弗尼。"}
    ]},
-   {name:"左牆：摩西生平", note:"15 世紀，1481–1482 年；從祭壇往出口排", items:[
+   {name:"左牆：摩西生平", tag:"左牆：摩西", code:"M1–6", note:"15 世紀，1481–1482 年；從祭壇往出口排", items:[
      {n:"M1", c:C_Q, t:"摩西前往埃及", w:"", y:"佩魯吉諾、平圖里基奧"},
      {n:"M2", c:C_Q, must:true, t:"摩西的考驗", w:"", y:"波提切利。畫面裡同時畫了好幾段故事，右邊打水的兩個少女很有名。"},
      {n:"M3", c:C_Q, t:"過紅海", w:"", y:"羅塞利工作室"},
@@ -399,7 +404,7 @@ const ROOMS = {
      {n:"M5", c:C_Q, t:"可拉受罰", w:"", y:"波提切利。背景有一座羅馬的君士坦丁凱旋門。"},
      {n:"M6", c:C_Q, t:"摩西的遺言與死亡", w:"最靠出口", y:"西紐雷利"}
    ]},
-   {name:"右牆：耶穌生平", note:"15 世紀；跟左牆一一對應", items:[
+   {name:"右牆：耶穌生平", tag:"右牆：耶穌", code:"C1–6", note:"15 世紀；跟左牆一一對應", items:[
      {n:"C1", c:C_Q, t:"耶穌受洗", w:"", y:"佩魯吉諾"},
      {n:"C2", c:C_Q, t:"耶穌受試探", w:"", y:"波提切利"},
      {n:"C3", c:C_Q, t:"召喚彼得與安德烈", w:"", y:"吉蘭達約"},
@@ -407,7 +412,7 @@ const ROOMS = {
      {n:"C5", c:C_Q, must:true, t:"交付天國之鑰", w:"出口這頭的第二幅", y:"佩魯吉諾。耶穌把鑰匙交給彼得，後面是一大片廣場和八角形的建築。"},
      {n:"C6", c:C_Q, t:"最後的晚餐", w:"最靠出口", y:"羅塞利"}
    ]},
-   {name:"其他", note:"", items:[
+   {name:"其他", tag:"其他", code:"E P", note:"", items:[
      {n:"E", c:C_Q, t:"出口牆的兩幅", w:"出口那面牆", y:"左：爭奪摩西遺體；右：耶穌復活。16 世紀壁畫損壞後重畫的。"},
      {n:"P", c:C_Q, t:"歷代教宗像", w:"兩側牆上方、窗戶之間", y:"跟兩側壁畫是同一批畫家畫的。"}
    ]}
@@ -859,14 +864,18 @@ function itemsAccordion(r){
   let h=`<div class="ia-head">解說</div>`;
   if(r.intro) h+=`<p class="acc-intro">${esc(r.intro)}</p>`;
   let k=0;
-  for(const g of r.groups){
+  const tags=r.groups.every(g=>g.tag);
+  if(tags) h+=`<div class="ia-tags">${r.groups.map((g,i)=>`<button class="ia-tag${i?"":" on"}" data-g="${i}"><b>${esc(g.code)}</b>${esc(g.tag)}</button>`).join("")}</div>`;
+  r.groups.forEach((g,gi)=>{
+    if(tags) h+=`<div class="ia-gp" data-g="${gi}"${gi?" hidden":""}>`;
     h+=`<div class="ia-g">${esc(g.name)}${g.note?`<small>${esc(g.note)}</small>`:""}</div>`;
     for(const it of g.items){
       const n=it.n||String(++k), c=it.c||"var(--route)";
       h+=`<div class="ia" data-ref="${n}"><button class="ia-b" data-ref="${n}" aria-expanded="false"><span class="n" style="background:${c}">${n}</span><span class="ia-t">${esc(it.t)}${it.must?`<span class="must">必看</span>`:""}</span><span class="chev">▸</span></button>
         <div class="ia-d" hidden>${it.it?`<div class="iti">${esc(it.it)}</div>`:""}${it.w?`<div class="w">📍 ${esc(it.w)}</div>`:""}${it.y?`<div class="y">${esc(it.y)}</div>`:""}</div></div>`;
     }
-  }
+    if(tags) h+=`</div>`;
+  });
   return h;
 }
 function roomVisual(id,z,r){
@@ -937,7 +946,10 @@ function bindVisual(){
   tab.onclick=()=>setDrawer(!drawer.classList.contains("open"));
   // 對照
   const hi=n=>{ app.querySelectorAll(".vview .badge.gone").forEach(q=>q.classList.remove("gone")); };
+  const showG=gi=>{ app.querySelectorAll(".ia-tag").forEach(t=>t.classList.toggle("on",t.dataset.g==gi)); app.querySelectorAll(".ia-gp").forEach(g=>g.hidden=g.dataset.g!=gi); };
+  app.querySelectorAll(".ia-tag").forEach(t=>t.onclick=()=>showG(t.dataset.g));
   const open=(n,fromVis)=>{
+    const gp=app.querySelector(`.ia[data-ref="${n}"]`); if(gp&&gp.closest(".ia-gp")) showG(gp.closest(".ia-gp").dataset.g);
     let target=null;
     app.querySelectorAll(".ia").forEach(el=>{
       const me=el.dataset.ref===n, isOpen=!el.querySelector(".ia-d").hidden;
