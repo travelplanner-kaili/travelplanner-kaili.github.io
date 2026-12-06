@@ -119,8 +119,8 @@ main.vmode{max-width:none;padding:0!important}
 .ia-pic img{display:block;height:130px;width:auto;max-width:100%;object-fit:cover}
 .ia-img .ia-pic:only-child img{width:100%;height:auto;max-height:220px;object-fit:contain}
 .ia-pic span{position:absolute;left:0;right:0;bottom:0;font-size:11.5px;color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;text-align:left}
-.lb{position:fixed;inset:0;z-index:50;background:#111;display:flex;flex-direction:column;color:#eee}
-.lb[hidden]{display:none!important}
+#lb{position:fixed;inset:0;z-index:50;background:#111;display:flex;flex-direction:column;color:#eee}
+#lb[hidden]{display:none!important}
 .lb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;font-weight:700}
 .lb-x{border:0;background:var(--brand);color:#fff;font-weight:700;border-radius:9px;padding:7px 12px;font-size:14px;flex:none}
 .lb-st{flex:1;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
@@ -352,6 +352,14 @@ main.wide{max-width:1280px;padding-bottom:80px}
 .nb text{fill:#fff;font-weight:800}
 .nb.br circle{fill:var(--card);stroke:var(--mute);stroke-width:1.5px}
 .nb.br text{fill:var(--mute)}
+.mleg .lsc{border-top-color:#e07b1f!important}
+.rt.sc{stroke:#e07b1f;stroke-dasharray:4 3;opacity:1}
+.scn{fill:#c2620b;font-weight:800;pointer-events:none}
+.svc{pointer-events:auto}
+.svc circle{fill:var(--card);stroke:#999;stroke-width:.6px;vector-effect:non-scaling-stroke}
+.svl{fill:var(--mute);font-weight:600}
+.sc-box h3{color:#c2620b}
+.sc-svg{width:100%;max-width:520px;display:block;margin:4px auto 8px;border-radius:8px}
 .rt.brl{stroke:var(--mute);stroke-dasharray:3 3;opacity:.7}
 .no{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:12px;background:var(--route);color:#fff;font-size:13px;font-weight:800;margin-right:8px;padding:0 6px;vertical-align:2px}
 .no.br{background:var(--card);color:var(--mute);border:1.5px solid var(--mute)}
@@ -389,7 +397,7 @@ const ZONES = [
  {id:"biga", zh:"雙輪馬車廳", it:"Sala della Biga", sub:"大理石雙輪馬車"},
  {id:"candelabri", zh:"燭台廊", it:"Galleria dei Candelabri", sub:"大理石燭台和雕像"},
  {id:"arazzi", zh:"掛毯陳列室", it:"Galleria degli Arazzi", key:true, sub:"拉斐爾學生設計的掛毯"},
- {id:"carte", zh:"地圖廊", it:"Galleria delle Carte Geografiche", key:true, sub:"16 世紀義大利各地的大地圖，天花板金碧輝煌"},
+ {id:"carte", zh:"地圖廊", it:"Galleria delle Carte Geografiche", key:true, sub:"16 世紀義大利各地的大地圖，天花板金碧輝煌。走到底的小廳有捷徑岔路：左邊往拉斐爾畫室，正前方直達西斯汀"},
  {id:"sobieski", zh:"索別斯基廳、無染原罪廳", it:"Sala Sobieski・Sala dell'Immacolata", sub:"走向拉斐爾畫室前的兩個大廳"},
  {id:"raffaello", zh:"拉斐爾畫室", it:"Stanze di Raffaello", key:true,
   sub:"原本是教宗儒略二世在梵蒂岡宮樓上的私人套房。1508 年，25 歲的拉斐爾來到羅馬，接手裝飾這四個相連的房間；同一時間，33 歲的米開朗基羅正在不遠處的西斯汀畫天花板。四個房間看得到拉斐爾畫風的變化：從簽字廳的古典和諧，到後來更戲劇化的光影和構圖。"},
@@ -602,7 +610,7 @@ const ROOMS = {
 /* ===== 各區重要作品（2026-12 依館方網站等資料整理；館方會換展、修復，以現場為準）===== */
 const W=(t,it,w,y,must)=>({t,it,w,y,must});
 Object.assign(ROOMS,{
- entrance:{intro:"這一區是驗票、安檢、寄物和租語音導覽的地方，沒有必看的作品。大背包和長雨傘通常要先寄放。", groups:[]},
+ entrance:{intro:"這一區是驗票、安檢、寄物和租語音導覽的地方，沒有必看的作品。大背包和長雨傘通常要先寄放。", alert:`<div class="box sc-box"><h3>⚡ 趕時間的走法</h3><ul><li>進館後只找寫著「CAPPELLA SISTINA」的指標走，可以跳過埃及館、基亞拉蒙蒂、庇護-克里門提諾（八角庭院），直接上樓到燭台廊。</li><li>跳過的展廳之後能不能再回頭看，以現場為準。</li><li>地圖廊走到底還有一條捷徑，可以跳過拉斐爾畫室，請看 7 號地圖廊的說明。</li></ul></div>`, groups:[]},
  egizio:{intro:"九個展廳，很多房間的牆面還保留 19 世紀仿埃及風格的裝飾。最後一間是半圓形的大廳，外面是松果庭院的大壁龕露台。",
   groups:[{name:"重要作品",items:[
    W("奧西里斯－安提諾烏斯像","Osiride-Antinoo","第 III 廳（照哈德良別墅埃及神廟重建的展廳）","安提諾烏斯是哈德良皇帝的寵臣，在尼羅河溺死後被神化；整間展廳照哈德良別墅的埃及神廟布置。",true),
@@ -651,7 +659,30 @@ Object.assign(ROOMS,{
    W("耶穌復活","La Resurrezione","左牆","很多人說耶穌的眼睛會跟著你走：一邊走過去一邊看他的眼睛。")]},
    {name:"右牆",items:[W("教宗烏爾巴諾八世生平掛毯","Vita di Urbano VIII","右牆","17 世紀巴貝里尼家族工坊織的。")]},
    {name:"頭頂",items:[W("天花板","","頭頂","看起來像浮雕，其實是畫出來的，記得抬頭。")]}]},
- carte:{intro:"長 120 公尺、寬 6 公尺，40 幅義大利各地的大地圖，1580–1583 年由天文學家丹蒂設計。地圖沿著亞平寧山脈分兩邊。",
+ carte:{alert:`<div class="box sc-box"><h3>⚡ 捷徑：地圖廊走到底的小廳</h3>
+<svg viewBox="0 0 360 230" class="sc-svg" role="img" aria-label="捷徑岔路示意圖">
+<rect x="0" y="0" width="360" height="230" fill="#f3ead8"/>
+<path d="M95,215 L95,70 Q180,-5 265,70 L265,215" fill="#efe1c4" stroke="#b9a37a" stroke-width="2"/>
+<path d="M128,215 L128,105 Q180,62 232,105 L232,215 Z" fill="#c9a98f" stroke="#9c7d63" stroke-width="2"/>
+<rect x="160" y="138" width="40" height="77" fill="#dfe9ee" stroke="#7d8b91" stroke-width="2"/>
+<rect x="163" y="126" width="34" height="9" fill="#fff" stroke="#b3262d" stroke-width="1.5"/>
+<text x="180" y="133" text-anchor="middle" font-size="5.5" fill="#b3262d" font-weight="700">Cappella Sistina</text>
+<path d="M0,215 H360" stroke="#888" stroke-width="2"/>
+<rect x="30" y="100" width="44" height="64" rx="4" fill="#fff" stroke="#999"/>
+<text x="64" y="113" font-size="10" fill="#b3262d" font-weight="800" text-anchor="end">←</text>
+<g font-size="4.3" fill="#333"><text x="34" y="122">Cappella Sistina</text><text x="34" y="129">Arte Contemporanea</text><text x="34" y="136">Appartamento Borgia</text><text x="34" y="143" font-weight="700">Stanze di Raffaello</text><text x="34" y="150">Sala dell'Immacolata</text><text x="34" y="157">Sala Sobieski</text></g>
+<path d="M52,164 L52,172" stroke="#555" stroke-width="1.5"/>
+<text x="6" y="190" font-size="14" font-weight="800" fill="#1f5f99">左邊牌子 ←</text>
+<text x="6" y="207" font-size="12" fill="#1f5f99">先去拉斐爾畫室</text><text x="6" y="222" font-size="12" fill="#1f5f99">再到西斯汀</text>
+<path d="M180,118 L180,100" stroke="#b3262d" stroke-width="2"/>
+<text x="282" y="28" font-size="14" font-weight="800" fill="#b3262d" text-anchor="middle">正前方的門 ↑</text>
+<text x="282" y="46" font-size="12" fill="#b3262d" text-anchor="middle">直達西斯汀（捷徑）</text>
+<path d="M250,52 L192,120" stroke="#b3262d" stroke-width="1.5" stroke-dasharray="3 2"/>
+</svg>
+<ul><li>地圖廊（7）走到底，會進到一個有天窗的小廳。</li>
+<li><b>左邊</b>的指標牌寫著「Stanze di Raffaello」：往左是完整路線，先看拉斐爾畫室（9），再到西斯汀。</li>
+<li><b>正前方</b>的門上小牌寫「Cappella Sistina」：直接到西斯汀，跳過 8、9、10。</li>
+<li>拉斐爾畫室是必看，除非真的趕時間，不要走錯門。</li></ul></div>`, intro:"長 120 公尺、寬 6 公尺，40 幅義大利各地的大地圖，1580–1583 年由天文學家丹蒂設計。地圖沿著亞平寧山脈分兩邊。",
   groups:[{name:"重要作品",items:[
    W("左牆的地圖","","左手邊（窗外是觀景庭院）","面向利古里亞海、第勒尼安海的地區。",true),
    W("右牆的地圖","","右手邊（窗外是梵蒂岡花園）","阿爾卑斯山和亞得里亞海沿岸的地區。",true),
@@ -839,7 +870,9 @@ const FLOORS=[
   small:[["庇護五世居所",-28,182,"end"]],
   brr:["-40,-132 0,-150 18,-170"],
   route:["-45,-127 -34,-128 -31,-50 -27,-6 -22,166 -18,180 -8,193 18,191 40,191 60,181"],
-  notes:[["↑ 從主樓層上來",-60,-120,"end"],["↓ 下樓往西斯汀",70,170,"start"]]},
+  notes:[["↑ 從主樓層上來",-60,-120,"end"],["↓ 下樓往西斯汀",70,170,"start"]],
+  sc:["-22,170 -40,190 -36,222"], scn:[["⚡ 捷徑：直達西斯汀",-40,232,"middle"]],
+  svc:[["wc",72,200]]},
  {k:"1", name:"主樓層", sub:"官方地圖的 1 樓：雕像區、西斯汀、圖書館走廊、畫廊",
   z:[
    {id:"entrance", g:"entr", n:[-188,-138], lab:["入口・語音導覽",-150,-136,"middle",7]},
@@ -858,10 +891,13 @@ const FLOORS=[
   route:["-150,-150 -95,-140 -55,-130 -46,-127 -30,-142 0,-143 22,-148 30,-172",
          "40,192 12,210 -8,222",
          "15,232 40,222 58,190 58,40 54,-30 48,-128 40,-142 -20,-146 -34,-168"],
-  notes:[["↑ 上樓到馬車廳",62,-150,"start"],["↓ 從樓上下來",70,184,"start"],["地圖上的路線是大致走法",-200,232,"start"]]},
+  notes:[["↑ 上樓到馬車廳",62,-150,"start"],["↓ 從樓上下來",70,184,"start"],["地圖上的路線是大致走法",-200,232,"start"]],
+  scn:[["⚡ 捷徑從樓上下來",-34,232,"end"]],
+  svc:[["bag",-172,-152,"寄物處"],["post",-60,-182,"郵局"],["wc",-68,-152],["cafe",30,-104,"Bistrot"],["cafe",-72,-62,"自助餐廳"],["wc",-58,-72],["wc",68,206]]},
  {k:"0", name:"地下", sub:"官方地圖的地下層：民族誌、馬車館、郵票錢幣（不在重點路線上）",
   z:[], pins:[["民族誌博物館 Anima Mundi",-107,-149],["馬車館",-62,-56]],
-  notes:[["郵票錢幣博物館：地圖資料沒有標位置",-200,232,"start"]]}
+  notes:[["郵票錢幣博物館：地圖資料沒有標位置",-200,232,"start"]],
+  svc:[["cafe",-80,-46,"馬車館咖啡"],["wc",-64,-68]]}
 ];
 /* 不開放或不在參觀路線上的建築：灰色小字（f＝出現在哪幾層） */
 const CTXLAB=[
@@ -885,6 +921,8 @@ const CTXLAB=[
     (F.z||[]).forEach(z=>{ if(z.c) z.c=[-z.c[0],-z.c[1],z.c[2]]; if(z.n) z.n=[-z.n[0],-z.n[1]]; z.lab=[z.lab[0],-z.lab[1],-z.lab[2],sw(z.lab[3]),z.lab[4]]; });
     ["small","notes"].forEach(n=>F[n]=(F[n]||[]).map(([t,x,y,an,fs])=>[t,-x,-y,sw(an),fs]));
     F.pins=(F.pins||[]).map(([t,x,y])=>[t,-x,-y]);
+    F.scn=(F.scn||[]).map(([t,x,y,an])=>[t,-x,-y,sw(an)]); F.sc=(F.sc||[]).map(fp);
+    F.svc=(F.svc||[]).map(([t,x,y,l])=>[t,-x,-y,l]);
     F.route=(F.route||[]).map(fp); F.brr=(F.brr||[]).map(fp);
   }
   CTXLAB.forEach(c=>{c.x=-c.x; c.y=-c.y; c.an=sw(c.an||"middle");});
@@ -921,6 +959,10 @@ function planMuseum(fk,hl,view){
   (F.small||[]).forEach(([tx,x,y,an,fs])=>s+=`<text class="sm" x="${x}" y="${y}" text-anchor="${an}" font-size="${fs||4.5}">${esc(tx)}</text>`);
   (F.pins||[]).forEach(([tx,x,y])=>s+=`<circle cx="${x}" cy="${y}" r="3.5" class="pin"/><text class="sm" x="${x-6}" y="${y+2}" text-anchor="end" font-size="6">${esc(tx)}</text>`);
   (F.notes||[]).forEach(([tx,x,y,an])=>s+=`<text class="nt" x="${x}" y="${y}" text-anchor="${an}" font-size="5.5">${esc(tx)}</text>`);
+  (F.sc||[]).forEach(r=>s+=`<polyline points="${r}" class="rt sc" marker-end="url(#ar)"/>`);
+  (F.scn||[]).forEach(([tx,x,y,an])=>s+=`<text class="scn" x="${x}" y="${y}" text-anchor="${an}" font-size="6">${esc(tx)}</text>`);
+  const SV={wc:["🚻","廁所"],cafe:["☕","咖啡、簡餐"],bag:["🧳","寄物處"],post:["✉️","梵蒂岡郵局"]};
+  (F.svc||[]).forEach(([t,x,y,l])=>s+=`<g class="svc"><title>${esc(l||SV[t][1])}</title><circle cx="${x}" cy="${y}" r="5.2"/><text x="${x}" y="${y+2.4}" text-anchor="middle" font-size="6.5">${SV[t][0]}</text>${l?`<text class="svl" x="${x}" y="${y+11}" text-anchor="middle" font-size="4.2">${esc(l)}</text>`:""}</g>`);
   s+=nbs;
   // 指北、比例尺
   s+=`<g class="nt"><path d="M-105,-235 l5,13 l-5,-4 l-5,4 z" fill="currentColor" transform="rotate(180 -105 -228.5)"/><text x="-105" y="-212" text-anchor="middle" font-size="7" font-weight="700">北</text>
@@ -1016,7 +1058,7 @@ function mapBlock(){
   return `<div class="floors">${FLOORS.map(f=>`<button data-f="${f.k}" class="${f.k===floorK?"on":""}">${f.name}</button>`).join("")}</div>
    <p class="fsub">${esc(F.sub)}</p>
    <div class="mgrid">${sideList()}<div class="mright"><div class="mbox">${planMuseum()}</div><div class="zbtn"><button data-z="in" aria-label="放大">＋ 放大</button><button data-z="out" aria-label="縮小">－ 縮小</button><button data-z="all" aria-label="看整張">看整張</button></div></div></div>
-   <div class="mleg"><span><b class="lk"></b>你框起來的重點</span><span><b class="ld"></b>導覽已完成</span><span><b class="lr"></b>正路（大致）</span><span><b class="lr lb"></b>支線</span><span>~ 範圍是大概的</span></div>
+   <div class="mleg"><span><b class="lk"></b>你框起來的重點</span><span><b class="ld"></b>導覽已完成</span><span><b class="lr"></b>正路（大致）</span><span><b class="lr lb"></b>支線</span><span><b class="lr lsc"></b>捷徑</span><span>🚻 廁所</span><span>☕ 咖啡、簡餐</span><span>🧳 寄物</span><span>✉️ 郵局</span><span>~ 範圍是大概的</span></div>
    <p class="gh">照實際比例畫，入口在下、往前走就是往上（北在下）。單指拖曳、雙指或＋－縮放，點展廳看導覽。</p>`;
 }
 function bindMap(){
@@ -1237,6 +1279,7 @@ function room(id){
     }
     h+=`<div class="colB">`;
     if(r.intro) h+=`<div class="box intro">${esc(r.intro)}</div>`;
+    if(r.alert) h+=r.alert;
     let k=0;
     for(const g of r.groups){
       h+=`<div class="grp">${esc(g.name)} ${g.note?`<small>${esc(g.note)}</small>`:""}</div>`;
