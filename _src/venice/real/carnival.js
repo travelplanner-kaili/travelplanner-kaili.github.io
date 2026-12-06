@@ -171,6 +171,10 @@
   const _setOn = setOn;
   setOn = function (v) { if (v && window.SHOP_ON) document.querySelector(".shop-btn").click(); _setOn(v); };
   document.querySelectorAll(".shop-btn").forEach(b => b.addEventListener("click", () => { if (window.SHOP_ON && on) _setOn(false); }));
+  /* 2026-12-06: City Walk's route chips also sit at the top-left: 面具節 and City Walk one at a time */
+  const _setOn2 = setOn;
+  setOn = function (v) { if (v && window.ROUTE_ON) document.querySelector(".icon-btn.route").click(); _setOn2(v); };
+  document.querySelectorAll(".icon-btn.route").forEach(b => b.addEventListener("click", () => { if (window.ROUTE_ON && on) _setOn2(false); }));
   carnSpots.forEach(s => { s.g.style.setProperty("--c", "var(--carn)"); s.g.style.setProperty("--pc", "var(--carn)"); });
   window.carnSet = (day, min) => setSel(day, min);   // tests
   if (qs.has("carn")) setOn(true);   // a shared link can open straight into 面具節

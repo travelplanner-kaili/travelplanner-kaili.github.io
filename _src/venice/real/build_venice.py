@@ -473,6 +473,13 @@ EAT += [
 for _e3 in EAT:
     if _e3['id'] in ('s_tonolo', 's_rosasalva', 's_rizzardini', 's_bonifacio'):   # shops that sell frittelle (her note)
         _e3['remind'] = (_e3.get('remind') or []) + [_FRIT]
+EAT.append(  # 2026-12-06 from her picture 「從聖露西亞車站散步到聖馬可廣場」; hours, position from Google Maps (no rating shown: a shop, not a place to eat)
+  dict(id='s_rizzo', ll=[45.4387664, 12.3370571], name='Pastificio Giacomo Rizzo', latin='Pasta di Giacomo Rizzo, Salizada S. Giovanni Grisostomo 5778', slogan='百年手工義大利麵專賣店',
+       feature='1905 年開業、家族傳了四代的義大利麵專賣店，在十二使徒橋往里亞托橋的路上（Suso 分店旁）。賣各種形狀、彩色的乾燥義大利麵，還有新鮮的義大利餃、松露油、巴薩米克醋、橄欖油，可以買回台灣當伴手禮。',
+       tips=['彩色義大利麵（菠菜、番茄、墨魚染色）和貢多拉造型的義大利麵是招牌伴手禮。', '店很小，乾麵很輕，適合放行李箱。'],
+       when='從火車站走往里亞托橋時順路。', week=['09:00–13:00、15:00–19:00', '09:00–13:00、15:00–19:00', '09:00–13:00', '09:00–13:00、15:00–19:00', '09:00–13:00、15:00–19:00', '09:00–13:00、15:00–19:00', ''],
+       hours=['週一、二、四至六 09:00–13:00、15:00–19:00', '週三只開上午 09:00–13:00', '週日休', '（Google 地圖資料，2026-12 查；當週週二是義大利國定假日休息，平常週二照常）'],
+       price='看商品，乾燥義大利麵一包幾歐元起', sPrice=None, remind=['中午 13:00–15:00 午休。']))
 for e in EAT:
     t = dict(id=e['id'], cat='open', tier='購物', shop=True, compact=True, name=e['name'], latin=e['latin'], slogan=e['slogan'], feature=e['feature'],
              tips=e['tips'], when=e['when'], stay='約 30 分鐘～1 小時', hours=e['hours'], price=e['price'], sPrice=e['sPrice'], sTime='用餐')
@@ -514,9 +521,17 @@ SIGHTS = [
   dict(id='apostoli', tier='次要', cat='open', ll=[45.44002, 12.33646], name='十二使徒橋', latin='Ponte dei Santi Apostoli',
        feature='新街（Strada Nova）往里亞托路上的橋，旁邊是聖使徒廣場和聖使徒教堂，名字來自這座教堂。',
        tips=['附近有冰淇淋和義大利麵專賣店，散步時可以停一下。'], when='從火車站走往里亞托時順路。', stay='約 5 分鐘'),
+  dict(id='teatroitalia', tier='次要', cat='free', ll=[45.4440769, 12.3294959], name='義大利劇院超市（Despar）', latin='Despar Teatro Italia, Campiello de l\'Anconeta',
+       feature='1916 年開幕的老劇院（後來當電影院），新哥德式加新藝術風格的建築；整修後 2016 年 12 月改成 Despar 超市，天花板的濕壁畫、灰泥裝飾都還在，被稱為「義大利最美的超市」。在尖塔橋和新街（Strada Nova）之間，就在散步路線上。',
+       tips=['抬頭看天花板中間的濕壁畫《義大利榮耀的寓言》。', '可以順便買水、零食、伴手禮（巧克力、餅乾、義大利麵）。', '正面的窗戶仿總督宮的哥德式窗。'],
+       when='從火車站走往里亞托時順路，進去逛 10 分鐘。', stay='約 10～15 分鐘',
+       hours=['每日 08:00–21:00', '（Google 地圖資料，2026-12 查）'], price='免費（是超市，進去逛不用錢）。',
+       links=[['Despar Teatro Italia 介紹（idealista，英文）', 'https://www.idealista.it/en/news/node/441993']],
+       remind=['是營業中的超市，拍照時別擋到購物的人。']),
   dict(id='geremia', tier='次要', cat='free', ll=[45.44264, 12.32533], name='聖耶肋米亞教堂', latin='Chiesa dei Santi Geremia e Lucia',
        feature='尖塔橋旁的教堂，裡面供奉聖露西亞（Santa Lucia）的遺體；聖露西亞火車站的名字就是來自她。',
-       tips=['教堂就在火車站往里亞托的路上，經過時可以進去看看。'], when='從火車站走往里亞托時順路。', stay='約 15 分鐘', hours=['開放時間請看 Google 地圖'], price='免費。'),
+       tips=['教堂就在火車站往里亞托的路上，經過時可以進去看看。'], when='從火車站走往里亞托時順路。', stay='約 15 分鐘', hours=['週一至週六 10:00–13:00、14:00–18:00', '週日 09:30–13:00、14:00–17:30', '（Google 地圖資料，2026-12 查；宗教節日可能不同）'], price='免費。',
+       remind=['彌撒時段（Google 地圖資料）：週日 10:00、週二四六 16:30，彌撒時請勿參觀走動。']),
   dict(id='chiodo', tier='次要', cat='open', ll=[45.44284, 12.33473], name='釘子橋與仁慈橋', latin='Ponte Chiodo / Ponte della Misericordia',
        feature='米塞里科迪亞一帶的兩座小橋。釘子橋兩側沒有欄杆，保留威尼斯老橋的樣子，很少見。',
        tips=['釘子橋沒有欄杆，拍照時注意腳步。'], when='逛米塞里科迪亞堤岸時順路。', stay='約 10 分鐘'),
@@ -560,6 +575,8 @@ SIGHTS = [
                '去看狂歡節水上表演不要在 Arsenale 站下船：表演入口在兵工廠北側，要搭 4.1、4.2、5.1、5.2 號線到「Bacini – Arsenale Nord」站，班次看 ACTV 官方時刻表。'],
        links=[['兵工廠水上表演的地點和走法（容易迷路，臉書社團分享）', 'https://www.facebook.com/groups/584408401736023/posts/3462254523951382/'], ['威尼斯狂歡節官網（水上表演購票）', 'https://www.carnevale.venezia.it/'], _ACTV_TT, ['怎麼參觀兵工廠（威尼斯市政府）', 'https://www.comune.venezia.it/it/node/24843']]),
 ]
+WEEK['teatroitalia'] = ['08:00–21:00'] * 7   # 2026-12-06 (Google Maps)
+WEEK['geremia'] = ['10:00–13:00、14:00–18:00'] * 6 + ['09:30–13:00、14:00–17:30']   # 2026-12-06 she: the box had no hours (Google Maps)
 WEEK['rezzonico'] = ['10:00–17:00', '', '10:00–17:00', '10:00–17:00', '10:00–17:00', '10:00–17:00', '10:00–17:00']   # Mon..Sun, closed Tue
 WEEK['mocenigo'] = ['', '10:00–17:00', '10:00–17:00', '10:00–17:00', '10:00–17:00', '10:00–17:00', '10:00–17:00']    # closed Mon
 for e in SIGHTS:
@@ -849,7 +866,45 @@ CITY = {
   'demo': [dict(id='sanmarco', time='09:30', note='先上官網預約時段'), dict(id='ducale', time='11:00', note=''), dict(id='rialto', time='14:00', note='')],
 }
 city_js = 'const CITY = ' + json.dumps(CITY, ensure_ascii=False) + ';\n'
+# ---- 2026-12-06 she: City Walk from her picture 「從聖露西亞車站散步到聖馬可廣場」. The line is the OSM walking route
+# (routing.openstreetmap.de, fetched through her desktop browser) through the stops, out-and-back spurs removed: walk_station_sanmarco.json.
+_WALK = json.load(open(OUT + 'walk_station_sanmarco.json'))
+import math as _m
+_wl = sum(_m.hypot((_WALK[i][0] - _WALK[i - 1][0]) * 111320, (_WALK[i][1] - _WALK[i - 1][1]) * 111320 * _m.cos(_m.radians(45.44))) for i in range(1, len(_WALK)))
+_wkm, _wmin = round(_wl / 1000, 1), int(round(_wl / 80 / 5) * 5)
+_WS = [('station', '聖露西亞火車站', '起點。出站往左手邊的 Lista di Spagna 街走。'),
+       ('scalzi', '赤足橋', '車站正前方橫跨大運河的石橋，出發前先上橋拍大運河（不用過橋）。'),
+       ('s_vagone', 'Trattoria Il Vagone', '車站旁的人氣小館。'),
+       ('s_oppa', 'Oppa 韓式中式料理', '想吃亞洲菜時。'),
+       ('geremia', '聖耶肋米亞教堂', '供奉聖露西亞，車站的名字就是來自她；順路進去看。'),
+       ('guglie', '尖塔橋', '橋頭有四座小尖塔；過了橋就是卡納雷吉歐區。'),
+       ('ghetto', '猶太區', '從尖塔橋往北走約 3 分鐘，想看可以繞過去。'),
+       ('teatroitalia', '義大利劇院超市（Despar）', '老劇院改建的超市，進去抬頭看天花板的壁畫。'),
+       ('cadoro', '黃金宮', '新街（Strada Nova）旁、大運河邊的哥德式宮殿。'),
+       ('s_friedland', 'Fried Land', '炸海鮮外帶，可以邊走邊吃。'),
+       ('chiodo', '釘子橋與仁慈橋', '從新街往北一點，沒有欄杆的老橋。'),
+       ('apostoli', '十二使徒橋', '新街走到底就是這座橋。'),
+       ('s_suso2', 'Suso 冰淇淋（分店）', '十二使徒橋往里亞托的路上。'),
+       ('s_rizzo', 'Pastificio Giacomo Rizzo', '百年義大利麵專賣店，買伴手禮。'),
+       ('rialto', '里亞托橋', '上橋看大運河。要去聖馬可不用過橋，下橋往聖巴托洛梅奧廣場。'),
+       ('bartolomeo', '聖巴托洛梅奧廣場', '里亞托橋下的小廣場，在地人常約在這裡。'),
+       ('s_saraceno', 'Ristorante Caffè Saraceno', '過里亞托橋到對岸（聖保羅區），運河邊的餐廳。'),
+       ('s_zemei', 'Ostaria dai Zemei', '過橋到對岸，威尼斯小點 cicchetti。'),
+       ('s_domori', 'Cantina Do Mori', '過橋到對岸，老字號小酒館。'),
+       ('piazza', '聖馬可廣場', '終點。從聖巴托洛梅奧廣場沿梅爾切里亞街（Mercerie）走，從鐘塔下的拱門進廣場。')]
+ROUTES = [dict(id='w_sanmarco', name='City Walk：從車站散步到聖馬可廣場', tag='車站→聖馬可',
+  latin='Santa Lucia → Strada Nova → Rialto → Piazza San Marco',
+  stops=[k for k, n, t in _WS], stopsText=[[n, t] for k, n, t in _WS],
+  summary='約 %s 公里，純步行約 %d 分鐘（不含參觀、吃東西）。從聖露西亞火車站走新街（Strada Nova）到里亞托橋，再沿梅爾切里亞街到聖馬可廣場，全程走路、不用搭船。' % (_wkm, _wmin),
+  why=['第一次到威尼斯最推薦的走法：一路是威尼斯的日常街道、橋和運河。', '沿路有不少推薦的小吃、冰淇淋和伴手禮店，可以邊走邊吃。'],
+  plan=['只走路約 30～45 分鐘；順路進教堂、超市、吃東西，抓 2～3 小時。', '早上或傍晚走比較舒服；中午新街和里亞托橋一帶人最多。'],
+  start='從聖露西亞火車站正門出來就是起點。',
+  end='回車站可以搭水上巴士 1 或 2 號線（約半小時），或原路走回去。',
+  tips=['跟著牆上黃色指標「Per Rialto」「Per S. Marco」走就不會迷路。', '新街、里亞托橋一帶人多，注意隨身物品。', '邊走邊吃要小心海鷗。'],
+  ll=_WALK, marks=[], pill=_WALK[len(_WALK) // 2], pillText='%s km・步行約 %d 分' % (_wkm, _wmin))]
+city_js += 'CITY.unWalk = true;\n'
 city_js += '''CITY.tourExtra = [
+  { sel: ".icon-btn.route", t: "City Walk", x: "推薦的散步路線，沿著真的街道畫出來；點路線或距離膠囊看路線介紹。" },
   { sel: ".icon-btn.shop-btn", t: "購物", x: "地圖上粉紅色的路是購物街，點路名看介紹；按這顆會再加上店家（粉紅色實心框）。" }
 ];
 '''
@@ -874,6 +929,17 @@ _carn_btn = lambda i: ('<button class="icon-btn carn-btn" id="%s" type="button" 
   '<ellipse cx="8" cy="10.3" rx="1.9" ry="1.2" fill="currentColor"/><ellipse cx="16" cy="10.3" rx="1.9" ry="1.2" fill="currentColor"/></svg></button>') % i
 out, _n = re.subn(r'(<button class="icon-btn shop-btn" id="(f-shop|fs-shop-btn)"[^>]*>.*?</button>)',
                   lambda m: m.group(1) + _carn_btn('f-carn' if m.group(2) == 'f-shop' else 'fs-carn-btn'), out, flags=re.S); assert _n == 2, _n
+# 2026-12-06 City Walk button (Rome's icon) after 距離模式, and the route picker (one chip for now)
+_wb = re.sub(r' id="f-route"', '', re.search(r'<button class="icon-btn route"[^>]*>.*?</button>', RH, flags=re.S).group(0))
+out, _n = re.subn(r'(<button class="icon-btn dist" id="(f-dist|fs-dist-btn)"[^>]*>.*?</button>)',
+                  lambda m: m.group(1) + _wb.replace('class="icon-btn route"', 'class="icon-btn route"' + (' id="f-route"' if m.group(2) == 'f-dist' else ' id="fs-route-btn"')), out, flags=re.S)
+assert _n == 2, _n
+out = out.replace('    <div class="rad-card"', '    <div class="route-pick" id="route-pick" role="group" aria-label="選擇要顯示的 City Walk" hidden></div>\n    <div class="rad-card"', 1)
+assert 'id="route-pick"' in out
+_rb = open('/home/claude/travelplanner-kaili.github.io/_src/rome/real/build_rome.py').read()
+_k0 = _rb.index("css = " + "'" * 3 + "<style>") + 9
+_rcss = _rb[_k0:_rb.index("</style>\n" + "'" * 3, _k0) + 8]
+out = out.replace('</head>', _rcss.replace('/* ===== Rome: City Walk, 購物 ===== */', '/* ===== City Walk (Rome styles, 2026-12-06) ===== */') + '\n</head>', 1)
 _n0 = out.count('["plan", "route-pick", "shop-pick"]'); assert _n0 == 1, _n0
 out = out.replace('["plan", "route-pick", "shop-pick"]', '["plan", "route-pick", "shop-pick", "carn-pane"]')
 # ---- data, days, city ----
@@ -908,7 +974,11 @@ for k in ('planToggle', 'h-change', 'hotelFromLine', 'bindMineEdit', 'bindHotel'
 dj = dj.replace('例如：Hotel Ilaria', '例如：你的旅館或民宿名稱')
 dj, _n = re.subn(r'\n\s*\$\{s\.stars \? `<p class="stars".*?</p>` : ""\}', '', dj, count=1); assert _n == 1
 i = out.index('/* ---- Drawer ---- */'); j = out.index('</script>', i)
-out = out[:i] + dj + '\n' + open(OUT + 'venice_extra.js').read() + '\nwindow.CARN = ' + json.dumps(CARN, ensure_ascii=False) + ';\n' + open(OUT + 'carnival.js').read() + out[j:]
+_rx = open('/home/claude/travelplanner-kaili.github.io/_src/rome/real/rome_extra.js').read()
+_cw = _rx[_rx.index('/* ---- City Walk ---- */'):_rx.index('/* ---- 購物')].replace('"routeShow-rome"', '"routeShow-venice"')
+assert 'routeShow-venice' in _cw
+_vx = open(OUT + 'venice_extra.js').read().replace('/*CITYWALK*/', 'const ROUTES = ' + json.dumps(ROUTES, ensure_ascii=False) + ';\n' + _cw, 1)
+out = out[:i] + dj + '\n' + _vx + '\nwindow.CARN = ' + json.dumps(CARN, ensure_ascii=False) + ';\n' + open(OUT + 'carnival.js').read() + out[j:]
 
 # ---- page text ----
 rep = [

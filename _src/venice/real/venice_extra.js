@@ -1,5 +1,5 @@
 /* ==== Venice only (2026-11-27): water-bus stops, traghetto crossings, 購物 ==== */
-const ROUTES = []; function openRoute() {}   // Rome's drawer is shared; Venice has no City Walk
+/*CITYWALK*/   // 2026-12-06: Venice's City Walk (ROUTES + Rome's City Walk code, put in by build_venice.py)
 
 /* traghetti (€2 gondola ferries across the Grand Canal): teal pin + a short crossing line, as on the hand-drawn map */
 SPOTS.forEach(s => { if (s.id.startsWith("tr_") && s.g) { s.g.style.setProperty("--c", "var(--ferry)"); s.g.style.setProperty("--pc", "var(--ferry)"); } });
@@ -139,6 +139,7 @@ let shopOn = false;
       if (s.tier === "購物") { s.g.classList.toggle("gone", !shopOn || !(window.shopKindOk ? shopKindOk(s) : true)); s.g.classList.toggle("shopbox", shopOn); s.g.classList.remove("dim"); }
       else if (shopOn && s.cat !== "base") { if (s.sup) s.g.classList.add("gone"); s.g.classList.remove("dim"); }
     });
+    SPOTS.forEach(s => { if (s.g.classList.contains("on-route") && !s.shopStreet && s.cat !== "vap" && !s.isLine) s.g.classList.remove("gone"); });   // a City Walk shows its stops (shops too)
     document.querySelectorAll("#f-sup, .chip[data-cat], #f-cold").forEach(c => c.classList.toggle("muted", shopOn));
     layoutLabels();
   };
@@ -167,4 +168,21 @@ applyDays(); applySup(); applyVap();
     d.addEventListener("click", e => e.stopPropagation());   // phone: a tap inside does not close the card
     const host = dr.querySelector('.rt-panel[data-panel="tips"]') || dr; host.append(d);
   };
+}
+
+/* ---- 2026-12-06 she: the six sestieri (districts) named on the map, faint, only when zoomed out (zoom < 16).
+   Positions: the OSM place=neighbourhood points (Nominatim, fetched through her desktop browser). No borders drawn. ---- */
+{
+  const SEST = [["聖馬可區", "San Marco", 45.43483, 12.33402], ["城堡區", "Castello", 45.4347, 12.35091], ["卡納雷吉歐區", "Cannaregio", 45.44383, 12.32704],
+    ["聖保羅區", "San Polo", 45.43795, 12.32933], ["聖十字區", "Santa Croce", 45.43857, 12.31934], ["多爾索杜羅區", "Dorsoduro", 45.43313, 12.31903]];
+  map.createPane("sestiere"); const pn = map.getPane("sestiere"); pn.style.zIndex = 390; pn.style.pointerEvents = "none";
+  const sl = L.layerGroup(SEST.map(([zh, it, la, lo]) => L.marker([la, lo], { pane: "sestiere", interactive: false, keyboard: false,
+    icon: L.divIcon({ className: "sestiere", html: `<span>${zh}<i>${it}</i></span>`, iconSize: [0, 0] }) })));
+  const showS = () => { if (map.getZoom() < 16) sl.addTo(map); else sl.remove(); };
+  map.on("zoomend", showS); showS();
+  const st = document.createElement("style");
+  st.textContent = `.sestiere span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; text-align: center; font: 800 15px/1.15 var(--f-body); letter-spacing: .12em; color: var(--ink); opacity: .38; text-shadow: 0 0 3px var(--paper), 0 0 3px var(--paper); }
+.sestiere i { display: block; font: italic 600 11px var(--f-body); letter-spacing: .08em; }
+@media (max-width: 640px) { .sestiere span { font-size: 13px; } .sestiere i { font-size: 10px; } }`;
+  document.head.append(st);
 }

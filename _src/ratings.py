@@ -26,7 +26,7 @@ KIND = {
  # Lucca
  's_gastone': _T, 's_parlascio': _F, 's_rosolo': _R,
  # Venice
- 's_vagone': _F, 's_oppa': _F, 's_saraceno': _F, 's_nono': _F, 's_bistrot': _R, 's_pontini': _R,
+ 's_rizzo': _B, 's_vagone': _F, 's_oppa': _F, 's_saraceno': _F, 's_nono': _F, 's_bistrot': _R, 's_pontini': _R,
  's_zemei': [_F, _S], 's_squero': [_F, _S],
  's_dalmoro': _T, 's_friedland': _T, 's_farini': _T, 's_testo': _T,
  's_suso': _D, 's_suso2': _D, 's_gallonetto': _D, 's_natura': _D, 's_amorino': _D, 's_grom': _D, 's_tremercanti': _D,
