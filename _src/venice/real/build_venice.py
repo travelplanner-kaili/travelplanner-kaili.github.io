@@ -1078,6 +1078,16 @@ css = '''<style>
 .fold-blk ol li { margin: 3px 0; }
 .mapbox.fs .carn-pane { top: calc(var(--fsbar, 56px) + 6px); max-height: calc(100% - var(--fsbar, 56px) - 80px); }
 @media (max-width: 640px) { .carn-pane { width: calc(100% - 20px); max-height: 46%; font-size: 13.5px; } .carn-table { padding: 0; } .carn-table .ct-box { border-radius: 0; min-height: 100%; padding: 14px 14px 22px; } .carn-table th:nth-child(3), .carn-table td:nth-child(3) { min-width: 120px; } }
+/* 2026-12-06 her phone screenshot: in three narrow columns the gray notes wrapped one or two characters a line and the table got very long.
+   On a phone each row is stacked: time on top, then the activity and its note, then the places — each at full width. */
+@media (max-width: 640px) {
+  .carn-table thead { display: none; }
+  .carn-table table, .carn-table tbody, .carn-table tr, .carn-table td { display: block; width: auto; }
+  .carn-table tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .carn-table td { border: 0; padding: 0; min-width: 0 !important; }
+  .carn-table td:first-child { margin-bottom: 2px; }
+  .carn-table td:nth-child(3) { margin-top: 6px; }
+}
 .icon-btn.shop-btn[aria-pressed="true"] { background: var(--shop-street); color: var(--paper); }
 .ic.ic-shop { border-color: var(--shop-street); color: var(--shop-street); }
 .spot.shopbox .tab { background: var(--c); }
