@@ -117,8 +117,14 @@ main.vmode{max-width:none;padding:0!important}
 .ia-head{font-weight:800;font-size:15px;margin:2px 4px 6px}
 .ia-head small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
 .ia-bg{font-size:14px;padding:2px 6px 8px}
-.ia-bg .bg-s{font-weight:700;margin:4px 0 8px;line-height:1.6}
-.ia-bg ul{margin:0;padding-left:20px;line-height:1.65}
+.bq{border-bottom:1px solid var(--line);padding:8px 2px}
+.bq summary{cursor:pointer;list-style:none;display:block}
+.bq summary::-webkit-details-marker{display:none}
+.bq-q{display:block;font-weight:800;color:var(--brand)}
+.bq-q::before{content:"▸ ";color:var(--mute)}
+.bq[open] .bq-q::before{content:"▾ "}
+.bq-a{display:block;margin:3px 0 0 14px;line-height:1.55}
+.ia-bg ul{margin:6px 0 2px 14px;padding-left:18px;line-height:1.65;font-size:13.5px}
 .ia-bg li{margin-bottom:6px}
 .ia-tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 2px 8px}
 .ia-tag{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
@@ -368,16 +374,41 @@ const NO={};
 const C_M = "var(--mich)", C_Q = "var(--q15)";
 const ROOMS = {
  sistina: {
-  bg:{short:"教宗的禮拜堂，也是選新教宗的地方。兩側牆是 15 世紀名家畫的，天花板和祭壇牆是米開朗基羅畫的。",
-   list:[
-    "1477–1480 年蓋好，下令蓋的是教宗西斯篤四世（Sisto IV），名字就是從他來的。",
-    "1481–1482 年：波提切利、佩魯吉諾、吉蘭達約等人畫兩側牆，左牆摩西、右牆耶穌，一一對應。",
-    "1508–1512 年：教宗儒略二世請米開朗基羅畫天花板。他本來是雕刻家，不太想接。原本的天花板是藍底金星。",
-    "天花板九格的故事從祭壇往出口排，但米開朗基羅是從出口那頭開始畫的，越往祭壇畫得越大、越簡潔。",
-    "1536–1541 年：教宗保祿三世時，六十多歲的米開朗基羅回來畫祭壇牆《最後的審判》。畫裡的裸體後來被加上遮布。",
-    "選教宗（Conclave）就在這裡舉行，屋頂煙囪冒白煙代表選出新教宗。",
-    "1980–1994 年大修，洗掉幾百年的燭煙和灰塵，顏色才變得這麼鮮豔。"
-   ]},
+  bg:{qa:[
+   {q:"這裡是什麼地方？", a:"教宗的禮拜堂，也是選新教宗的地方。", list:[
+     "1477–1480 年蓋好，下令蓋的是教宗西斯篤四世（Sisto IV），名字就是從他來的。",
+     "選教宗（Conclave）在這裡舉行，屋頂煙囪冒白煙代表選出新教宗。"]},
+   {q:"牆和天花板是誰畫的？", a:"兩側牆是 15 世紀名家，天花板和祭壇牆是米開朗基羅。", list:[
+     "1481–1482 年：波提切利、佩魯吉諾、吉蘭達約等人畫兩側牆，左牆摩西、右牆耶穌，一一對應。",
+     "1508–1512 年：米開朗基羅畫天花板。",
+     "1536–1541 年：教宗保祿三世時，六十多歲的米開朗基羅回來畫祭壇牆《最後的審判》。"]},
+   {q:"米開朗基羅為什麼會來畫天花板？", a:"教宗儒略二世找他，但他自認是雕刻家，不太想接。", list:[
+     "儒略二世有領土、有軍隊，也是重建聖彼得大教堂的教宗。",
+     "幾年前教宗請他做自己的陵墓，他還跑去卡拉拉挑大理石；後來計畫生變，他一氣之下離開羅馬。",
+     "接天花板時他不太情願，甚至懷疑有人設局要他出糗。"]},
+   {q:"教宗原本要他畫什麼？", a:"原本只要十二使徒，米開朗基羅整個換掉。", list:[
+     "1508 年的合約：主要位置畫十二使徒，其他地方做裝飾。",
+     "他嫌太單薄，改成中央九格《創世記》，四周畫先知、女先知、耶穌的祖先和裸體青年。",
+     "最後天花板上有三百多個人物，教宗也同意了。"]},
+   {q:"他是躺著畫的嗎？", a:"不是，他站在鷹架上仰著頭畫。", list:[
+     "他寫了一首打油詩抱怨仰頭畫有多累，還畫了自嘲的小圖。",
+     "從出口那頭開始畫。後來發現站在地上看不清楚，所以越往祭壇，人物越大、畫面越簡單。",
+     "1512 年 10 月底畫完，11 月 1 日教宗在這裡主持彌撒。",
+     "流傳教宗催他交件，還拿手杖打他；這是傳說，不一定是真的。"]},
+   {q:"為什麼畫裡的人都這麼壯？", a:"他是雕刻家，最在意人體的肌肉、骨架和姿勢。", list:[
+     "連五位女先知都很壯碩。",
+     "利比亞女先知的草稿，據說是找男模特兒畫的。"]},
+   {q:"《創造亞當》要看什麼？", a:"看兩根手指：差一點就碰到。", list:[
+     "上帝從右邊飛過來，亞當斜躺著，身材像古希臘雕像，而且沒有跪著。",
+     "手指還沒碰到，代表生命正要傳過去的那一刻。",
+     "上帝身後的紅色披風很像人腦，這是後人的說法，米開朗基羅自己沒講過。"]},
+   {q:"為什麼說它代表文藝復興？", a:"題材是《聖經》，但畫滿了「人」。", list:[
+     "教宗要的是神的故事，米開朗基羅把人的身體、動作和情緒放到最重要的位置。",
+     "神還是故事的中心，但人也成了被描繪、被讚美的對象。"]},
+   {q:"顏色為什麼這麼鮮豔？", a:"1980–1994 年大修過。", list:[
+     "洗掉幾百年的燭煙和灰塵，才看出原本的顏色。",
+     "《最後的審判》裡的裸體，後來被加上遮布，大修時保留了一部分。"]}
+  ]},
   facts:["長 40 公尺、寬 13 公尺、高 21 公尺","建議停留 20～30 分鐘","禁止拍照"],
   check:[
    "從一道小門進來，是一個很長的長方形大廳，人很多。",
@@ -893,7 +924,7 @@ function itemsAccordion(r){
   const tags=r.groups.every(g=>g.tag);
   const bg=tags&&r.bg;
   if(tags) h+=`<div class="ia-tags">${bg?`<button class="ia-tag on" data-g="bg">背景知識</button>`:""}${r.groups.map((g,i)=>`<button class="ia-tag${i||bg?"":" on"}" data-g="${i}"><b>${esc(g.code)}</b>${esc(g.tag)}</button>`).join("")}</div>`;
-  if(bg) h+=`<div class="ia-gp ia-bg" data-g="bg"><p class="bg-s">${esc(r.bg.short)}</p><ul>${r.bg.list.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`;
+  if(bg) h+=`<div class="ia-gp ia-bg" data-g="bg">${r.bg.qa.map(x=>`<details class="bq"><summary><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></summary><ul>${x.list.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`).join("")}</div>`;
   r.groups.forEach((g,gi)=>{
     if(tags) h+=`<div class="ia-gp" data-g="${gi}"${gi||bg?" hidden":""}>`;
     h+=`<div class="ia-g">${esc(g.name)}${g.note?`<small>${esc(g.note)}</small>`:""}</div>`;
