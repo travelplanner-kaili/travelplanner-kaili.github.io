@@ -109,7 +109,7 @@ main.vmode{max-width:none;padding:0!important}
 .vdrawer{position:absolute;top:0;left:0;bottom:0;width:min(370px,64vw);z-index:7;background:var(--bg);box-shadow:4px 0 18px rgba(0,0,0,.25);transform:translateX(-100%);transition:transform .22s}
 .vdrawer.open{transform:none}
 .vd-in{height:100%;overflow:auto;padding:10px 10px 70px;touch-action:pan-y}
-.vd-tab{position:absolute;top:62px;left:100%;border:0;background:var(--brand);color:#fff;font-weight:700;font-size:13.5px;padding:10px 10px;border-radius:0 10px 10px 0;box-shadow:3px 2px 10px rgba(0,0,0,.25);white-space:nowrap}
+.vd-tab{position:absolute;top:112px;left:100%;border:0;background:var(--brand);color:#fff;font-weight:700;font-size:13.5px;padding:10px 10px;border-radius:0 10px 10px 0;box-shadow:3px 2px 10px rgba(0,0,0,.25);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.vdrawer{transition:none}}
 .ia-head{font-weight:800;font-size:15px;margin:2px 4px 6px}
 .ia-head small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
@@ -128,6 +128,16 @@ main.vmode{max-width:none;padding:0!important}
 .lb-nav{display:flex;align-items:center;justify-content:center;gap:18px;padding:6px}
 .lb-nav button{border:0;background:#333;color:#fff;font-size:22px;width:46px;height:40px;border-radius:10px}
 .lb-cr{font-size:11px;color:#aaa;text-align:center;padding:0 8px 10px}
+.vhl-tab{position:absolute;top:62px;left:100%;border:0;background:var(--card);color:var(--brand);font-weight:800;font-size:13.5px;padding:10px 10px;border-radius:0 10px 10px 0;box-shadow:3px 2px 10px rgba(0,0,0,.25);white-space:nowrap}
+.hlc{border-bottom:1px solid var(--line);padding:14px 2px}
+.hlc h3{font-size:16.5px;margin:0 0 4px;display:flex;gap:8px;align-items:flex-start;color:var(--brand)}
+.hln{flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
+.hlw{margin:0 0 8px 34px;color:var(--mute);font-size:13.5px}
+.hlc ul{margin:6px 0 8px 14px;padding-left:18px;line-height:1.7}
+.hlc .ia-img{margin-left:34px}
+.hl-pic{flex:none;border:0;padding:0;background:#222;border-radius:8px;overflow:hidden;cursor:zoom-in}
+.hl-pic img{display:block;height:150px;width:auto}
+.hl-go{margin-left:34px;border:1px solid var(--brand);background:none;color:var(--brand);font-weight:700;border-radius:999px;padding:6px 12px;font-size:13.5px}
 .vbg-tab{position:absolute;top:12px;left:100%;border:0;background:var(--card);color:var(--brand);font-weight:800;font-size:13.5px;padding:10px 10px;border-radius:0 10px 10px 0;box-shadow:3px 2px 10px rgba(0,0,0,.25);white-space:nowrap}
 .vbg{position:absolute;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column}
 .vbg[hidden]{display:none!important}
@@ -394,6 +404,29 @@ const C_M = "var(--mich)", C_Q = "var(--q15)";
 const ROOMS = {
  sistina: {
   img:true,
+  hl:[
+   {t:"九格是倒著畫的：越往祭壇，人越大", w:"天花板中間 9 格", ref:"4", imgs:["8","4"], pts:[
+     "米開朗基羅從出口那頭（挪亞的故事）開始，往祭壇畫。",
+     "畫到一半，他發現站在地上看，人畫太小根本看不清楚。",
+     "所以靠出口的〈挪亞醉酒〉〈大洪水〉人物又小又多；越往祭壇越簡單，到〈創造亞當〉〈分開光暗〉，人物大到快撐滿畫框。",
+     "看〈創造亞當〉：上帝和亞當的手指沒有碰到，中間留了一點空隙，比直接碰到更有張力。"]},
+   {t:"20 個裸體青年：畫出來的雕像", w:"中間 5 個小格的四個角，坐在畫出來的假建築上", ref:"", pics:[["https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Ignudo_%28Michelangelo%29.jpg/1280px-Ignudo_%28Michelangelo%29.jpg","裸體青年（Ignudo）"]], pts:[
+     "他是雕刻家，不靠輪廓線，而是用強烈的明暗和扭轉的姿勢，把人體「刻」出來。",
+     "有一說：假建築和人物的受光方向，配合禮拜堂高窗實際照進來的光，所以看起來像浮出天花板。"]},
+   {t:"〈交付天國之鑰〉：地磚線全指向中間的門", w:"右牆（面向祭壇的右手邊）第 5 幅，佩魯吉諾畫", ref:"C5", imgs:["C5"], pts:[
+     "跟頭上米開朗基羅的激動相反，這幅很安靜、很有秩序。",
+     "耶穌把金、銀兩把鑰匙交給跪著的彼得；鑰匙代表教宗的權力。",
+     "看廣場的地磚線：全部收到遠方八角形聖殿的門口，牆面一下子往後延伸出很深的空間。",
+     "這麼穩的構圖，也在說羅馬教廷是正統。"]},
+   {t:"《最後的審判》：以耶穌為中心的大漩渦", w:"祭壇整面牆", ref:"A", imgs:["A"], pts:[
+     "沒有建築、沒有地平線，整面是一片青金石藍的天空。",
+     "人體排成一個順時針的大漩渦：左邊（耶穌的右手邊）得救的人往上升，右邊（耶穌的左手邊）受罰的人被往下拖進地獄。",
+     "看正中間的耶穌：沒有長髮長鬍子，年輕壯碩，像希臘的太陽神阿波羅；右手一舉，整個漩渦就轉起來。"]},
+   {t:"聖巴多羅買手上的人皮，是米開朗基羅的臉", w:"耶穌腳邊，你看過去的右下方雲上", ref:"A1", imgs:["A1"], pts:[
+     "巴多羅買是被活活剝皮殉道的，畫裡他一手拿刀，一手拎著一張空人皮。",
+     "人皮上那張扭曲、下垂的臉，一般認為是米開朗基羅的自畫像。",
+     "當時他六十多歲，宗教改革讓教會很動盪；有人解讀，他是在說自己像被剝了一層皮。"]}
+  ],
   bg:{qa:[
    {q:"這裡是什麼地方？", a:"教宗的禮拜堂，也是選新教宗的地方。", list:[
      "1477–1480 年蓋好，下令蓋的是教宗西斯篤四世（Sisto IV），名字就是從他來的。",
@@ -1022,7 +1055,8 @@ function roomVisual(id,z,r){
     h+=`</details>`;
   }
   h+=`<div class="ilist">${itemsAccordion(r)}</div></div>
-     <button class="vd-tab" aria-expanded="${drawerOpen}">${drawerOpen?"◀":"畫作解說 ▶"}</button>${r.bg?`<button class="vbg-tab">背景知識</button>`:""}</aside>`;
+     <button class="vd-tab" aria-expanded="${drawerOpen}">${drawerOpen?"◀":"畫作解說 ▶"}</button>${r.bg?`<button class="vbg-tab">背景知識</button>`:""}${r.hl?`<button class="vhl-tab">本廳亮點</button>`:""}</aside>`;
+  if(r.hl) h+=`<div class="vbg vhl" id="vhl" hidden><div class="vbg-top"><b>本廳亮點</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in">${r.hl.map((x,i)=>{const pics=x.pics||(x.imgs||[]).flatMap(k=>(IMGS[k]||[]).map(v=>v));return `<section class="hlc"><h3><span class="hln">${i+1}</span>${esc(x.t)}</h3><p class="hlw">📍 ${esc(x.w)}</p>${pics.length?`<div class="ia-img">${pics.map(([u,c],ii)=>`<button class="hl-pic" data-h="${i}" data-i="${ii}"><img loading="lazy" src="${u}" alt=""></button>`).join("")}</div>`:""}<ul>${x.pts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${x.ref?`<button class="hl-go" data-ref="${x.ref}">在照片上看 ${x.ref} ›</button>`:""}</section>`;}).join("")}</div></div>`;
   if(r.img) h+=`<div class="lb" id="lb" hidden><div class="lb-top"><span class="lb-t"></span><button class="lb-x">✕ 關閉</button></div><div class="lb-st"><img alt=""></div><div class="lb-nav"><button class="lb-p">‹</button><span class="lb-c"></span><button class="lb-n">›</button></div><div class="lb-cr">圖：Wikimedia Commons（公有領域）　雙指或滾輪放大，拖曳移動</div></div>`;
   if(r.bg) h+=`<div class="vbg" id="vbg" hidden><div class="vbg-top"><b>背景知識</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in ia-bg">${r.bg.qa.map(x=>`<details class="bq"><summary><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></summary><ul>${x.list.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`).join("")}</div></div>`;
   return h+`</div>`;
@@ -1078,6 +1112,8 @@ function bindVisual(){
     const show=()=>{z={s:1,x:0,y:0};ap();const [u,c]=L[k].v;im.src=u;lb.querySelector(".lb-t").textContent=L[k].t+(c?"："+c:"");lb.querySelector(".lb-c").textContent=L.length>1?`${k+1} / ${L.length}`:"";lb.querySelector(".lb-nav").style.visibility=L.length>1?"visible":"hidden";};
     const all=[]; app.querySelectorAll(".ia").forEach(el=>{const n=el.dataset.ref; if(IMGS[n]) IMGS[n].forEach(v=>all.push({n,v,t:n+" "+el.querySelector(".ia-t").childNodes[0].textContent}));});
     app.querySelectorAll(".ia-pic").forEach(b=>b.onclick=()=>{L=all; k=all.findIndex(q=>q.n===b.dataset.ref)+(+b.dataset.i); lb.hidden=false; show();});
+    const H=(ROOMS.sistina||{}).hl||[];
+    app.querySelectorAll(".hl-pic").forEach(b=>b.onclick=()=>{const x=H[+b.dataset.h]; const pics=x.pics||(x.imgs||[]).flatMap(q=>IMGS[q]||[]); L=pics.map(v=>({v,t:x.t})); k=+b.dataset.i; lb.hidden=false; show();});
     lb.querySelector(".lb-x").onclick=()=>{lb.hidden=true; im.src="";};
     lb.querySelector(".lb-p").onclick=()=>{k=(k-1+L.length)%L.length;show();};
     lb.querySelector(".lb-n").onclick=()=>{k=(k+1)%L.length;show();};
@@ -1091,9 +1127,12 @@ function bindVisual(){
     st.addEventListener("wheel",e=>{e.preventDefault();z.s=Math.max(1,Math.min(6,z.s*(e.deltaY>0?0.88:1.14)));if(z.s===1){z.x=0;z.y=0;}ap();},{passive:false});
     st.addEventListener("dblclick",()=>{z=z.s>1?{s:1,x:0,y:0}:{s:2.5,x:0,y:0};ap();});
     // 先把圖下載起來，之後沒網路也能看（由 sw.js 存）
-    if(navigator.onLine&&!(navigator.connection&&navigator.connection.saveData)) setTimeout(()=>all.forEach(q=>fetch(q.v[0],{mode:"no-cors"}).catch(()=>{})),1500);
+    if(navigator.onLine&&!(navigator.connection&&navigator.connection.saveData)) setTimeout(()=>{all.forEach(q=>fetch(q.v[0],{mode:"no-cors"}).catch(()=>{})); H.forEach(x=>(x.pics||[]).forEach(v=>fetch(v[0],{mode:"no-cors"}).catch(()=>{})));},1500);
   }
   const vbg=document.getElementById("vbg");
+  const vhl=document.getElementById("vhl");
+  if(vhl){ app.querySelector(".vhl-tab").onclick=()=>{vhl.hidden=false; vhl.querySelector(".vbg-in").scrollTop=0;}; vhl.querySelector(".vbg-x").onclick=()=>vhl.hidden=true;
+    vhl.querySelectorAll(".hl-go").forEach(b=>b.onclick=()=>{vhl.hidden=true; open(b.dataset.ref,true);}); }
   if(vbg){ app.querySelector(".vbg-tab").onclick=()=>{vbg.hidden=false; vbg.querySelector(".vbg-in").scrollTop=0;}; vbg.querySelector(".vbg-x").onclick=()=>vbg.hidden=true; }
   // 對照
   const hi=n=>{ app.querySelectorAll(".vview .badge.gone").forEach(q=>q.classList.remove("gone")); };
