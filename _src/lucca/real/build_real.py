@@ -140,6 +140,7 @@ extra_css = '''
    everything, click opens the card. Phone: one tap opens the card (it has everything). The open shop stays unfolded. */
 .spot.has-slogan .t-shopname, .spot.has-slogan .t-more { display: none !important; }
 .spot.has-slogan.active .t-shopname { display: inline !important; }
+#lmap.lm-full .spot.has-slogan .t-shopname { display: inline !important; }
 .spot.has-slogan.active .t-more { display: block !important; }
 @media (hover: hover) {
   .spot.has-slogan:hover .t-shopname { display: inline !important; }

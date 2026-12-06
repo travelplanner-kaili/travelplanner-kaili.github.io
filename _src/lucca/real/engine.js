@@ -154,6 +154,7 @@ function layoutLabels() {
   mapEl.style.setProperty("--ls", (Math.max(.62, Math.min(1.45, Math.pow(2, (map.getZoom() - 16) * .55))) * (innerWidth > 860 ? 1.3 : 1)).toFixed(3));   // a big screen gets a little more
   const geo = LMODE !== "auto" && !distMode && SPOTS.some(s => s.lab);
   mapEl.classList.toggle("geo", geo);
+  mapEl.classList.toggle("lm-full", LMODE === "full" && !distMode);   // 2026-12-06 she: in 全覽 a shop box also shows the shop name after its slogan
   if (geo) mapEl.style.setProperty("--k", unitPx().toFixed(4));
   const z = map.getZoom(), forceSlim = distMode || LMODE === "names", forceAll = LMODE !== "auto" && !distMode, none = z < 13.5 && !geo && LMODE === "auto";
   mapEl.classList.toggle("lbl-none", none);
