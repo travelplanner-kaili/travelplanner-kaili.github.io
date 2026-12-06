@@ -125,6 +125,11 @@ main.vmode{max-width:none;padding:0!important}
 .ia-b{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;color:var(--ink);text-align:left;padding:6px 6px;font-size:14px;cursor:pointer;border-radius:10px;min-height:40px}
 .ia-b:hover{background:var(--chip)}
 .ia-b .n{flex:none;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:800;font-size:11.5px;display:flex;align-items:center;justify-content:center}
+.ia-b .n.mn{position:relative;box-shadow:0 0 0 2px #ffd23f}
+.ia-b .n.mn::before,.ia-b .n.mn::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:3px solid #ffd23f;animation:mn 2s ease-out infinite;pointer-events:none}
+.ia-b .n.mn::after{animation-delay:1s}
+@keyframes mn{0%{transform:scale(1);opacity:.95}100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ia-b .n.mn::before,.ia-b .n.mn::after{animation:none;opacity:0}}
 .ia-t{flex:1;font-weight:600}
 .ia-t .must{margin-left:6px;color:var(--brand);font-size:12px;font-weight:700}
 .ia-d{padding:0 10px 10px 40px;font-size:13.5px}
@@ -875,7 +880,7 @@ function itemsAccordion(r){
     h+=`<div class="ia-g">${esc(g.name)}${g.note?`<small>${esc(g.note)}</small>`:""}</div>`;
     for(const it of g.items){
       const n=it.n||String(++k), c=it.c||"var(--route)";
-      h+=`<div class="ia" data-ref="${n}"><button class="ia-b" data-ref="${n}" aria-expanded="false"><span class="n" style="background:${c}">${n}</span><span class="ia-t">${esc(it.t)}${it.must?`<span class="must">必看</span>`:""}</span><span class="chev">▸</span></button>
+      h+=`<div class="ia" data-ref="${n}"><button class="ia-b" data-ref="${n}" aria-expanded="false"><span class="n${it.must?" mn":""}" style="background:${c}">${n}</span><span class="ia-t">${esc(it.t)}${it.must?`<span class="must">必看</span>`:""}</span><span class="chev">▸</span></button>
         <div class="ia-d" hidden>${it.it?`<div class="iti">${esc(it.it)}</div>`:""}${it.w?`<div class="w">📍 ${esc(it.w)}</div>`:""}${it.y?`<div class="y">${esc(it.y)}</div>`:""}</div></div>`;
     }
     if(tags) h+=`</div>`;
