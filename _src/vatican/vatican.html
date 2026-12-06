@@ -113,6 +113,10 @@ main.vmode{max-width:none;padding:0!important}
 @media (prefers-reduced-motion:reduce){.vdrawer{transition:none}}
 .ia-head{font-weight:800;font-size:15px;margin:2px 4px 6px}
 .ia-head small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.ia-bg{font-size:14px;padding:2px 6px 8px}
+.ia-bg .bg-s{font-weight:700;margin:4px 0 8px;line-height:1.6}
+.ia-bg ul{margin:0;padding-left:20px;line-height:1.65}
+.ia-bg li{margin-bottom:6px}
 .ia-tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 2px 8px}
 .ia-tag{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
 .ia-tag b{margin-right:5px;color:var(--brand)}
@@ -361,6 +365,16 @@ const NO={};
 const C_M = "var(--mich)", C_Q = "var(--q15)";
 const ROOMS = {
  sistina: {
+  bg:{short:"教宗的禮拜堂，也是選新教宗的地方。兩側牆是 15 世紀名家畫的，天花板和祭壇牆是米開朗基羅畫的。",
+   list:[
+    "1477–1480 年蓋好，下令蓋的是教宗西斯篤四世（Sisto IV），名字就是從他來的。",
+    "1481–1482 年：波提切利、佩魯吉諾、吉蘭達約等人畫兩側牆，左牆摩西、右牆耶穌，一一對應。",
+    "1508–1512 年：教宗儒略二世請米開朗基羅畫天花板。他本來是雕刻家，不太想接。原本的天花板是藍底金星。",
+    "天花板九格的故事從祭壇往出口排，但米開朗基羅是從出口那頭開始畫的，越往祭壇畫得越大、越簡潔。",
+    "1536–1541 年：教宗保祿三世時，六十多歲的米開朗基羅回來畫祭壇牆《最後的審判》。畫裡的裸體後來被加上遮布。",
+    "選教宗（Conclave）就在這裡舉行，屋頂煙囪冒白煙代表選出新教宗。",
+    "1980–1994 年大修，洗掉幾百年的燭煙和灰塵，顏色才變得這麼鮮豔。"
+   ]},
   facts:["長 40 公尺、寬 13 公尺、高 21 公尺","建議停留 20～30 分鐘","禁止拍照"],
   check:[
    "從一道小門進來，是一個很長的長方形大廳，人很多。",
@@ -874,9 +888,11 @@ function itemsAccordion(r){
   if(r.intro) h+=`<p class="acc-intro">${esc(r.intro)}</p>`;
   let k=0;
   const tags=r.groups.every(g=>g.tag);
-  if(tags) h+=`<div class="ia-tags">${r.groups.map((g,i)=>`<button class="ia-tag${i?"":" on"}" data-g="${i}"><b>${esc(g.code)}</b>${esc(g.tag)}</button>`).join("")}</div>`;
+  const bg=tags&&r.bg;
+  if(tags) h+=`<div class="ia-tags">${bg?`<button class="ia-tag on" data-g="bg">背景知識</button>`:""}${r.groups.map((g,i)=>`<button class="ia-tag${i||bg?"":" on"}" data-g="${i}"><b>${esc(g.code)}</b>${esc(g.tag)}</button>`).join("")}</div>`;
+  if(bg) h+=`<div class="ia-gp ia-bg" data-g="bg"><p class="bg-s">${esc(r.bg.short)}</p><ul>${r.bg.list.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`;
   r.groups.forEach((g,gi)=>{
-    if(tags) h+=`<div class="ia-gp" data-g="${gi}"${gi?" hidden":""}>`;
+    if(tags) h+=`<div class="ia-gp" data-g="${gi}"${gi||bg?" hidden":""}>`;
     h+=`<div class="ia-g">${esc(g.name)}${g.note?`<small>${esc(g.note)}</small>`:""}</div>`;
     for(const it of g.items){
       const n=it.n||String(++k), c=it.c||"var(--route)";
