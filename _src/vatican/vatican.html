@@ -354,6 +354,8 @@ main.wide{max-width:1280px;padding-bottom:80px}
 .nb.br text{fill:var(--mute)}
 .mleg .lsc{border-top-color:#e07b1f!important}
 .rt.sc{stroke:#e07b1f;stroke-dasharray:4 3;opacity:1}
+.scb rect{fill:#e07b1f;stroke:#fff;stroke-width:1px;vector-effect:non-scaling-stroke}
+.scb text{fill:#fff;font-weight:800;pointer-events:none}
 .scn{fill:#c2620b;font-weight:800;pointer-events:none}
 .svc{pointer-events:auto}
 .svc circle{fill:var(--card);stroke:#999;stroke-width:.6px;vector-effect:non-scaling-stroke}
@@ -610,7 +612,7 @@ const ROOMS = {
 /* ===== 各區重要作品（2026-12 依館方網站等資料整理；館方會換展、修復，以現場為準）===== */
 const W=(t,it,w,y,must)=>({t,it,w,y,must});
 Object.assign(ROOMS,{
- entrance:{intro:"這一區是驗票、安檢、寄物和租語音導覽的地方，沒有必看的作品。大背包和長雨傘通常要先寄放。", alert:`<div class="box sc-box"><h3>⚡ 趕時間的走法</h3><ul><li>進館後只找寫著「CAPPELLA SISTINA」的指標走，可以跳過埃及館、基亞拉蒙蒂、庇護-克里門提諾（八角庭院），直接上樓到燭台廊。</li><li>跳過的展廳之後能不能再回頭看，以現場為準。</li><li>地圖廊走到底還有一條捷徑，可以跳過拉斐爾畫室，請看 7 號地圖廊的說明。</li><li><b>最快的走法</b>（地圖上的橘色虛線）：入口 → 四門前廳上樓 → 燭台廊 → 掛毯陳列室 → 地圖廊 → 走到底的小廳，正前方的門 → 西斯汀。想看拉斐爾畫室，就在小廳往左走。</li></ul></div>`, groups:[]},
+ entrance:{intro:"這一區是驗票、安檢、寄物和租語音導覽的地方，沒有必看的作品。大背包和長雨傘通常要先寄放。", alert:`<div class="box sc-box"><h3>⚡ 趕時間的走法</h3><ul><li>進館後只找寫著「CAPPELLA SISTINA」的指標走，可以跳過埃及館、基亞拉蒙蒂、庇護-克里門提諾（八角庭院），直接上樓到燭台廊。</li><li>跳過的展廳之後能不能再回頭看，以現場為準。</li><li>地圖廊走到底還有一條捷徑，可以跳過拉斐爾畫室，請看 7 號地圖廊的說明。</li><li><b>最快的走法</b>（地圖上的橘色虛線和「捷」號碼）：捷1 入口 → 捷2 四門前廳上樓 → 捷3 燭台廊 → 捷4 掛毯陳列室 → 捷5 地圖廊 → 捷6 走到底的小廳，正前方的門 → 捷7 西斯汀。想看拉斐爾畫室，就在捷6 的小廳往左走。</li></ul></div>`, groups:[]},
  egizio:{intro:"九個展廳，很多房間的牆面還保留 19 世紀仿埃及風格的裝飾。最後一間是半圓形的大廳，外面是松果庭院的大壁龕露台。",
   groups:[{name:"重要作品",items:[
    W("奧西里斯－安提諾烏斯像","Osiride-Antinoo","第 III 廳（照哈德良別墅埃及神廟重建的展廳）","安提諾烏斯是哈德良皇帝的寵臣，在尼羅河溺死後被神化；整間展廳照哈德良別墅的埃及神廟布置。",true),
@@ -679,7 +681,7 @@ Object.assign(ROOMS,{
 <text x="282" y="46" font-size="12" fill="#b3262d" text-anchor="middle">直達西斯汀（捷徑）</text>
 <path d="M250,52 L192,120" stroke="#b3262d" stroke-width="1.5" stroke-dasharray="3 2"/>
 </svg>
-<ul><li>地圖廊（7）走到底，會進到一個有天窗的小廳。</li>
+<ul><li>地圖廊（7）走到底，會進到一個有天窗的小廳（地圖上的捷6）。</li>
 <li><b>左邊</b>的指標牌寫著「Stanze di Raffaello」：往左是完整路線，先看拉斐爾畫室（9），再到西斯汀。</li>
 <li><b>正前方</b>的門上小牌寫「Cappella Sistina」：直接到西斯汀，跳過 8、9、10。</li>
 <li>拉斐爾畫室是必看，除非真的趕時間，不要走錯門。</li></ul></div>`, intro:"長 120 公尺、寬 6 公尺，40 幅義大利各地的大地圖，1580–1583 年由天文學家丹蒂設計。地圖沿著亞平寧山脈分兩邊。",
@@ -871,7 +873,7 @@ const FLOORS=[
   brr:["-40,-132 0,-150 18,-170"],
   route:["-45,-127 -34,-128 -31,-50 -27,-6 -22,166 -18,180 -8,193 18,191 40,191 60,181"],
   notes:[["↑ 從主樓層上來",-60,-120,"end"],["↓ 下樓往西斯汀",70,170,"start"]],
-  sc:["-47,-127 -36,-126 -33,-50 -29,-6 -24,166 -40,190 -36,222"], scn:[["⚡ 捷徑：直達西斯汀",-40,232,"middle"],["⚡ 捷徑從樓下上來",-62,-108,"end"]],
+  sc:["-47,-127 -36,-126 -33,-50 -29,-6 -24,166 -40,190 -36,222"], scn:[["⚡ 捷徑：直達西斯汀",-40,232,"middle"],["⚡ 捷徑從樓下上來",-62,-108,"end"]], scb:[["捷3",-33,-75],["捷4",-30,30],["捷5",-27,125],["捷6",-8,168]],
   svc:[["wc",72,200]]},
  {k:"1", name:"主樓層", sub:"官方地圖的 1 樓：雕像區、西斯汀、圖書館走廊、畫廊",
   z:[
@@ -892,7 +894,7 @@ const FLOORS=[
          "40,192 12,210 -8,222",
          "15,232 40,222 58,190 58,40 54,-30 48,-128 40,-142 -20,-146 -34,-168"],
   notes:[["↑ 上樓到馬車廳",62,-150,"start"],["↓ 從樓上下來",70,184,"start"],["地圖上的路線是大致走法",-200,232,"start"]],
-  sc:["-150,-152 -95,-142 -55,-132 -46,-122"], scn:[["⚡ 捷徑從樓上下來",-34,232,"end"],["⚡ 捷徑：四門前廳上樓到燭台廊",-84,-168,"end"]],
+  sc:["-150,-152 -95,-142 -55,-132 -46,-122"], scn:[["⚡ 捷徑從樓上下來",-34,232,"end"],["⚡ 捷徑：四門前廳上樓到燭台廊",-84,-168,"end"]], scb:[["捷1",-120,-147],["捷2",-46,-122],["捷7",-22,212]],
   svc:[["bag",-172,-152,"寄物處"],["post",-60,-182,"郵局"],["wc",-68,-152],["cafe",30,-104,"Bistrot"],["cafe",-72,-62,"自助餐廳"],["wc",-58,-72],["wc",68,206]]},
  {k:"0", name:"地下", sub:"官方地圖的地下層：民族誌、馬車館、郵票錢幣（不在重點路線上）",
   z:[], pins:[["民族誌博物館 Anima Mundi",-107,-149],["馬車館",-62,-56]],
@@ -922,7 +924,7 @@ const CTXLAB=[
     ["small","notes"].forEach(n=>F[n]=(F[n]||[]).map(([t,x,y,an,fs])=>[t,-x,-y,sw(an),fs]));
     F.pins=(F.pins||[]).map(([t,x,y])=>[t,-x,-y]);
     F.scn=(F.scn||[]).map(([t,x,y,an])=>[t,-x,-y,sw(an)]); F.sc=(F.sc||[]).map(fp);
-    F.svc=(F.svc||[]).map(([t,x,y,l])=>[t,-x,-y,l]);
+    F.svc=(F.svc||[]).map(([t,x,y,l])=>[t,-x,-y,l]); F.scb=(F.scb||[]).map(([t,x,y])=>[t,-x,-y]);
     F.route=(F.route||[]).map(fp); F.brr=(F.brr||[]).map(fp);
   }
   CTXLAB.forEach(c=>{c.x=-c.x; c.y=-c.y; c.an=sw(c.an||"middle");});
@@ -961,6 +963,7 @@ function planMuseum(fk,hl,view){
   (F.notes||[]).forEach(([tx,x,y,an])=>s+=`<text class="nt" x="${x}" y="${y}" text-anchor="${an}" font-size="5.5">${esc(tx)}</text>`);
   (F.sc||[]).forEach(r=>s+=`<polyline points="${r}" class="rt sc" marker-end="url(#ar)"/>`);
   (F.scn||[]).forEach(([tx,x,y,an])=>s+=`<text class="scn" x="${x}" y="${y}" text-anchor="${an}" font-size="6">${esc(tx)}</text>`);
+  (F.scb||[]).forEach(([t,x,y])=>s+=`<g class="scb"><rect x="${x-8}" y="${y-4.6}" width="16" height="9.2" rx="4.6"/><text x="${x}" y="${y+2.2}" text-anchor="middle" font-size="5.6">${t}</text></g>`);
   const SV={wc:["🚻","廁所"],cafe:["☕","咖啡、簡餐"],bag:["🧳","寄物處"],post:["✉️","梵蒂岡郵局"]};
   (F.svc||[]).forEach(([t,x,y,l])=>s+=`<g class="svc"><title>${esc(l||SV[t][1])}</title><circle cx="${x}" cy="${y}" r="5.2"/><text x="${x}" y="${y+2.4}" text-anchor="middle" font-size="6.5">${SV[t][0]}</text>${l?`<text class="svl" x="${x}" y="${y+11}" text-anchor="middle" font-size="4.2">${esc(l)}</text>`:""}</g>`);
   s+=nbs;
