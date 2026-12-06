@@ -155,7 +155,11 @@ function layoutLabels() {
   const geo = LMODE !== "auto" && !distMode && SPOTS.some(s => s.lab);
   mapEl.classList.toggle("geo", geo);
   mapEl.classList.toggle("lm-full", LMODE === "full" && !distMode);   // 2026-12-06 she: in 全覽 a shop box also shows the shop name after its slogan
-  if (geo) mapEl.style.setProperty("--k", unitPx().toFixed(4));
+  /* 2026-12-06 her phone screenshot: in 全覽／簡潔 the boxes kept growing with the map when zoomed in, until a few words filled the screen.
+     They still grow with the map when zoomed out (the whole city as one picture), but stop at a normal reading size:
+     name text at most 14px on a phone, 17px on a computer (Lucca/Venice names are 19 map units, Rome's 28). */
+  if (geo) { const nameU = document.getElementById("geo-city") ? 19 : 28, kMax = (innerWidth <= 640 ? 14 : 17) / nameU;
+    mapEl.style.setProperty("--k", Math.min(unitPx(), kMax).toFixed(4)); }
   const z = map.getZoom(), forceSlim = distMode || LMODE === "names", forceAll = LMODE !== "auto" && !distMode, none = z < 13.5 && !geo && LMODE === "auto";
   mapEl.classList.toggle("lbl-none", none);
   if (none) return;
