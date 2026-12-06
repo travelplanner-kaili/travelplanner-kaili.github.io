@@ -252,8 +252,16 @@ main.vmode{max-width:none;padding:0!important}
 .zbtn{display:flex;gap:6px;margin-top:8px}
 .zbtn button{flex:1;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-weight:700}
 .slw{display:flex;flex-direction:column;min-height:0}
+.slw-in{display:flex;flex-direction:column;flex:1;min-height:0}
 .slw .mlist{flex:1;height:0;min-height:0}
-@media (max-width:700px){.slw .mlist{height:auto;flex:none}}
+.sl-tab{display:none}
+@media (max-width:700px){
+  .slw{position:fixed;top:0;bottom:0;left:0;width:86vw;max-width:360px;z-index:60;transform:translateX(-100%);transition:transform .25s}
+  .slw.open{transform:none;box-shadow:4px 0 18px rgba(0,0,0,.3)}
+  .slw-in{height:100%;overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:8px 6px 40px;box-sizing:border-box;display:block}
+  .slw .mlist{height:auto;flex:none;overflow:visible}
+  .sl-tab{display:block;position:absolute;left:100%;top:150px;border:0;background:var(--brand);color:#fff;font-weight:800;font-size:13.5px;padding:10px 10px;border-radius:0 10px 10px 0;box-shadow:3px 2px 10px rgba(0,0,0,.25);white-space:nowrap;cursor:pointer}
+}
 .mgrid{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:10px;align-items:stretch}
 .mlist{list-style:none;margin:0;padding:2px 2px 2px 0;height:0;min-height:100%;overflow:auto;overscroll-behavior:contain}
 .ms{font-size:11.5px;color:var(--mute);font-weight:700;margin:8px 0 3px 2px}
@@ -1015,6 +1023,7 @@ function miniMap(id){
 }
 let selId=null;
 let openId=null;
+let slOpen=false; // 手機版首頁：左邊選單是否拉出
 let routeMode=(()=>{try{return localStorage.getItem("vat-rmode")||"official"}catch(e){return "official"}})();
 // 捷徑（她定，2026-12-06）：[號碼, 展廳 id, 名稱, 說明]
 const SHORT=[[1,"entrance","入口","驗票、安檢後，只找 CAPPELLA SISTINA 的指標"],[2,"entrance","四門前廳上樓","不進埃及館、八角庭院，直接上樓"],[3,"candelabri","燭台廊",""],[4,"arazzi","掛毯陳列室",""],[5,"carte","地圖廊",""],[6,"carte","地圖廊盡頭的小廳","走正前方的門；往左是拉斐爾畫室"],[7,"sistina","西斯汀禮拜堂",""]];
@@ -1096,11 +1105,12 @@ function mapBlock(){
   const F=FLOORS.find(f=>f.k===floorK)||FLOORS[1];
   return `<div class="floors">${FLOORS.map(f=>`<button data-f="${f.k}" class="${f.k===floorK?"on":""}">${f.name}</button>`).join("")}</div>
    <p class="fsub">${esc(F.sub)}</p>
-   <div class="mgrid"><div class="slw">${sideList()}</div><div class="mright"><div class="mbox">${planMuseum()}</div><div class="zbtn"><button data-z="in" aria-label="放大">＋ 放大</button><button data-z="out" aria-label="縮小">－ 縮小</button><button data-z="all" aria-label="看整張">看整張</button></div></div></div>
+   <div class="mgrid"><div class="slw${slOpen?" open":""}"><div class="slw-in">${sideList()}</div><button class="sl-tab">${slOpen?"◀":"☰ 展廳"}</button></div><div class="mright"><div class="mbox">${planMuseum()}</div><div class="zbtn"><button data-z="in" aria-label="放大">＋ 放大</button><button data-z="out" aria-label="縮小">－ 縮小</button><button data-z="all" aria-label="看整張">看整張</button></div></div></div>
    <div class="mleg"><span><b class="lk"></b>你框起來的重點</span><span><b class="ld"></b>導覽已完成</span><span><b class="lr"></b>正路（大致）</span><span><b class="lr lb"></b>支線</span><span><b class="lr lsc"></b>捷徑</span><span>🚻 廁所</span><span>☕ 咖啡、簡餐</span><span>🧳 寄物</span><span>✉️ 郵局</span><span>~ 範圍是大概的</span></div>
    <p class="gh">照實際比例畫，入口在下、往前走就是往上（北在下）。單指拖曳、雙指或＋－縮放，點展廳看導覽。</p>`;
 }
 function bindMap(){
+  const slt=app.querySelector(".sl-tab"); if(slt) slt.onclick=()=>{slOpen=!slOpen; app.querySelector(".slw").classList.toggle("open",slOpen); slt.textContent=slOpen?"◀":"☰ 展廳";};
   const box=app.querySelector(".mbox"); if(!box) return;
   const svg=()=>box.querySelector("svg");
   const apply=()=>svg().setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
