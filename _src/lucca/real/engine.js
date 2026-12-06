@@ -1391,3 +1391,38 @@ applyStars(true);
 @media (max-width: 640px) { .shop-pick { top: 6px; left: 6px; right: 6px; max-width: none; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; } .shop-pick::-webkit-scrollbar { display: none; } .shop-pick button { flex: none; } .mapbox:has(.route-pick:not([hidden])) .shop-pick { top: 44px; } }`;
   document.head.append(st);
 })();
+
+/* 2026-12-06 she: the translated menu (s.menu) gets its own third tab after 「💡 實用資訊」 instead of sitting at the end of it.
+   The card templates still render .menu-blk inside 實用資訊; right after a card opens it is moved into a new 「菜單／酒單／口味」 panel,
+   opened (no fold-out needed in its own tab). All three cities. */
+(function () {
+  if (typeof openSpot !== "function") return;
+  const _openM = openSpot;
+  openSpot = function (id) {
+    const r = _openM.apply(this, arguments);
+    const dr = document.getElementById("drawer"), blk = dr && dr.querySelector('.rt-panel[data-panel="tips"] .menu-blk');
+    const tabs = dr && dr.querySelector(".rt-tabs");
+    if (!blk || !tabs || dr.querySelector('[data-tab="menu"]')) return r;
+    const s = (typeof byId === "function") && byId(id);
+    const lab = ((s && s.menuTitle && s.menuTitle[0]) || "菜單").split("（")[0];
+    const ic = (blk.querySelector(".t-menuic") || {}).outerHTML || "";
+    const b = document.createElement("button");
+    b.className = "rt-tab"; b.type = "button"; b.setAttribute("role", "tab"); b.dataset.tab = "menu"; b.setAttribute("aria-selected", "false");
+    b.innerHTML = ic + " " + lab;
+    tabs.appendChild(b);
+    const p = document.createElement("div"); p.className = "rt-panel menu-panel"; p.dataset.panel = "menu"; p.hidden = true;
+    const dl = document.createElement("dl"); dl.appendChild(blk); p.appendChild(dl);
+    const det = blk.querySelector("details"); if (det) det.open = true;
+    const tipsP = dr.querySelector('.rt-panel[data-panel="tips"]'); tipsP.after(p);
+    b.addEventListener("click", () => {
+      dr.querySelectorAll(".rt-tab").forEach(x => x.setAttribute("aria-selected", x.dataset.tab === "menu"));
+      dr.querySelectorAll(".rt-panel").forEach(x => x.hidden = x.dataset.panel !== "menu");
+      dr.scrollTop = 0;
+    });
+    return r;
+  };
+  const st = document.createElement("style");
+  st.textContent = `.menu-panel .menu-blk details > summary { display: none; }
+.rt-tab .t-menuic { display: inline-block; vertical-align: -2px; }`;
+  document.head.append(st);
+})();
