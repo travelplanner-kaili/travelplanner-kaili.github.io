@@ -97,7 +97,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 14px 60px}
 .vf{display:block;font-weight:400;font-size:12.5px;color:var(--mute)}
 .ilist{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px}
 @media (max-width:560px){ .vgrid{grid-template-columns:minmax(0,1fr) 44%;gap:8px} .ia-b{font-size:13px;gap:6px;padding:5px 3px} .ia-b .n{width:22px;height:22px;font-size:10px} .ia-d{padding-left:10px} .vimg{padding:4px} .vsw button{font-size:12px;padding:5px 2px} .credit{font-size:10px} }
-main.vmode{max-width:none;padding:0}
+main.vmode{max-width:none;padding:0!important}
 .vstage{position:relative;overflow:hidden;background:#1b1714;touch-action:none;user-select:none;-webkit-user-select:none}
 .vview{position:absolute;inset:0}
 .vview>svg{width:100%;height:100%;display:block;cursor:grab}
@@ -133,6 +133,11 @@ main.vmode{max-width:none;padding:0}
 .ceil{display:block;width:100%;height:auto}
 .ceil .clab{fill:#fff;font-weight:800;paint-order:stroke;stroke:#000;stroke-width:5px;stroke-linejoin:round}
 .ceil .badge.on circle{stroke:var(--hl);stroke-width:8}
+.ceil .mdir{fill:#cfc6b8}
+.ceil .mwall{fill:#f2d8a0;font-weight:800}
+.ceil .mlab{fill:#eee;font-weight:600}
+.ceil .mlab.must{fill:#ff9b8a;font-weight:800}
+.ceil .badge.gone{opacity:0;pointer-events:none;transition:opacity .2s}
 .cdir{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-bottom:4px}
 .cscroll{overflow-x:auto;border-radius:8px}
 
@@ -562,7 +567,21 @@ function ceilingPhoto(){
              else t=`<text class="clab" x="${x+r+6}" y="${y+6}" text-anchor="start" font-size="18">${lab}</text>`; }
     return `<g class="badge" data-ref="${n}"><circle cx="${x}" cy="${y}" r="${r}" fill="${C_M}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="${n.length>1?17:20}" font-weight="800" fill="#fff">${n}</text>${t}</g>`;};
   const gx=[1040,930,820,725,615,510,410,310,205], gn=["分開光暗","創造日月","分開水陸","創造亞當","創造夏娃","原罪・逐出","挪亞獻祭","大洪水","挪亞醉酒"];
-  let s=`<svg viewBox="0 0 460 1280" class="ceil" role="img" aria-label="西斯汀天花板照片標號"><image href="${CEIL_IMG}" x="0" y="0" width="1280" height="460" transform="translate(0,1280) rotate(-90)"/>`;
+  let s=`<svg viewBox="-130 -150 720 1600" class="ceil" role="img" aria-label="西斯汀天花板照片標號"><image href="${CEIL_IMG}" x="0" y="0" width="1280" height="460" transform="translate(0,1280) rotate(-90)"/>`;
+  // 方位：照片四周
+  const mb=(n,x,y,c,lab,an,lx,must)=>`<g class="badge" data-ref="${n}"><circle cx="${x}" cy="${y}" r="15" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="${n.length>1?14:17}" font-weight="800" fill="#fff">${n}</text><text class="mlab${must?" must":""}" x="${lx}" y="${y+5}" text-anchor="${an}" font-size="15">${lab}</text></g>`;
+  s+=`<text class="mdir" x="230" y="-118" text-anchor="middle" font-size="15">↑ 面向這一面抬頭，天花板就跟照片同方向；進來的門在這一頭</text>`;
+  s+=`<text class="mwall" x="230" y="-84" text-anchor="middle" font-size="21">祭壇牆：最後的審判</text>`;
+  [["A",-60,"最後的審判",1],["A1",100,"聖巴多羅買"],["A2",255,"卡戎・米諾斯"],["A3",425,"天使・刑具"]].forEach(([n,x,t,m])=>s+=mb(n,x,-40,C_M,t,"start",x+20,m));
+  s+=`<text class="mwall" x="-22" y="40" text-anchor="end" font-size="17">左牆：摩西</text><text class="mwall" x="482" y="40" text-anchor="start" font-size="17">右牆：耶穌</text>`;
+  const mt=["前往埃及","摩西的考驗","過紅海","頒布十誡","可拉受罰","遺言與死亡"], chT=["耶穌受洗","受試探","召喚門徒","登山寶訓","交付天國之鑰","最後的晚餐"];
+  for(let i=0;i<6;i++){const y=130+i*205;
+    s+=mb("M"+(i+1),-22,y,C_Q,mt[i],"end",-42,i===1);
+    s+=mb("C"+(i+1),482,y,C_Q,chT[i],"start",502,i===4);}
+  s+=mb("E",110,1318,C_Q,"爭奪摩西遺體","middle",110,0).replace(`y="${1318+5}"`,`y="${1318+36}"`)+mb("E",350,1318,C_Q,"耶穌復活","middle",350,0).replace(`y="${1318+5}"`,`y="${1318+36}"`);
+  s+=`<text class="mwall" x="230" y="1324" text-anchor="middle" font-size="17">出口牆</text>`;
+  s+=`<text class="mdir" x="-20" y="1400" text-anchor="middle" font-size="15">↓ 團體出口</text><text class="mdir" x="-20" y="1420" text-anchor="middle" font-size="13">往聖彼得大教堂</text>`;
+  s+=`<text class="mdir" x="480" y="1400" text-anchor="middle" font-size="15">↓ 一般出口</text><text class="mdir" x="480" y="1420" text-anchor="middle" font-size="13">回入口一帶</text>`;
   gx.forEach((x,i)=>s+=g(String(i+1),x,232,gn[i]));
   s+=g("J",1205,222,"約拿")+g("Z",62,222,"撒迦利亞");
   [[200,"德爾斐"],[410,"以賽亞"],[615,"庫邁"],[820,"但以理"],[1050,"利比亞"]].forEach(([x,t])=>s+=g("S",x,40,t,15,"below"));
@@ -837,7 +856,7 @@ function home(){
 }
 
 function itemsAccordion(r){
-  let h=`<div class="ia-head">解說<small>點名稱展開，圖上的號碼會亮起來</small></div>`;
+  let h=`<div class="ia-head">解說<small>點名稱展開，照片會放大到那個位置</small></div>`;
   if(r.intro) h+=`<p class="acc-intro">${esc(r.intro)}</p>`;
   let k=0;
   for(const g of r.groups){
@@ -855,11 +874,9 @@ function roomVisual(id,z,r){
   let drawerOpen=window.innerWidth>=900; try{const v=localStorage.getItem("vat-drawer"); if(v!==null&&window.innerWidth>=900) drawerOpen=v==="1";}catch(e){}
   let h=`<div class="vstage" id="vstage">`;
   // 圖（底）
-  if(hasC) h+=`<div class="vview" data-p="ceil">${ceilingPhoto()}<div class="vcap">照片：Wikimedia Commons「CAPPELLA SISTINA Ceiling.jpg」，CC BY-SA 3.0；標號為本頁加上，同授權。　↑ 祭壇那一頭　↓ 出口那一頭</div></div>`;
-  h+=`<div class="vview" data-p="plan"${hasC?" hidden":""}>${PLANS[id]()}</div>`;
+  h+=`<div class="vview" data-p="ceil">${ceilingPhoto()}<div class="vcap">照片：Wikimedia Commons「CAPPELLA SISTINA Ceiling.jpg」，CC BY-SA 3.0；標號為本頁加上，同授權。</div></div>`;
   // 右上：切換與縮放
-  h+=`<div class="vtools"><div class="vsw">${hasC?`<button data-p="ceil" class="on">天花板照片</button>`:""}<button data-p="plan"${hasC?"":' class="on"'}>方位圖</button></div>
-      <div class="vzoom"><button data-z="in" aria-label="放大">＋</button><button data-z="out" aria-label="縮小">－</button><button data-z="all" aria-label="看整張">⤢</button></div></div>`;
+  h+=`<div class="vtools"><div class="vzoom"><button data-z="in" aria-label="放大">＋</button><button data-z="out" aria-label="縮小">－</button><button data-z="all" aria-label="看整張">⤢</button></div></div>`;
   // 左：可伸縮的解說
   h+=`<aside class="vdrawer${drawerOpen?" open":""}" id="vdrawer"><div class="vd-in">`;
   h+=`<p class="rsub"><span class="m-it">${esc(z.it)}</span></p>`;
@@ -893,7 +910,7 @@ function bindVisual(){
     z.vb={x:p.x-(p.x-z.vb.x)*r,y:p.y-(p.y-z.vb.y)*r,w:nw,h:z.vb.h*r}; apply(z); };
   const visibleLeft=()=>drawer.classList.contains("open")?drawer.getBoundingClientRect().right:stage.getBoundingClientRect().left;
   const centerOn=(z,el)=>{
-    const want=Math.min(z.vb.w, z.o.w*(z===PZ.ceil?0.45:0.6)); const r=want/z.vb.w;
+    const want=Math.min(z.vb.w, z.o.w*0.32); const r=want/z.vb.w;
     const c=el.getBBox(); const cx=c.x+c.width/2, cy=c.y+c.height/2;
     z.vb={x:cx-want/2,y:cy-z.vb.h*r/2,w:want,h:z.vb.h*r}; apply(z);
     const sr=stage.getBoundingClientRect(), L=visibleLeft(), tx=(L+sr.right)/2, ty=sr.top+sr.height/2;
@@ -901,8 +918,6 @@ function bindVisual(){
     const k=z.svg.getScreenCTM().a; z.vb.x-=(tx-bx)/k; z.vb.y-=(ty-by)/k; apply(z);
   };
   // 切換圖
-  const show=p=>{ app.querySelectorAll(".vview").forEach(v=>v.hidden=v.dataset.p!==p); app.querySelectorAll(".vsw button").forEach(b=>b.classList.toggle("on",b.dataset.p===p)); };
-  app.querySelectorAll(".vsw button").forEach(b=>b.onclick=()=>show(b.dataset.p));
   app.querySelectorAll(".vzoom button").forEach(b=>b.onclick=()=>{const z=cur(); if(b.dataset.z==="in")zoomAt(z,.7); else if(b.dataset.z==="out")zoomAt(z,1/.7); else {z.vb={...z.o}; apply(z);} });
   // 拖曳、雙指、滾輪
   app.querySelectorAll(".vview").forEach(v=>{
@@ -921,7 +936,7 @@ function bindVisual(){
   const setDrawer=o=>{drawer.classList.toggle("open",o); tab.textContent=o?"◀":"解說 ▶"; tab.setAttribute("aria-expanded",o); try{if(window.innerWidth>=900)localStorage.setItem("vat-drawer",o?"1":"0")}catch(e){}};
   tab.onclick=()=>setDrawer(!drawer.classList.contains("open"));
   // 對照
-  const hi=n=>{ app.querySelectorAll(".badge.on,.plab.on").forEach(q=>q.classList.remove("on")); if(n) app.querySelectorAll(`.badge[data-ref="${n}"],.plab[data-ref="${n}"]`).forEach(q=>q.classList.add("on")); };
+  const hi=n=>{ app.querySelectorAll(".vview .badge.gone").forEach(q=>q.classList.remove("gone")); };
   const open=(n,fromVis)=>{
     let target=null;
     app.querySelectorAll(".ia").forEach(el=>{
@@ -933,12 +948,12 @@ function bindVisual(){
     });
     hi(target?n:null);
     if(!target) return;
-    if(fromVis){ setDrawer(true); setTimeout(()=>target.scrollIntoView({behavior:"smooth",block:"nearest"}),220); return; }
-    const inC=PZ.ceil&&PZ.ceil.svg.querySelector(`.badge[data-ref="${n}"]`); const p=inC?"ceil":"plan"; show(p);
-    const el=PZ[p].svg.querySelector(`.badge[data-ref="${n}"] circle`); if(el) centerOn(PZ[p],el);
+    if(fromVis){ setDrawer(true); setTimeout(()=>target.scrollIntoView({behavior:"smooth",block:"nearest"}),220); }
+    const el=PZ.ceil.svg.querySelector(`.badge[data-ref="${n}"] circle`); if(el) centerOn(PZ.ceil,el);
+    PZ.ceil.svg.querySelectorAll(`.badge[data-ref="${n}"]`).forEach(q=>q.classList.add("gone"));
   };
   app.querySelectorAll(".ia-b").forEach(b=>b.onclick=()=>open(b.dataset.ref,false));
-  app.querySelectorAll(".vview .badge,.vview .plab").forEach(g=>g.addEventListener("click",()=>{ if(g.closest(".vview").moved) return; open(g.dataset.ref,true); }));
+  app.querySelectorAll(".vview .badge").forEach(g=>g.addEventListener("click",()=>{ if(g.closest(".vview").moved) return; open(g.dataset.ref,true); }));
 }
 function room(id){
   const z=stops.find(s=>s.id===id); if(!z) return home();

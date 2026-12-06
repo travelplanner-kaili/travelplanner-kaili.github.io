@@ -1,7 +1,7 @@
 /* 梵蒂岡博物館導覽 offline helper
    - 自己的檔案：有網路就拿最新的（no-cache），沒網路用存下來的那份
    - 整頁是單一檔案（照片也在裡面），打開過一次就能離線看 */
-const VERSION = "vatican-v1";
+const VERSION = "vatican-v2";
 const PAGE = VERSION + "-page";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(PAGE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
