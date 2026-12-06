@@ -117,6 +117,14 @@ main.vmode{max-width:none;padding:0!important}
 .ia-head{font-weight:800;font-size:15px;margin:2px 4px 6px}
 .ia-head small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
 .ia-bg{font-size:14px;padding:2px 6px 8px}
+.vbg-tab{position:absolute;top:62px;left:100%;border:0;background:var(--card);color:var(--brand);font-weight:800;font-size:13.5px;padding:10px 10px;border-radius:0 10px 10px 0;box-shadow:3px 2px 10px rgba(0,0,0,.25);white-space:nowrap}
+.vbg{position:absolute;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column}
+.vbg[hidden]{display:none!important}
+.vbg-top{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);font-size:17px}
+.vbg-x{border:0;background:var(--brand);color:#fff;font-weight:700;border-radius:9px;padding:7px 12px;font-size:14px}
+.vbg-in{flex:1;overflow:auto;padding:6px 16px 40px;max-width:760px;width:100%;margin:0 auto;box-sizing:border-box;font-size:15px;touch-action:pan-y}
+.vbg-in .bq{padding:12px 2px}
+.vbg-in ul{font-size:14.5px}
 .bq{border-bottom:1px solid var(--line);padding:8px 2px}
 .bq summary{cursor:pointer;list-style:none;display:block}
 .bq summary::-webkit-details-marker{display:none}
@@ -922,9 +930,8 @@ function itemsAccordion(r){
   if(r.intro) h+=`<p class="acc-intro">${esc(r.intro)}</p>`;
   let k=0;
   const tags=r.groups.every(g=>g.tag);
-  const bg=tags&&r.bg;
-  if(tags) h+=`<div class="ia-tags">${bg?`<button class="ia-tag on" data-g="bg">背景知識</button>`:""}${r.groups.map((g,i)=>`<button class="ia-tag${i||bg?"":" on"}" data-g="${i}"><b>${esc(g.code)}</b>${esc(g.tag)}</button>`).join("")}</div>`;
-  if(bg) h+=`<div class="ia-gp ia-bg" data-g="bg">${r.bg.qa.map(x=>`<details class="bq"><summary><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></summary><ul>${x.list.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`).join("")}</div>`;
+  const bg=false;
+  if(tags) h+=`<div class="ia-tags">${r.groups.map((g,i)=>`<button class="ia-tag${i?"":" on"}" data-g="${i}"><b>${esc(g.code)}</b>${esc(g.tag)}</button>`).join("")}</div>`;
   r.groups.forEach((g,gi)=>{
     if(tags) h+=`<div class="ia-gp" data-g="${gi}"${gi||bg?" hidden":""}>`;
     h+=`<div class="ia-g">${esc(g.name)}${g.note?`<small>${esc(g.note)}</small>`:""}</div>`;
@@ -956,7 +963,8 @@ function roomVisual(id,z,r){
     h+=`</details>`;
   }
   h+=`<div class="ilist">${itemsAccordion(r)}</div></div>
-     <button class="vd-tab" aria-expanded="${drawerOpen}">${drawerOpen?"◀":"解說 ▶"}</button></aside>`;
+     <button class="vd-tab" aria-expanded="${drawerOpen}">${drawerOpen?"◀":"解說 ▶"}</button>${r.bg?`<button class="vbg-tab">背景知識</button>`:""}</aside>`;
+  if(r.bg) h+=`<div class="vbg" id="vbg" hidden><div class="vbg-top"><b>背景知識</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in ia-bg">${r.bg.qa.map(x=>`<details class="bq"><summary><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></summary><ul>${x.list.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`).join("")}</div></div>`;
   return h+`</div>`;
 }
 function bindVisual(){
@@ -1003,6 +1011,8 @@ function bindVisual(){
   const tab=drawer.querySelector(".vd-tab");
   const setDrawer=o=>{drawer.classList.toggle("open",o); tab.textContent=o?"◀":"解說 ▶"; tab.setAttribute("aria-expanded",o); try{if(window.innerWidth>=900)localStorage.setItem("vat-drawer",o?"1":"0")}catch(e){}};
   tab.onclick=()=>setDrawer(!drawer.classList.contains("open"));
+  const vbg=document.getElementById("vbg");
+  if(vbg){ app.querySelector(".vbg-tab").onclick=()=>{vbg.hidden=false; vbg.querySelector(".vbg-in").scrollTop=0;}; vbg.querySelector(".vbg-x").onclick=()=>vbg.hidden=true; }
   // 對照
   const hi=n=>{ app.querySelectorAll(".vview .badge.gone").forEach(q=>q.classList.remove("gone")); };
   const showG=gi=>{ app.querySelectorAll(".ia-tag").forEach(t=>t.classList.toggle("on",t.dataset.g==gi)); app.querySelectorAll(".ia-gp").forEach(g=>g.hidden=g.dataset.g!=gi); };
