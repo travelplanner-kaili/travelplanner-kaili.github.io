@@ -142,6 +142,10 @@ main.vmode{max-width:none;padding:0!important}
 .ceil .mwall{fill:#f2d8a0;font-weight:800}
 .ceil .mlab{fill:#eee;font-weight:600}
 .ceil .mlab.must{fill:#ff9b8a;font-weight:800}
+.ceil .mring{fill:none;stroke:#ffd23f!important;stroke-width:5;transform-box:fill-box;transform-origin:center;animation:mr 2s ease-out infinite}
+.ceil .mring.d2{animation-delay:1s}
+@keyframes mr{0%{transform:scale(1);opacity:.95}100%{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ceil .mring{animation:none;opacity:.6;transform:scale(1.4)}}
 .ceil .badge.gone{opacity:0;pointer-events:none;transition:opacity .2s}
 .cdir{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-bottom:4px}
 .cscroll{overflow-x:auto;border-radius:8px}
@@ -592,6 +596,9 @@ function ceilingPhoto(){
   [[200,"德爾斐"],[410,"以賽亞"],[615,"庫邁"],[820,"但以理"],[1050,"利比亞"]].forEach(([x,t])=>s+=g("S",x,40,t,15,"below"));
   [[200,"約珥"],[410,"厄立特里亞"],[620,"以西結"],[830,"波斯"],[1050,"耶利米"]].forEach(([x,t])=>s+=g("S",x,352,t,15,"below"));
   [[48,40],[48,410],[1232,40],[1232,410]].forEach(([x,y])=>s+=g("K",x,y,"",15));
+  // 必看：同心圓往外擴散
+  const must=new Set(); ((ROOMS.sistina||{}).groups||[]).forEach(gr=>gr.items.forEach(it=>{if(it.must&&it.n) must.add(it.n);}));
+  s=s.replace(/<g class="badge" data-ref="([^"]+)"><circle cx="([\d.-]+)" cy="([\d.-]+)" r="([\d.]+)" fill="([^"]+)"/g,(m,n,x,y,r,f)=>must.has(n)?`<g class="badge must" data-ref="${n}"><circle class="mring" cx="${x}" cy="${y}" r="${r}" stroke="${f}"/><circle class="mring d2" cx="${x}" cy="${y}" r="${r}" stroke="${f}"/><circle cx="${x}" cy="${y}" r="${r}" fill="${f}"`:m);
   return s+`</svg>`;
 }
 const PLANS = {sistina: planSistina};
