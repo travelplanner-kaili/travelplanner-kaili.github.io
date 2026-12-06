@@ -1130,8 +1130,7 @@ function mapBlock(){
   return `<div class="floors">${FLOORS.map(f=>`<button data-f="${f.k}" class="${f.k===floorK?"on":""}">${f.name}</button>`).join("")}</div>
    <p class="fsub">${esc(F.sub)}</p>
    <div class="mgrid"><div class="slw${slOpen?" open":""}"><div class="slw-in">${sideList()}</div><button class="sl-tab">${slOpen?"◀":"☰ 展廳"}</button></div><div class="mright"><div class="mbox">${planMuseum()}</div><div class="zbtn"><button data-z="in" aria-label="放大">＋ 放大</button><button data-z="out" aria-label="縮小">－ 縮小</button><button data-z="all" aria-label="看整張">看整張</button></div></div></div>
-   <div class="mleg"><span><b class="lk"></b>你框起來的重點</span><span><b class="ld"></b>導覽已完成</span><span><b class="lr"></b>正路（大致）</span><span><b class="lr lb"></b>支線</span><span><b class="lr lsc"></b>捷徑</span><span>🚻 廁所</span><span>☕ 咖啡、簡餐</span><span>🧳 寄物</span><span>✉️ 郵局</span><span>~ 範圍是大概的</span></div>
-   <p class="gh">照實際比例畫，入口在下、往前走就是往上（北在下）。單指拖曳、雙指或＋－縮放，點展廳看導覽。</p>`;
+   <div class="mleg"><span><b class="lk"></b>你框起來的重點</span><span><b class="ld"></b>導覽已完成</span><span><b class="lr"></b>正路（大致）</span><span><b class="lr lb"></b>支線</span><span><b class="lr lsc"></b>捷徑</span><span>🚻 廁所</span><span>☕ 咖啡、簡餐</span><span>🧳 寄物</span><span>✉️ 郵局</span><span>~ 範圍是大概的</span></div>`;
 }
 function bindMap(){
   const slt=app.querySelector(".sl-tab"); if(slt) slt.onclick=()=>{slOpen=!slOpen; app.querySelector(".slw").classList.toggle("open",slOpen); slt.textContent=slOpen?"◀":"☰ 展廳";};
