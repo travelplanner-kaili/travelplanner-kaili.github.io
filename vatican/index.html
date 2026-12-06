@@ -117,6 +117,20 @@ main.vmode{max-width:none;padding:0!important}
 .ia-head{font-weight:800;font-size:15px;margin:2px 4px 6px}
 .ia-head small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
 .ia-bg{font-size:14px;padding:2px 6px 8px}
+.ia-img{display:flex;gap:6px;overflow-x:auto;margin:2px 0 8px;touch-action:pan-x}
+.ia-pic{flex:none;border:0;padding:0;background:#222;border-radius:8px;overflow:hidden;position:relative;cursor:zoom-in;max-width:100%}
+.ia-pic img{display:block;height:130px;width:auto;max-width:100%;object-fit:cover}
+.ia-img .ia-pic:only-child img{width:100%;height:auto;max-height:220px;object-fit:contain}
+.ia-pic span{position:absolute;left:0;right:0;bottom:0;font-size:11.5px;color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;text-align:left}
+.lb{position:fixed;inset:0;z-index:50;background:#111;display:flex;flex-direction:column;color:#eee}
+.lb[hidden]{display:none!important}
+.lb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;font-weight:700}
+.lb-x{border:0;background:var(--brand);color:#fff;font-weight:700;border-radius:9px;padding:7px 12px;font-size:14px;flex:none}
+.lb-st{flex:1;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
+.lb-st img{max-width:100%;max-height:100%;transform-origin:center;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.lb-nav{display:flex;align-items:center;justify-content:center;gap:18px;padding:6px}
+.lb-nav button{border:0;background:#333;color:#fff;font-size:22px;width:46px;height:40px;border-radius:10px}
+.lb-cr{font-size:11px;color:#aaa;text-align:center;padding:0 8px 10px}
 .vbg-tab{position:absolute;top:12px;left:100%;border:0;background:var(--card);color:var(--brand);font-weight:800;font-size:13.5px;padding:10px 10px;border-radius:0 10px 10px 0;box-shadow:3px 2px 10px rgba(0,0,0,.25);white-space:nowrap}
 .vbg{position:absolute;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column}
 .vbg[hidden]{display:none!important}
@@ -382,6 +396,7 @@ const NO={};
 const C_M = "var(--mich)", C_Q = "var(--q15)";
 const ROOMS = {
  sistina: {
+  img:true,
   bg:{qa:[
    {q:"這裡是什麼地方？", a:"教宗的禮拜堂，也是選新教宗的地方。", list:[
      "1477–1480 年蓋好，下令蓋的是教宗西斯篤四世（Sisto IV），名字就是從他來的。",
@@ -689,6 +704,7 @@ function ceilingPhoto(){
   s=s.replace(/<g class="badge" data-ref="([^"]+)"><circle cx="([\d.-]+)" cy="([\d.-]+)" r="([\d.]+)" fill="([^"]+)"/g,(m,n,x,y,r,f)=>must.has(n)?`<g class="badge must" data-ref="${n}"><circle class="mring" cx="${x}" cy="${y}" r="${r}" stroke="${f}"/><circle class="mring d2" cx="${x}" cy="${y}" r="${r}" stroke="${f}"/><circle cx="${x}" cy="${y}" r="${r}" fill="${f}"`:m);
   return s+`</svg>`;
 }
+const IMGS={"1": [["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Separacion_de_la_luz.jpg/1280px-Separacion_de_la_luz.jpg", ""]], "2": [["https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Michelangelo_Buonarroti_018.jpg/1280px-Michelangelo_Buonarroti_018.jpg", ""]], "3": [["https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Separaci%C3%B3n.jpg/1280px-Separaci%C3%B3n.jpg", ""]], "4": [["https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg/1280px-Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg", ""]], "5": [["https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/CreacionEva.jpg/1280px-CreacionEva.jpg", ""]], "6": [["https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Michelangelo%2C_Fall_and_Expulsion_from_Garden_of_Eden_00.jpg/1280px-Michelangelo%2C_Fall_and_Expulsion_from_Garden_of_Eden_00.jpg", ""]], "7": [["https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Michelangelo_Buonarroti_015.jpg/1280px-Michelangelo_Buonarroti_015.jpg", ""]], "8": [["https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/DiluvioU.jpg/1280px-DiluvioU.jpg", ""]], "9": [["https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/EmbriaguezNoe.jpg/1280px-EmbriaguezNoe.jpg", ""]], "A": [["https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Last_Judgement_%28Michelangelo%29.jpg/1280px-Last_Judgement_%28Michelangelo%29.jpg", ""]], "A1": [["https://upload.wikimedia.org/wikipedia/commons/c/c6/Michelangelo%2C_Giudizio_Universale_31.jpg", ""]], "A2": [["https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Michelangelo%2C_giudizio_universale%2C_dettagli_51_inferno.jpg/1280px-Michelangelo%2C_giudizio_universale%2C_dettagli_51_inferno.jpg", "冥河船夫卡戎"], ["https://upload.wikimedia.org/wikipedia/commons/2/2d/Michelangelo%2C_Giudizio_Universale_29.jpg", "地獄判官米諾斯"]], "A3": [["https://upload.wikimedia.org/wikipedia/commons/e/e1/Michelangelo%2C_Giudizio_Universale_11.jpg", "左邊：十字架"], ["https://upload.wikimedia.org/wikipedia/commons/0/05/Michelangelo%2C_Giudizio_Universale_18.jpg", "右邊：鞭打耶穌的柱子"]], "J": [["https://upload.wikimedia.org/wikipedia/commons/0/04/Michelangelo%2C_profeti%2C_Jonah_02.jpg", ""]], "Z": [["https://upload.wikimedia.org/wikipedia/commons/3/3d/Michelangelo%2C_profeti%2C_Zechariah_01.jpg", ""]], "S": [["https://upload.wikimedia.org/wikipedia/commons/5/52/Michelangelo%2C_sibille%2C_delfica_01.jpg", "德爾斐女先知"], ["https://upload.wikimedia.org/wikipedia/commons/4/48/Michelangelo%2C_sibille%2C_libica_01.jpg", "利比亞女先知"], ["https://upload.wikimedia.org/wikipedia/commons/e/e9/Michelangelo%2C_profeti%2C_Jeremiah_01.jpg", "耶利米"]], "K": [["https://upload.wikimedia.org/wikipedia/commons/8/8a/Michelangelo%2C_Brazen_Serpent_02.jpg", "銅蛇"], ["https://upload.wikimedia.org/wikipedia/commons/b/bd/Michelangelo%2C_Punishment_of_Haman_01.jpg", "哈曼受刑"], ["https://upload.wikimedia.org/wikipedia/commons/c/c8/Michelangelo%2C_David_and_Goliath_01.jpg", "大衛與歌利亞"], ["https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Judith_and_Holofernes_%28Michelangelo%29.jpg/1280px-Judith_and_Holofernes_%28Michelangelo%29.jpg", "猶滴與何樂弗尼"]], "M1": [["https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Pietro_Perugino_cat13d.jpg/1280px-Pietro_Perugino_cat13d.jpg", ""]], "M2": [["https://upload.wikimedia.org/wikipedia/commons/8/8e/Botticelli_Scenes_from_the_Life_of_Moses.jpg", ""]], "M3": [["https://upload.wikimedia.org/wikipedia/commons/d/da/Cosimo_Rosselli_Attraversamento_del_Mar_Rosso.jpg", ""]], "M4": [["https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Cosimo_Rosselli_le_Tavole_della_Legge.jpg/1280px-Cosimo_Rosselli_le_Tavole_della_Legge.jpg", ""]], "M5": [["https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Botticcelli%2C_Sandro_-_The_Punishment_of_Korah_and_the_Stoning_of_Moses_and_Aaron_-_1481-82.jpg/1280px-Botticcelli%2C_Sandro_-_The_Punishment_of_Korah_and_the_Stoning_of_Moses_and_Aaron_-_1481-82.jpg", ""]], "M6": [["https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Signorelli%2C_Luca_-_Moses%27s_Testament_and_Death_-_1481-82.jpg/1280px-Signorelli%2C_Luca_-_Moses%27s_Testament_and_Death_-_1481-82.jpg", ""]], "C1": [["https://upload.wikimedia.org/wikipedia/commons/6/63/Pietro_Perugino_-_Baptism_of_Christ_-_WGA17320.jpg", ""]], "C2": [["https://upload.wikimedia.org/wikipedia/commons/a/a3/Sandro_Botticelli_-_Three_Temptations_of_Christ_-_WGA2755.jpg", ""]], "C3": [["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Ghirlandaio%2C_Domenico_-_Calling_of_the_Apostles_-_1481.jpg/1280px-Ghirlandaio%2C_Domenico_-_Calling_of_the_Apostles_-_1481.jpg", ""]], "C4": [["https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Cosimo_Rosselli_Sermone_della_Montagna.jpg/1280px-Cosimo_Rosselli_Sermone_della_Montagna.jpg", ""]], "C5": [["https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Pietro_Perugino_034.jpg/1280px-Pietro_Perugino_034.jpg", ""]], "C6": [["https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Cosimo_Rosselli_Ultima_cena.jpg/1280px-Cosimo_Rosselli_Ultima_cena.jpg", ""]], "E": [["https://upload.wikimedia.org/wikipedia/commons/3/32/Hendrick_van_den_Broeck_-_Resurrecci%C3%B3n_de_Cristo_%28Capilla_Sixtina%2C_Roma%2C_1572-85%29.jpg", ""]]};
 const PLANS = {sistina: planSistina};
 
 /* ===== 全館實際比例地圖（OpenStreetMap 建築外框與室內房間，2026-12 取用）=====
@@ -968,7 +984,7 @@ function itemsAccordion(r){
     for(const it of g.items){
       const n=it.n||String(++k), c=it.c||"var(--route)";
       h+=`<div class="ia" data-ref="${n}"><button class="ia-b" data-ref="${n}" aria-expanded="false"><span class="n${it.must?" mn":""}" style="background:${c}">${n}</span><span class="ia-t">${esc(it.t)}${it.must?`<span class="must">必看</span>`:""}</span><span class="chev">▸</span></button>
-        <div class="ia-d" hidden>${it.it?`<div class="iti">${esc(it.it)}</div>`:""}${it.w?`<div class="w">📍 ${esc(it.w)}</div>`:""}${it.y?`<div class="y">${esc(it.y)}</div>`:""}</div></div>`;
+        <div class="ia-d" hidden>${r.img&&IMGS[n]?`<div class="ia-img">${IMGS[n].map(([u,c],ii)=>`<button class="ia-pic" data-ref="${n}" data-i="${ii}"><img loading="lazy" src="${u}" alt="${esc(c||it.t)}">${c?`<span>${esc(c)}</span>`:""}</button>`).join("")}</div>`:""}${it.it?`<div class="iti">${esc(it.it)}</div>`:""}${it.w?`<div class="w">📍 ${esc(it.w)}</div>`:""}${it.y?`<div class="y">${esc(it.y)}</div>`:""}</div></div>`;
     }
     if(tags) h+=`</div>`;
   });
@@ -994,6 +1010,7 @@ function roomVisual(id,z,r){
   }
   h+=`<div class="ilist">${itemsAccordion(r)}</div></div>
      <button class="vd-tab" aria-expanded="${drawerOpen}">${drawerOpen?"◀":"畫作解說 ▶"}</button>${r.bg?`<button class="vbg-tab">背景知識</button>`:""}</aside>`;
+  if(r.img) h+=`<div class="lb" id="lb" hidden><div class="lb-top"><span class="lb-t"></span><button class="lb-x">✕ 關閉</button></div><div class="lb-st"><img alt=""></div><div class="lb-nav"><button class="lb-p">‹</button><span class="lb-c"></span><button class="lb-n">›</button></div><div class="lb-cr">圖：Wikimedia Commons（公有領域）　雙指或滾輪放大，拖曳移動</div></div>`;
   if(r.bg) h+=`<div class="vbg" id="vbg" hidden><div class="vbg-top"><b>背景知識</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in ia-bg">${r.bg.qa.map(x=>`<details class="bq"><summary><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></summary><ul>${x.list.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`).join("")}</div></div>`;
   return h+`</div>`;
 }
@@ -1041,6 +1058,28 @@ function bindVisual(){
   const tab=drawer.querySelector(".vd-tab");
   const setDrawer=o=>{drawer.classList.toggle("open",o); tab.textContent=o?"◀":"畫作解說 ▶"; tab.setAttribute("aria-expanded",o); try{if(window.innerWidth>=900)localStorage.setItem("vat-drawer",o?"1":"0")}catch(e){}};
   tab.onclick=()=>setDrawer(!drawer.classList.contains("open"));
+  const lb=document.getElementById("lb");
+  if(lb){
+    const im=lb.querySelector("img"), st=lb.querySelector(".lb-st"); let L=[],k=0,z={s:1,x:0,y:0};
+    const ap=()=>im.style.transform=`translate(${z.x}px,${z.y}px) scale(${z.s})`;
+    const show=()=>{z={s:1,x:0,y:0};ap();const [u,c]=L[k].v;im.src=u;lb.querySelector(".lb-t").textContent=L[k].t+(c?"："+c:"");lb.querySelector(".lb-c").textContent=L.length>1?`${k+1} / ${L.length}`:"";lb.querySelector(".lb-nav").style.visibility=L.length>1?"visible":"hidden";};
+    const all=[]; app.querySelectorAll(".ia").forEach(el=>{const n=el.dataset.ref; if(IMGS[n]) IMGS[n].forEach(v=>all.push({n,v,t:n+" "+el.querySelector(".ia-t").childNodes[0].textContent}));});
+    app.querySelectorAll(".ia-pic").forEach(b=>b.onclick=()=>{L=all; k=all.findIndex(q=>q.n===b.dataset.ref)+(+b.dataset.i); lb.hidden=false; show();});
+    lb.querySelector(".lb-x").onclick=()=>{lb.hidden=true; im.src="";};
+    lb.querySelector(".lb-p").onclick=()=>{k=(k-1+L.length)%L.length;show();};
+    lb.querySelector(".lb-n").onclick=()=>{k=(k+1)%L.length;show();};
+    const pts=new Map(); let last=null,pd=null;
+    st.addEventListener("pointerdown",e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);last=[e.clientX,e.clientY];if(pts.size===2){const a=[...pts.values()];pd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);}});
+    st.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+      if(pts.size===2&&pd){const a=[...pts.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);z.s=Math.max(1,Math.min(6,z.s*d/pd));pd=d;ap();return;}
+      z.x+=e.clientX-last[0];z.y+=e.clientY-last[1];last=[e.clientX,e.clientY];ap();});
+    const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pd=null;if(pts.size===1)last=[...pts.values()][0];};
+    st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up);
+    st.addEventListener("wheel",e=>{e.preventDefault();z.s=Math.max(1,Math.min(6,z.s*(e.deltaY>0?0.88:1.14)));if(z.s===1){z.x=0;z.y=0;}ap();},{passive:false});
+    st.addEventListener("dblclick",()=>{z=z.s>1?{s:1,x:0,y:0}:{s:2.5,x:0,y:0};ap();});
+    // 先把圖下載起來，之後沒網路也能看（由 sw.js 存）
+    if(navigator.onLine&&!(navigator.connection&&navigator.connection.saveData)) setTimeout(()=>all.forEach(q=>fetch(q.v[0],{mode:"no-cors"}).catch(()=>{})),1500);
+  }
   const vbg=document.getElementById("vbg");
   if(vbg){ app.querySelector(".vbg-tab").onclick=()=>{vbg.hidden=false; vbg.querySelector(".vbg-in").scrollTop=0;}; vbg.querySelector(".vbg-x").onclick=()=>vbg.hidden=true; }
   // 對照
