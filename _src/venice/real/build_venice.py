@@ -619,6 +619,7 @@ for e in CARN_SPOTS:
     t.setdefault('price', '免費。')
     spots.append(t); LL[e['id']] = e['ll']; GQ[e['id']] = e['latin'] + ', Venezia'
 CARN = dict(start='2027-01-23', last='2027-02-09', end='2027-02-10T00:00:00+01:00',
+  short={'c_zacc_ca': '聖撒迦利亞 A 碼頭', 'c_portanuova': 'Porta Nuova 塔', 'c_bacini': 'Bacini 站', 'c_darsena': '兵工廠大水池'},
   srcNote='時間是網路整理的一般情況，不是 2027 官方節目表；官網公布後會更新。',
   links=[[_CARN_OFF, _CARN_URL], _CARN_GUIDE],
   phases=[
@@ -652,22 +653,19 @@ CARN = dict(start='2027-01-23', last='2027-02-09', end='2027-02-10T00:00:00+01:0
          note='Concorso della Maschera più Bella，在聖馬可廣場主舞台。'),
     dict(id='street_pm', title='廣場街頭表演（下午場）', slots=[['15:00', '18:30']], where=['stefano', 'margherita', 'c_cassiano'],
          note='一天中表演最密集的時段。'),
-    dict(id='water_e', tent=True, days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='兵工廠水上表演（18:45 場）', slots=[['18:45', '19:30']], where=['c_darsena'],
+    dict(id='water_e_go', tent=True, days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='水上表演 18:45 場：怎麼去', slots=[['17:45', '18:45']], where=['c_zacc_ca', 'c_portanuova', 'c_bacini'],
+         legs=[['接駁船（CA 線）', '17:45 開船', 'c_zacc_ca', 'c_portanuova', '下船後走到大水池'], ['水上巴士 4.1／4.2／5.1／5.2', '', '各站', 'c_bacini', '下船後走到入口；不要在「Arsenale」站下']],
+         note='18:45 開演。官網沒寫幾點開放入場，遲到可能不能進場，建議 18:00 前後到。接駁船只限有表演門票的人，另要 ACTV 船票。'),
+    dict(id='water_e', tent=True, days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='兵工廠水上表演（18:45 場，約 45 分鐘）', slots=[['18:45', '19:30']], where=['c_darsena'],
          note='要買票、對號入座。2027 年還沒公布：先照 2026 年的排法推估（面具節第一個週末和最後一週，每晚兩場）。'),
-    dict(id='water_e_ca', tent=True, route=True, ends=['上船', '下船'], days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='18:45 場・接駁船（CA 線）去程：17:45 開船', slots=[['17:45', '18:15']], where=['c_zacc_ca', 'c_portanuova'],
-         note='只限有表演門票的人，另要 ACTV 船票（CA 來回 €5 等）。'),
-    dict(id='water_e_bus', tent=True, route=True, ends=['下船', '走到'], days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='18:45 場・搭水上巴士 4.1／4.2／5.1／5.2 去：在 Bacini 站下船', slots=[['17:45', '18:45']], where=['c_bacini', 'c_darsena'],
-         note='不要在「Arsenale」站下船（要多走約 30 分鐘）。'),
-    dict(id='water_l', tent=True, days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='兵工廠水上表演（21:00 場）', slots=[['21:00', '21:45']], where=['c_darsena'],
+    dict(id='water_l_go', tent=True, days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='水上表演 21:00 場：怎麼去', slots=[['20:00', '21:00']], where=['c_zacc_ca', 'c_portanuova', 'c_bacini'],
+         legs=[['接駁船（CA 線）', '20:00 開船', 'c_zacc_ca', 'c_portanuova', '下船後走到大水池'], ['水上巴士 4.1／4.2／5.1／5.2', '', '各站', 'c_bacini', '下船後走到入口；不要在「Arsenale」站下']],
+         note='21:00 開演。官網沒寫幾點開放入場，建議 20:15 前後到。接駁船只限有表演門票的人，另要 ACTV 船票。'),
+    dict(id='water_l', tent=True, days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='兵工廠水上表演（21:00 場，約 45 分鐘）', slots=[['21:00', '21:45']], where=['c_darsena'],
          note='要買票、對號入座。2027 年還沒公布：先照 2026 年的排法推估。'),
-    dict(id='water_l_ca', tent=True, route=True, ends=['上船', '下船'], days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='21:00 場・接駁船（CA 線）去程：20:00 開船', slots=[['20:00', '20:30']], where=['c_zacc_ca', 'c_portanuova'],
-         note='只限有表演門票的人，另要 ACTV 船票（CA 來回 €5 等）。'),
-    dict(id='water_l_bus', tent=True, route=True, ends=['下船', '走到'], days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='21:00 場・搭水上巴士 4.1／4.2／5.1／5.2 去：在 Bacini 站下船', slots=[['20:00', '21:00']], where=['c_bacini', 'c_darsena'],
-         note='不要在「Arsenale」站下船；走路的話建議 20:15 左右到入口。'),
-    dict(id='water_back_ca', tent=True, route=True, ends=['上船', '下船'], days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='散場・接駁船（CA 線）回程', slots=[['19:30', '20:00'], ['21:45', '22:15']], where=['c_portanuova', 'c_zacc_ca'],
+    dict(id='water_back', tent=True, days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='水上表演散場：怎麼回去', slots=[['19:30', '20:00'], ['21:45', '22:15']], where=['c_portanuova', 'c_zacc_ca', 'c_bacini'],
+         legs=[['接駁船（CA 線）', '散場後開', 'c_portanuova', 'c_zacc_ca', '官網推薦搭這個'], ['水上巴士 4.1／4.2／5.1／5.2', '', 'c_bacini', '各站', 'Bacini 碼頭常要排隊']],
          note='官網推薦搭接駁船回去。'),
-    dict(id='water_back_bus', tent=True, route=True, ends=['散場', '上船'], days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='散場・從 Bacini 站搭水上巴士', slots=[['19:30', '20:00'], ['21:45', '22:15']], where=['c_darsena', 'c_bacini'],
-         note='散場時 Bacini 碼頭常要排隊。'),
     dict(id='weekend', tba=True, title='週末大型傳統活動（例如瑪麗亞節遊行）', slots=[], where=['piazza'], note='日期和路線看官網節目表。'),
   ],
   tips=[
@@ -981,9 +979,17 @@ css = '''<style>
 .carn-pane ul { list-style: none; margin: 0; padding: 0; }
 .carn-pane li { padding: 5px 0; border-bottom: 1px dashed var(--line); }
 .carn-pane li.is-live b { color: var(--carn); }
-.cp-leg { display: flex; align-items: center; gap: 4px; width: 100%; margin: 1px 0; }
-.cp-leg .cp-se { flex: none; width: 2.6em; text-align: center; }
+.cp-legs { margin-top: 4px; display: grid; gap: 6px; }
+.cp-legrow { border-left: 3px solid var(--carn); padding: 2px 0 2px 8px; }
+.cp-legrow > b { display: block; font-size: 13px; color: var(--ink); }
+.cp-legrow > b i { font-style: normal; color: var(--carn); margin-left: 6px; }
+.cp-legafter { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
+.cp-legline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 2px; }
+.cp-legline .cp-arrow { font-weight: 800; color: var(--carn); }
+.cp-legline small { display: block; width: 100%; color: var(--muted); font-size: 12px; }
+.cp-legtxt { font-size: 12.5px; font-weight: 700; color: var(--muted); }
 .cp-se { font-size: 11px; font-weight: 800; color: var(--paper); background: var(--carn); border-radius: 4px; padding: 0 4px; margin-right: 3px; align-self: center; }
+.cp-enote { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
 .cp-tent { font-style: normal; font-size: 11px; font-weight: 700; padding: 0 6px; margin-right: 4px; border-radius: 999px; border: 1.5px dashed var(--carn); color: var(--carn); vertical-align: 1px; white-space: nowrap; }
 .carn-pane .cp-when { display: block; font-size: 12px; color: var(--muted); }
 .carn-pane .cp-where { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
