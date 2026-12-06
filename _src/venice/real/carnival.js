@@ -70,7 +70,7 @@
 
   /* 2026-12-06 she: a "how to get there" item shows each way on its own line: 接駁船 起 → 迄, 水上巴士 起 → 迄 */
   const endp = x => /^c_/.test(x || "") ? `<button type="button" class="cp-place" data-id="${x}">${(C.short || {})[x] || (byId(x) || {}).name || x}</button>` : `<span class="cp-legtxt">${x || ""}</span>`;
-  const legsHtml = e => e.legs ? `<div class="cp-legs">${e.legs.map(([lab, when, fr, to, after]) => `<div class="cp-legrow"><b>${lab}${when ? `<i>${when}</i>` : ""}</b><div class="cp-legline">${endp(fr)}<span class="cp-arrow">→</span>${endp(to)}${after ? `<span class="cp-legafter">${after}</span>` : ""}</div></div>`).join("")}</div>` : "";
+  const legsHtml = e => e.legs ? `<div class="cp-legs">${e.legs.map(([lab, when, fr, to, after]) => `<div class="cp-legrow"><b>${lab}${when ? `<i>${when}</i>` : ""}</b><div class="cp-legline">${endp(fr)}<span class="cp-arrow">→</span>${endp(to)}</div>${after ? `<span class="cp-legafter">${after}</span>` : ""}</div>`).join("")}</div>` : "";
   const placeBtn = id => { const s = byId(id); return `<button type="button" class="cp-place" data-id="${id}">${s ? s.name : id}</button>`; };
   function addBtn(id, k) {
     const pd = planDayOf(k); if (!pd) return "";
