@@ -82,7 +82,7 @@ function layoutVap() {
 }
 /* obstacles for the place boxes: small squares along both lines (on screen), plus the ferry crossings */
 window.extraObstacles = () => {
-  if (!vapOn) return [];
+  if (!vapOn || !vapMain) return [];
   const out = [], W = mapEl.clientWidth, H = mapEl.clientHeight, add = (p, r) => { if (p.x > -20 && p.y > -20 && p.x < W + 20 && p.y < H + 20) out.push({ x: p.x - r, y: p.y - r, w: 2 * r, h: 2 * r }); };
   Object.values(vapLines).forEach(pl => {
     const pts = pl.getLatLngs().map(x => map.latLngToContainerPoint(x));
@@ -93,13 +93,37 @@ window.extraObstacles = () => {
 };
 map.on("zoomend", layoutVap);
 let vapOn = true; try { vapOn = localStorage.getItem("trip-vap-venice") !== "0"; } catch (e) {}
+/* 2026-12-06: 水路交通 has two small buttons: 主要 (lines 1, 2, N; on by default) and 外島 (3, 4.1/4.2, 12; off by default).
+   The 面具節 water-show stretch (4.1/4.2/5.1/5.2 to Bacini) shows only while 面具節 is on. All of it hides with 水路交通. */
+let vapMain = true, isleOn = false;
+try { vapMain = localStorage.getItem("trip-vapmain-venice") !== "0"; isleOn = localStorage.getItem("trip-isle-venice") === "1"; } catch (e) {}
+const isleLayer = L.layerGroup(), carnVapLayer = L.layerGroup(), isleBounds = L.latLngBounds([]);
+VAP_ISLE.lines.forEach(r => { const g = r.carn ? carnVapLayer : isleLayer; if (!r.carn) isleBounds.extend(r.pts);
+  L.polyline(r.pts, { pane: "vap", className: "vap-route vap-r" + r.cls, interactive: false }).addTo(g);
+  L.polyline(r.pts, { pane: "vap", className: "vap-hit", weight: 16, opacity: 0 }).on("click", vapHit(r.card)).addTo(g); });
+VAP_ISLE.stops.forEach(v => L.marker(v.ll, { icon: L.divIcon({ className: "isle-mark" + (v.carn ? " carn" : ""), html: `<span class="d"></span><span class="n">${esc(v.name)}</span>`, iconSize: [0, 0] }), keyboard: false, zIndexOffset: 400 })
+  .on("click", vapHit(v.card)).addTo(v.carn ? carnVapLayer : isleLayer));
 function applyVap() {   // 【水路交通】: the water-bus lines and stops, and the traghetti (pins, boxes, crossing lines)
-  if (vapOn) { vapLayer.addTo(map); ferryLayer.addTo(map); } else { vapLayer.remove(); ferryLayer.remove(); }
-  if (vapOn) layoutVap();
+  if (vapOn && vapMain) vapLayer.addTo(map); else vapLayer.remove();
+  if (vapOn) ferryLayer.addTo(map); else ferryLayer.remove();
+  if (vapOn && isleOn) isleLayer.addTo(map); else isleLayer.remove();
+  if (vapOn && window.CARN_ON) carnVapLayer.addTo(map); else carnVapLayer.remove();
+  document.querySelectorAll(".vsub").forEach(b => b.setAttribute("aria-pressed", b.dataset.vs === "main" ? vapMain : isleOn));
+  document.querySelectorAll(".vap-sub").forEach(x => x.classList.toggle("off", !vapOn));
+  if (vapOn && vapMain) layoutVap();
   layoutLabels();
   document.querySelectorAll(".vap-chip").forEach(b => b.setAttribute("aria-pressed", vapOn));
   const sm = map.getZoom() < 16; if (mapEl.classList.contains("vap-small") !== sm) { mapEl.classList.toggle("vap-small", sm); layoutLabels(); }   // names only when zoomed in: place labels would cover them
 }
+document.querySelectorAll(".vsub").forEach(b => b.addEventListener("click", e => {
+  e.stopPropagation();
+  if (b.dataset.vs === "main") vapMain = !vapMain; else isleOn = !isleOn;
+  if (!vapOn) { vapOn = true; try { localStorage.setItem("trip-vap-venice", "1"); } catch (er) {} }
+  try { localStorage.setItem("trip-vapmain-venice", vapMain ? "1" : "0"); localStorage.setItem("trip-isle-venice", isleOn ? "1" : "0"); } catch (er) {}
+  applyVap(); applySup();
+  if (b.dataset.vs === "isle" && isleOn) map.flyToBounds(isleBounds.extend(map.getCenter()), { padding: [40, 40], duration: .8 });   // the islands are off-screen: show them
+}));
+window.applyVap = applyVap;
 document.querySelectorAll(".vap-chip").forEach(b => b.addEventListener("click", () => { vapOn = !vapOn; try { localStorage.setItem("trip-vap-venice", vapOn ? "1" : "0"); } catch (e) {} applyVap(); applySup(); }));
 map.on("zoomend", applyVap);
 

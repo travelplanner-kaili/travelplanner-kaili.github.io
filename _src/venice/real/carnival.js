@@ -162,6 +162,7 @@
     on = v; window.CARN_ON = on;
     document.querySelectorAll(".carn-btn").forEach(b => b.setAttribute("aria-pressed", on));
     pane.hidden = !on; mapEl.classList.toggle("carn-on", on);
+    if (window.applyVap) window.applyVap();   // the water-show boat stretch shows only in 面具節
     if (on) { followNow = true; const d = pickDefault(); setSel(d.day, d.min); } else paint("", 0);
     applySup();
   };

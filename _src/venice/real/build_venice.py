@@ -795,6 +795,35 @@ spots.append(dict(id='vlineN', cat='base', name='水上巴士 N 號夜間線', l
                   isLine=True, links=[_ACTV_TT]))
 LL['vlineN'] = LL['v_rialto']; GQ['vlineN'] = 'ACTV Linea N, Venezia'
 
+# 2026-12-06 she agreed: 外島 lines (3, 4.1/4.2, 12) behind a 外島 button, off by default; the 面具節 water-show stretch of
+# 4.1/4.2/5.1/5.2 (San Zaccaria → Arsenale → Giardini → Sant'Elena → Bacini → Fondamente Nove) only in 面具節 mode.
+# Paths are the OSM route relations (vap_isle_osm.json), not drawn by hand. 4.1/4.2 only the Fondamente Nove → Murano stretch (the
+# rest of the loop runs on lines 1/2's water); the CA shuttle's own path is not published, so only its two piers are marked.
+_I = json.load(open(OUT + 'vap_isle_osm.json')); _S = _I['stops']
+VAP_ISLE = dict(lines=[dict(card='3', cls='3', pts=_I['3']), dict(card='4', cls='4', pts=_I['4']), dict(card='4', cls='4', pts=_I['murano']),
+                       dict(card='12', cls='12', pts=_I['12']), dict(card='CA', cls='Carn', pts=_I['carn'], carn=True)],
+                stops=[dict(name=n, card='12' if n in ('Mazzorbo', 'Burano', 'Murano Faro') else '4', ll=_S[n]) for n in
+                       ('Murano Colonna', 'Murano Venier', 'Murano Da Mula', 'Murano Museo', 'Murano Navagero', 'Murano Faro', 'Mazzorbo', 'Burano')]
+                      + [dict(name=n, card='CA', ll=_S[n], carn=True) for n in ('Arsenale', 'Giardini', "Sant'Elena", 'Celestia', 'Ospedale')])
+_site = _vr['site'] if isinstance(_vr['site'], list) else [urlparse(_vr['site']).netloc.replace('www.', ''), _vr['site']]
+for ref, nm, latin, feat, hrs, rem in (
+    ('3', '水上巴士 3 號線（直達穆拉諾）', 'ACTV Linea 3 – Diretto Murano',
+     '從羅馬廣場、火車站出發，穿過 Cannaregio 運河直達穆拉諾（Murano），不繞路。地圖上的站：羅馬廣場 → 火車站 → 穆拉諾 Colonna → Venier → Da Mula → Museo → Navagero。',
+     ['白天班次，冬天班次較少', '班次以 ACTV 官方時刻表為準'], ['外島線預設不顯示：篩選列「水路交通」旁的「外島」打開。']),
+    ('4', '水上巴士 4.1／4.2 號線', 'ACTV Linea 4.1 / 4.2',
+     '繞威尼斯本島一圈的環線（4.1 和 4.2 方向相反），中途去穆拉諾。從新堤岸（Fondamente Nove）到穆拉諾最常搭這條。地圖只畫新堤岸 → 穆拉諾這段和穆拉諾島上的站，其他段和 1、2 號線同一片水域。',
+     ['約每 20 分一班（白天）', '班次以 ACTV 官方時刻表為準'], ['面具節水上表演也可以搭這條到 Bacini 站。', '外島線預設不顯示：篩選列「水路交通」旁的「外島」打開。']),
+    ('12', '水上巴士 12 號線（穆拉諾、布拉諾）', 'ACTV Linea 12',
+     '從新堤岸出發，停穆拉諾 Faro → 馬佐博（Mazzorbo）→ 布拉諾（Burano），再往托切洛（Torcello）、Treporti。地圖畫到布拉諾。',
+     ['約每 30 分～1 小時一班', '班次以 ACTV 官方時刻表為準'], ['去托切洛：有些班次直接停，或在布拉諾轉 9 號短程船；以官方時刻表為準。', '外島線預設不顯示：篩選列「水路交通」旁的「外島」打開。']),
+    ('CA', '面具節：水上表演怎麼搭船', 'Carnevale – Arsenale water show boats',
+     '水上巴士 4.1／4.2／5.1／5.2 都會停 Bacini 站（水上表演入口）。地圖上的紫色虛線：聖撒迦利亞 → Arsenale → Giardini → Sant\'Elena → Bacini → Celestia → Ospedale → 新堤岸，兩個方向都有船。',
+     ['表演日傍晚', '班次以 ACTV 官方時刻表為準'],
+     ['不要在「Arsenale」站下，那邊不是表演入口。', '接駁船（CA 線）：聖撒迦利亞 A 碼頭 → Porta Nuova 塔，只限有表演門票的人；船走哪條水路官方沒公布，地圖只標上下船點。', '散場時 Bacini 站常要排隊。'])):
+    spots.append(dict(id='vline' + ref, cat='base', name=nm, latin=latin, feature=feat, hours=hrs, price=_vr['price'],
+                      remind=rem + [_tip_pass], site=_site, isLine=True, links=[_ACTV_TT] + ([[_CARN_OFF, _CARN_URL]] if ref == 'CA' else [])))
+    LL['vline' + ref] = _S['Murano Colonna'] if ref != 'CA' else _S['Celestia']; GQ['vline' + ref] = 'ACTV ' + latin.split(' –')[0] + ', Venezia'
+
 # water-bus stops (yellow V) and traghetto crossings
 VAP = [dict(id=a['id'], ll=LL[a['id']], name=VAPL[a['id']]['name'], lines=VAPL[a['id']]['lines']) for a in ALL if a['cat'] == 'vap']
 FERRY = []
@@ -833,7 +862,7 @@ CAT = '''const CAT = {
   vap: { label: "水上巴士站", color: "var(--vap)" }
 };'''
 data = ('<script>\n' + CAT + '\nconst SPOTS = ' + json.dumps(spots, ensure_ascii=False) + ';\nconst LL = ' + json.dumps(LL)
-        + ';\nconst VAP = ' + json.dumps(VAP, ensure_ascii=False) + ', FERRY_CROSS = ' + json.dumps(FERRY) + ', VAP_ROUTES = ' + json.dumps(VAP_ROUTES) + ';\n')
+        + ';\nconst VAP = ' + json.dumps(VAP, ensure_ascii=False) + ', FERRY_CROSS = ' + json.dumps(FERRY) + ', VAP_ROUTES = ' + json.dumps(VAP_ROUTES) + ', VAP_ISLE = ' + json.dumps(VAP_ISLE, ensure_ascii=False) + ';\n')
 
 out = T
 # Lucca-only pieces of the template
@@ -864,7 +893,7 @@ out = re.sub(r'(<button class="chip day" type="button" data-day="(\d)" aria-pres
              lambda m: m.group(1) + ('true' if m.group(2) in '456' else 'false'), out)
 # 【水路交通】 chip (2026-11-27, her idea): water bus + traghetti in one switch, in the 主要／推薦／次要 row (those show/hide, like this one)
 out, n = re.subn(r'(<button class="chip tier sup" id="f-sup"[^>]*>.*?</button>)',
-                 lambda m: m.group(1) + '<button class="chip vap-chip" type="button" aria-pressed="true" style="--c:var(--vap)" data-tip="水上巴士（黃色點線：圓點是 1 號線、虛線是 2 號線）和 €2 過河渡船"><span class="dot"></span>水路交通</button>', out, count=1, flags=re.S)
+                 lambda m: m.group(1) + '<button class="chip vap-chip" type="button" aria-pressed="true" style="--c:var(--vap)" data-tip="水上巴士（黃色點線：圓點是 1 號線、虛線是 2 號線）和 €2 過河渡船"><span class="dot"></span>水路交通</button><span class="vap-sub"><button class="vsub" type="button" data-vs="main" aria-pressed="true" data-tip="1、2、N 號線">主要</button><button class="vsub" type="button" data-vs="isle" aria-pressed="false" data-tip="去穆拉諾、布拉諾的 3、4.1／4.2、12 號線">外島</button></span>', out, count=1, flags=re.S)
 assert n == 1
 
 # ---- drawer: Rome's, with the same real-map patches ----
@@ -940,9 +969,9 @@ out = out[:fi] + faq + out[fj:]
 # ---- styles: Venice colours, canal, water bus, ferries, shops (Rome's 購物 look) ----
 css = '''<style>
 /* ===== Venice ===== */
-:root { --shop-street: #C8457F; --ferry: #0E7C86; --vap: #E2B007; --vap2: #A86F00; --vapN: #2E4A9E; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --shop-street: #F08CBA; --ferry: #3FB6C0; --vap: #F2C230; --vap2: #D9962B; --vapN: #9FB4FF; } }
-:root[data-theme="dark"] { --shop-street: #F08CBA; --ferry: #3FB6C0; --vap: #F2C230; --vap2: #D9962B; --vapN: #9FB4FF; }
+:root { --shop-street: #C8457F; --ferry: #0E7C86; --vap: #E2B007; --vap2: #A86F00; --vapN: #2E4A9E; --vapI: #1E8A5A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --shop-street: #F08CBA; --ferry: #3FB6C0; --vap: #F2C230; --vap2: #D9962B; --vapN: #9FB4FF; --vapI: #5FD39A; } }
+:root[data-theme="dark"] { --shop-street: #F08CBA; --ferry: #3FB6C0; --vap: #F2C230; --vap2: #D9962B; --vapN: #9FB4FF; --vapI: #5FD39A; }
 .icon-btn.shop-btn { border-color: var(--shop-street); color: var(--shop-street); }
 :root { --carn: #5B3FD0; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --carn: #A898FF; } }
@@ -1081,6 +1110,20 @@ css = '''<style>
 #lmap.vap-small .vap-mark .vl { display: none; }
 #lmap.dist .vap-mark, #lmap.planning .vap-mark { opacity: .45; }
 .chip.vap-chip .dot { background: linear-gradient(90deg, var(--vap) 50%, var(--ferry) 50%); }
+.vap-sub { display: inline-flex; gap: 2px; margin-left: 2px; vertical-align: middle; }
+.vap-sub .vsub { font: 600 11.5px/1 var(--f-body); padding: 5px 8px; border-radius: 999px; border: 1px solid var(--line, #ccc); background: var(--paper); color: var(--muted); cursor: pointer; }
+.vap-sub .vsub[aria-pressed="true"] { background: color-mix(in srgb, var(--vap) 28%, var(--paper)); color: var(--ink); border-color: #8A6A00; }
+.vap-sub .vsub[data-vs="isle"][aria-pressed="true"] { background: color-mix(in srgb, var(--vapI) 25%, var(--paper)); border-color: var(--vapI); }
+.vap-sub.off .vsub { opacity: .4; }
+.leaflet-pane path.vap-r3 { stroke: var(--vapI); stroke-width: 4; stroke-dasharray: 0 8; }
+.leaflet-pane path.vap-r4 { stroke: var(--vapI); stroke-width: 3; stroke-dasharray: 9 6; stroke-linecap: butt; }
+.leaflet-pane path.vap-r12 { stroke: var(--vapI); stroke-width: 3; stroke-dasharray: 14 5 3 5; stroke-linecap: butt; }
+.leaflet-pane path.vap-rCarn { stroke: var(--carn); stroke-width: 3.5; stroke-dasharray: 9 6; stroke-linecap: butt; }
+.isle-mark .d { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; background: var(--paper); border: 3px solid var(--vapI); cursor: pointer; }
+.isle-mark.carn .d { border-color: var(--carn); }
+.isle-mark .n { position: absolute; left: 9px; top: 0; transform: translateY(-50%); white-space: nowrap; font: 700 11.5px/1.2 var(--f-body); color: var(--ink); background: var(--paper); border: 1.5px solid var(--vapI); border-radius: 999px; padding: 1px 6px; cursor: pointer; }
+.isle-mark.carn .n { border-color: var(--carn); }
+#lmap.vap-small .isle-mark .n { display: none; }
 /* traghetto boxes: dashed, lightly teal, so they read as a different set from the places (2026-11-27) */
 .spot.is-ferry .tab { border-style: dashed; background: color-mix(in srgb, var(--ferry) 10%, var(--paper)); }
 /* the four Grand Canal bridges are drawn as a bridge across the canal instead of a round pin (2026-11-27) */
