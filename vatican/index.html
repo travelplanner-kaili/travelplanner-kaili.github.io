@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#9B2C35">
-<script>window.MAP_UPDATED="2026-12-07 16:18";</script>
+<script>window.MAP_UPDATED="2026-12-07 16:25";</script>
 <style>
 [hidden] { display: none !important; }
 :root{
@@ -488,15 +488,22 @@ header #back{white-space:nowrap;flex:none}
 @media (max-width:979px){ main.vmode .rlay:not(.vis) .rs-tab{top:230px} }
 /* 2026-12-07 西斯汀電腦版：左邊欄四個頁籤 路線｜畫作解說｜背景知識｜本廳亮點 */
 @media (min-width:980px){
-  main.vmode .rtb{display:flex;gap:4px;flex:none}
-  main.vmode .rtb button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:8px 2px;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
-  main.vmode .rtb button.on{background:var(--brand);border-color:var(--brand);color:#fff}
-  main.vmode .rside.vside>.rside-l,main.vmode .rside.vside>.vdrawer,main.vmode .rside.vside>.vbg{display:none}
-  main.vmode .rside.vside>.rside-l.tp-on{display:block}
-  main.vmode .rside.vside>.vdrawer.tp-on{display:block;position:static;transform:none;width:auto;flex:1;min-height:0;box-shadow:none;background:var(--card);border:1px solid var(--line);border-radius:12px;transition:none}
-  main.vmode .rside.vside>.vbg.tp-on{display:flex!important;position:static;flex:1;min-height:0;width:auto;box-shadow:none;background:var(--card);border:1px solid var(--line);border-radius:12px}
-  main.vmode .rside.vside .vtb,main.vmode .rside.vside .vd-tab,main.vmode .rside.vside .vbg-top{display:none!important}
-  main.vmode .rside.vside .vd-in{padding:8px 8px 40px}
+  main .rtb{display:flex;gap:4px;flex:none}
+  main .rtb button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:8px 2px;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+  main .rtb button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  main .rside.vside>.rside-l,main .rside.vside>.vdrawer,main .rside.vside>.vbg,main .rside.vside>.tpx{display:none}
+  main .rside.vside>.tpx.tp-on{display:block;flex:1;min-height:0;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+  main .rside.vside~.rmain .bg-open{display:none}
+  .tpx .wi{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:7px 4px;border-radius:8px;font-size:14px;cursor:pointer}
+  .tpx .wi:hover{background:var(--chip)}
+  .tpx .wi .n{flex:none;width:24px;height:24px;border-radius:50%;color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .tpx .wg{font-size:12px;color:var(--mute);font-weight:700;margin:8px 4px 2px}
+  .tpx .wm{color:var(--brand);font-size:11.5px;font-weight:700}
+  main .rside.vside>.rside-l.tp-on{display:block}
+  main .rside.vside>.vdrawer.tp-on{display:block;position:static;transform:none;width:auto;flex:1;min-height:0;box-shadow:none;background:var(--card);border:1px solid var(--line);border-radius:12px;transition:none}
+  main .rside.vside>.vbg.tp-on{display:flex!important;position:static;flex:1;min-height:0;width:auto;box-shadow:none;background:var(--card);border:1px solid var(--line);border-radius:12px}
+  main .rside.vside .vtb,main .rside.vside .vd-tab,main .rside.vside .vbg-top{display:none!important}
+  main .rside.vside .vd-in{padding:8px 8px 40px}
 }
 /* 2026-12-07 電腦版：展廳名稱對齊右欄內容；中文、原文分兩行小字 */
 header .hl{display:flex;align-items:center;gap:10px;flex:none}
@@ -520,10 +527,12 @@ header .hl:has(#back[hidden]){display:none}
   header:has(#back:not([hidden])) h1{flex:1 1 auto;justify-content:center;justify-items:center;text-align:center;grid-template-columns:auto auto}
   header:has(#back:not([hidden])) #hprev,header:has(#back:not([hidden])) #hnext{display:block;width:36px;flex:none;margin:0}
 }
+.item.flash{box-shadow:0 0 0 3px var(--brand)}
+.item{scroll-margin-top:70px}
 </style>
 </head>
 <body>
-<header><span class="hl"><button id="back" hidden>← 路線</button></span><span id="hprev"></span><h1 id="ttl">梵蒂岡博物館 館內導覽</h1><span id="hnext"></span><span id="hoff"></span></header>
+<header><span class="hl"><button id="back" hidden>← 地圖</button></span><span id="hprev"></span><h1 id="ttl">梵蒂岡博物館 館內導覽</h1><span id="hnext"></span><span id="hoff"></span></header>
 <main id="app"></main>
 
 <script>
@@ -1574,6 +1583,24 @@ function room(id){
     L2.innerHTML=sideList(id); L2.scrollTop=st; bindSide();
   });
   bindSide(); app._rebind=bindSide;
+  // 2026-12-07 她要每個展廳都跟西斯汀一樣：左欄四個頁籤（路線｜畫作解說｜背景知識｜本廳亮點），沒內容就留白
+  if(!isVis&&innerWidth>=980){ const rsd=app.querySelector(".rside");
+    const mk=(html)=>{const d=document.createElement("div"); d.className="tpx"; d.innerHTML=html||""; rsd.append(d); return d;};
+    let wl="";
+    if(r&&r.groups){ let k=0; for(const g of r.groups){ wl+=`<div class="wg">${esc(g.name)}</div>`;
+      for(const it of g.items){ const n=it.n||String(++k), c=it.c||"var(--route)"; wl+=`<button class="wi" data-n="${n}"><span class="n" style="background:${c}">${n}</span><span>${esc(it.t)}${it.must?` <span class="wm">必看</span>`:""}</span></button>`; } } }
+    const vb=document.getElementById("vbg");
+    const P={r:rsd.querySelector(".rside-l"), d:mk(wl), bg:vb||mk(""), hl:mk("")};
+    if(vb){ rsd.append(vb); vb.hidden=false; }
+    const bar=document.createElement("div"); bar.className="rtb";
+    bar.innerHTML=[["r","路線"],["d","畫作解說"],["bg","背景知識"],["hl","本廳亮點"]].map(x=>`<button data-t="${x[0]}">${x[1]}</button>`).join("");
+    rsd.prepend(bar); rsd.classList.add("vside");
+    const sel=v=>{ for(const k in P) P[k].classList.toggle("tp-on",k===v); bar.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.t===v)); };
+    bar.querySelectorAll("button").forEach(b=>b.onclick=()=>sel(b.dataset.t));
+    P.d.querySelectorAll(".wi").forEach(b=>b.onclick=()=>{ const el=document.getElementById("it-"+b.dataset.n); if(el){ el.scrollIntoView({behavior:"smooth",block:"start"}); el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"),1200);} });
+    sel("r");
+    const w0=true; addEventListener("resize",function rr(){ if(location.hash.slice(1)!==id){removeEventListener("resize",rr);return;} if(innerWidth<980){removeEventListener("resize",rr); route();} });
+  }
   const rs=app.querySelector(".rside"), rst=app.querySelector(".rs-tab");
   if(rst) rst.onclick=()=>{ if(innerWidth<980){ rs.classList.toggle("open"); } else { app.querySelector(".rlay").classList.toggle("slc"); } };
   const cur=app.querySelector(".rside .mi.sel"), L=app.querySelector(".rside-l"); if(cur&&L) L.scrollTop=Math.max(0,cur.offsetTop-L.offsetTop-80);
