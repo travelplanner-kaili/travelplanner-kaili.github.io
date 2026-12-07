@@ -544,6 +544,7 @@ header .hl:has(#back[hidden]){display:none}
 .tierb.t3 .tier-h{color:var(--ink)}
 .tier-p{margin:0 0 6px;line-height:1.75}
 .tier-d{margin:0;font-size:12.5px;color:var(--mute)}
+.tier-w{margin:0 0 6px;line-height:1.75;font-size:14px;background:var(--chip);border-radius:8px;padding:6px 9px}
 </style>
 </head>
 <body>
@@ -1548,7 +1549,13 @@ const TIER={
  biblioteca:[3,"離開西斯汀後往出口方向的連接長廊，沿途是教廷圖書館的展廊和展品，不只是空走廊。"],
  entrance:[3,"入館安檢、驗票和租語音導覽的服務區。"]
 };
-const tierHTML=id=>{const t=TIER[id]; return t?`<div class="tierb t${t[0]}"><p class="tier-h">${TIERN[t[0]]}</p><p class="tier-p">${esc(t[1])}</p><p class="tier-d">${TIERD[t[0]]}</p></div>`:"";};
+// 分級時在兩級之間取捨的展廳（她要寫進本廳亮點）
+const TIERW={
+ chiaramonti:"單看新翼的〈第一門的奧古斯都像〉，它在羅馬帝國政治宣傳雕塑史上的地位夠得上第一級；但新翼和展品重複性較高的基亞拉蒙蒂長廊算同一區，又不在通往西斯汀的主線上，所以放第二級，並特別標出新翼。",
+ borgia:"平圖里基奧這套 15 世紀末的壁畫，在文藝復興裝飾史上地位很高，接近第一級；但部分房間現在也陳列現代宗教藝術，前後兩段性質不同，所以放第二級。",
+ carte:"論 16 世紀的製圖史和教廷的空間裝飾，它獨一無二，接近第一級；但它的價值在整條長廊的製圖與裝飾，不是單件的繪畫或雕塑代表作，很多人也只把它當成拍照的長廊，所以放第二級。",
+ etrusco:"〈托迪的瑪爾斯〉青銅像和雷戈里尼-加拉西墓的金飾，是古代義大利文明的重要文物，放第二級也說得過去；但它在樓上的獨立支線，年代也比文藝復興早得多，這趟以文藝復興與巴洛克為主軸，所以放第三級。這不代表它不重要。"};
+const tierHTML=id=>{const t=TIER[id]; return t?`<div class="tierb t${t[0]}"><p class="tier-h">${TIERN[t[0]]}</p><p class="tier-p">${esc(t[1])}</p>${TIERW[id]?`<p class="tier-w"><b>分級的取捨：</b>${esc(TIERW[id])}</p>`:""}<p class="tier-d">${TIERD[t[0]]}</p></div>`:"";};
 function roomHL(r,id){
   let hh=tierHTML(id);
   if(r&&r.hl){ if(r.hlIntro) hh+=`<p class="hli">${esc(r.hlIntro)}</p>`;
