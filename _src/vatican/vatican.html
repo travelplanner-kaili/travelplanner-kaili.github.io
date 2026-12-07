@@ -1600,7 +1600,7 @@ const TIERW={
  borgia:"平圖里基奧這套 15 世紀末的壁畫，在文藝復興裝飾史上地位很高，接近第一級；但部分房間現在也陳列現代宗教藝術，前後兩段性質不同，所以放第二級。",
  carte:"論 16 世紀的製圖史和教廷的空間裝飾，它獨一無二，接近第一級；但它的價值在整條長廊的製圖與裝飾，不是單件的繪畫或雕塑代表作，很多人也只把它當成拍照的長廊，所以放第二級。",
  etrusco:"〈托迪的瑪爾斯〉青銅像和雷戈里尼-加拉西墓的金飾，是古代義大利文明的重要文物，放第二級也說得過去；但它在樓上的獨立支線，年代也比文藝復興早得多，這趟以文藝復興與巴洛克為主軸，所以放第三級。這不代表它不重要。"};
-const tierHTML=id=>{const t=TIER[id]; return t?`<div class="tierb t${t[0]}"><p class="tier-h">${TIERN[t[0]]}</p><p class="tier-p">${esc(t[1])}</p>${TIERW[id]?`<p class="tier-w"><b>分級的取捨：</b>${esc(TIERW[id])}</p>`:""}<p class="tier-d">${TIERD[t[0]]}</p></div>${VIEWW[id]?`<div class="viewb"><p class="view-h">${esc(VIEWW[id].h)}</p>${VIEWW[id].lead?`<p class="tier-p">${esc(VIEWW[id].lead)}</p>`:""}<ul class="view-l">${VIEWW[id].pts.map(x=>`<li><b>${esc(x[0])}：</b>${esc(x[1])}</li>`).join("")}</ul></div>`:""}`:"";};
+const tierHTML=id=>{const t=TIER[id]; return t?`<div class="tierb t${t[0]}"><p class="tier-h">${TIERN[t[0]]}</p><p class="tier-p">${esc(t[1])}</p>${TIERW[id]?`<p class="tier-w"><b>分級的取捨：</b>${esc(TIERW[id])}</p>`:""}${id==="candelabri"?"":`<p class="tier-d">${TIERD[t[0]]}</p>`}</div>${VIEWW[id]?`<div class="viewb"><p class="view-h">${esc(VIEWW[id].h)}</p>${VIEWW[id].lead?`<p class="tier-p">${esc(VIEWW[id].lead)}</p>`:""}<ul class="view-l">${VIEWW[id].pts.map(x=>`<li><b>${esc(x[0])}：</b>${esc(x[1])}</li>`).join("")}</ul></div>`:""}`:"";};
 function roomHL(r,id){
   let hh=(r&&r.intro?`<div class="box intro hl-intro">${esc(r.intro)}</div>`:"")+tierHTML(id);   // 2026-12-07 作品上面那個小框也放一份在這裡
   if(r&&r.hl){ if(r.hlIntro) hh+=`<p class="hli">${esc(r.hlIntro)}</p>`;
