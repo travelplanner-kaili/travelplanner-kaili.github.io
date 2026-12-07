@@ -535,6 +535,15 @@ header .hl:has(#back[hidden]){display:none}
 .hlp{margin:0 0 4px 34px;line-height:1.7}
 .ith{margin:8px 0 2px;font-size:12.5px;font-weight:800;color:var(--brand)}
 .itp{margin:4px 0 6px;padding-left:20px;line-height:1.7;font-size:14px}
+.mi .mi-t.t1{color:var(--brand);font-weight:700}
+.mi .mi-t.t2{color:var(--brand);font-weight:400}
+.mi .mi-t.t3{color:var(--ink);font-weight:400}
+.tierb{border-left:4px solid var(--line);padding:4px 0 6px 12px;margin:4px 0 12px}
+.tierb.t1{border-color:var(--brand)}.tierb.t2{border-color:#d9a0a6}
+.tier-h{margin:0 0 4px;font-weight:800;font-size:14px;color:var(--brand)}
+.tierb.t3 .tier-h{color:var(--ink)}
+.tier-p{margin:0 0 6px;line-height:1.75}
+.tier-d{margin:0;font-size:12.5px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -1253,7 +1262,7 @@ function sideList(cur){
     if(z.seg){ h+=`<li class="ms">${esc(z.seg)}</li>`; continue; }
     const on=cur?true:floorOf(z.id)===floorK, op=openId===z.id;
     h+=`<li class="mi${z.br?" br":""}${on?"":" off"}${(cur||selId)===z.id?" sel":""}${z.key?" key":""}${op?" open":""}">
-      <div class="mi-r"><button class="mi-b" data-id="${z.id}" aria-expanded="${op}"><span class="no${z.br?" br":""}">${stopNo(z.id)}</span><span class="mi-t">${esc(z.zh)}${rankHTML(z.id)}</span>${cur?"":`<span class="chev">${op?"▾":"▸"}</span>`}</button>
+      <div class="mi-r"><button class="mi-b" data-id="${z.id}" aria-expanded="${op}"><span class="no${z.br?" br":""}">${stopNo(z.id)}</span><span class="mi-t${TIER[z.id]?" t"+TIER[z.id][0]:""}">${esc(z.zh)}${rankHTML(z.id)}</span>${cur?"":`<span class="chev">${op?"▾":"▸"}</span>`}</button>
       ${cur?"":`<a class="mi-go" href="#${z.id}" aria-label="進入${esc(z.zh)}">進入 ›</a>`}</div>
       ${op?summaryHTML(z):""}</li>`;
   }
@@ -1394,7 +1403,7 @@ function roomVisual(id,z,r){
   }
   h+=`<div class="ilist">${itemsAccordion(r)}</div></div>
      <button class="vd-tab" aria-expanded="${drawerOpen}">${drawerOpen?"◀":"畫作解說 ▶"}</button>${r.bg?`<button class="vbg-tab">背景知識</button>`:""}${r.hl?`<button class="vhl-tab">本廳亮點</button>`:""}</aside>`;
-  if(r.hl) h+=`<div class="vbg vhl" id="vhl" hidden>${vtb("hl")}<div class="vbg-top"><b>本廳亮點</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in">${r.hl.map((x,i)=>{const ttl=k=>{for(const g of r.groups)for(const it of g.items)if(it.n===k)return k+" "+it.t;return k;};const pics=x.pics||(x.imgs||[]).flatMap(k=>(IMGS[k]||[]).map(v=>[v[0],v[1]||ttl(k)]));return `<section class="hlc"><h3><span class="hln">${i+1}</span>${esc(x.t)}</h3><p class="hlw">📍 ${esc(x.w)}</p>${pics.length?`<div class="ia-img">${pics.map(([u,c],ii)=>`<button class="hl-pic" data-h="${i}" data-i="${ii}"><img loading="lazy" src="${u}" alt=""><span>${esc(c)}</span></button>`).join("")}</div>`:""}<ul>${x.pts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${x.ref?`<button class="hl-go" data-ref="${x.ref}">在照片上看 ${x.ref} ›</button>`:""}</section>`;}).join("")}</div></div>`;
+  if(r.hl) h+=`<div class="vbg vhl" id="vhl" hidden>${vtb("hl")}<div class="vbg-top"><b>本廳亮點</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in">${tierHTML(id)}${r.hl.map((x,i)=>{const ttl=k=>{for(const g of r.groups)for(const it of g.items)if(it.n===k)return k+" "+it.t;return k;};const pics=x.pics||(x.imgs||[]).flatMap(k=>(IMGS[k]||[]).map(v=>[v[0],v[1]||ttl(k)]));return `<section class="hlc"><h3><span class="hln">${i+1}</span>${esc(x.t)}</h3><p class="hlw">📍 ${esc(x.w)}</p>${pics.length?`<div class="ia-img">${pics.map(([u,c],ii)=>`<button class="hl-pic" data-h="${i}" data-i="${ii}"><img loading="lazy" src="${u}" alt=""><span>${esc(c)}</span></button>`).join("")}</div>`:""}<ul>${x.pts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${x.ref?`<button class="hl-go" data-ref="${x.ref}">在照片上看 ${x.ref} ›</button>`:""}</section>`;}).join("")}</div></div>`;
   if(r.img) h+=`<div class="lb" id="lb" hidden><div class="lb-top"><span class="lb-t"></span><button class="lb-x">✕ 關閉</button></div><div class="lb-st"><img alt=""></div><div class="lb-nav"><button class="lb-p">‹</button><span class="lb-c"></span><button class="lb-n">›</button></div><div class="lb-cr">圖：Wikimedia Commons（公有領域）　雙指或滾輪放大，拖曳移動</div></div>`;
   if(r.bg) h+=`<div class="vbg" id="vbg" hidden>${vtb("bg")}<div class="vbg-top"><b>背景知識</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in ia-bg">${r.bg.qa.map(x=>`<details class="bq"><summary><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></summary><ul>${x.list.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`).join("")}</div></div>`;
   return h+`</div>`;
@@ -1517,8 +1526,31 @@ function bindVisual(){
   app.querySelectorAll(".ia-b").forEach(b=>b.onclick=()=>open(b.dataset.ref,false));
   app.querySelectorAll(".vview .badge").forEach(g=>g.addEventListener("click",()=>{ if(g.closest(".vview").moved) return; open(g.dataset.ref,true); }));
 }
-function roomHL(r){
-  let hh="";
+// 2026-12-07 展廳分級（她定稿，依藝術史與主流導覽）：1 紅色粗體、2 紅色一般、3 黑色一般；介紹放在本廳亮點最上面
+const TIERN={1:"第一級・核心殿堂",2:"第二級・重要脈絡與沿途亮點",3:"第三級・主題不同，時間或體力有限時可略過"};
+const TIERD={1:"藝術史與主流導覽公認的必看核心。",2:"有代表作、時代工藝或建築上的意義，值得沿途停留或重點看。",3:"在自己的考古、工藝或時代脈絡裡也有重要收藏；如果這趟以文藝復興與巴洛克為主，可以看時間和體力取捨。"};
+const TIER={
+ sistina:[1,"集結 1481–1482 年早期文藝復興名家畫的側牆壁畫（波提切利、佩魯吉諾等），以及米開朗基羅兩次分別受託畫的作品：1508–1512 年的天花板〈創世紀〉，和隔了二十多年、1536–1541 年畫的祭壇牆〈最後的審判〉。"],
+ raffaello:[1,"盛期文藝復興壁畫的代表，包括簽字廳的〈雅典學院〉，以及赫利奧多羅斯廳裡用好幾種光源畫夜景（在當時很少見）的〈聖彼得獲釋〉。"],
+ pio:[1,"文藝復興人體美學的重要古代參照，收藏希臘化時期到羅馬時期的古代雕塑原件：八角庭院的〈勞孔群像〉、羅馬時代仿希臘青銅原作的〈望景樓的阿波羅〉，以及繆斯廳的〈望景樓殘軀〉。"],
+ pinacoteca:[1,"獨立的架上繪畫館，匯集多位大師的代表作：喬托〈斯特凡內斯基三聯畫〉、達文西〈曠野中的聖哲羅姆〉、拉斐爾〈基督變容〉、卡拉瓦喬〈基督下葬〉等。"],
+ chiaramonti:[2,"基亞拉蒙蒂長廊陳列大量古羅馬肖像和半身像；緊鄰的新翼（Braccio Nuovo）則有古羅馬雕塑的代表作〈第一門的奧古斯都像〉（Augustus of Prima Porta）和〈尼羅河〉群像，藝術史分量很重。"],
+ borgia:[2,"分成前後兩段：前半是平圖里基奧 1492–1494 年畫的整套壁畫，屬於 15 世紀末的文藝復興（包括〈亞歷山卓的聖加大肋納辯論〉）；後半是 20 世紀的現代宗教藝術收藏（馬諦斯、培根、達利等）。"],
+ carte:[2,"教宗額我略十三世委託、1580–1583 年畫成的長廊，牆上是 16 世紀義大利各地和教廷領地的地圖壁畫，兼具製圖史價值和空間透視效果。"],
+ arazzi:[2,"展出照拉斐爾工作室草圖織成的〈基督生平〉巨幅掛毯，看得到文藝復興繪畫怎麼轉成大型織品。"],
+ candelabri:[2,"收藏古羅馬大理石燭台和古典雕塑的長廊，是進入壁畫密集區前的過渡空間。"],
+ pigna:[2,"梵蒂岡宮的歷史庭院，古羅馬的巨大青銅松果和 20 世紀的現代青銅球體雕塑並列，也是中場休息的好地方。"],
+ uscita:[2,"建築師朱塞佩・莫莫 1932 年設計的雙螺旋坡道，把古典建築語彙和現代的單向人流動線結合，是離館必經的地方。"],
+ egizio:[3,"古埃及的木乃伊、石棺和喪葬文物，屬於獨立的古埃及文明館藏。"],
+ etrusco:[3,"羅馬建城前、義大利中部伊特魯里亞文明的重要考古文物，例如雷戈里尼-加拉西墓的金飾、〈托迪的瑪爾斯〉青銅像。"],
+ biga:[3,"展出古羅馬大理石雙輪馬車和浮雕的支線小廳。"],
+ sobieski:[3,"地圖廊接往拉斐爾畫室之間的過渡空間，掛著 19 世紀的大型歷史畫和教義畫（例如〈索比斯基在維也納〉）。"],
+ biblioteca:[3,"離開西斯汀後往出口方向的連接長廊，沿途是教廷圖書館的展廊和展品，不只是空走廊。"],
+ entrance:[3,"入館安檢、驗票和租語音導覽的服務區。"]
+};
+const tierHTML=id=>{const t=TIER[id]; return t?`<div class="tierb t${t[0]}"><p class="tier-h">${TIERN[t[0]]}</p><p class="tier-p">${esc(t[1])}</p><p class="tier-d">${TIERD[t[0]]}</p></div>`:"";};
+function roomHL(r,id){
+  let hh=tierHTML(id);
   if(r&&r.hl){ if(r.hlIntro) hh+=`<p class="hli">${esc(r.hlIntro)}</p>`;
       if(r.hlTable) hh+=`<table class="hlt">${r.hlTable.map((row,i)=>`<tr>${row.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join("")}</tr>`).join("")}</table>`;
       hh+=r.hl.map((x,i)=>`<section class="hlc"><h3><span class="hln">${i+1}</span><span>${esc(x.t)}${x.it?`<small class="hlit">${esc(x.it)}</small>`:""}</span></h3><p class="hlw">${x.star?`<b class="hls">第 ${x.star} 必看</b>`:""}📍 ${esc(x.w.replace(/・第 \d 必看/,""))}</p>${(x.k||[]).length?`<div class="ia-img">${x.k.map(kk=>WIMG[kk]?`<button class="hl-pic rh" data-k="${kk}"><img loading="lazy" src="${WIMG[kk][0]}" alt=""></button>`:"").join("")}</div>`:""}${x.pos?`<p class="hlh">藝術史定位</p><p class="hlp">${esc(x.pos)}</p><p class="hlh">構圖與看點</p>`:""}<ul>${x.pts.map(t=>Array.isArray(t)?`<li><b>${esc(t[0])}：</b>${esc(t[1])}</li>`:`<li>${esc(t)}</li>`).join("")}</ul></section>`).join(""); }
@@ -1559,7 +1591,7 @@ function room(id){
   const isVis=!!(r&&PLANS[id]);
   app.classList.toggle("vmode",isVis);
   if(isVis) h+=roomVisual(id,z,r);   // 2026-12-07 西斯汀也跟其他展廳一樣：左邊路線選單＋右邊內容
-  else h+=(r&&r.hl?`<button class="bg-open hl-open">本廳亮點 ›</button><div class="vbg fix" id="vhl2" hidden><div class="vbg-top"><b>本廳亮點</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in">${roomHL(r)}</div></div>`:"")+(r&&r.bg?`<button class="bg-open">背景知識 ›</button><div class="vbg fix" id="vbg" hidden><div class="vbg-top"><b>背景知識</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in ia-bg">${bgQA(r)}</div></div>`:"")+`<p class="rsub"><span class="m-it">${esc(z.it)}</span>${z.br?`<span class="brn">支線：從 ${parseInt(stopNo(id))} 號旁邊岔出去，看完走回正路</span>`:""}</p>`;
+  else h+=((r&&r.hl)||TIER[id]?`<button class="bg-open hl-open">本廳亮點 ›</button><div class="vbg fix" id="vhl2" hidden><div class="vbg-top"><b>本廳亮點</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in">${roomHL(r,id)}</div></div>`:"")+(r&&r.bg?`<button class="bg-open">背景知識 ›</button><div class="vbg fix" id="vbg" hidden><div class="vbg-top"><b>背景知識</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in ia-bg">${bgQA(r)}</div></div>`:"")+`<p class="rsub"><span class="m-it">${esc(z.it)}</span>${z.br?`<span class="brn">支線：從 ${parseInt(stopNo(id))} 號旁邊岔出去，看完走回正路</span>`:""}</p>`;
   if(isVis){}
   else if(!r){
     h+=`<div class="box todo">這一區的導覽還沒做。<br>${esc(z.sub||"")}</div>`;
@@ -1626,7 +1658,7 @@ function room(id){
     if(r&&r.groups){ let k=0; for(const g of r.groups){ wl+=`<div class="wg">${esc(g.name)}</div>`;
       for(const it of g.items){ const n=it.n||String(++k), c=it.c||"var(--route)"; wl+=`<button class="wi" data-n="${n}"><span class="n" style="background:${c}">${n}</span><span>${esc(it.t)}${it.must?` <span class="wm">必看</span>`:""}</span></button>`; } } }
     const vb=document.getElementById("vbg");
-    const hh=roomHL(r);
+    const hh=roomHL(r,id);
     const P={r:rsd.querySelector(".rside-l"), d:mk(wl), bg:vb||mk(""), hl:mk(hh)};
     { const hp=[...P.hl.querySelectorAll(".hl-pic.rh")], HL=hp.map(b=>{const w=WIMG[b.dataset.k]; return {u:w[0],l:w[1],a:w[2],t:""};});
       hp.forEach((b,i)=>b.onclick=()=>openLB(HL,i)); }
