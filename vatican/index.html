@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#9B2C35">
-<script>window.MAP_UPDATED="2026-12-07 13:11";</script>
+<script>window.MAP_UPDATED="2026-12-07 13:16";</script>
 <style>
 [hidden] { display: none !important; }
 :root{
@@ -226,6 +226,7 @@ main.vmode{max-width:none;padding:0!important}
 .item.flash{background:var(--hl)}
 .badge{cursor:pointer}
 .badge.flash circle{stroke:var(--hl);stroke-width:5}
+html.fit,html.fit body{overflow:hidden}
 .mnote{margin:8px 4px 0;font-size:12px;color:var(--mute);text-align:center;line-height:1.5}
 .mupd{margin-left:10px;white-space:nowrap}
 .mapwrap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 10px;margin-bottom:8px}
@@ -1164,10 +1165,12 @@ function mapBlock(){
    <p class="fsub">${esc(F.sub)}</p>
    <div class="mgrid${slDesk?"":" slc"}"><div class="slw${slOpen?" open":""}"><div class="slw-in">${sideList()}</div><button class="sl-tab" aria-label="展開或收起選單"><span class="tm">☰</span><span class="td">路線／展廳</span></button></div><div class="mright"><div class="mbox">${planMuseum()}</div><div class="zbtn"><button data-z="in" aria-label="放大" title="放大">+</button><button data-z="out" aria-label="縮小" title="縮小">−</button><button data-z="all" aria-label="看整張" title="看整張">⤢</button></div></div></div>`;
 }
-function fitHome(){ const mg=app.querySelector(".mgrid"); if(!mg) return;
+function fitHome(){ const de=document.documentElement; de.classList.remove("fit"); const mg=app.querySelector(".mgrid"); if(!mg) return;
   if(innerWidth<=700){ mg.style.removeProperty("--mh"); return; }
   const nt=app.querySelector(".mnote"), nh=nt?nt.offsetHeight+6:0;
-  const top=mg.getBoundingClientRect().top+scrollY; mg.style.setProperty("--mh",Math.max(420,innerHeight-top-nh-24)+"px"); }
+  const top=mg.getBoundingClientRect().top+scrollY; let mh=Math.max(420,innerHeight-top-nh-24); mg.style.setProperty("--mh",mh+"px");
+  const over=de.scrollHeight-innerHeight; if(over>0&&mh-over>=420){ mh-=over; mg.style.setProperty("--mh",mh+"px"); }
+  if(de.scrollHeight<=innerHeight+1){ de.classList.add("fit"); scrollTo(0,0); } }
 addEventListener("resize",()=>fitHome());
 function bindMap(){
   fitHome();
@@ -1490,7 +1493,7 @@ function room(id){
   }));
 }
 
-function route(){ const id=location.hash.slice(1); id?room(id):home(); }
+function route(){ document.documentElement.classList.remove("fit"); const id=location.hash.slice(1); id?room(id):home(); }
 back.onclick=()=>{ location.hash=""; };
 window.addEventListener("hashchange",route); route();
 </script>
