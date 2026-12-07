@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#9B2C35">
-<script>window.MAP_UPDATED="2026-12-07 16:25";</script>
+<script>window.MAP_UPDATED="2026-12-07 16:41";</script>
 <style>
 [hidden] { display: none !important; }
 :root{
@@ -1223,8 +1223,8 @@ function sideList(cur){
     if(z.seg){ h+=`<li class="ms">${esc(z.seg)}</li>`; continue; }
     const on=cur?true:floorOf(z.id)===floorK, op=openId===z.id;
     h+=`<li class="mi${z.br?" br":""}${on?"":" off"}${(cur||selId)===z.id?" sel":""}${z.key?" key":""}${op?" open":""}">
-      <div class="mi-r"><button class="mi-b" data-id="${z.id}" aria-expanded="${op}"><span class="no${z.br?" br":""}">${stopNo(z.id)}</span><span class="mi-t">${esc(z.zh)}${rankHTML(z.id)}</span><span class="chev">${op?"▾":"▸"}</span></button>
-      <a class="mi-go" href="#${z.id}" aria-label="進入${esc(z.zh)}"${cur===z.id?' aria-current="page"':""}>進入 ›</a></div>
+      <div class="mi-r"><button class="mi-b" data-id="${z.id}" aria-expanded="${op}"><span class="no${z.br?" br":""}">${stopNo(z.id)}</span><span class="mi-t">${esc(z.zh)}${rankHTML(z.id)}</span>${cur?"":`<span class="chev">${op?"▾":"▸"}</span>`}</button>
+      ${cur?"":`<a class="mi-go" href="#${z.id}" aria-label="進入${esc(z.zh)}">進入 ›</a>`}</div>
       ${op?summaryHTML(z):""}</li>`;
   }
   return h+`</ol>`;
@@ -1577,11 +1577,8 @@ function room(id){
     app.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
     document.getElementById("tg").hidden=b.dataset.t!=="g"; document.getElementById("tp").hidden=b.dataset.t!=="p";
   });
-  const bindSide=()=>app.querySelectorAll(".rside .mi-b").forEach(b=>b.onclick=()=>{ if(!b.dataset.id) return;
-    const L2=app.querySelector(".rside-l"), st=L2.scrollTop;
-    openId=openId===b.dataset.id?null:b.dataset.id;
-    L2.innerHTML=sideList(id); L2.scrollTop=st; bindSide();
-  });
+  // 2026-12-07 內頁：左邊選單點哪一廳就直接進入那一廳（不用按「進入」）
+  const bindSide=()=>app.querySelectorAll(".rside .mi-b").forEach(b=>b.onclick=()=>{ if(!b.dataset.id||b.dataset.id===id) return; location.hash=b.dataset.id; });
   bindSide(); app._rebind=bindSide;
   // 2026-12-07 她要每個展廳都跟西斯汀一樣：左欄四個頁籤（路線｜畫作解說｜背景知識｜本廳亮點），沒內容就留白
   if(!isVis&&innerWidth>=980){ const rsd=app.querySelector(".rside");
