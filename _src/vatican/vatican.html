@@ -553,6 +553,8 @@ header .hl:has(#back[hidden]){display:none}
 .hlt{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 6px}
 .hlt th,.hlt td{border-bottom:1px solid var(--line);padding:5px 4px;text-align:left;vertical-align:top}
 .hlt th{color:var(--mute);font-weight:700;font-size:12px}
+.cmpt{margin:8px 0 4px;font-size:13px}.cmpt th:first-child{white-space:nowrap}.cmpt tr:first-child th{color:var(--ink,#222)}
+.cmpf{display:flex;gap:8px;margin:8px 0 4px}.cmpf figure{flex:1;margin:0}.cmpf img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block}.cmpf figcaption{font-size:12px;line-height:1.4;margin-top:3px}.cmpf small{color:var(--mute);font-size:10.5px}
 .hlh{margin:8px 0 2px 34px;font-size:12.5px;font-weight:800;color:var(--brand)}
 .hlp{margin:0 0 4px 34px;line-height:1.7}
 .ith{margin:8px 0 2px;font-size:12.5px;font-weight:800;color:var(--brand)}
@@ -1065,6 +1067,11 @@ Object.assign(ROOMS,{
      ["1505 年的文藝復興原型","1505 年，教宗儒略二世（Pope Julius II）委託布拉曼特在梵蒂岡望景樓建造了著名的「布拉曼特螺旋梯（Bramante Staircase）」，以多立克柱、愛奧尼柱與科林斯柱由下往上逐層變化，並採用無台階的斜坡設計，讓人和馱獸都能直接上下（該原版樓梯目前位於非一般常設動線的管制區內）。"],
      ["1932 年的現代轉譯","朱塞佩・莫莫保留了布拉曼特「緩坡」與「雙螺旋交錯」的核心空間概念，但捨棄了古典石柱支撐，改用現代鋼筋混凝土技術打造出中空無柱的流線天井。"]]},
    {q:"這就是「布拉曼特樓梯」嗎？", a:"不是。很多人把兩座搞混，這座是 1932 年的。", list:["中文常叫它「布拉曼特雙螺旋樓梯」，其實是莫莫 1932 年的作品，20 世紀的設計，不是文藝復興真跡。","真正的布拉曼特樓梯，是 1505 年布拉曼特為貝爾維德雷宮（Belvedere）設計的螺旋坡道，不在一般參觀路線上。","莫莫這座的建築重點是：用兩條不交會的螺旋坡道，解決大量人潮上下的動線，同時保留古典的外觀。"]},
+   // 2026-12-07 深夜 她要加一題兩座樓梯比較＋照片（照原文；核實後改：目的不寫騎馬乘轎（查不到）、柱式寫實際的逐圈變化、拿掉懸臂／大理石坡道／橄欖枝／Art Deco（查不到））
+   {q:"布拉曼特原版和莫莫現代版，到底差在哪裡？", a:"梵蒂岡博物館內有兩座著名的雙螺旋樓梯——1505 年的文藝復興原版「布拉曼特螺旋梯（Bramante Staircase）」，以及 1932 年的現代版「莫莫螺旋梯（Momo Staircase）」。兩者雖然都採用「雙螺旋（Double Helix）」與「無台階斜坡」概念，但建築年代、結構、材質與參觀權限完全不同。", list:[
+     ["1505 年原版","是「有柱子的古典石造坡道」，視線會被內圈的花崗岩柱列遮擋，強調古典建築柱式的向上演變。"],
+     ["1932 年現代版","是「無柱子的中空天井」，從頂端往下俯瞰或從底層往天窗仰望時，能毫無遮蔽地看清兩條螺旋軌道交錯的幾何漩渦。"]],
+     html:"<div class=\"cmpf\"><figure><img loading=\"lazy\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/0_Escalier_de_Bramante_-_Museo_Pio-Clementino_%28Vatican%29.JPG/960px-0_Escalier_de_Bramante_-_Museo_Pio-Clementino_%28Vatican%29.JPG\" alt=\"布拉曼特螺旋梯\"><figcaption><b>1505 布拉曼特原版</b>：內圈有柱子<br><small>Jean-Pol Grandmont／CC BY-SA 3.0</small></figcaption></figure><figure><img loading=\"lazy\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Vatican_Museums_Spiral_Staircase_2012.jpg/960px-Vatican_Museums_Spiral_Staircase_2012.jpg\" alt=\"莫莫螺旋梯\"><figcaption><b>1932 莫莫現代版</b>：中間是空的<br><small>Colin／CC BY-SA 3.0</small></figcaption></figure></div><table class=\"hlt cmpt\"><tr><th>比較</th><th>1505 年原版：布拉曼特螺旋梯</th><th>1932 年現代版：莫莫螺旋梯（離館出口樓梯）</th></tr><tr><th>建造年代與委託人</th><td>1505 年（盛期文藝復興），教宗儒略二世（Pope Julius II）委託</td><td>1932 年（20 世紀現代建築），教宗庇護十一世（Pope Pius XI）委託</td></tr><tr><th>建築師</th><td>多納托・布拉曼特（Donato Bramante）</td><td>朱塞佩・莫莫（Giuseppe Momo）</td></tr><tr><th>原始建造目的</th><td>在望景樓的方塔裡，連接望景樓與外面，設計成寬敞緩坡，讓人和馱獸都能不中斷地上下。</td><td>1929 年《拉特朗條約》建國後，在桑加洛城牆上新開公共大門，用於分流進館與離館的大量觀光人潮。</td></tr><tr><th>結構與支撐</th><td>古典石柱承重結構：內圈一共 36 根花崗岩柱子支撐坡道，柱式由下往上逐圈變化（底層托斯卡尼式，往上愛奧尼式等，頂層混合式；各資料的列法略有出入）。</td><td>現代鋼筋混凝土結構：坡道沿著外牆盤旋，中央是約 15 公尺寬的中空天井，沒有任何中央支柱。</td></tr><tr><th>材質與裝飾工藝</th><td>磚砌坡道鋪成人字形紋路，配上灰色花崗岩古典柱列，風格樸實莊重，強調幾何比例與古典柱式秩序。</td><td>鋼筋混凝土與鑄造青銅浮雕欄杆（由雕塑家安東尼奧・馬拉伊尼設計，馬里內利藝術鑄造廠鑄造，有教宗庇護十一世的徽章），頂部有玻璃天窗。</td></tr><tr><th>一般遊客能否參觀</th><td>一般門票無法進入。位於非公開管制區，只有少數專門導覽會帶進去。</td><td>所有遊客離館必經之路。位於博物館出口大樓，走完即可直接離館。</td></tr></table>"},
    {q:"除了整體的雙螺旋結構，走下樓梯時有哪些具體的工藝與空間細節？", a:"整個垂直空間由上、中、下三個視覺層次構成：", list:[
      ["頂部（採光天窗）","中庭正上方設有玻璃天窗，自然光從頂部垂直傾瀉而下，使螺旋坡道在向下延伸的過程中呈現明暗漸層的光影變化。"],
      ["中層（青銅浮雕欄杆）","沿著坡道盤旋的鑄造青銅欄杆由雕塑家安東尼奧・馬拉伊尼（Antonio Maraini）設計、馬里內利藝術鑄造廠鑄造，欄杆上有委託人教宗庇護十一世的徽章等裝飾紋樣。"],
@@ -1536,7 +1543,7 @@ function roomVisual(id,z,r){
      <button class="vd-tab" aria-expanded="${drawerOpen}">${drawerOpen?"◀":"作品解析 ▶"}</button>${r.bg?`<button class="vbg-tab">背景知識</button>`:""}${r.hl?`<button class="vhl-tab">參觀建議</button>`:""}</aside>`;
   if(r.hl) h+=`<div class="vbg vhl" id="vhl" hidden>${vtb("hl")}<div class="vbg-top"><b>參觀建議</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in">${HLX[id]?hlxHTML(id):(r.intro?`<div class="box intro hl-intro">${esc(r.intro)}</div>`:"")+tierHTML(id)+sisCards(r)+hlqaHTML(id)}</div></div>`;
   if(r.img) h+=`<div class="lb" id="lb" hidden><div class="lb-top"><span class="lb-t"></span><button class="lb-x">✕ 關閉</button></div><div class="lb-st"><img alt=""></div><div class="lb-nav"><button class="lb-p">‹</button><span class="lb-c"></span><button class="lb-n">›</button></div><div class="lb-cr">圖：Wikimedia Commons（公有領域）　雙指或滾輪放大，拖曳移動</div></div>`;
-  if(r.bg) h+=`<div class="vbg" id="vbg" hidden>${vtb("bg")}<div class="vbg-top"><b>背景知識</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in ia-bg">${r.bg.qa.map(x=>`<details class="bq"><summary><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></summary><ul>${x.list.map(t=>Array.isArray(t)?`<li><b>${esc(t[0])}：</b>${esc(t[1])}</li>`:`<li>${esc(t)}</li>`).join("")}</ul></details>`).join("")}</div></div>`;
+  if(r.bg) h+=`<div class="vbg" id="vbg" hidden>${vtb("bg")}<div class="vbg-top"><b>背景知識</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in ia-bg">${r.bg.qa.map(x=>`<details class="bq"><summary><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></summary><ul>${x.list.map(t=>Array.isArray(t)?`<li><b>${esc(t[0])}：</b>${esc(t[1])}</li>`:`<li>${esc(t)}</li>`).join("")}</ul>${x.html||""}</details>`).join("")}</div></div>`;
   return h+`</div>`;
 }
 function bindVisual(){
@@ -1919,7 +1926,7 @@ function openLB(list,k){
 const qesc=t=>esc(t).replace(/\[\[(\w+)\]\]/g,'<span class="qn">$1</span>');   // 2026-12-07 晚 問答裡寫 [[11]] ＝地圖上的藍色號碼圈
 function qaHTML(L){ return (L||[]).map(x=>!(x.list&&x.list.length)?`<div class="bq bq0"><span class="bq-q">${qesc(x.q)}</span><span class="bq-a">${qesc(x.a)}</span></div>`:`<details class="bq"><summary><span class="bq-q">${qesc(x.q)}</span><span class="bq-a">${qesc(x.a)}</span></summary><ul>${x.list.map(t=>Array.isArray(t)?`<li><b>${qesc(t[0])}：</b>${qesc(t[1])}</li>`:`<li>${qesc(t)}</li>`).join("")}</ul>${x.html||""}</details>`).join(""); }
 const hlqaHTML=id=>HLQA[id]?`<p class="hlh0">怎麼逛</p><div class="ia-bg">${qaHTML(HLQA[id])}</div>`:"";
-function bgQA(r){ return r.bg.qa.map(x=>`<details class="bq"><summary><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></summary><ul>${x.list.map(t=>Array.isArray(t)?`<li><b>${esc(t[0])}：</b>${esc(t[1])}</li>`:`<li>${esc(t)}</li>`).join("")}</ul></details>`).join(""); }
+function bgQA(r){ return r.bg.qa.map(x=>`<details class="bq"><summary><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></summary><ul>${x.list.map(t=>Array.isArray(t)?`<li><b>${esc(t[0])}：</b>${esc(t[1])}</li>`:`<li>${esc(t)}</li>`).join("")}</ul>${x.html||""}</details>`).join(""); }
 function room(id){
   const z=stops.find(s=>s.id===id); if(!z) return home();
   back.hidden=false; app.classList.add("wide"); openId=null;
