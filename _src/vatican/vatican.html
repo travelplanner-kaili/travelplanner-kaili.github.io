@@ -830,14 +830,15 @@ const SC_SVG=`<svg viewBox="0 0 360 230" class="sc-svg" role="img" aria-label="�
 <path d="M250,52 L192,120" stroke="#b3262d" stroke-width="1.5" stroke-dasharray="3 2"/>
 </svg>`;
 Object.assign(ROOMS,{
- entrance:{intro:"這一區是驗票、安檢、寄物和租語音導覽的地方，沒有必看的作品。大背包和長雨傘通常要先寄放。", alert:`<div class="box sc-box"><h3>⚡ 一早或趕時間的走法</h3>
-<p>一早進來，或趕時間的人，可以直衝最熱門的兩處：<span class="qn">9</span>拉斐爾畫室的《雅典學院》和<span class="qn">11</span>西斯汀禮拜堂。看完之後，照指標走回程路線回到入口一帶，再照官方路線重新走一次。地圖上的橘色虛線就是這條路，左邊選單按「⚡ 捷徑」也看得到。</p>
+ entrance:{intro:"這一區是驗票、安檢、寄物和租語音導覽的地方，沒有必看的作品。大背包和長雨傘通常要先寄放。", alert:`<div class="box sc-box"><h3>⚡ 誰適合走捷徑</h3>
+<p>一早進來，或趕時間的人，可以直衝最熱門的兩處：<span class="qn">9</span>拉斐爾畫室的《雅典學院》和<span class="qn">11</span>西斯汀禮拜堂。看完之後，照指標走回程路線回到入口一帶，再照官方路線重新走一次。</p>
 <h4>怎麼走</h4>
-<ol><li>進館後跟著「CAPPELLA SISTINA」的指標走：<span class="qn">1</span>入口 → <span class="scst sci">★</span>四門前廳上樓（跳過官方建議路線前段的埃及館、基亞拉蒙蒂、庇護-克里門提諾） → <span class="qn">5</span>燭台廊 → <span class="qn">6</span>掛毯陳列室 → <span class="qn">7</span>地圖廊 → <span class="scst sci">★</span>走到底的小廳。</li>
-<li>到<span class="qn">7</span>地圖廊走到底的小廳，可以看到路牌，標示兩條捷徑：<ul><li><b>左邊的牌子：</b>先去<span class="qn">9</span>拉斐爾畫室，再到<span class="qn">11</span>西斯汀。</li><li><b>正前方的門：</b>直達<span class="qn">11</span>西斯汀，跳過<span class="qn">8</span><span class="qn">9</span><span class="qn">10</span>。</li></ul>路牌示意圖在<span class="qn">7</span>地圖廊「參觀建議」的最後一題。</li></ol>
+<p>地圖上的橘色虛線就是這條路，左邊選單按「⚡ 捷徑」也看得到。</p>
+<ol><li>進館後從<span class="qn">1</span>入口跟著「CAPPELLA SISTINA」的指標走 → <span class="scst sci">★</span>四門前廳上樓（跳過官方建議路線前段的埃及館、基亞拉蒙蒂、庇護-克里門提諾） → <span class="qn">5</span>燭台廊 → <span class="qn">6</span>掛毯陳列室 → <span class="qn">7</span>地圖廊。</li>
+<li><span class="scst sci">★</span>地圖廊走到底的小廳，可以看到路牌，標示兩條捷徑：<ul><li><b>左轉：</b>先去<span class="qn">9</span>拉斐爾畫室，再到<span class="qn">11</span>西斯汀。</li><li><b>直走：</b>直達<span class="qn">11</span>西斯汀，跳過<span class="qn">8</span><span class="qn">9</span><span class="qn">10</span>。</li></ul>${SC_SVG}</li></ol>
 <h4>要注意</h4>
 <ul><li>跳過的展廳之後能不能再回頭看，以現場為準。</li>
-<li><span class="qn">9</span>拉斐爾畫室和<span class="qn">11</span>西斯汀很近，但只能單向參觀：如果選擇直達西斯汀，必須回到入口一帶，重走一次官方路線，才能到拉斐爾畫室。</li>
+<li>梵蒂岡博物館是單向通行，參觀完<span class="qn">11</span>西斯汀禮拜堂之後，如果要參觀其他展廳，必須回到官方路線 → <span class="qn">12</span>使徒圖書館走廊 → <span class="qn">13</span>螺旋樓梯 → 出口。想看跳過的展廳，要在走回入口一帶、還沒下<span class="qn">13</span>螺旋樓梯出館之前，照官方路線重新走一次；所以選擇直達西斯汀又不重走，就看不到<span class="qn">9</span>拉斐爾畫室。</li>
 <li>兩個熱門拍照點：去程經過<span class="qn">7</span>地圖廊；看完西斯汀，回程的出口是<span class="qn">13</span>螺旋樓梯。</li></ul></div>`, groups:[]},
  egizio:{intro:"九個展廳，很多房間的牆面還保留 19 世紀仿埃及風格的裝飾。最後一間是半圓形的大廳，外面是松果庭院的大壁龕露台。",
   groups:[{name:"重要作品",items:[
@@ -1600,7 +1601,7 @@ function bindVisual(){
 // 2026-12-07 她定：背景知識只放作品與藝術史；參觀方式、怎麼逛、門票這類移到本廳亮點
 const HLQA={
  entrance:[
-  {q:"趕時間怎麼走？", a:"只找寫著「CAPPELLA SISTINA」的指標走。", list:["詳細走法看右邊「⚡ 一早或趕時間的走法」，或左邊選單的「⚡ 捷徑」。"]}],
+  {q:"趕時間怎麼走？", a:"只找寫著「CAPPELLA SISTINA」的指標走。", list:["詳細走法看右邊「⚡ 誰適合走捷徑」，或左邊選單的「⚡ 捷徑」。"]}],
  chiaramonti:[
   {q:"時間不夠怎麼看？", a:"只看「新翼」那一段。", list:["基亞拉蒙蒂長廊走到底要原路回來。"]}],
  pio:[
