@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#9B2C35">
-<script>window.MAP_UPDATED="2026-12-07 23:23";</script>
+<script>window.MAP_UPDATED="2026-12-07 23:26";</script>
 <style>
 [hidden] { display: none !important; }
 :root{
@@ -1998,6 +1998,11 @@ function room(id){
 }
 
 
+
+/* 2026-12-07 深夜 她定：第三級的展廳（時間或體力有限可略過），作品一律列「選看」、不標「必看」（比照燭台廊的雕塑） */
+for(const [id,t] of Object.entries(TIER)){ if(t[0]!==3) continue; const r=ROOMS[id]; if(!r||!r.groups||!r.groups.length) continue;
+  r.groups.forEach((g,i)=>{ if(!/選看/.test(g.name)) g.name+="（選看）"; g.items.forEach(it=>{ it.must=false; });
+    if(i===0) g.note="這一廳時間或體力有限可略過；若剛好經過，看這幾件就好。"+(g.note?" "+g.note:""); }); }
 /* 2026-12-07 深夜 她定：全站文字裡提到展廳，一律「藍色號碼＋展廳名粗體」。畫面畫好後自動加（已經有號碼的只加粗體） */
 const RNAMES=[["入口與語音導覽","entrance"],["埃及館","egizio"],["松果庭院","pigna"],["基亞拉蒙蒂博物館","chiaramonti"],["基亞拉蒙蒂長廊","chiaramonti"],["基亞拉蒙蒂","chiaramonti"],
  ["庇護-克里門提諾博物館","pio"],["庇護-克里門提諾","pio"],["伊特魯斯坎館","etrusco"],["雙輪馬車廳","biga"],["馬車廳","biga"],["燭台廊","candelabri"],["掛毯陳列室","arazzi"],["掛毯廊","arazzi"],["地圖廊","carte"],
