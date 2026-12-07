@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#9B2C35">
-<script>window.MAP_UPDATED="2026-12-07 17:57";</script>
+<script>window.MAP_UPDATED="2026-12-07 18:02";</script>
 <style>
 [hidden] { display: none !important; }
 :root{
@@ -556,6 +556,11 @@ header .hl:has(#back[hidden]){display:none}
 .view-h{margin:0 0 4px;font-weight:800;font-size:14px;color:#1f5f99}
 .view-l{margin:2px 0 0;padding-left:18px;line-height:1.75}
 .view-l li{margin:3px 0}
+.hx{margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.hx:last-child{border-bottom:0}
+.hx-h{margin:0 0 6px;font-weight:800;font-size:14.5px;color:var(--brand)}
+.hx.tierb{border-bottom:0;padding-bottom:6px}
+.hx .ia-bg{padding:0}
 </style>
 </head>
 <body>
@@ -1577,6 +1582,15 @@ const VIEWW={   // 照她貼的寫法與分段；只改藝術史不認同、查�
  pio:{h:"看「單一獨立物件」，建築本身也是看點",pts:[
   ["看什麼","聚焦在〈勞孔群像〉、〈望景樓的阿波羅〉與〈望景樓殘軀〉等單體雕塑原件。"],
   ["建築不只是容器","這裡本身是 18 世紀後半專為展示古代雕塑而建的博物館，仿萬神殿的圓廳等空間也是看點。"]]}};
+// 2026-12-07 本廳亮點的新排法（先做燭台廊當範例）：這是什麼 → 分級 → 怎麼看 → 參觀建議；重複的史實併到「這是什麼」
+const HLX={
+ candelabri:{
+  what:{lead:"三條長廊裡最「過渡」的一條。廊名來自每一段拱門下成對的古羅馬大理石燭台（公元 2 世紀的巨型雕花燈架）。",
+   pts:[["歷史","原本是面向庭院的開放涼廊，1785 年教宗庇護六世把它封起來改建成畫廊；天花板是 19 世紀末教宗良十三世時畫的壁畫。"],
+        ["陳列","成對的大理石燭台和彩石圓柱，把長廊分成六個對稱的隔間；兩側密密排著古典雕塑——神像、薩提爾、動物、葬禮浮雕。"]]},
+  view:{h:"徹底看「整體空間與序列」（沒有單一的超級巨作）",
+   pts:[["為什麼沒有單一偉大作品","這裡的羅馬雕塑與大型大理石燭台多屬裝飾性與類型學收藏，單件並不如八角庭院的〈勞孔群像〉具有破格地位。"],
+        ["真正看的「整體」","18 世紀新古典主義博物館的「對稱陳列美學」：成對燭台與彩石圓柱構成的六個對稱隔間，加上天頂壁畫，呈現的是宮廷長廊的幾何秩序與軸線透視。"]]}}};
 // 2026-12-07 展廳分級（她定稿，依藝術史與主流導覽）：1 紅色粗體、2 紅色一般、3 黑色一般；介紹放在本廳亮點最上面
 const TIERN={1:"第一級・核心殿堂",2:"第二級・重要脈絡與沿途亮點",3:"第三級・主題不同，時間或體力有限時可略過"};
 const TIERD={1:"藝術史與主流導覽公認的必看核心。",2:"有代表作、時代工藝或建築上的意義，值得沿途停留或重點看。",3:"在自己的考古、工藝或時代脈絡裡也有重要收藏；如果這趟以文藝復興與巴洛克為主，可以看時間和體力取捨。"};
@@ -1606,7 +1620,16 @@ const TIERW={
  carte:"論 16 世紀的製圖史和教廷的空間裝飾，它獨一無二，接近第一級；但它的價值在整條長廊的製圖與裝飾，不是單件的繪畫或雕塑代表作，很多人也只把它當成拍照的長廊，所以放第二級。",
  etrusco:"〈托迪的瑪爾斯〉青銅像和雷戈里尼-加拉西墓的金飾，是古代義大利文明的重要文物，放第二級也說得過去；但它在樓上的獨立支線，年代也比文藝復興早得多，這趟以文藝復興與巴洛克為主軸，所以放第三級。這不代表它不重要。"};
 const tierHTML=id=>{const t=TIER[id]; return t?`<div class="tierb t${t[0]}"><p class="tier-h">${TIERN[t[0]]}</p><p class="tier-p">${esc(t[1])}</p>${TIERW[id]?`<p class="tier-w"><b>分級的取捨：</b>${esc(TIERW[id])}</p>`:""}${id==="candelabri"?"":`<p class="tier-d">${TIERD[t[0]]}</p>`}</div>${VIEWW[id]?`<div class="viewb"><p class="view-h">${esc(VIEWW[id].h)}</p>${VIEWW[id].lead?`<p class="tier-p">${esc(VIEWW[id].lead)}</p>`:""}<ul class="view-l">${VIEWW[id].pts.map(x=>`<li><b>${esc(x[0])}：</b>${esc(x[1])}</li>`).join("")}</ul></div>`:""}`:"";};
+function hlxHTML(id){
+  const x=HLX[id], t=TIER[id], li=L=>`<ul class="view-l">${L.map(p=>`<li><b>${esc(p[0])}：</b>${esc(p[1])}</li>`).join("")}</ul>`;
+  let h=`<section class="hx"><p class="hx-h">這是什麼</p><p class="tier-p">${esc(x.what.lead)}</p>${li(x.what.pts)}</section>`;
+  if(t) h+=`<section class="hx tierb t${t[0]}"><p class="hx-h">分級：${TIERN[t[0]]}</p><p class="tier-p">${esc(t[1])}</p>${TIERW[id]?`<p class="tier-w"><b>分級的取捨：</b>${esc(TIERW[id])}</p>`:""}</section>`;
+  if(x.view) h+=`<section class="hx"><p class="hx-h">怎麼看：${esc(x.view.h)}</p>${li(x.view.pts)}</section>`;
+  if(HLQA[id]) h+=`<section class="hx"><p class="hx-h">參觀建議</p><div class="ia-bg">${qaHTML(HLQA[id])}</div></section>`;
+  return h;
+}
 function roomHL(r,id){
+  if(HLX[id]) return hlxHTML(id);
   let hh=(r&&r.intro?`<div class="box intro hl-intro">${esc(r.intro)}</div>`:"")+tierHTML(id);   // 2026-12-07 作品上面那個小框也放一份在這裡
   if(r&&r.hl){ if(r.hlIntro) hh+=`<p class="hli">${esc(r.hlIntro)}</p>`;
       if(r.hlTable) hh+=`<table class="hlt">${r.hlTable.map((row,i)=>`<tr>${row.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join("")}</tr>`).join("")}</table>`;
