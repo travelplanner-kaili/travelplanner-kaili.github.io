@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#9B2C35">
-<script>window.MAP_UPDATED="2026-12-07 13:19";</script>
+<script>window.MAP_UPDATED="2026-12-07 14:55";</script>
 <style>
 [hidden] { display: none !important; }
 :root{
@@ -43,7 +43,7 @@ header .tn:hover{background:rgba(255,255,255,.28)}
 .m-it{display:none}
 @media (max-width:760px){ .m-it{display:block;font-style:italic} }
 header button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:16px;padding:5px 12px;font-size:14px}
-main{max-width:1100px;margin:0 auto;padding:14px 14px 60px}
+main{max-width:1280px;margin:0 auto;padding:14px 14px 60px}
 .intro{color:var(--mute);font-size:14px;margin:4px 0 14px}
 /* 路線 */
 .route{list-style:none;margin:0;padding:0;position:relative}
@@ -271,6 +271,7 @@ html.fit main{padding-bottom:0} html.fit .mapwrap{margin-bottom:0}
 .sl-tab .td{writing-mode:vertical-rl;letter-spacing:2px}
 @media (min-width:701px){
   .mgrid{align-items:stretch;transition:grid-template-columns .2s;height:var(--mh,auto)}
+  main .mgrid{column-gap:40px}
   .slw{position:relative;height:100%;z-index:6}
   .mright{display:flex;flex-direction:column;min-height:0;height:100%}
   .mright .mbox{flex:1;min-height:0}
@@ -358,11 +359,11 @@ html.fit main{padding-bottom:0} html.fit .mapwrap{margin-bottom:0}
 .mi-o{margin-left:auto;font-size:11px;color:var(--mute);border:1px dashed var(--line);border-radius:8px;padding:0 5px;flex:none}
 a.mi-b{text-decoration:none}
 @media (min-width:980px){
-  .rlay{display:grid;grid-template-columns:290px minmax(0,1fr);gap:22px;align-items:start;transition:grid-template-columns .2s}
+  .rlay{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:40px;align-items:start;transition:grid-template-columns .2s}
   .rlay.slc{grid-template-columns:0 minmax(0,1fr)}
   .rlay.slc .rside-l{display:none}
   .rlay:not(.vis) .rside{position:sticky}
-  .rlay:not(.vis) .rs-tab{display:block;position:absolute;left:100%;top:20px;margin-left:2px;z-index:5;border:0;background:var(--brand);color:#fff;font-weight:800;font-size:13.5px;padding:10px 6px;border-radius:0 10px 10px 0;box-shadow:3px 2px 10px rgba(0,0,0,.25);cursor:pointer}
+  .rlay:not(.vis) .rs-tab{display:block;position:absolute;left:100%;top:40px;margin-left:2px;z-index:5;border:0;background:var(--brand);color:#fff;font-weight:800;font-size:13.5px;padding:10px 6px;border-radius:0 10px 10px 0;box-shadow:3px 2px 10px rgba(0,0,0,.25);cursor:pointer}
   .rside-l{display:block}
   .rside{display:flex;flex-direction:column;gap:10px;position:sticky;top:62px;height:calc(100vh - 74px)}
   .rside-l{flex:1;min-height:0;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px}
