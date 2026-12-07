@@ -251,17 +251,27 @@ main.vmode{max-width:none;padding:0!important}
 .cl{fill:var(--mute);font-style:italic;opacity:.9;pointer-events:none}
 .pin{fill:var(--route)}
 @media (prefers-color-scheme: dark){ .mz.grn .mb{fill:#3B4A2A} .mz.key .mb{fill:#4A2A2E} }
-.zbtn{display:flex;gap:6px;margin-top:8px}
-.zbtn button{flex:1;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-weight:700}
+.zbtn{position:fixed;right:14px;bottom:18px;z-index:40;display:flex;flex-direction:column;gap:8px}
+.zbtn button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer;line-height:1}
 .slw{display:flex;flex-direction:column;min-height:0}
 .slw-in{display:flex;flex-direction:column;flex:1;min-height:0}
 .slw .mlist{flex:1;height:0;min-height:0}
-.sl-tab{display:none}
+.sl-tab .tm{display:none}
+.sl-tab .td{writing-mode:vertical-rl;letter-spacing:2px}
+@media (min-width:701px){
+  .mgrid{align-items:start;transition:grid-template-columns .2s}
+  .slw{position:sticky;top:12px;height:calc(100vh - 24px);z-index:6}
+  .mgrid.slc{grid-template-columns:0 minmax(0,1fr)}
+  .mgrid.slc .slw-in{display:none}
+  .sl-tab{display:block;position:absolute;left:100%;top:40px;margin-left:2px;z-index:5;border:0;background:var(--brand);color:#fff;font-weight:800;font-size:13.5px;padding:10px 6px;border-radius:0 10px 10px 0;box-shadow:3px 2px 10px rgba(0,0,0,.25);cursor:pointer}
+  .mgrid.slc .sl-tab{margin-left:0}
+}
 @media (max-width:700px){
   .slw{position:fixed;top:0;bottom:0;left:0;width:86vw;max-width:360px;z-index:60;transform:translateX(-100%);transition:transform .25s}
   .slw.open{transform:none;box-shadow:4px 0 18px rgba(0,0,0,.3)}
   .slw-in{height:100%;overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:8px 6px 40px;box-sizing:border-box;display:block}
   .slw .mlist{height:auto;flex:none;overflow:visible}
+  .sl-tab .tm{display:inline}.sl-tab .td{display:none}
   .sl-tab{display:block;position:absolute;left:100%;top:150px;border:0;background:var(--brand);color:#fff;font-weight:800;font-size:13.5px;padding:10px 10px;border-radius:0 10px 10px 0;box-shadow:3px 2px 10px rgba(0,0,0,.25);white-space:nowrap;cursor:pointer}
 }
 .mgrid{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:10px;align-items:stretch}
@@ -321,6 +331,8 @@ main.vmode{max-width:none;padding:0!important}
 .scbig-t{margin:2px 6px 8px 40px;font-size:15px;font-weight:700;line-height:1.6;color:#b85a00;background:#fff3e6;border-radius:8px;padding:8px 10px}
 @media (prefers-color-scheme:dark){.sctip,.scbig-t{background:#3a2412;color:#ffc58f;border-color:#6b3d14}}
 .rs-tab{display:none}
+.rs-tab .tm{display:none}.rs-tab .td{writing-mode:vertical-rl;letter-spacing:2px}
+@media (max-width:979px){ .rs-tab .tm{display:inline} .rs-tab .td{display:none} }
 @media (max-width:979px){
   .rlay:not(.vis) .rside{position:fixed;top:0;bottom:0;left:0;width:86vw;max-width:360px;z-index:60;transform:translateX(-100%);transition:transform .25s}
   .rlay:not(.vis) .rside.open{transform:none;box-shadow:4px 0 18px rgba(0,0,0,.3)}
@@ -332,7 +344,11 @@ main.vmode{max-width:none;padding:0!important}
 .mi-o{margin-left:auto;font-size:11px;color:var(--mute);border:1px dashed var(--line);border-radius:8px;padding:0 5px;flex:none}
 a.mi-b{text-decoration:none}
 @media (min-width:980px){
-  .rlay{display:grid;grid-template-columns:290px minmax(0,1fr);gap:22px;align-items:start}
+  .rlay{display:grid;grid-template-columns:290px minmax(0,1fr);gap:22px;align-items:start;transition:grid-template-columns .2s}
+  .rlay.slc{grid-template-columns:0 minmax(0,1fr)}
+  .rlay.slc .rside-l{display:none}
+  .rlay:not(.vis) .rside{position:sticky}
+  .rlay:not(.vis) .rs-tab{display:block;position:absolute;left:100%;top:20px;margin-left:2px;z-index:5;border:0;background:var(--brand);color:#fff;font-weight:800;font-size:13.5px;padding:10px 6px;border-radius:0 10px 10px 0;box-shadow:3px 2px 10px rgba(0,0,0,.25);cursor:pointer}
   .rside-l{display:block}
   .rside{display:flex;flex-direction:column;gap:10px;position:sticky;top:62px;height:calc(100vh - 74px)}
   .rside-l{flex:1;min-height:0;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px}
@@ -1040,6 +1056,7 @@ function miniMap(id){
 let selId=null;
 let openId=null;
 let slOpen=false; // 手機版首頁：左邊選單是否拉出
+let slDesk=(()=>{try{return localStorage.getItem("vat-sld")!=="0"}catch(e){return true}})(); // 電腦版：左邊選單是否展開
 let routeMode=(()=>{try{return localStorage.getItem("vat-rmode")||"official"}catch(e){return "official"}})();
 // 捷徑（她定，2026-12-06）：[號碼, 展廳 id, 名稱, 說明]
 const SHORT=[[1,"entrance","入口","驗票、安檢後，只找 CAPPELLA SISTINA 的指標"],[2,"","四門前廳上樓","不進埃及館、八角庭院，直接上樓"],[3,"candelabri","燭台廊",""],[4,"arazzi","掛毯陳列室",""],[5,"carte","地圖廊","📷 拍照點"],[6,"","地圖廊盡頭的小廳","",`左邊牌子 ← 往拉斐爾畫室（7），再到西斯汀（8）。<br>趕時間：正前方的門直達西斯汀（8），跳過拉斐爾畫室。`],[7,"raffaello","拉斐爾畫室","看簽字廳的《雅典學院》"],[8,"sistina","西斯汀禮拜堂",""]];
@@ -1133,11 +1150,10 @@ function mapBlock(){
   const F=FLOORS.find(f=>f.k===floorK)||FLOORS[1];
   return `<div class="floors">${FLOORS.map(f=>`<button data-f="${f.k}" class="${f.k===floorK?"on":""}">${f.name}</button>`).join("")}</div>
    <p class="fsub">${esc(F.sub)}</p>
-   <div class="mgrid"><div class="slw${slOpen?" open":""}"><div class="slw-in">${sideList()}</div><button class="sl-tab">${slOpen?"◀":"☰ 展廳"}</button></div><div class="mright"><div class="mbox">${planMuseum()}</div><div class="zbtn"><button data-z="in" aria-label="放大">＋ 放大</button><button data-z="out" aria-label="縮小">－ 縮小</button><button data-z="all" aria-label="看整張">看整張</button></div></div></div>
-   <div class="mleg"><span><b class="lk"></b>你框起來的重點</span><span><b class="ld"></b>導覽已完成</span><span><b class="lr"></b>正路（大致）</span><span><b class="lr lb"></b>支線</span><span><b class="lr lsc"></b>捷徑</span><span>🚻 廁所</span><span>☕ 咖啡、簡餐</span><span>🧳 寄物</span><span>✉️ 郵局</span><span>~ 範圍是大概的</span></div>`;
+   <div class="mgrid${slDesk?"":" slc"}"><div class="slw${slOpen?" open":""}"><div class="slw-in">${sideList()}</div><button class="sl-tab" aria-label="展開或收起選單"><span class="tm">☰</span><span class="td">路線／展廳</span></button></div><div class="mright"><div class="mbox">${planMuseum()}</div><div class="zbtn"><button data-z="in" aria-label="放大" title="放大">＋</button><button data-z="out" aria-label="縮小" title="縮小">－</button><button data-z="all" aria-label="看整張" title="看整張">⤢</button></div></div></div>`;
 }
 function bindMap(){
-  const slt=app.querySelector(".sl-tab"); if(slt) slt.onclick=()=>{slOpen=!slOpen; app.querySelector(".slw").classList.toggle("open",slOpen); slt.textContent=slOpen?"◀":"☰ 展廳";};
+  const slt=app.querySelector(".sl-tab"); if(slt) slt.onclick=()=>{ if(innerWidth<=700){ slOpen=!slOpen; app.querySelector(".slw").classList.toggle("open",slOpen); } else { slDesk=!slDesk; try{localStorage.setItem("vat-sld",slDesk?"1":"0")}catch(e){} app.querySelector(".mgrid").classList.toggle("slc",!slDesk); } };
   const box=app.querySelector(".mbox"); if(!box) return;
   const svg=()=>box.querySelector("svg");
   const apply=()=>svg().setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
@@ -1348,7 +1364,7 @@ function room(id){
   const z=stops.find(s=>s.id===id); if(!z) return home();
   back.hidden=false; app.classList.add("wide"); openId=null;
   const r=ROOMS[id], i=stops.indexOf(z), prev=stops[i-1], next=stops[i+1];
-  let h=`<div class="rlay"><aside class="rside"><div class="rside-l">${sideList(id)}</div><button class="rs-tab">☰ 展廳</button></aside><div class="rmain">`;
+  let h=`<div class="rlay${slDesk?"":" slc"}"><aside class="rside"><div class="rside-l">${sideList(id)}</div><button class="rs-tab" aria-label="展開或收起選單"><span class="tm">☰</span><span class="td">路線／展廳</span></button></aside><div class="rmain">`;
   const tn=(q,dir)=>q?`<a class="tn ${dir}" href="#${q.id}" title="${dir==="prev"?"上一區":"下一區"}：${esc(q.zh)}" aria-label="${dir==="prev"?"上一區":"下一區"}：${esc(q.zh)}">${dir==="prev"?`<span class="ar">‹</span><span class="no${q.br?" br":""}">${stopNo(q.id)}</span>`:""}<span class="tn-n">${esc(q.zh)}</span>${dir==="next"?`<span class="no${q.br?" br":""}">${stopNo(q.id)}</span><span class="ar">›</span>`:""}</a>`:"";
   document.getElementById("hprev").innerHTML=tn(prev,"prev"); document.getElementById("hnext").innerHTML=tn(next,"next");
   ttl.innerHTML=`<span class="no${z.br?" br":""}">${stopNo(id)}</span><span class="h-zh">${esc(z.zh)}</span><span class="h-it">${esc(z.it)}</span>`;
@@ -1417,7 +1433,7 @@ function room(id){
   });
   bindSide(); app._rebind=bindSide;
   const rs=app.querySelector(".rside"), rst=app.querySelector(".rs-tab");
-  if(rst) rst.onclick=()=>{const o=rs.classList.toggle("open"); rst.textContent=o?"◀":"☰ 展廳";};
+  if(rst) rst.onclick=()=>{ if(innerWidth<980){ rs.classList.toggle("open"); } else { slDesk=!slDesk; try{localStorage.setItem("vat-sld",slDesk?"1":"0")}catch(e){} app.querySelector(".rlay").classList.toggle("slc",!slDesk); } };
   const cur=app.querySelector(".rside .mi.sel"), L=app.querySelector(".rside-l"); if(cur&&L) L.scrollTop=Math.max(0,cur.offsetTop-L.offsetTop-80);
   const mini=document.getElementById("mini");
   if(mini){
@@ -1449,7 +1465,7 @@ window.addEventListener("hashchange",route); route();
 .upd-bar button{border:0;border-radius:999px;padding:5px 12px;font:700 13px system-ui,sans-serif;cursor:pointer;background:#9B2C35;color:#fff}.upd-bar .upd-x{background:transparent;color:#fff;padding:4px 6px}.upd-bar small{font-size:11.5px;font-weight:500;opacity:.85}
 .upd-foot{text-align:center;font-size:12px;color:#888;margin:4px 0 18px}</style>
 <script>
-const MAP_UPDATED="2026-12-06 23:16";
+const MAP_UPDATED="2026-12-07 13:02";
 if(/[?&]v=/.test(location.search)) history.replaceState(null,"",location.pathname+location.hash);
 (()=>{ const f=document.createElement("div"); f.className="upd-foot"; f.textContent="最新更新："+MAP_UPDATED; document.body.append(f);
   if(location.protocol!=="https:") return; let shown=false;
