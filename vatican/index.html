@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#9B2C35">
-<script>window.MAP_UPDATED="2026-12-07 18:57";</script>
+<script>window.MAP_UPDATED="2026-12-07 19:06";</script>
 <style>
 [hidden] { display: none !important; }
 :root{
@@ -163,6 +163,7 @@ main.vmode{max-width:none;padding:0!important}
 .bq-q::before{content:"▸ ";color:var(--mute)}
 .bq[open] .bq-q::before{content:"▾ "}
 .bq0 .bq-q::before{content:"";}
+.qn{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 4px;margin:0 2px;border-radius:999px;background:var(--route);color:#fff;font-size:11.5px;font-weight:800;line-height:1;vertical-align:1px}
 .bq-a{display:block;margin:3px 0 0 14px;line-height:1.55}
 .ia-bg ul{margin:6px 0 2px 14px;padding-left:18px;line-height:1.65;font-size:13.5px}
 .ia-bg li{margin-bottom:6px}
@@ -796,8 +797,28 @@ const ROOMS = {
 
 /* ===== 各區重要作品（2026-12 依館方網站等資料整理；館方會換展、修復，以現場為準）===== */
 const W=(t,it,w,y,must)=>({t,it,w,y,must});
+// 2026-12-07 晚 地圖廊捷徑示意圖：從右欄捷徑框搬到參觀建議最後一題
+const SC_SVG=`<svg viewBox="0 0 360 230" class="sc-svg" role="img" aria-label="捷徑岔路示意圖">
+<rect x="0" y="0" width="360" height="230" fill="#f3ead8"/>
+<path d="M95,215 L95,70 Q180,-5 265,70 L265,215" fill="#efe1c4" stroke="#b9a37a" stroke-width="2"/>
+<path d="M128,215 L128,105 Q180,62 232,105 L232,215 Z" fill="#c9a98f" stroke="#9c7d63" stroke-width="2"/>
+<rect x="160" y="138" width="40" height="77" fill="#dfe9ee" stroke="#7d8b91" stroke-width="2"/>
+<rect x="163" y="126" width="34" height="9" fill="#fff" stroke="#b3262d" stroke-width="1.5"/>
+<text x="180" y="133" text-anchor="middle" font-size="5.5" fill="#b3262d" font-weight="700">Cappella Sistina</text>
+<path d="M0,215 H360" stroke="#888" stroke-width="2"/>
+<rect x="30" y="100" width="44" height="64" rx="4" fill="#fff" stroke="#999"/>
+<text x="64" y="113" font-size="10" fill="#b3262d" font-weight="800" text-anchor="end">←</text>
+<g font-size="4.3" fill="#333"><text x="34" y="122">Cappella Sistina</text><text x="34" y="129">Arte Contemporanea</text><text x="34" y="136">Appartamento Borgia</text><text x="34" y="143" font-weight="700">Stanze di Raffaello</text><text x="34" y="150">Sala dell'Immacolata</text><text x="34" y="157">Sala Sobieski</text></g>
+<path d="M52,164 L52,172" stroke="#555" stroke-width="1.5"/>
+<text x="6" y="190" font-size="14" font-weight="800" fill="#1f5f99">左邊牌子 ←</text>
+<text x="6" y="207" font-size="12" fill="#1f5f99">先去拉斐爾畫室</text><text x="6" y="222" font-size="12" fill="#1f5f99">再到西斯汀</text>
+<path d="M180,118 L180,100" stroke="#b3262d" stroke-width="2"/>
+<text x="282" y="28" font-size="14" font-weight="800" fill="#b3262d" text-anchor="middle">正前方的門 ↑</text>
+<text x="282" y="46" font-size="12" fill="#b3262d" text-anchor="middle">直達西斯汀（捷徑）</text>
+<path d="M250,52 L192,120" stroke="#b3262d" stroke-width="1.5" stroke-dasharray="3 2"/>
+</svg>`;
 Object.assign(ROOMS,{
- entrance:{intro:"這一區是驗票、安檢、寄物和租語音導覽的地方，沒有必看的作品。大背包和長雨傘通常要先寄放。", alert:`<div class="box sc-box"><h3>⚡ 趕時間的走法</h3><ul><li>進館後只找寫著「CAPPELLA SISTINA」的指標走，可以跳過埃及館、基亞拉蒙蒂、庇護-克里門提諾（八角庭院），直接上樓到燭台廊。</li><li>跳過的展廳之後能不能再回頭看，以現場為準。</li><li>地圖廊走到底還有一條捷徑，可以跳過拉斐爾畫室，請看 7 號地圖廊的說明。</li><li><b>最快的走法</b>（地圖上的橘色虛線和橘色號碼；左邊選單按「⚡ 捷徑」也看得到）：1 入口 → 2 四門前廳上樓 → 3 燭台廊 → 4 掛毯陳列室 → 5 地圖廊 → 6 走到底的小廳 → 7 拉斐爾畫室 → 8 西斯汀。真的趕時間，在 6 的小廳走正前方的門，直達西斯汀。</li><li>一早進來，可以直衝最熱門的兩處：拉斐爾畫室的《雅典學院》（藍 9／橘 7）和西斯汀禮拜堂（藍 11／橘 8）。看完之後，照指標走回程路線回到入口一帶，再照官方路線重新走一次。途中會經過兩個熱門拍照點：地圖廊（藍 7／橘 5）、螺旋樓梯（藍 13）。</li></ul></div>`, groups:[]},
+ entrance:{intro:"這一區是驗票、安檢、寄物和租語音導覽的地方，沒有必看的作品。大背包和長雨傘通常要先寄放。", alert:`<div class="box sc-box"><h3>⚡ 趕時間的走法</h3><ul><li>進館後只找寫著「CAPPELLA SISTINA」的指標走，可以跳過埃及館、基亞拉蒙蒂、庇護-克里門提諾（八角庭院），直接上樓到燭台廊。</li><li>跳過的展廳之後能不能再回頭看，以現場為準。</li><li>地圖廊走到底還有一條捷徑，可以跳過拉斐爾畫室，請看地圖廊（7）「參觀建議」的最後一題。</li><li><b>最快的走法</b>（地圖上的橘色虛線和橘色號碼；左邊選單按「⚡ 捷徑」也看得到）：1 入口 → 2 四門前廳上樓 → 3 燭台廊 → 4 掛毯陳列室 → 5 地圖廊 → 6 走到底的小廳 → 7 拉斐爾畫室 → 8 西斯汀。真的趕時間，在 6 的小廳走正前方的門，直達西斯汀。</li><li>一早進來，可以直衝最熱門的兩處：拉斐爾畫室的《雅典學院》（藍 9／橘 7）和西斯汀禮拜堂（藍 11／橘 8）。看完之後，照指標走回程路線回到入口一帶，再照官方路線重新走一次。途中會經過兩個熱門拍照點：地圖廊（藍 7／橘 5）、螺旋樓梯（藍 13）。</li></ul></div>`, groups:[]},
  egizio:{intro:"九個展廳，很多房間的牆面還保留 19 世紀仿埃及風格的裝飾。最後一間是半圓形的大廳，外面是松果庭院的大壁龕露台。",
   groups:[{name:"重要作品",items:[
    W("奧西里斯－安提諾烏斯像","Osiride-Antinoo","第 III 廳（照哈德良別墅埃及神廟重建的展廳）","安提諾烏斯是哈德良皇帝的寵臣，在尼羅河溺死後被神化；整間展廳照哈德良別墅的埃及神廟布置。",true),
@@ -874,30 +895,7 @@ Object.assign(ROOMS,{
    W("耶穌復活","La Resurrezione","左牆","很多人說耶穌的眼睛會跟著你走：一邊走過去一邊看他的眼睛。")]},
    {name:"右牆",items:[W("教宗烏爾巴諾八世生平掛毯","Vita di Urbano VIII","右牆","17 世紀巴貝里尼家族工坊織的。")]},
    {name:"頭頂",items:[W("天花板","","頭頂","看起來像浮雕，其實是畫出來的，記得抬頭。")]}]},
- carte:{alert:`<div class="box sc-box"><h3>⚡ 捷徑：地圖廊走到底的小廳</h3>
-<svg viewBox="0 0 360 230" class="sc-svg" role="img" aria-label="捷徑岔路示意圖">
-<rect x="0" y="0" width="360" height="230" fill="#f3ead8"/>
-<path d="M95,215 L95,70 Q180,-5 265,70 L265,215" fill="#efe1c4" stroke="#b9a37a" stroke-width="2"/>
-<path d="M128,215 L128,105 Q180,62 232,105 L232,215 Z" fill="#c9a98f" stroke="#9c7d63" stroke-width="2"/>
-<rect x="160" y="138" width="40" height="77" fill="#dfe9ee" stroke="#7d8b91" stroke-width="2"/>
-<rect x="163" y="126" width="34" height="9" fill="#fff" stroke="#b3262d" stroke-width="1.5"/>
-<text x="180" y="133" text-anchor="middle" font-size="5.5" fill="#b3262d" font-weight="700">Cappella Sistina</text>
-<path d="M0,215 H360" stroke="#888" stroke-width="2"/>
-<rect x="30" y="100" width="44" height="64" rx="4" fill="#fff" stroke="#999"/>
-<text x="64" y="113" font-size="10" fill="#b3262d" font-weight="800" text-anchor="end">←</text>
-<g font-size="4.3" fill="#333"><text x="34" y="122">Cappella Sistina</text><text x="34" y="129">Arte Contemporanea</text><text x="34" y="136">Appartamento Borgia</text><text x="34" y="143" font-weight="700">Stanze di Raffaello</text><text x="34" y="150">Sala dell'Immacolata</text><text x="34" y="157">Sala Sobieski</text></g>
-<path d="M52,164 L52,172" stroke="#555" stroke-width="1.5"/>
-<text x="6" y="190" font-size="14" font-weight="800" fill="#1f5f99">左邊牌子 ←</text>
-<text x="6" y="207" font-size="12" fill="#1f5f99">先去拉斐爾畫室</text><text x="6" y="222" font-size="12" fill="#1f5f99">再到西斯汀</text>
-<path d="M180,118 L180,100" stroke="#b3262d" stroke-width="2"/>
-<text x="282" y="28" font-size="14" font-weight="800" fill="#b3262d" text-anchor="middle">正前方的門 ↑</text>
-<text x="282" y="46" font-size="12" fill="#b3262d" text-anchor="middle">直達西斯汀（捷徑）</text>
-<path d="M250,52 L192,120" stroke="#b3262d" stroke-width="1.5" stroke-dasharray="3 2"/>
-</svg>
-<ul><li>地圖廊（7）走到底，會進到一個有天窗的小廳（地圖上橘色的 6）。</li>
-<li><b>左邊</b>的指標牌寫著「Stanze di Raffaello」：往左是完整路線，先看拉斐爾畫室（9），再到西斯汀。</li>
-<li><b>正前方</b>的門上小牌寫「Cappella Sistina」：直接到西斯汀，跳過 8、9、10。</li>
-<li>拉斐爾畫室是必看，除非真的趕時間，不要走錯門。</li></ul></div>`, intro:"長 120 公尺、寬 6 公尺的金色拱頂長廊，兩側是 40 幅義大利各地的大地圖。1580–1583 年教宗額我略十三世委託，由道明會修士、數學家伊格納齊奧・丹蒂（Ignazio Danti）主導繪製，像一部「16 世紀義大利地理和教廷疆域的百科全書」。地圖沿著亞平寧山脈分兩邊。", bg:{qa:[   // 2026-12-07 她給的地圖廊 7 題 Q&A（由淺入深），照原文；只改方位、譯名、查不到根據或誇大的地方（見 commit）
+ carte:{intro:"長 120 公尺、寬 6 公尺的金色拱頂長廊，兩側是 40 幅義大利各地的大地圖。1580–1583 年教宗額我略十三世委託，由道明會修士、數學家伊格納齊奧・丹蒂（Ignazio Danti）主導繪製，像一部「16 世紀義大利地理和教廷疆域的百科全書」。地圖沿著亞平寧山脈分兩邊。", bg:{qa:[   // 2026-12-07 她給的地圖廊 7 題 Q&A（由淺入深），照原文；只改方位、譯名、查不到根據或誇大的地方（見 commit）
    {q:"地圖廊是全館視覺衝擊最強的走廊之一，但如果跳脫「金碧輝煌很漂亮」，它到底在看什麼？", a:"這裡看的不是單一張掛在牆上的古地圖，而是 16 世紀晚期「空間、製圖學與神學敘事」結合而成的「總體環境（Total Environment）」。", list:[
      "這條 120 公尺長的走廊將左右兩側的 40 幅壁畫地圖，與上方繁複的黃金灰泥拱頂融為一個不可分割的空間裝置。當你從起點走到終點，身體的移動路線本身就模擬了「沿著亞平寧山脈縱貫義大利半島」的空間體驗——走進這裡，等同於走進 1580 年代教宗眼中的義大利地理與精神版圖。"]},
    {q:"為什麼 1580 年代的教宗要在宮殿走廊裡畫滿義大利地圖？這有什麼歷史與科學背景？", a:"這反映的是反宗教改革時期（Counter-Reformation）教廷對「科學製圖」與「領土權威」的雙重宣示。", list:[
@@ -1596,7 +1594,11 @@ const HLQA={
      ["觀察立體地形與海戰","挑一兩幅大型地圖（例如靠近兩端的威尼斯、熱那亞港口，或馬爾他圍城戰），看 16 世紀製圖師如何用鳥瞰透視把城市建築、船艦與山脈畫得像立體模型。"],
      ["抬頭看上下呼應","感受兩側冷靜精確的藍綠色濕壁畫地圖，與上方暖金色灰泥拱頂宗教畫形成的強烈色彩與結構對比，理解這座 16 世紀總體空間裝置的完整性。"]]},
   {q:"人多走不快，怎麼看？", a:"抬頭看金色天花板，再挑一個地區停下來對照。", list:["多數人只抬頭看金色天花板、拍走廊透視；停下來對照一個地區的海岸線、港口或邊界，就看得出它的歷史分量。","三條長廊（燭台廊、掛毯陳列室、地圖廊）裡，地圖廊排第一優先。","📷 這裡是館內熱門拍照點，走廊的透視最好拍。"]},
-  {q:"走到底要往哪裡走？", a:"左邊指標牌往拉斐爾畫室（完整路線）；正前方的門直達西斯汀（捷徑）。", list:["拉斐爾畫室是必看，除非真的趕時間，不要走錯門。","示意圖看右邊「⚡ 捷徑：地圖廊走到底的小廳」。"]}],
+  {q:"如果一入場就要直衝西斯汀禮拜堂 [[11]]或拉斐爾畫室 [[9]]，在地圖廊要怎麼走？", a:"地圖廊 [[7]]走到底的小廳有路牌：左轉往拉斐爾畫室 [[9]]，直走直達西斯汀 [[11]]。", list:[
+     "地圖廊 [[7]]走到底，會進到一個有天窗的小廳，往前看就會看到下面這兩個方向。",
+     ["左轉：直衝拉斐爾畫室 [[9]]","左邊的指標牌寫著「Stanze di Raffaello」。這是完整路線：經過索比斯基廳、無染原罪廳 [[8]]，到拉斐爾畫室 [[9]]，再經博吉亞居所 [[10]]到西斯汀 [[11]]。想看〈雅典學院〉就走這邊。"],
+     ["直走：直衝西斯汀 [[11]]","正前方的門上小牌寫「Cappella Sistina」，直接到西斯汀，跳過 [[8]] [[9]] [[10]]。"],
+     "拉斐爾畫室是必看，除非真的趕時間，不要走錯門：館內是單向動線，先直衝西斯汀就不能回頭去拉斐爾畫室，要照指標走回入口一帶，再照官方路線重新走一次。"], html:SC_SVG}],
  sobieski:[
   {q:"要停多久？", a:"路過時抬頭看一眼就好。", list:[]}],
  biblioteca:[
@@ -1802,7 +1804,8 @@ function openLB(list,k){
   }
   lb.L=list; lb.k=k; lb.hidden=false; lb.show();
 }
-function qaHTML(L){ return (L||[]).map(x=>!(x.list&&x.list.length)?`<div class="bq bq0"><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></div>`:`<details class="bq"><summary><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></summary><ul>${x.list.map(t=>Array.isArray(t)?`<li><b>${esc(t[0])}：</b>${esc(t[1])}</li>`:`<li>${esc(t)}</li>`).join("")}</ul></details>`).join(""); }
+const qesc=t=>esc(t).replace(/\[\[(\w+)\]\]/g,'<span class="qn">$1</span>');   // 2026-12-07 晚 問答裡寫 [[11]] ＝地圖上的藍色號碼圈
+function qaHTML(L){ return (L||[]).map(x=>!(x.list&&x.list.length)?`<div class="bq bq0"><span class="bq-q">${qesc(x.q)}</span><span class="bq-a">${qesc(x.a)}</span></div>`:`<details class="bq"><summary><span class="bq-q">${qesc(x.q)}</span><span class="bq-a">${qesc(x.a)}</span></summary><ul>${x.list.map(t=>Array.isArray(t)?`<li><b>${qesc(t[0])}：</b>${qesc(t[1])}</li>`:`<li>${qesc(t)}</li>`).join("")}</ul>${x.html||""}</details>`).join(""); }
 const hlqaHTML=id=>HLQA[id]?`<p class="hlh0">參觀建議</p><div class="ia-bg">${qaHTML(HLQA[id])}</div>`:"";
 function bgQA(r){ return r.bg.qa.map(x=>`<details class="bq"><summary><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></summary><ul>${x.list.map(t=>Array.isArray(t)?`<li><b>${esc(t[0])}：</b>${esc(t[1])}</li>`:`<li>${esc(t)}</li>`).join("")}</ul></details>`).join(""); }
 function room(id){
