@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#9B2C35">
-<script>window.MAP_UPDATED="2026-12-07 16:04";</script>
+<script>window.MAP_UPDATED="2026-12-07 16:10";</script>
 <style>
 [hidden] { display: none !important; }
 :root{
@@ -511,6 +511,10 @@ header .hl:has(#back[hidden]){display:none}
 }
 @media (max-width:979px){ .rmain>.rsub:first-of-type,.rmain .rsub{padding-left:30px} }
 @media (min-width:980px){ header #hprev{margin-right:10px} header #hnext{margin-left:10px} }
+.mi-t .rk{display:inline-flex;margin:0 0 0 6px;vertical-align:1px;flex-wrap:nowrap}
+.rkc.hot{background:#e8590c;color:#fff;font-size:10.5px;padding:3px 6px;letter-spacing:.5px}
+.rkc.pic{background:none;padding:0 2px;font-size:14px}
+@media (prefers-color-scheme:dark){.rkc.hot{background:#e8590c;color:#fff}.rkc.pic{background:none}}
 </style>
 </head>
 <body>
@@ -1174,12 +1178,12 @@ function summaryHTML(z){
   return h+`</div>`;
 }
 // 熱門、塞車排名與拍照點（她定，2026-12-06）
-const RANK={
-  sistina:[["hot","熱門 NO.1"],["jam","塞車 NO.2"]],
-  raffaello:[["hot","熱門 NO.2"],["jam","塞車 NO.1"]],
-  pio:[["hot","熱門 NO.3"],["jam","塞車 NO.3","八角中庭的四個角落壁龕"]],
-  carte:[["pic","📷 拍照點"]],
-  uscita:[["pic","📷 拍照點"]]
+const RANK={   // 2026-12-07 她改：熱門、塞車合併成 HOT；拍照點只留相機；都放在展廳名稱後面
+  sistina:[["hot","HOT"]],
+  raffaello:[["hot","HOT"]],
+  pio:[["hot","HOT","最擠的地方：八角中庭的四個角落壁龕"]],
+  carte:[["pic","📷","拍照點"]],
+  uscita:[["pic","📷","拍照點"]]
 };
 const rankHTML=id=>RANK[id]?`<span class="rk">${RANK[id].map(([c,t,w])=>`<span class="rkc ${c}"${w?` title="${esc(w)}"`:""}>${esc(t)}</span>`).join("")}</span>`:"";
 function sideList(cur){
