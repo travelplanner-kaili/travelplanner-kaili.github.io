@@ -493,10 +493,22 @@ header #back{white-space:nowrap;flex:none}
   main.vmode .rside.vside .vtb,main.vmode .rside.vside .vd-tab,main.vmode .rside.vside .vbg-top{display:none!important}
   main.vmode .rside.vside .vd-in{padding:8px 8px 40px}
 }
+/* 2026-12-07 電腦版：展廳名稱對齊右欄內容；中文、原文分兩行小字 */
+header .hl{display:flex;align-items:center;gap:10px;flex:none}
+header .hl:has(#back[hidden]){display:none}
+@media (min-width:980px){
+  header .hl{width:346px}
+  header h1:has(.h-it){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;row-gap:1px;align-items:center;line-height:1.2}
+  header h1 .no{grid-row:span 2}
+  header h1 .h-zh{font-size:16px;overflow:hidden;text-overflow:ellipsis}
+  header h1 .h-it{font-size:12px}
+  header{padding-top:7px;padding-bottom:7px}
+}
+@media (max-width:979px){ .rmain>.rsub:first-of-type,.rmain .rsub{padding-left:30px} }
 </style>
 </head>
 <body>
-<header><button id="back" hidden>← 路線</button><span id="hprev"></span><h1 id="ttl">梵蒂岡博物館 館內導覽</h1><span id="hnext"></span><span id="hoff"></span></header>
+<header><span class="hl"><button id="back" hidden>← 路線</button><span id="hprev"></span></span><h1 id="ttl">梵蒂岡博物館 館內導覽</h1><span id="hnext"></span><span id="hoff"></span></header>
 <main id="app"></main>
 
 <script>
