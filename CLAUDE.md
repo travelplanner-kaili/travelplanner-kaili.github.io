@@ -116,3 +116,7 @@
 - 水上巴士加線：「水路交通」旁「主要｜外島」小按鈕；外島（3、4.1／4.2、12，綠色，預設關）；面具節模式才出現 4.1／4.2／5.1／5.2 到 Bacini 那段（紫色）。
   航線資料 _src/venice/real/vap_isle_osm.json（OSM relation，從她電腦內建瀏覽器用 api.openstreetmap.org/api/0.6/relation/<id>/full.json 抓；Overpass 常常 502 忙線，改用這個）。
 - Dropbox 三張地圖已備份（md5 核對）；Project 規格書已同步。
+
+## 梵蒂岡館內導覽（vatican/，2026-12-07）
+- 原始檔 `_src/vatican/vatican.html`（工作時複製到 /home/claude/vatican/index.html 改），`python3 _src/vatican/build.py` 產生 vatican/index.html；也發佈成 claude.ai artifact（slug 4cf0b06a-5d2d-45cd-9db9-9750446b0f3d）。
+- **整理展廳內容的固定做法**寫在 `_src/spec.md` 最後一節「梵蒂岡館內導覽：整理展廳內容的固定做法」：畫作解說／背景知識／本廳亮點各放什麼、本廳亮點四段排法（燭台廊 HLX 是範例）、她貼別的 AI 內容時「核實後原文照貼、只改不符藝術史的地方並逐條回報」。她說之後不用再叮嚀，照做。
