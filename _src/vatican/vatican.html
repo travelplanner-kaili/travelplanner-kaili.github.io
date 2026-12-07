@@ -481,6 +481,18 @@ header #back{white-space:nowrap;flex:none}
   main.vmode .vstage:has(.vdrawer.open) .vview{left:min(380px,52%)}
 }
 @media (max-width:979px){ main.vmode .rlay:not(.vis) .rs-tab{top:230px} }
+/* 2026-12-07 西斯汀電腦版：左邊欄四個頁籤 路線｜畫作解說｜背景知識｜本廳亮點 */
+@media (min-width:980px){
+  main.vmode .rtb{display:flex;gap:4px;flex:none}
+  main.vmode .rtb button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:8px 2px;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+  main.vmode .rtb button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  main.vmode .rside.vside>.rside-l,main.vmode .rside.vside>.vdrawer,main.vmode .rside.vside>.vbg{display:none}
+  main.vmode .rside.vside>.rside-l.tp-on{display:block}
+  main.vmode .rside.vside>.vdrawer.tp-on{display:block;position:static;transform:none;width:auto;flex:1;min-height:0;box-shadow:none;background:var(--card);border:1px solid var(--line);border-radius:12px;transition:none}
+  main.vmode .rside.vside>.vbg.tp-on{display:flex!important;position:static;flex:1;min-height:0;width:auto;box-shadow:none;background:var(--card);border:1px solid var(--line);border-radius:12px}
+  main.vmode .rside.vside .vtb,main.vmode .rside.vside .vd-tab,main.vmode .rside.vside .vbg-top{display:none!important}
+  main.vmode .rside.vside .vd-in{padding:8px 8px 40px}
+}
 </style>
 </head>
 <body>
@@ -1338,7 +1350,7 @@ function bindVisual(){
   const zoomAt=(z,f,cx,cy)=>{ const nw=Math.max(z.o.w*0.08,Math.min(z.o.w*1.2,z.vb.w*f)), r=nw/z.vb.w;
     let p; if(cx===undefined){p={x:z.vb.x+z.vb.w/2,y:z.vb.y+z.vb.h/2};} else p=toSvg(z,cx,cy);
     z.vb={x:p.x-(p.x-z.vb.x)*r,y:p.y-(p.y-z.vb.y)*r,w:nw,h:z.vb.h*r}; apply(z); };
-  const visibleLeft=()=>drawer.classList.contains("open")?drawer.getBoundingClientRect().right:stage.getBoundingClientRect().left;
+  const visibleLeft=()=>drawer.classList.contains("open")&&stage.contains(drawer)?drawer.getBoundingClientRect().right:stage.getBoundingClientRect().left;
   const centerOn=(z,el)=>{
     const want=Math.min(z.vb.w, z.o.w*0.32); const r=want/z.vb.w;
     const c=el.getBBox(); const cx=c.x+c.width/2, cy=c.y+c.height/2;
@@ -1363,7 +1375,7 @@ function bindVisual(){
   });
   // 解說抽屜
   const tab=drawer.querySelector(".vd-tab");
-  const setDrawer=o=>{drawer.classList.toggle("open",o); if(!o&&innerWidth>=900) document.querySelectorAll("#vbg,#vhl").forEach(x=>x.hidden=true); tab.textContent=o?"◀":"畫作解說 ▶"; tab.setAttribute("aria-expanded",o); try{if(window.innerWidth>=900)localStorage.setItem("vat-drawer",o?"1":"0")}catch(e){}};
+  const setDrawer=o=>{ if(!stage.contains(drawer)){ if(o&&window.__vsel) window.__vsel("d"); return; } drawer.classList.toggle("open",o); if(!o&&innerWidth>=900) document.querySelectorAll("#vbg,#vhl").forEach(x=>x.hidden=true); tab.textContent=o?"◀":"畫作解說 ▶"; tab.setAttribute("aria-expanded",o); try{if(window.innerWidth>=900)localStorage.setItem("vat-drawer",o?"1":"0")}catch(e){}};
   tab.onclick=()=>setDrawer(!drawer.classList.contains("open"));
   const lb=document.getElementById("lb");
   if(lb){
@@ -1398,6 +1410,24 @@ function bindVisual(){
   app.querySelectorAll(".vtb button").forEach(b=>b.onclick=()=>{ const v=b.dataset.v;
     if(vbg){ vbg.hidden=v!=="bg"; if(v==="bg") vbg.querySelector(".vbg-in").scrollTop=0; }
     if(vhl){ vhl.hidden=v!=="hl"; if(v==="hl") vhl.querySelector(".vbg-in").scrollTop=0; } });
+  // 2026-12-07 電腦版：畫作解說、背景知識、本廳亮點搬進左邊選單欄，和「路線」共用（四個頁籤），右邊只放照片
+  window.__vsel=null;
+  const rsd=app.querySelector(".rside");
+  if(rsd&&innerWidth>=980){
+    const P={r:rsd.querySelector(".rside-l"),d:drawer,bg:vbg,hl:vhl};
+    const bar=document.createElement("div"); bar.className="rtb";
+    bar.innerHTML=[["r","路線"],["d","畫作解說"],["bg","背景知識"],["hl","本廳亮點"]].filter(x=>P[x[0]]).map(x=>`<button data-t="${x[0]}">${x[1]}</button>`).join("");
+    rsd.prepend(bar); rsd.classList.add("vside");
+    [drawer,vbg,vhl].forEach(x=>{ if(x){ rsd.append(x); x.hidden=false; } });
+    drawer.classList.add("open");
+    window.__vsel=v=>{ for(const k in P) if(P[k]) P[k].classList.toggle("tp-on",k===v);
+      bar.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.t===v));
+      const sc=P[v]&&P[v].querySelector(".vbg-in"); if(sc) sc.scrollTop=0; };
+    bar.querySelectorAll("button").forEach(b=>b.onclick=()=>window.__vsel(b.dataset.t));
+    window.__vsel("d");
+  }
+  const wide0=innerWidth>=980;
+  addEventListener("resize",function rr(){ if(!document.getElementById("vstage")){ removeEventListener("resize",rr); return; } if((innerWidth>=980)!==wide0){ removeEventListener("resize",rr); route(); } });
   // 對照
   const hi=n=>{ app.querySelectorAll(".vview .badge.gone").forEach(q=>q.classList.remove("gone")); };
   const showG=gi=>{ app.querySelectorAll(".ia-tag").forEach(t=>t.classList.toggle("on",t.dataset.g==gi)); app.querySelectorAll(".ia-gp").forEach(g=>g.hidden=g.dataset.g!=gi); };
