@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#9B2C35">
-<script>window.MAP_UPDATED="2026-12-07 15:47";</script>
+<script>window.MAP_UPDATED="2026-12-07 15:49";</script>
 <style>
 [hidden] { display: none !important; }
 :root{
@@ -474,10 +474,18 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:24px}
 }
 /* 2026-12-07 上方紅色列：左右對齊下面內容（最寬 1100）；前後展廳只留箭頭 */
 header{padding-left:max(14px,calc((100% - 1100px)/2 + 14px));padding-right:max(14px,calc((100% - 1100px)/2 + 14px))}
-body:has(main.vmode) header{padding-left:14px;padding-right:14px}
+@media (max-width:979px){ body:has(main.vmode) header{padding-left:14px;padding-right:14px} }
 header .tn .no,header .tn-n{display:none}
 header .tn{min-width:36px;justify-content:center;padding:4px 10px}
 header #back{white-space:nowrap;flex:none}
+/* 2026-12-07 西斯汀格局同其他展廳：電腦版最寬 1100、左邊路線選單、右邊照片＋解說 */
+@media (min-width:980px){
+  main.wide.vmode{max-width:1100px;padding:14px 14px 0!important}
+  main.vmode .vstage{border-radius:12px}
+  main.vmode .vdrawer,main.vmode .vstage>.vbg{width:min(380px,52%)}
+  main.vmode .vstage:has(.vdrawer.open) .vview{left:min(380px,52%)}
+}
+@media (max-width:979px){ main.vmode .rlay:not(.vis) .rs-tab{top:230px} }
 </style>
 </head>
 <body>
@@ -1320,7 +1328,7 @@ function roomVisual(id,z,r){
 }
 function bindVisual(){
   const stage=document.getElementById("vstage"), drawer=document.getElementById("vdrawer");
-  const fit=()=>{ const top=document.querySelector("header").offsetHeight; stage.style.height=(window.innerHeight-top)+"px"; };
+  const fit=()=>{ const top=stage.getBoundingClientRect().top+scrollY; stage.style.height=Math.max(360,window.innerHeight-top-(innerWidth>=980?14:0))+"px"; };
   fit(); window.onresize=()=>{ if(document.getElementById("vstage")) fit(); };
   // 每張圖各自的縮放狀態
   const PZ={};
@@ -1452,7 +1460,7 @@ function room(id){
   ttl.innerHTML=`<span class="no${z.br?" br":""}">${stopNo(id)}</span><span class="h-zh">${esc(z.zh)}</span><span class="h-it">${esc(z.it)}</span>`;
   const isVis=!!(r&&PLANS[id]);
   app.classList.toggle("vmode",isVis);
-  if(isVis) h=roomVisual(id,z,r);
+  if(isVis) h+=roomVisual(id,z,r);   // 2026-12-07 西斯汀也跟其他展廳一樣：左邊路線選單＋右邊內容
   else h+=(r&&r.bg?`<button class="bg-open">背景知識 ›</button><div class="vbg fix" id="vbg" hidden><div class="vbg-top"><b>背景知識</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in ia-bg">${bgQA(r)}</div></div>`:"")+`<p class="rsub"><span class="m-it">${esc(z.it)}</span>${z.br?`<span class="brn">支線：從 ${parseInt(stopNo(id))} 號旁邊岔出去，看完走回正路</span>`:""}</p>`;
   if(isVis){}
   else if(!r){
@@ -1496,7 +1504,7 @@ function room(id){
       h+=`<div class="box"><h3>小提醒</h3><ul>${r.tips.list.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div></div>`;
     }
   }
-  if(!isVis) h+=`</div></div>`;
+  h+=`</div></div>`;
   h+=miniMap(id);
   app.innerHTML=h; window.scrollTo(0,0);
   if(isVis) bindVisual();
