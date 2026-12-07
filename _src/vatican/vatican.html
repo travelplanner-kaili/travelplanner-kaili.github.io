@@ -489,6 +489,7 @@ header #back{white-space:nowrap;flex:none}
   main .rside.vside>.rside-l,main .rside.vside>.vdrawer,main .rside.vside>.vbg,main .rside.vside>.tpx{display:none}
   main .rside.vside>.tpx.tp-on{display:block;flex:1;min-height:0;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
   main .rside.vside~.rmain .bg-open{display:none}
+  main .rside.vside~.rmain #vhl2{display:none!important}
   .tpx .wi{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:7px 4px;border-radius:8px;font-size:14px;cursor:pointer}
   .tpx .wi:hover{background:var(--chip)}
   .tpx .wi .n{flex:none;width:24px;height:24px;border-radius:50%;color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
@@ -524,6 +525,9 @@ header .hl:has(#back[hidden]){display:none}
 }
 .item.flash{box-shadow:0 0 0 3px var(--brand)}
 .item{scroll-margin-top:70px}
+.hli{margin:2px 2px 10px;font-weight:700;color:var(--brand)}
+.hlit{display:block;font-size:12px;font-weight:400;font-style:italic;color:var(--mute)}
+.hls{display:inline-block;background:#e8590c;color:#fff;font-size:11px;border-radius:999px;padding:2px 7px;margin-right:6px;vertical-align:1px}
 </style>
 </head>
 <body>
@@ -846,7 +850,26 @@ Object.assign(ROOMS,{
  sobieski:{intro:"走向拉斐爾畫室前的兩個大廳。兩間都是 19 世紀的作品，比周圍的文藝復興晚了 300 多年，路過時抬頭看一眼就好。",groups:[
    {name:"索比斯基廳",note:"一眼就能看完",items:[W("索比斯基在維也納","Sobieski a Vienna","整面牆","波蘭歷史畫家馬泰伊科 1883 年畫的巨幅油畫，維也納之戰 200 週年時由波蘭人送給教宗利奧十三世。畫的是 1683 年波蘭國王約翰三世・索比斯基率領翼騎兵擊敗鄂圖曼大軍、解救維也納，並寫信向教宗報捷。屬於 19 世紀浪漫主義歷史畫，看一眼氣勢就夠。")]},
    {name:"無染原罪廳",note:"一樣是 19 世紀",items:[W("無染原罪教義的濕壁畫","","四面牆和天花板","教宗庇護九世 1854 年宣布聖母無染原罪教義後，請畫家波代斯蒂畫的，畫的就是宣布教義的場面；畫家把自己也畫了進去。"),W("教義詔書的多國語言譯本","","房間中間的大書櫃","華麗的書櫃裡，收著這份詔書翻成世界各種語言的版本。"),W("古羅馬馬賽克地板","","腳下","從羅馬附近古城奧斯提亞挖出來、移到這裡的古羅馬馬賽克。")]}]},
- raffaello:{intro:"現場依序走：君士坦丁廳 → 赫利奧多羅斯廳 → 簽字廳 → 博爾哥火災廳。最重要的是簽字廳，其次是赫利奧多羅斯廳。拉斐爾最先畫的是簽字廳，君士坦丁廳是他過世後學生完成的。",
+ raffaello:{
+  // 2026-12-07 她給的「四個房間的參觀順序與核心看點」→ 本廳亮點
+  hlIntro:"現場單向動線依序走過這四間，重點在第 2 間和第 3 間。",
+  hl:[
+   {t:"君士坦丁廳",it:"Sala di Costantino",w:"第 1 間・官方接見廳",k:["raffaello-1"],pts:[
+     "四間裡最大。拉斐爾 1520 年過世，這間主要由學生朱利奧・羅馬諾等人照他的設計完成。",
+     "必看〈米爾維安大橋之戰〉：滿牆人馬交戰，畫風從文藝復興盛期轉向矯飾主義。"]},
+   {t:"赫利奧多羅斯廳",it:"Stanza di Eliodoro",w:"第 2 間・第 2 必看・教宗的私人接見室",k:["raffaello-4"],star:2,pts:[
+     "主題：上帝保護教會。",
+     "必看〈聖彼得獲釋〉：同一幅畫裡有三種光——月光、火把、天使身上的光。",
+     "用好幾種光源畫夜景，在當時很少見，是全廳光線最震撼的一幅。"]},
+   {t:"簽字廳",it:"Stanza della Segnatura",w:"第 3 間・第 1 必看・教宗的書房兼圖書館",k:["raffaello-6","raffaello-7"],star:1,pts:[
+     "拉斐爾最先畫的一間，親手畫的比例最高。",
+     "必看〈雅典學院〉（哲學）和正對面的〈聖禮的辯論〉（神學）。",
+     "四面牆分別是神學、哲學、詩、法律。"]},
+   {t:"博爾哥火災廳",it:"Stanza dell'Incendio di Borgo",w:"第 4 間・後來當教宗的餐廳",k:["raffaello-10"],pts:[
+     "大多是工作室的學生畫的，人物肌肉明顯、動作扭轉。",
+     "必看〈博爾哥火災〉：教宗良四世在陽台畫十字，熄滅大火。",
+     "左前方背著父親逃難的人，取自特洛伊的故事；前景的裸體人物看得出米開朗基羅的影響。"]}],
+  intro:"現場依序走：君士坦丁廳 → 赫利奧多羅斯廳 → 簽字廳 → 博爾哥火災廳。最重要的是簽字廳，其次是赫利奧多羅斯廳。拉斐爾最先畫的是簽字廳，君士坦丁廳是他過世後學生完成的。",
   bg:{qa:[
    {q:"這四個房間原本是做什麼的？", a:"教宗儒略二世的私人套房。", list:[
      "他不願住前任教宗亞歷山大六世（博吉亞家族）住過的樓下房間（路線上的博吉亞居所），搬到樓上這一層。",
@@ -1482,6 +1505,12 @@ function bindVisual(){
   app.querySelectorAll(".ia-b").forEach(b=>b.onclick=()=>open(b.dataset.ref,false));
   app.querySelectorAll(".vview .badge").forEach(g=>g.addEventListener("click",()=>{ if(g.closest(".vview").moved) return; open(g.dataset.ref,true); }));
 }
+function roomHL(r){
+  let hh="";
+  if(r&&r.hl){ if(r.hlIntro) hh+=`<p class="hli">${esc(r.hlIntro)}</p>`;
+      hh+=r.hl.map((x,i)=>`<section class="hlc"><h3><span class="hln">${i+1}</span><span>${esc(x.t)}${x.it?`<small class="hlit">${esc(x.it)}</small>`:""}</span></h3><p class="hlw">${x.star?`<b class="hls">第 ${x.star} 必看</b>`:""}📍 ${esc(x.w.replace(/・第 \d 必看/,""))}</p>${(x.k||[]).length?`<div class="ia-img">${x.k.map(kk=>WIMG[kk]?`<button class="hl-pic rh" data-k="${kk}"><img loading="lazy" src="${WIMG[kk][0]}" alt=""></button>`:"").join("")}</div>`:""}<ul>${x.pts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section>`).join(""); }
+  return hh;
+}
 function openLB(list,k){
   let lb=document.getElementById("glb");
   if(!lb){ lb=document.createElement("div"); lb.id="glb"; lb.hidden=true;
@@ -1517,7 +1546,7 @@ function room(id){
   const isVis=!!(r&&PLANS[id]);
   app.classList.toggle("vmode",isVis);
   if(isVis) h+=roomVisual(id,z,r);   // 2026-12-07 西斯汀也跟其他展廳一樣：左邊路線選單＋右邊內容
-  else h+=(r&&r.bg?`<button class="bg-open">背景知識 ›</button><div class="vbg fix" id="vbg" hidden><div class="vbg-top"><b>背景知識</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in ia-bg">${bgQA(r)}</div></div>`:"")+`<p class="rsub"><span class="m-it">${esc(z.it)}</span>${z.br?`<span class="brn">支線：從 ${parseInt(stopNo(id))} 號旁邊岔出去，看完走回正路</span>`:""}</p>`;
+  else h+=(r&&r.hl?`<button class="bg-open hl-open">本廳亮點 ›</button><div class="vbg fix" id="vhl2" hidden><div class="vbg-top"><b>本廳亮點</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in">${roomHL(r)}</div></div>`:"")+(r&&r.bg?`<button class="bg-open">背景知識 ›</button><div class="vbg fix" id="vbg" hidden><div class="vbg-top"><b>背景知識</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in ia-bg">${bgQA(r)}</div></div>`:"")+`<p class="rsub"><span class="m-it">${esc(z.it)}</span>${z.br?`<span class="brn">支線：從 ${parseInt(stopNo(id))} 號旁邊岔出去，看完走回正路</span>`:""}</p>`;
   if(isVis){}
   else if(!r){
     h+=`<div class="box todo">這一區的導覽還沒做。<br>${esc(z.sub||"")}</div>`;
@@ -1567,7 +1596,9 @@ function room(id){
   else { const pics=[...app.querySelectorAll(".it-pic")]; const L=pics.map(b=>{const w=WIMG[b.dataset.k]; return {u:w[0],l:w[1],a:w[2],t:b.closest(".item").querySelector(".t").childNodes[0].textContent.trim()};});
     pics.forEach((b,i)=>b.onclick=()=>openLB(L,i));
     if(navigator.onLine&&L.length) setTimeout(()=>L.forEach(q=>fetch(q.u,{mode:"no-cors"}).catch(()=>{})),1500);
-    const vb=document.getElementById("vbg"); if(vb){ app.querySelector(".bg-open").onclick=()=>{vb.hidden=false;vb.querySelector(".vbg-in").scrollTop=0;}; vb.querySelector(".vbg-x").onclick=()=>vb.hidden=true; } }
+    const vh2=document.getElementById("vhl2"); if(vh2){ app.querySelector(".hl-open").onclick=()=>{vh2.hidden=false;vh2.querySelector(".vbg-in").scrollTop=0;}; vh2.querySelector(".vbg-x").onclick=()=>vh2.hidden=true;
+      const hp=[...vh2.querySelectorAll(".hl-pic.rh")], HL=hp.map(b=>{const w=WIMG[b.dataset.k]; return {u:w[0],l:w[1],a:w[2],t:""};}); hp.forEach((b,i)=>b.onclick=()=>openLB(HL,i)); }
+    const vb=document.getElementById("vbg"); if(vb){ app.querySelector(".bg-open:not(.hl-open)").onclick=()=>{vb.hidden=false;vb.querySelector(".vbg-in").scrollTop=0;}; vb.querySelector(".vbg-x").onclick=()=>vb.hidden=true; } }
   app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
     app.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
     document.getElementById("tg").hidden=b.dataset.t!=="g"; document.getElementById("tp").hidden=b.dataset.t!=="p";
@@ -1582,7 +1613,10 @@ function room(id){
     if(r&&r.groups){ let k=0; for(const g of r.groups){ wl+=`<div class="wg">${esc(g.name)}</div>`;
       for(const it of g.items){ const n=it.n||String(++k), c=it.c||"var(--route)"; wl+=`<button class="wi" data-n="${n}"><span class="n" style="background:${c}">${n}</span><span>${esc(it.t)}${it.must?` <span class="wm">必看</span>`:""}</span></button>`; } } }
     const vb=document.getElementById("vbg");
-    const P={r:rsd.querySelector(".rside-l"), d:mk(wl), bg:vb||mk(""), hl:mk("")};
+    const hh=roomHL(r);
+    const P={r:rsd.querySelector(".rside-l"), d:mk(wl), bg:vb||mk(""), hl:mk(hh)};
+    { const hp=[...P.hl.querySelectorAll(".hl-pic.rh")], HL=hp.map(b=>{const w=WIMG[b.dataset.k]; return {u:w[0],l:w[1],a:w[2],t:""};});
+      hp.forEach((b,i)=>b.onclick=()=>openLB(HL,i)); }
     if(vb){ rsd.append(vb); vb.hidden=false; }
     const bar=document.createElement("div"); bar.className="rtb";
     bar.innerHTML=[["r","路線"],["d","畫作解說"],["bg","背景知識"],["hl","本廳亮點"]].map(x=>`<button data-t="${x[0]}">${x[1]}</button>`).join("");
@@ -1618,7 +1652,7 @@ function room(id){
   }));
 }
 
-function route(){ document.documentElement.classList.remove("fit"); const id=location.hash.slice(1); id?room(id):home(); }
+function route(){ document.documentElement.classList.remove("fit"); { const g=document.getElementById("glb"); if(g) g.hidden=true; } const id=location.hash.slice(1); id?room(id):home(); }
 back.onclick=()=>{ location.hash=""; };
 window.addEventListener("hashchange",route); route();
 </script>
