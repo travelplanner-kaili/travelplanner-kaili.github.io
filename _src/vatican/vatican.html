@@ -406,6 +406,10 @@ main.wide{max-width:1100px;padding-bottom:80px}
 .mini-m .mplan{max-height:52vh;aspect-ratio:300/470}
 .mini-m text{display:none}
 .mini-m .nb text{display:block}
+.mini-m .sct{display:block}
+.mini-fl{display:flex;gap:4px;padding:6px 8px;border-bottom:1px solid var(--line)}
+.mini-fl button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 0;font-size:13px;font-weight:700;cursor:pointer}
+.mini-fl button.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .mini .mz .mb{stroke-width:1px}
 .mini .mz.key .mb{fill:var(--card);stroke:var(--mute)}
 .mini-m .mz.hl .mb{fill:var(--brand);stroke:var(--brand);stroke-width:2px}
@@ -1219,7 +1223,7 @@ function planMuseum(fk,hl,view){
     const [tx,lx,ly,an,fs]=z.lab;
     s+=`<text class="ml" x="${lx}" y="${ly}" text-anchor="${an}" font-size="${fs||7.5}">${esc(tx)}</text>`;
     const no=stopNo(z.id); if(no){const [bx,by]=z.n||zoneCenter(z); const k=hl?1.9:1; nbs+=`<g class="nb${isBr(z.id)?" br":""}${hl===z.id?" cur":""}"><circle cx="${bx}" cy="${by}" r="${(no.length>1?8:7)*k}"/><text x="${bx}" y="${by+2.7*k}" text-anchor="middle" font-size="${(no.length>2?6:no.length>1?7:8)*k}">${no}</text></g>`;
-      const sn=SHORTNO[z.id]; if(sn&&!hl){const ox=bx-(no.length>1?16:15); nbs+=`<text class="sct" x="${ox+1}" y="${by+3.2}" text-anchor="middle" font-size="9.5">${sn}.</text>`;}}
+      const sn=SHORTNO[z.id]; if(sn){const ox=bx-(no.length>1?16:15)*k; nbs+=`<text class="sct" x="${ox+k}" y="${by+3.2*k}" text-anchor="middle" font-size="${9.5*k}">${sn}.</text>`;}}
     s+=`</g>`;
   }
   if(hl){const z=F.z.find(q=>q.id===hl); if(z){const [cx,cy]=zoneCenter(z); s+=`<circle class="pulse" cx="${cx}" cy="${cy}" r="24"/><circle class="pulse2" cx="${cx}" cy="${cy}" r="7"/>`;}}
@@ -1256,9 +1260,9 @@ function miniMap(id){
   const fk=floorOf(id); if(!fk) return "";
   const F=FLOORS.find(f=>f.k===fk);
   let open=false; try{open=localStorage.getItem("vat-mini")==="1"}catch(e){}
-  return `<aside class="mini${open?" open":""}" id="mini">
+  return `<aside class="mini${open?" open":""}" id="mini" data-id="${id}">
    <button class="mini-tab" aria-expanded="${open}"><span class="mini-l">📍 地圖・${esc(F.name)}</span><span class="mini-c" aria-hidden="true">${open?"▾":"▴"}</span></button>
-   <div class="mini-p"><div class="mini-m">${planMuseum(fk,id,MINIVB)}</div>
+   <div class="mini-p"><div class="mini-fl">${FLOORS.map(f=>`<button data-f="${f.k}"${f.k===fk?' class="on"':""}>${esc(f.name)}</button>`).join("")}</div><div class="mini-m">${planMuseum(fk,id,MINIVB)}</div>
    <a class="mini-a" href="#" data-f="${fk}">看全館地圖 →</a></div></aside>`;
 }
 let selId=null;
@@ -1924,6 +1928,11 @@ function room(id){
   if(mini){
     const tab=mini.querySelector(".mini-tab");
     tab.onclick=()=>{const o=mini.classList.toggle("open"); tab.setAttribute("aria-expanded",o); mini.querySelector(".mini-c").textContent=o?"▾":"▴"; try{localStorage.setItem("vat-mini",o?"1":"0")}catch(_){} };
+    // 2026-12-07 晚 她要：縮小地圖可以換樓層
+    mini.querySelectorAll(".mini-fl button").forEach(b=>b.onclick=()=>{ const k=b.dataset.f, F=FLOORS.find(f=>f.k===k);
+      mini.querySelector(".mini-m").innerHTML=planMuseum(k,mini.dataset.id,MINIVB);
+      mini.querySelector(".mini-l").textContent="📍 地圖・"+F.name; mini.querySelector(".mini-a").dataset.f=k;
+      mini.querySelectorAll(".mini-fl button").forEach(x=>x.classList.toggle("on",x===b)); });
     mini.querySelector(".mini-a").onclick=e=>{e.preventDefault(); floorK=e.currentTarget.dataset.f; try{localStorage.setItem("vat-floor",floorK)}catch(_){} vb={...VB0}; location.hash="";};
   }
   const flash=el=>{el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"),1400);};
