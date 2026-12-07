@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#9B2C35">
-<script>window.MAP_UPDATED="2026-12-07 19:22";</script>
+<script>window.MAP_UPDATED="2026-12-07 19:25";</script>
 <style>
 [hidden] { display: none !important; }
 :root{
@@ -341,7 +341,9 @@ html.fit main{padding-bottom:0} html.fit .mapwrap{margin-bottom:0}
 .rtabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .rtabs button[data-m="short"].on{background:#e07b1f;border-color:#e07b1f}
 .no.scn2{background:#e07b1f!important;color:#fff}
-.no.scb2{margin-left:-3px}
+.no.scb2{margin-left:0}
+.scn3{flex:none;min-width:1.5em;text-align:right;color:#e07b1f;font-weight:800;font-size:14px}
+.scst{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;color:#e07b1f;font-size:19px;line-height:1}
 .scd{display:block;font-size:12px;color:var(--mute);font-weight:400;margin-top:2px}
 .nos{display:inline-flex;gap:3px;flex:none}
 .scqa{margin:6px 4px;padding:8px 6px;border-top:1px solid var(--line)}
@@ -432,6 +434,7 @@ main.wide{max-width:1100px;padding-bottom:80px}
 .rt.sc{stroke:#e07b1f;stroke-dasharray:4 3;opacity:1}
 .scb circle{fill:#e07b1f;stroke:#fff;stroke-width:1px;vector-effect:non-scaling-stroke}
 .scb text{fill:#fff;font-weight:800;pointer-events:none}
+.scs polygon{fill:#e07b1f;stroke:#fff;stroke-width:1px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .scn{fill:#c2620b;font-weight:800;pointer-events:none}
 .svc{pointer-events:auto}
 .svc circle{fill:var(--card);stroke:#999;stroke-width:.6px;vector-effect:non-scaling-stroke}
@@ -1220,7 +1223,7 @@ function planMuseum(fk,hl,view){
   (F.sc||[]).forEach(r=>s+=`<polyline points="${r}" class="rt sc" marker-end="url(#ar)"/>`);
   (F.sca||[]).forEach(r=>s+=`<polyline points="${r}" class="rt sc alt" marker-end="url(#ar)"/>`);
   (F.scn||[]).forEach(([tx,x,y,an])=>s+=`<text class="scn" x="${x}" y="${y}" text-anchor="${an}" font-size="6">${esc(tx)}</text>`);
-  (F.scb||[]).forEach(([t,x,y])=>s+=`<g class="scb"><circle cx="${x}" cy="${y}" r="7"/><text x="${x}" y="${y+2.7}" text-anchor="middle" font-size="8">${t}</text></g>`);
+  (F.scb||[]).forEach(([t,x,y])=>{ const P=[];for(let i=0;i<10;i++){const r=i%2?3.6:8.5,a=-Math.PI/2+i*Math.PI/5;P.push((x+r*Math.cos(a)).toFixed(1)+","+(y+r*Math.sin(a)).toFixed(1));} s+=`<g class="scb scs"><polygon points="${P.join(" ")}"/></g>`; });   // 2026-12-07 晚 她要：沒有藍色號碼的捷徑點用橘色星星
   const SV={wc:["🚻","廁所"],cafe:["☕","咖啡、簡餐"],bag:["🧳","寄物處"],post:["✉️","梵蒂岡郵局"]};
   (F.svc||[]).forEach(([t,x,y,l])=>s+=`<g class="svc"><title>${esc(l||SV[t][1])}</title><circle cx="${x}" cy="${y}" r="5.2"/><text x="${x}" y="${y+2.4}" text-anchor="middle" font-size="6.5">${SV[t][0]}</text>${l?`<text class="svl" x="${x}" y="${y+11}" text-anchor="middle" font-size="4.2">${esc(l)}</text>`:""}</g>`);
   s+=nbs;
@@ -1300,7 +1303,7 @@ function sideList(cur){
     h+=`<div class="sctip">⚡ ${qesc(SHORT_TIP)}</div><ol class="mlist" aria-label="捷徑">`;
     for(const [n,id,t,d,big] of SHORT){
       const bn=id?stopNo(id):"";
-      h+=`<li class="mi scx${id&&(cur||selId)===id?" sel":""}${big?" scbig":""}"><div class="mi-r"><button class="mi-b"${id?` data-id="${id}"`:""} data-noexp="1"><span class="no scn2">${n}</span>${bn?`<span class="no scb2">${bn}</span>`:""}<span class="mi-t">${esc(t)}${d?`<small class="scd">${esc(d)}</small>`:""}</span></button></div>${big?`<div class="scbig-t">${big}</div>`:""}</li>`;
+      h+=`<li class="mi scx${id&&(cur||selId)===id?" sel":""}${big?" scbig":""}"><div class="mi-r"><button class="mi-b"${id?` data-id="${id}"`:""} data-noexp="1"><span class="scn3">${n}.</span>${bn?`<span class="no scb2">${bn}</span>`:`<span class="scst" aria-label="捷徑經過的地點">★</span>`}<span class="mi-t">${esc(t)}${d?`<small class="scd">${esc(d)}</small>`:""}</span></button></div>${big?`<div class="scbig-t">${big}</div>`:""}</li>`;
     }
     h+=`</ol><details class="bq scqa"><summary><span class="bq-q">什麼時候去人比較少？</span><span class="bq-a">一般來說，下午 15:30 以後明顯變空。</span></summary><ul>
       <li>上午 09:00–13:00 是大型旅行團和郵輪團的高峰；14:00–15:30 次之；15:30–16:00 以後人明顯變少。</li>
