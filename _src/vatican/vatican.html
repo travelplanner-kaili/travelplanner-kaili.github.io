@@ -158,6 +158,7 @@ main.vmode{max-width:none;padding:0!important}
 .bq-q::before{content:"▸ ";color:var(--mute)}
 .bq[open] .bq-q::before{content:"▾ "}
 .bq0 .bq-q::before{content:"";}
+b.rm{font-weight:800}
 .qn.br{background:var(--card);color:var(--mute);box-shadow:inset 0 0 0 1.2px var(--mute)}
 .qn{display:inline-flex;align-items:center;justify-content:center;min-width:1.25em;height:1.25em;padding:0 .2em;margin:0 .25em 0 .1em;border-radius:999px;background:var(--route);color:#fff;font-size:.78em;font-weight:400;line-height:1;vertical-align:.08em}
 .bq-a{display:block;margin:3px 0 0 14px;line-height:1.55}
@@ -1974,6 +1975,36 @@ function room(id){
   }));
 }
 
+
+/* 2026-12-07 深夜 她定：全站文字裡提到展廳，一律「藍色號碼＋展廳名粗體」。畫面畫好後自動加（已經有號碼的只加粗體） */
+const RNAMES=[["入口與語音導覽","entrance"],["埃及館","egizio"],["松果庭院","pigna"],["基亞拉蒙蒂博物館","chiaramonti"],["基亞拉蒙蒂長廊","chiaramonti"],["基亞拉蒙蒂","chiaramonti"],
+ ["庇護-克里門提諾博物館","pio"],["庇護-克里門提諾","pio"],["伊特魯斯坎館","etrusco"],["雙輪馬車廳","biga"],["馬車廳","biga"],["燭台廊","candelabri"],["掛毯陳列室","arazzi"],["掛毯廊","arazzi"],["地圖廊","carte"],
+ ["索比斯基廳","sobieski"],["無染原罪廳","sobieski"],["拉斐爾畫室","raffaello"],["博吉亞居所","borgia"],["西斯汀禮拜堂","sistina"],["西斯汀","sistina"],["使徒圖書館走廊","biblioteca"],["圖書館走廊","biblioteca"],
+ ["梵蒂岡畫廊","pinacoteca"],["螺旋樓梯（出口）","uscita"],["螺旋樓梯","uscita"]].sort((a,b)=>b[0].length-a[0].length);
+const RNAME_RE=new RegExp(RNAMES.map(r=>r[0].replace(/[-()（）]/g,"\\$&")).join("|"),"g");
+const RNAME_ID=Object.fromEntries(RNAMES);
+const RSKIP="svg,button,h1,.mi,.no,.qn,b.rm,.ia-head,.mini-tab,.mini-a,.mini-fl,.rtb,.vtb,.rtabs,.floors,title,script,style,textarea,input,.badge,.plab";
+function markRooms(root){
+  if(!root) return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ if(!n.nodeValue||!RNAME_RE.test(n.nodeValue)) return NodeFilter.FILTER_REJECT; RNAME_RE.lastIndex=0; const pe=n.parentElement; return pe&&!pe.closest(RSKIP)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
+  const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+  for(const n of nodes){
+    const t=n.nodeValue; RNAME_RE.lastIndex=0; let m,last=0; const frag=document.createDocumentFragment();
+    while((m=RNAME_RE.exec(t))){
+      const before=t.slice(last,m.index); if(before) frag.appendChild(document.createTextNode(before));
+      // 前面已經有藍色號碼（同一段文字開頭、緊接在 .qn 後面）就不重複加
+      let prevQn=false;
+      if(!before.trim()&&!frag.childNodes.length){ let ps=n.previousSibling; while(ps&&ps.nodeType===3&&!ps.nodeValue.trim()) ps=ps.previousSibling; prevQn=!!(ps&&ps.nodeType===1&&ps.classList.contains("qn")); }
+      const no=stopNo(RNAME_ID[m[0]]);
+      if(!prevQn&&no){ const q=document.createElement("span"); q.className="qn"+(isBr(RNAME_ID[m[0]])?" br":""); q.textContent=no; frag.appendChild(q); }
+      const b=document.createElement("b"); b.className="rm"; b.textContent=m[0]; frag.appendChild(b);
+      last=m.index+m[0].length;
+    }
+    frag.appendChild(document.createTextNode(t.slice(last)));
+    n.parentNode.replaceChild(frag,n);
+  }
+}
+let _mrq=0; new MutationObserver(()=>{ if(_mrq) return; _mrq=requestAnimationFrame(()=>{ _mrq=0; markRooms(app); }); }).observe(app,{childList:true,subtree:true});
 function route(){ document.documentElement.classList.remove("fit"); { const g=document.getElementById("glb"); if(g) g.hidden=true; } const id=location.hash.slice(1); id?room(id):home(); }
 back.onclick=()=>{ location.hash=""; };
 window.addEventListener("hashchange",route); route();
