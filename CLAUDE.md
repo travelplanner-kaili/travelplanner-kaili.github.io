@@ -120,3 +120,4 @@
 ## 梵蒂岡館內導覽（vatican/，2026-12-07）
 - 原始檔 `_src/vatican/vatican.html`（工作時複製到 /home/claude/vatican/index.html 改），`python3 _src/vatican/build.py` 產生 vatican/index.html；也發佈成 claude.ai artifact（slug 4cf0b06a-5d2d-45cd-9db9-9750446b0f3d）。
 - **整理展廳內容的固定做法**寫在 `_src/spec.md` 最後一節「梵蒂岡館內導覽：整理展廳內容的固定做法」：畫作解說／背景知識／本廳亮點各放什麼、本廳亮點四段排法（燭台廊 HLX 是範例）、她貼別的 AI 內容時「核實後原文照貼、只改不符藝術史的地方並逐條回報」。她說之後不用再叮嚀，照做。
+- 2026-12-07 晚 改名：本廳亮點→「參觀建議」、畫作解說→「作品解析」、路線→「回到展廳」；頁籤順序 參觀建議｜背景知識｜作品解析｜回到展廳，進展廳預設開參觀建議（程式裡的代號 hl／bg／d／r 沒改）。
