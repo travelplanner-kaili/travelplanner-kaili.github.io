@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#9B2C35">
-<script>window.MAP_UPDATED="2026-12-07 15:28";</script>
+<script>window.MAP_UPDATED="2026-12-07 15:30";</script>
 <style>
 [hidden] { display: none !important; }
 :root{
@@ -452,12 +452,10 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:24px}
   main .mgrid.slc .sl-tab{left:0}
 }
 @media (min-width:980px){
-  main .rlay,main .rlay.slc{grid-template-columns:0 minmax(0,1fr);column-gap:38px}
-  main .rlay:not(.vis) .rside{width:0;overflow:visible;z-index:8}
-  main .rlay:not(.vis) .rside-l{position:absolute;left:0;top:0;width:340px;height:100%;box-sizing:border-box;box-shadow:4px 0 18px rgba(0,0,0,.18)}
-  main .rlay.slc:not(.vis) .rside-l{display:none}
-  main .rlay:not(.vis) .rs-tab{left:340px;margin-left:0}
-  main .rlay.slc:not(.vis) .rs-tab{left:0}
+  /* 2026-12-07 內頁選單固定在左邊、不能收起：內容永遠不動 */
+  main .rlay,main .rlay.slc{grid-template-columns:340px minmax(0,1fr);column-gap:16px}
+  main .rlay.slc .rside-l{display:block}
+  main .rlay .rs-tab,main .rlay:not(.vis) .rs-tab{display:none}
 }
 </style>
 </head>
