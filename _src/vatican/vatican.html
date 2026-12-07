@@ -1766,7 +1766,7 @@ function hlxHTML(id){
   if(t) h+=`<section class="hx tierb t${t[0]}"><p class="hx-h">分級：${TIERN[t[0]]}</p><p class="tier-p">${esc(t[1])}</p>${TIERW[id]?`<p class="tier-w"><b>分級的取捨：</b>${esc(TIERW[id])}</p>`:""}${x.noDef?"":`<p class="tier-d">${TIERD[t[0]]}</p>`}</section>`;
   if(x.view) h+=`<section class="hx"><p class="hx-h">怎麼看：${esc(x.view.h)}</p>${x.view.lead?`<p class="tier-p">${esc(x.view.lead)}</p>`:""}${li(x.view.pts)}</section>`;
   const cd=x.cards&&r.hl?(id==="sistina"?sisCards(r):hlCards(r)):"";
-  if(HLQA[id]||cd) h+=`<section class="hx"><p class="hx-h">參觀建議</p>${cd}${HLQA[id]?`<div class="ia-bg">${qaHTML(HLQA[id])}</div>`:""}</section>`;
+  if(HLQA[id]||cd) h+=`<section class="hx"><p class="hx-h">怎麼逛</p>${cd}${HLQA[id]?`<div class="ia-bg">${qaHTML(HLQA[id])}</div>`:""}</section>`;
   return h;
 }
 function roomHL(r,id){
@@ -1801,7 +1801,7 @@ function openLB(list,k){
 }
 const qesc=t=>esc(t).replace(/\[\[(\w+)\]\]/g,'<span class="qn">$1</span>');   // 2026-12-07 晚 問答裡寫 [[11]] ＝地圖上的藍色號碼圈
 function qaHTML(L){ return (L||[]).map(x=>!(x.list&&x.list.length)?`<div class="bq bq0"><span class="bq-q">${qesc(x.q)}</span><span class="bq-a">${qesc(x.a)}</span></div>`:`<details class="bq"><summary><span class="bq-q">${qesc(x.q)}</span><span class="bq-a">${qesc(x.a)}</span></summary><ul>${x.list.map(t=>Array.isArray(t)?`<li><b>${qesc(t[0])}：</b>${qesc(t[1])}</li>`:`<li>${qesc(t)}</li>`).join("")}</ul>${x.html||""}</details>`).join(""); }
-const hlqaHTML=id=>HLQA[id]?`<p class="hlh0">參觀建議</p><div class="ia-bg">${qaHTML(HLQA[id])}</div>`:"";
+const hlqaHTML=id=>HLQA[id]?`<p class="hlh0">怎麼逛</p><div class="ia-bg">${qaHTML(HLQA[id])}</div>`:"";
 function bgQA(r){ return r.bg.qa.map(x=>`<details class="bq"><summary><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></summary><ul>${x.list.map(t=>Array.isArray(t)?`<li><b>${esc(t[0])}：</b>${esc(t[1])}</li>`:`<li>${esc(t)}</li>`).join("")}</ul></details>`).join(""); }
 function room(id){
   const z=stops.find(s=>s.id===id); if(!z) return home();
