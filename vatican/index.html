@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#9B2C35">
-<script>window.MAP_UPDATED="2026-12-07 18:06";</script>
+<script>window.MAP_UPDATED="2026-12-07 18:20";</script>
 <style>
 [hidden] { display: none !important; }
 :root{
@@ -162,6 +162,7 @@ main.vmode{max-width:none;padding:0!important}
 .bq-q{display:block;font-weight:800;color:var(--brand)}
 .bq-q::before{content:"▸ ";color:var(--mute)}
 .bq[open] .bq-q::before{content:"▾ "}
+.bq0 .bq-q::before{content:"";}
 .bq-a{display:block;margin:3px 0 0 14px;line-height:1.55}
 .ia-bg ul{margin:6px 0 2px 14px;padding-left:18px;line-height:1.65;font-size:13.5px}
 .ia-bg li{margin-bottom:6px}
@@ -1433,7 +1434,7 @@ function roomVisual(id,z,r){
   }
   h+=`<div class="ilist">${itemsAccordion(r)}</div></div>
      <button class="vd-tab" aria-expanded="${drawerOpen}">${drawerOpen?"◀":"畫作解說 ▶"}</button>${r.bg?`<button class="vbg-tab">背景知識</button>`:""}${r.hl?`<button class="vhl-tab">本廳亮點</button>`:""}</aside>`;
-  if(r.hl) h+=`<div class="vbg vhl" id="vhl" hidden>${vtb("hl")}<div class="vbg-top"><b>本廳亮點</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in">${r.intro?`<div class="box intro hl-intro">${esc(r.intro)}</div>`:""}${tierHTML(id)}${r.hl.map((x,i)=>{const ttl=k=>{for(const g of r.groups)for(const it of g.items)if(it.n===k)return k+" "+it.t;return k;};const pics=x.pics||(x.imgs||[]).flatMap(k=>(IMGS[k]||[]).map(v=>[v[0],v[1]||ttl(k)]));return `<section class="hlc"><h3><span class="hln">${i+1}</span>${esc(x.t)}</h3><p class="hlw">📍 ${esc(x.w)}</p>${pics.length?`<div class="ia-img">${pics.map(([u,c],ii)=>`<button class="hl-pic" data-h="${i}" data-i="${ii}"><img loading="lazy" src="${u}" alt=""><span>${esc(c)}</span></button>`).join("")}</div>`:""}<ul>${x.pts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${x.ref?`<button class="hl-go" data-ref="${x.ref}">在照片上看 ${x.ref} ›</button>`:""}</section>`;}).join("")}${hlqaHTML(id)}</div></div>`;
+  if(r.hl) h+=`<div class="vbg vhl" id="vhl" hidden>${vtb("hl")}<div class="vbg-top"><b>本廳亮點</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in">${HLX[id]?hlxHTML(id):(r.intro?`<div class="box intro hl-intro">${esc(r.intro)}</div>`:"")+tierHTML(id)+sisCards(r)+hlqaHTML(id)}</div></div>`;
   if(r.img) h+=`<div class="lb" id="lb" hidden><div class="lb-top"><span class="lb-t"></span><button class="lb-x">✕ 關閉</button></div><div class="lb-st"><img alt=""></div><div class="lb-nav"><button class="lb-p">‹</button><span class="lb-c"></span><button class="lb-n">›</button></div><div class="lb-cr">圖：Wikimedia Commons（公有領域）　雙指或滾輪放大，拖曳移動</div></div>`;
   if(r.bg) h+=`<div class="vbg" id="vbg" hidden>${vtb("bg")}<div class="vbg-top"><b>背景知識</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in ia-bg">${r.bg.qa.map(x=>`<details class="bq"><summary><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></summary><ul>${x.list.map(t=>Array.isArray(t)?`<li><b>${esc(t[0])}：</b>${esc(t[1])}</li>`:`<li>${esc(t)}</li>`).join("")}</ul></details>`).join("")}</div></div>`;
   return h+`</div>`;
@@ -1558,6 +1559,23 @@ function bindVisual(){
 }
 // 2026-12-07 她定：背景知識只放作品與藝術史；參觀方式、怎麼逛、門票這類移到本廳亮點
 const HLQA={
+ entrance:[
+  {q:"趕時間怎麼走？", a:"只找寫著「CAPPELLA SISTINA」的指標走。", list:["詳細走法看右邊「⚡ 趕時間的走法」，或左邊選單的「⚡ 捷徑」。"]}],
+ chiaramonti:[
+  {q:"時間不夠怎麼看？", a:"只看「新翼」那一段。", list:["基亞拉蒙蒂長廊走到底要原路回來。"]}],
+ pio:[
+  {q:"要照什麼順序看？", a:"照現場指標走。", list:["畫作解說照大致的參觀順序排，實際動線以現場指標為準。"]},
+  {q:"哪裡最擠？", a:"八角庭院的四個角落壁龕。", list:[]}],
+ etrusco:[
+  {q:"時間不夠可以略過嗎？", a:"可以。", list:[]}],
+ carte:[
+  {q:"走到底要往哪裡走？", a:"左邊指標牌往拉斐爾畫室（完整路線）；正前方的門直達西斯汀（捷徑）。", list:["拉斐爾畫室是必看，除非真的趕時間，不要走錯門。","示意圖看右邊「⚡ 捷徑：地圖廊走到底的小廳」。"]}],
+ sobieski:[
+  {q:"要停多久？", a:"路過時抬頭看一眼就好。", list:[]}],
+ biblioteca:[
+  {q:"人多嗎？", a:"人通常比較少，可以放慢腳步。", list:[]}],
+ uscita:[
+  {q:"哪裡最好拍？", a:"從樓梯最上面往下看，整個螺旋最好拍。", list:[]}],
  sistina:[
   {q:"進去以後要怎麼看？", a:"從祭壇旁的小門進來，先走到另一頭，再面向祭壇往回看。", list:[
      "先平視兩側長牆（1480 年代），畫面明亮、平靜。",
@@ -1577,7 +1595,8 @@ const HLQA={
  pinacoteca:[
   {q:"畫廊怎麼逛？", a:"照展廳編號走，第 I 到第 XVIII 廳單向排好。", list:["共 18 個展廳，依年代和畫派排列，四位大師的代表作順著走就會遇到：第 II 廳喬托、第 VIII 廳拉斐爾、第 IX 廳達文西、第 XII 廳卡拉瓦喬。","第 VIII 廳有長椅，可以坐著休息、慢慢看。","看完第 XII 廳如果累了，可以順著指標走出畫廊；畫廊就在入口一帶，離出口的螺旋樓梯很近。"]},
   {q:"畫廊要另外買票嗎？", a:"不用，包含在博物館門票裡。", list:["常被誤會，是因為它是獨立的一棟，不在走向西斯汀的長廊上。","從入口往松果庭院、八角庭院或西斯汀的方向走，就會完全錯過它。","可以一進館先去，或看完西斯汀、回到入口一帶後再去。"]},
-  {q:"這裡有哪些必看？", a:"拉斐爾、達文西、卡拉瓦喬、喬托，四個時代的代表作都在這裡。", list:["第 II 廳：喬托〈斯特凡內斯基三聯畫〉，14 世紀，繪畫從平面走向立體空間的開始。","第 VIII 廳：拉斐爾〈基督變容〉，他最後的作品。","第 IX 廳：達文西〈聖哲羅姆〉，沒畫完，看得到打底的筆觸。","第 XII 廳：卡拉瓦喬〈基督下葬〉，巴洛克明暗對比的代表作。"]}]};
+  {q:"這裡有哪些必看？", a:"拉斐爾、達文西、卡拉瓦喬、喬托，四個時代的代表作都在這裡。", list:["第 II 廳：喬托〈斯特凡內斯基三聯畫〉，14 世紀，繪畫從平面走向立體空間的開始。","第 VIII 廳：拉斐爾〈基督變容〉，他最後的作品。","第 IX 廳：達文西〈聖哲羅姆〉，沒畫完，看得到打底的筆觸。","第 XII 廳：卡拉瓦喬〈基督下葬〉，巴洛克明暗對比的代表作。"]},
+  {q:"時間不夠怎麼看？", a:"只看第 VIII、IX、XII 廳。", list:["人比較少、有座椅，適合中場休息後慢慢看。"]}]};
 // 2026-12-07 她問：哪幾區看整體、哪幾區看單件（核對後寫進本廳亮點）
 const VIEWW={   // 照她貼的寫法與分段；只改藝術史不認同、查不到或和網站譯名不同的地方
  candelabri:{h:"徹底看「整體空間與序列」（沒有單一的超級巨作）",pts:[
@@ -1602,14 +1621,83 @@ const VIEWW={   // 照她貼的寫法與分段；只改藝術史不認同、查�
   ["看什麼","聚焦在〈勞孔群像〉、〈望景樓的阿波羅〉與〈望景樓殘軀〉等單體雕塑原件。"],
   ["建築不只是容器","這裡本身是 18 世紀後半專為展示古代雕塑而建的博物館，仿萬神殿的圓廳等空間也是看點。"]]}};
 // 2026-12-07 本廳亮點的新排法（先做燭台廊當範例）：這是什麼 → 分級 → 怎麼看 → 參觀建議；重複的史實併到「這是什麼」
+// 2026-12-07 她定：每一廳照燭台廊的排法（固定做法）；noDef＝不放級別定義那行（和內容矛盾）；cards＝把亮點卡片放進「參觀建議」
 const HLX={
- candelabri:{
+ candelabri:{noDef:true,
   what:{lead:"三條長廊裡最「過渡」的一條。廊名來自每一段拱門下成對的古羅馬大理石燭台（公元 2 世紀的巨型雕花燈架）。",
    pts:[["歷史","原本是面向庭院的開放涼廊，1785 年教宗庇護六世把它封起來改建成畫廊；天花板是 19 世紀末教宗良十三世時畫的壁畫。"],
         ["陳列","成對的大理石燭台和彩石圓柱，把長廊分成六個對稱的隔間；兩側密密排著古典雕塑——神像、薩提爾、動物、葬禮浮雕。"]]},
   view:{h:"徹底看「整體空間與序列」（沒有單一的超級巨作）",
    pts:[["為什麼沒有單一偉大作品","這裡的羅馬雕塑與大型大理石燭台多屬裝飾性與類型學收藏，單件並不如八角庭院的〈勞孔群像〉具有破格地位。"],
-        ["真正看的「整體」","18 世紀新古典主義博物館的「對稱陳列美學」：成對燭台與彩石圓柱構成的六個對稱隔間，加上天頂壁畫，呈現的是宮廷長廊的幾何秩序與軸線透視。"]]}}};
+        ["真正看的「整體」","18 世紀新古典主義博物館的「對稱陳列美學」：成對燭台與彩石圓柱構成的六個對稱隔間，加上天頂壁畫，呈現的是宮廷長廊的幾何秩序與軸線透視。"]]}},
+ entrance:{noDef:true,
+  what:{lead:"入館的服務區，沒有必看的作品。",
+   pts:[["用途","驗票、安檢、寄物和租語音導覽。"],["寄物","大背包和長雨傘通常要先寄放。"]]}},
+ egizio:{
+  what:{lead:"九個展廳的古埃及館。",
+   pts:[["裝飾","很多房間的牆面還保留 19 世紀仿埃及風格的裝飾。"],["動線","最後一間是半圓形的大廳，外面是松果庭院的大壁龕露台。"]]}},
+ pigna:{
+  what:{lead:"戶外大庭院，以北端大壁龕前的古羅馬青銅松果命名。",
+   pts:[["用途","走累了可以在這裡休息；不少導覽團會在這裡先用看板講解西斯汀，因為西斯汀裡面不能講話。"]]}},
+ chiaramonti:{
+  what:{lead:"一條很長的走廊，排滿古羅馬雕像和胸像，大約一千件；緊鄰的新翼（Braccio Nuovo）另有單件名作。",
+   pts:[["陳列","雕塑家卡諾瓦（Antonio Canova）在 1806 年規劃這條長廊時，將近千件古羅馬肖像、半身像、石棺與銘文按牆面壁龕與層架密集排列。"]]},
+  view:{h:"基亞拉蒙蒂看「整體」，新翼看單件",
+   pts:[["真正看的「整體」（基亞拉蒙蒂長廊）","19 世紀初的密集陳列：看的是古羅馬人像群像構成的歷史密度與長廊縱深，而非單挑某一件雕像。"],
+        ["新翼（Braccio Nuovo）","相反地是看單件：聚焦在〈第一門的奧古斯都像〉等單體雕塑原件。"]]}},
+ pio:{
+  what:{lead:"古希臘羅馬雕像最精華的一區。",
+   pts:[["建築","本身是 18 世紀後半專為展示古代雕塑而建的博物館，有仿萬神殿的圓廳。"]]},
+  view:{h:"看「單一獨立物件」，建築本身也是看點",
+   pts:[["看什麼","聚焦在〈勞孔群像〉、〈望景樓的阿波羅〉與〈望景樓殘軀〉等單體雕塑原件。"],
+        ["建築不只是容器","圓廳等展示空間本身也是看點。"]]}},
+ etrusco:{
+  what:{lead:"伊特魯斯坎文物（羅馬之前義大利中部的文明）的展館。",
+   pts:[["位置","在樓上的獨立支線，共八個展廳。"]]}},
+ biga:{
+  what:{lead:"上樓後的第一間圓形小廳。",pts:[]}},
+ arazzi:{
+  what:{lead:"兩面牆都掛著大掛毯的長廊。",
+   pts:[["陳列","左牆是拉斐爾的學生設計、16 世紀在布魯塞爾織成的耶穌生平掛毯（新派）；右牆是 17 世紀巴貝里尼家族工坊織的教宗烏爾巴諾八世生平掛毯。"],
+        ["天花板","看起來像浮雕，其實是畫出來的。"]]},
+  view:{h:"徹底看「整體空間與序列」",
+   pts:[["真正看的「整體」","大型織品在長廊兩側形成的連續敘事韻律。雖然掛毯設計源自拉斐爾工作室的草圖（〈基督生平〉系列），但在現場它們是以整組連續懸掛的方式界定走廊空間，看的是織品光澤、邊框裝飾與長廊節奏。"]]}},
+ carte:{noDef:true,
+  what:{lead:"長 120 公尺、寬 6 公尺的金色拱頂長廊，兩側是 40 幅義大利各地的大地圖。",
+   pts:[["歷史","1580–1583 年教宗額我略十三世委託，由道明會修士、數學家伊格納齊奧・丹蒂（Ignazio Danti）主導繪製。"],
+        ["陳列","地圖沿著亞平寧山脈分兩邊：左牆是面向利古里亞海、第勒尼安海的地區，右牆是阿爾卑斯山和亞得里亞海沿岸；拱頂 51 幅畫，畫的是跟下面地區有關的聖人和教會故事。"]]},
+  view:{h:"徹底看「整體空間與序列」",
+   pts:[["真正看的「整體」","16 世紀晚期「空間、製圖學與神學敘事」的總體環境（Total Environment）。這裡沒有哪一張單獨的地圖是獨立於牆面之外的單品；牆上的地圖壁畫與上方黃金灰泥拱頂是一個不可分割的整體——走進這條走廊，等同於「走進 1580 年代教宗眼中的義大利半島空間模型」。"]]}},
+ sobieski:{
+  what:{lead:"走向拉斐爾畫室前的兩個大廳：索比斯基廳和無染原罪廳。",
+   pts:[["年代","兩間都是 19 世紀的作品，比周圍的文藝復興晚了 300 多年。"]]}},
+ raffaello:{cards:true,
+  what:{lead:"拉斐爾和他的工作室畫的四個房間，現場依序走：君士坦丁廳 → 赫利奧多羅斯廳 → 簽字廳 → 博爾哥火災廳。",
+   pts:[["歷史","拉斐爾最先畫的是簽字廳，君士坦丁廳是他過世後學生完成的。"]]},
+  view:{h:"「整體建築空間」與「單一代表作」雙重成立",lead:"既能拆出個別名作，但若脫離原始建築空間，就會失去一半以上的意義。",
+   pts:[["為什麼是整體","每間房的四面牆與天花板，皆依房間原始功能（如簽字廳對應神學、哲學、詩學、法學四大知識領域）量身設計，壁畫與真實門窗結構融為一體。"]]}},
+ borgia:{
+  what:{lead:"教宗亞歷山大六世（博吉亞家族）的居所，一路走到西斯汀。",
+   pts:[["壁畫","平圖里基奧 1492–1494 年畫的。"],["現在","大部分房間放現代宗教藝術收藏。"]]}},
+ sistina:{cards:true,
+  what:{lead:"教宗的禮拜堂，四面牆和天花板畫滿壁畫，分三批、前後 60 年畫完。",
+   pts:[["尺寸","長 40 公尺、寬 13 公尺、高 21 公尺。"],
+        ["構成","底部模擬掛毯的布幔 → 中層 15 世紀末早期文藝復興名家的摩西與基督生平對照 → 上層米開朗基羅〈創世紀〉 → 祭壇牆〈最後的審判〉。"]]},
+  view:{h:"「整體建築空間」與「單一代表作」雙重成立",lead:"既能拆出個別名作，但若脫離原始建築空間，就會失去一半以上的意義。",
+   pts:[["為什麼是整體","雖然大家都衝著〈創世紀〉或〈最後的審判〉，但從藝術史角度看，它是一個「四面牆＋天頂」完整的神學與視覺場域。"]]}},
+ biblioteca:{
+  what:{lead:"從西斯汀出來後走回入口一帶的長走廊，屬於梵蒂岡圖書館的展區。",
+   pts:[["沿途","教廷圖書館的展廊與展品：阿爾多布蘭迪尼婚禮廳的古羅馬壁畫、紙莎草廳、基督教博物館等。"]]},
+  view:{h:"徹底看「整體空間與序列」",pts:[["真正看的「整體」","離開西斯汀禮拜堂後的過渡型長廊。"]]}},
+ pinacoteca:{
+  what:{lead:"博物館園區裡獨立的一棟架上繪畫館，從中世紀末、文藝復興到巴洛克，依年代和畫派分室展示，房間用羅馬數字編號。",
+   pts:[["歷史","1932 年啟用的分室美術館。"],
+        ["位置","在入口一帶、方形花園（Giardino Quadrato）和畫廊庭院旁邊，門口寫 PINACOTECA；不在走向西斯汀的主線上，要另外走進去。"]]},
+  view:{h:"純粹看「單一獨立物件」",lead:"標準的「作品本位（Object-centered）」展館，建築空間是保護與展示文物的容器，重點完全落在個別原作上。",
+   pts:[["看什麼","一件一件看喬托、達文西、拉斐爾與卡拉瓦喬的架上繪畫。"]]}},
+ uscita:{
+  what:{lead:"出館走的雙螺旋樓梯，1932 年建築師朱塞佩・莫莫（Giuseppe Momo）設計。",
+   pts:[["設計","上樓和下樓的人走兩條不同的螺旋，不會碰到。"],["為什麼紅","在社群上爆紅，是因為螺旋和光影非常上相。"]]}}};
 // 2026-12-07 展廳分級（她定稿，依藝術史與主流導覽）：1 紅色粗體、2 紅色一般、3 黑色一般；介紹放在本廳亮點最上面
 const TIERN={1:"第一級・核心殿堂",2:"第二級・重要脈絡與沿途亮點",3:"第三級・主題不同，時間或體力有限時可略過"};
 const TIERD={1:"藝術史與主流導覽公認的必看核心。",2:"有代表作、時代工藝或建築上的意義，值得沿途停留或重點看。",3:"在自己的考古、工藝或時代脈絡裡也有重要收藏；如果這趟以文藝復興與巴洛克為主，可以看時間和體力取捨。"};
@@ -1639,20 +1727,24 @@ const TIERW={
  carte:"論 16 世紀的製圖史和教廷的空間裝飾，它獨一無二，接近第一級；但它的價值在整條長廊的製圖與裝飾，不是單件的繪畫或雕塑代表作，很多人也只把它當成拍照的長廊，所以放第二級。",
  etrusco:"〈托迪的瑪爾斯〉青銅像和雷戈里尼-加拉西墓的金飾，是古代義大利文明的重要文物，放第二級也說得過去；但它在樓上的獨立支線，年代也比文藝復興早得多，這趟以文藝復興與巴洛克為主軸，所以放第三級。這不代表它不重要。"};
 const tierHTML=id=>{const t=TIER[id]; return t?`<div class="tierb t${t[0]}"><p class="tier-h">${TIERN[t[0]]}</p><p class="tier-p">${esc(t[1])}</p>${TIERW[id]?`<p class="tier-w"><b>分級的取捨：</b>${esc(TIERW[id])}</p>`:""}${id==="candelabri"?"":`<p class="tier-d">${TIERD[t[0]]}</p>`}</div>${VIEWW[id]?`<div class="viewb"><p class="view-h">${esc(VIEWW[id].h)}</p>${VIEWW[id].lead?`<p class="tier-p">${esc(VIEWW[id].lead)}</p>`:""}<ul class="view-l">${VIEWW[id].pts.map(x=>`<li><b>${esc(x[0])}：</b>${esc(x[1])}</li>`).join("")}</ul></div>`:""}`:"";};
+function hlCards(r){ let hh=""; if(r.hlIntro) hh+=`<p class="hli">${esc(r.hlIntro)}</p>`;
+      if(r.hlTable) hh+=`<table class="hlt">${r.hlTable.map((row,i)=>`<tr>${row.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join("")}</tr>`).join("")}</table>`;
+      hh+=r.hl.map((x,i)=>`<section class="hlc"><h3><span class="hln">${i+1}</span><span>${esc(x.t)}${x.it?`<small class="hlit">${esc(x.it)}</small>`:""}</span></h3><p class="hlw">${x.star?`<b class="hls">第 ${x.star} 必看</b>`:""}📍 ${esc(x.w.replace(/・第 \d 必看/,""))}</p>${(x.k||[]).length?`<div class="ia-img">${x.k.map(kk=>WIMG[kk]?`<button class="hl-pic rh" data-k="${kk}"><img loading="lazy" src="${WIMG[kk][0]}" alt=""></button>`:"").join("")}</div>`:""}${x.pos?`<p class="hlh">藝術史定位</p><p class="hlp">${esc(x.pos)}</p><p class="hlh">構圖與看點</p>`:""}<ul>${x.pts.map(t=>Array.isArray(t)?`<li><b>${esc(t[0])}：</b>${esc(t[1])}</li>`:`<li>${esc(t)}</li>`).join("")}</ul></section>`).join("");
+  return hh; }
+function sisCards(r){ return r.hl.map((x,i)=>{const ttl=k=>{for(const g of r.groups)for(const it of g.items)if(it.n===k)return k+" "+it.t;return k;};const pics=x.pics||(x.imgs||[]).flatMap(k=>(IMGS[k]||[]).map(v=>[v[0],v[1]||ttl(k)]));return `<section class="hlc"><h3><span class="hln">${i+1}</span>${esc(x.t)}</h3><p class="hlw">📍 ${esc(x.w)}</p>${pics.length?`<div class="ia-img">${pics.map(([u,c],ii)=>`<button class="hl-pic" data-h="${i}" data-i="${ii}"><img loading="lazy" src="${u}" alt=""><span>${esc(c)}</span></button>`).join("")}</div>`:""}<ul>${x.pts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${x.ref?`<button class="hl-go" data-ref="${x.ref}">在照片上看 ${x.ref} ›</button>`:""}</section>`;}).join(""); }
 function hlxHTML(id){
-  const x=HLX[id], t=TIER[id], li=L=>`<ul class="view-l">${L.map(p=>`<li><b>${esc(p[0])}：</b>${esc(p[1])}</li>`).join("")}</ul>`;
+  const x=HLX[id], t=TIER[id], r=ROOMS[id]||{}, li=L=>L&&L.length?`<ul class="view-l">${L.map(p=>`<li><b>${esc(p[0])}：</b>${esc(p[1])}</li>`).join("")}</ul>`:"";
   let h=`<section class="hx"><p class="hx-h">這是什麼</p><p class="tier-p">${esc(x.what.lead)}</p>${li(x.what.pts)}</section>`;
-  if(t) h+=`<section class="hx tierb t${t[0]}"><p class="hx-h">分級：${TIERN[t[0]]}</p><p class="tier-p">${esc(t[1])}</p>${TIERW[id]?`<p class="tier-w"><b>分級的取捨：</b>${esc(TIERW[id])}</p>`:""}</section>`;
-  if(x.view) h+=`<section class="hx"><p class="hx-h">怎麼看：${esc(x.view.h)}</p>${li(x.view.pts)}</section>`;
-  if(HLQA[id]) h+=`<section class="hx"><p class="hx-h">參觀建議</p><div class="ia-bg">${qaHTML(HLQA[id])}</div></section>`;
+  if(t) h+=`<section class="hx tierb t${t[0]}"><p class="hx-h">分級：${TIERN[t[0]]}</p><p class="tier-p">${esc(t[1])}</p>${TIERW[id]?`<p class="tier-w"><b>分級的取捨：</b>${esc(TIERW[id])}</p>`:""}${x.noDef?"":`<p class="tier-d">${TIERD[t[0]]}</p>`}</section>`;
+  if(x.view) h+=`<section class="hx"><p class="hx-h">怎麼看：${esc(x.view.h)}</p>${x.view.lead?`<p class="tier-p">${esc(x.view.lead)}</p>`:""}${li(x.view.pts)}</section>`;
+  const cd=x.cards&&r.hl?(id==="sistina"?sisCards(r):hlCards(r)):"";
+  if(HLQA[id]||cd) h+=`<section class="hx"><p class="hx-h">參觀建議</p>${cd}${HLQA[id]?`<div class="ia-bg">${qaHTML(HLQA[id])}</div>`:""}</section>`;
   return h;
 }
 function roomHL(r,id){
   if(HLX[id]) return hlxHTML(id);
   let hh=(r&&r.intro?`<div class="box intro hl-intro">${esc(r.intro)}</div>`:"")+tierHTML(id);   // 2026-12-07 作品上面那個小框也放一份在這裡
-  if(r&&r.hl){ if(r.hlIntro) hh+=`<p class="hli">${esc(r.hlIntro)}</p>`;
-      if(r.hlTable) hh+=`<table class="hlt">${r.hlTable.map((row,i)=>`<tr>${row.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join("")}</tr>`).join("")}</table>`;
-      hh+=r.hl.map((x,i)=>`<section class="hlc"><h3><span class="hln">${i+1}</span><span>${esc(x.t)}${x.it?`<small class="hlit">${esc(x.it)}</small>`:""}</span></h3><p class="hlw">${x.star?`<b class="hls">第 ${x.star} 必看</b>`:""}📍 ${esc(x.w.replace(/・第 \d 必看/,""))}</p>${(x.k||[]).length?`<div class="ia-img">${x.k.map(kk=>WIMG[kk]?`<button class="hl-pic rh" data-k="${kk}"><img loading="lazy" src="${WIMG[kk][0]}" alt=""></button>`:"").join("")}</div>`:""}${x.pos?`<p class="hlh">藝術史定位</p><p class="hlp">${esc(x.pos)}</p><p class="hlh">構圖與看點</p>`:""}<ul>${x.pts.map(t=>Array.isArray(t)?`<li><b>${esc(t[0])}：</b>${esc(t[1])}</li>`:`<li>${esc(t)}</li>`).join("")}</ul></section>`).join(""); }
+  if(r&&r.hl) hh+=hlCards(r);
   hh+=hlqaHTML(id);
   return hh;
 }
@@ -1679,7 +1771,7 @@ function openLB(list,k){
   }
   lb.L=list; lb.k=k; lb.hidden=false; lb.show();
 }
-function qaHTML(L){ return (L||[]).map(x=>`<details class="bq"><summary><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></summary><ul>${x.list.map(t=>Array.isArray(t)?`<li><b>${esc(t[0])}：</b>${esc(t[1])}</li>`:`<li>${esc(t)}</li>`).join("")}</ul></details>`).join(""); }
+function qaHTML(L){ return (L||[]).map(x=>!(x.list&&x.list.length)?`<div class="bq bq0"><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></div>`:`<details class="bq"><summary><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></summary><ul>${x.list.map(t=>Array.isArray(t)?`<li><b>${esc(t[0])}：</b>${esc(t[1])}</li>`:`<li>${esc(t)}</li>`).join("")}</ul></details>`).join(""); }
 const hlqaHTML=id=>HLQA[id]?`<p class="hlh0">參觀建議</p><div class="ia-bg">${qaHTML(HLQA[id])}</div>`:"";
 function bgQA(r){ return r.bg.qa.map(x=>`<details class="bq"><summary><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></summary><ul>${x.list.map(t=>Array.isArray(t)?`<li><b>${esc(t[0])}：</b>${esc(t[1])}</li>`:`<li>${esc(t)}</li>`).join("")}</ul></details>`).join(""); }
 function room(id){
