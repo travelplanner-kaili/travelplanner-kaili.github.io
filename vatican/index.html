@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#9B2C35">
-<script>window.MAP_UPDATED="2026-12-07 19:16";</script>
+<script>window.MAP_UPDATED="2026-12-07 19:22";</script>
 <style>
 [hidden] { display: none !important; }
 :root{
@@ -269,6 +269,9 @@ html.fit main{padding-bottom:0} html.fit .mapwrap{margin-bottom:0}
 .slw{display:flex;flex-direction:column;min-height:0}
 .slw-in{display:flex;flex-direction:column;flex:1;min-height:0}
 .slw .mlist{flex:1;height:0;min-height:0}
+/* 2026-12-07 晚 捷徑清單被說明和問答擠到只剩兩行：捷徑模式改成整個選單一起捲，清單完整展開 */
+.slw-in{overflow:auto}
+.slw .mlist[aria-label="捷徑"],.rside-l .mlist[aria-label="捷徑"]{flex:none;height:auto;min-height:0;overflow:visible}
 .sl-tab .tm{display:none}
 .sl-tab .td{writing-mode:vertical-rl;letter-spacing:2px}
 @media (min-width:701px){
