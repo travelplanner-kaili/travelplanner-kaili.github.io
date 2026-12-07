@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#9B2C35">
-<script>window.MAP_UPDATED="2026-12-07 17:24";</script>
+<script>window.MAP_UPDATED="2026-12-07 17:29";</script>
 <style>
 [hidden] { display: none !important; }
 :root{
@@ -550,6 +550,7 @@ header .hl:has(#back[hidden]){display:none}
 .tier-p{margin:0 0 6px;line-height:1.75}
 .tier-d{margin:0;font-size:12.5px;color:var(--mute)}
 .tier-w{margin:0 0 6px;line-height:1.75;font-size:14px;background:var(--chip);border-radius:8px;padding:6px 9px}
+.hl-intro{margin:0 0 12px}
 </style>
 </head>
 <body>
@@ -1409,7 +1410,7 @@ function roomVisual(id,z,r){
   }
   h+=`<div class="ilist">${itemsAccordion(r)}</div></div>
      <button class="vd-tab" aria-expanded="${drawerOpen}">${drawerOpen?"◀":"畫作解說 ▶"}</button>${r.bg?`<button class="vbg-tab">背景知識</button>`:""}${r.hl?`<button class="vhl-tab">本廳亮點</button>`:""}</aside>`;
-  if(r.hl) h+=`<div class="vbg vhl" id="vhl" hidden>${vtb("hl")}<div class="vbg-top"><b>本廳亮點</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in">${tierHTML(id)}${r.hl.map((x,i)=>{const ttl=k=>{for(const g of r.groups)for(const it of g.items)if(it.n===k)return k+" "+it.t;return k;};const pics=x.pics||(x.imgs||[]).flatMap(k=>(IMGS[k]||[]).map(v=>[v[0],v[1]||ttl(k)]));return `<section class="hlc"><h3><span class="hln">${i+1}</span>${esc(x.t)}</h3><p class="hlw">📍 ${esc(x.w)}</p>${pics.length?`<div class="ia-img">${pics.map(([u,c],ii)=>`<button class="hl-pic" data-h="${i}" data-i="${ii}"><img loading="lazy" src="${u}" alt=""><span>${esc(c)}</span></button>`).join("")}</div>`:""}<ul>${x.pts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${x.ref?`<button class="hl-go" data-ref="${x.ref}">在照片上看 ${x.ref} ›</button>`:""}</section>`;}).join("")}</div></div>`;
+  if(r.hl) h+=`<div class="vbg vhl" id="vhl" hidden>${vtb("hl")}<div class="vbg-top"><b>本廳亮點</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in">${r.intro?`<div class="box intro hl-intro">${esc(r.intro)}</div>`:""}${tierHTML(id)}${r.hl.map((x,i)=>{const ttl=k=>{for(const g of r.groups)for(const it of g.items)if(it.n===k)return k+" "+it.t;return k;};const pics=x.pics||(x.imgs||[]).flatMap(k=>(IMGS[k]||[]).map(v=>[v[0],v[1]||ttl(k)]));return `<section class="hlc"><h3><span class="hln">${i+1}</span>${esc(x.t)}</h3><p class="hlw">📍 ${esc(x.w)}</p>${pics.length?`<div class="ia-img">${pics.map(([u,c],ii)=>`<button class="hl-pic" data-h="${i}" data-i="${ii}"><img loading="lazy" src="${u}" alt=""><span>${esc(c)}</span></button>`).join("")}</div>`:""}<ul>${x.pts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${x.ref?`<button class="hl-go" data-ref="${x.ref}">在照片上看 ${x.ref} ›</button>`:""}</section>`;}).join("")}</div></div>`;
   if(r.img) h+=`<div class="lb" id="lb" hidden><div class="lb-top"><span class="lb-t"></span><button class="lb-x">✕ 關閉</button></div><div class="lb-st"><img alt=""></div><div class="lb-nav"><button class="lb-p">‹</button><span class="lb-c"></span><button class="lb-n">›</button></div><div class="lb-cr">圖：Wikimedia Commons（公有領域）　雙指或滾輪放大，拖曳移動</div></div>`;
   if(r.bg) h+=`<div class="vbg" id="vbg" hidden>${vtb("bg")}<div class="vbg-top"><b>背景知識</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in ia-bg">${r.bg.qa.map(x=>`<details class="bq"><summary><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></summary><ul>${x.list.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`).join("")}</div></div>`;
   return h+`</div>`;
@@ -1562,7 +1563,7 @@ const TIERW={
  etrusco:"〈托迪的瑪爾斯〉青銅像和雷戈里尼-加拉西墓的金飾，是古代義大利文明的重要文物，放第二級也說得過去；但它在樓上的獨立支線，年代也比文藝復興早得多，這趟以文藝復興與巴洛克為主軸，所以放第三級。這不代表它不重要。"};
 const tierHTML=id=>{const t=TIER[id]; return t?`<div class="tierb t${t[0]}"><p class="tier-h">${TIERN[t[0]]}</p><p class="tier-p">${esc(t[1])}</p>${TIERW[id]?`<p class="tier-w"><b>分級的取捨：</b>${esc(TIERW[id])}</p>`:""}<p class="tier-d">${TIERD[t[0]]}</p></div>`:"";};
 function roomHL(r,id){
-  let hh=tierHTML(id);
+  let hh=(r&&r.intro?`<div class="box intro hl-intro">${esc(r.intro)}</div>`:"")+tierHTML(id);   // 2026-12-07 作品上面那個小框也放一份在這裡
   if(r&&r.hl){ if(r.hlIntro) hh+=`<p class="hli">${esc(r.hlIntro)}</p>`;
       if(r.hlTable) hh+=`<table class="hlt">${r.hlTable.map((row,i)=>`<tr>${row.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join("")}</tr>`).join("")}</table>`;
       hh+=r.hl.map((x,i)=>`<section class="hlc"><h3><span class="hln">${i+1}</span><span>${esc(x.t)}${x.it?`<small class="hlit">${esc(x.it)}</small>`:""}</span></h3><p class="hlw">${x.star?`<b class="hls">第 ${x.star} 必看</b>`:""}📍 ${esc(x.w.replace(/・第 \d 必看/,""))}</p>${(x.k||[]).length?`<div class="ia-img">${x.k.map(kk=>WIMG[kk]?`<button class="hl-pic rh" data-k="${kk}"><img loading="lazy" src="${WIMG[kk][0]}" alt=""></button>`:"").join("")}</div>`:""}${x.pos?`<p class="hlh">藝術史定位</p><p class="hlp">${esc(x.pos)}</p><p class="hlh">構圖與看點</p>`:""}<ul>${x.pts.map(t=>Array.isArray(t)?`<li><b>${esc(t[0])}：</b>${esc(t[1])}</li>`:`<li>${esc(t)}</li>`).join("")}</ul></section>`).join(""); }
