@@ -562,6 +562,7 @@ header .hl:has(#back[hidden]){display:none}
 .mi .mi-t.t1{color:var(--brand);font-weight:700}
 .mi .mi-t.t2{color:var(--brand);font-weight:400}
 .mi .mi-t.t3{color:var(--ink);font-weight:400}
+.mi .mi-t .t3n{color:var(--ink);font-weight:400}
 .tierb{border-left:4px solid var(--line);padding:4px 0 6px 12px;margin:4px 0 12px}
 .tierb.t1{border-color:var(--brand)}.tierb.t2{border-color:#d9a0a6}
 .tier-h{margin:0 0 4px;font-weight:800;font-size:14px;color:var(--brand)}
@@ -1049,7 +1050,7 @@ Object.assign(ROOMS,{
      ["成立背景","19 世紀至 20 世紀上半葉，隨著工業化與現代主義藝術興起，天主教會與前衛藝術界曾長期處於疏離狀態。第二次梵蒂岡大公會議（1962–1965 年）期間，教宗保祿六世 1964 年在西斯汀禮拜堂主動向藝術家發出邀請，1973 年 6 月 23 日啟用這座館藏，展品放在博吉亞居所的房間裡，以及往下一層通往西斯汀禮拜堂的路線上（多數作品由藝術家、收藏家及公私機構捐贈）。"],
      ["館藏性質","展品涵蓋梵谷、高更、夏卡爾、馬諦斯、法蘭西斯・培根、薩爾瓦多・達利等 19 至 20 世紀藝術家的作品。這些作品多非傳統教堂祭壇畫，而是以表現主義、立體派或超現實主義語彙，詮釋基督受難、人類苦難與精神救贖等主題。"]]}]},
   groups:[{name:"博吉亞居所",items:[W("亞歷山卓的聖加大肋納辯論","Disputa di Santa Caterina","聖人廳（Sala dei Santi）","平圖里基奧的代表作：仿君士坦丁凱旋門的巨大拱門、頂上的博吉亞公牛，傳說畫裡藏著切薩雷和盧克雷齊亞的肖像（詳見背景知識）。",true)]},
-   {name:"現代宗教藝術",items:[W("梵谷《聖殤》","Pietà (da Delacroix)","現代藝術展廳","梵谷照德拉克洛瓦的畫改畫的，晚年作品。",true),W("馬諦斯為旺斯教堂做的祭衣和設計稿","","馬諦斯廳",""),W("培根、夏卡爾、達利等","","沿途展廳","收藏有幾百件，邊走邊看就好。")]}]},
+   {name:"現代宗教藝術（選看）",items:[W("梵谷《聖殤》","Pietà (da Delacroix)","現代藝術展廳","梵谷照德拉克洛瓦的畫改畫的，晚年作品。"),W("馬諦斯為旺斯教堂做的祭衣和設計稿","","馬諦斯廳",""),W("培根、夏卡爾、達利等","","沿途展廳","收藏有幾百件，邊走邊看就好。")]}]},
  biblioteca:{intro:"從西斯汀出來後，一條很長的走廊走回入口那一帶，屬於梵蒂岡圖書館的展區。人通常比較少，可以放慢腳步。",
   bg:{qa:[   // 2026-12-07 深夜 她給的使徒圖書館走廊資料，照原文；核實後只改：1587–89 蓋的是西斯篤大廳不是整條走廊、壁畫主題的位置、走廊沒有清空（還有展品）
    {q:"這條走廊是什麼時候蓋的？", a:"跟教宗西斯篤五世蓋的新圖書館有關，但走廊本身是一段一段擴建出來的。", list:[
@@ -1360,6 +1361,8 @@ let slDesk=(()=>{try{return localStorage.getItem("vat-sld")!=="0"}catch(e){retur
 let routeMode=(()=>{try{return localStorage.getItem("vat-rmode")||"official"}catch(e){return "official"}})();
 // 捷徑（她定，2026-12-06）：[號碼, 展廳 id, 名稱, 說明]
 const SHORT=[[1,"entrance","入口","驗票、安檢後，只找 CAPPELLA SISTINA 的指標"],[2,"","四門前廳上樓","不進埃及館、八角庭院，直接上樓（主樓層 → 樓上）"],[3,"candelabri","燭台廊",""],[4,"arazzi","掛毯陳列室",""],[5,"carte","地圖廊","📷 拍照點"],[6,"","地圖廊盡頭的小廳","",`左轉 ←：在同一層經<span class="qn">8</span>索比斯基廳到<span class="qn">9</span>拉斐爾畫室，看完<u>下樓</u>經<span class="qn">10</span>博吉亞居所到<span class="qn">11</span>西斯汀。<br>直走 ↑：正前方的門<u>下樓</u>直達<span class="qn">11</span>西斯汀，跳過拉斐爾畫室。`],[7,"raffaello","拉斐爾畫室","看簽字廳的《雅典學院》；看完下樓往西斯汀"],[8,"sistina","西斯汀禮拜堂","在主樓層（從樓上下樓來）"]];
+// 2026-12-08 她定：同一站裡屬於第三級的那一段，選單用黑字
+const TIER3PART={borgia:"現代宗教藝術"};
 const SHORTNO={}; SHORT.forEach(([n,id])=>{ if(id) SHORTNO[id]=n; });
 const SHORT_TIP=`一早進來，可以直衝最熱門的兩處：[[9]]拉斐爾畫室的《雅典學院》和[[11]]西斯汀禮拜堂。看完之後，照指標走回程路線回到入口一帶，再照官方路線重新走一次。途中會經過兩個熱門拍照點：[[7]]地圖廊、[[13]]螺旋樓梯。`;
 function worksHTML(id){
@@ -1417,7 +1420,7 @@ function sideList(cur){
     if(z.seg){ h+=`<li class="ms">${esc(z.seg)}</li>`; continue; }
     const on=cur?true:floorOf(z.id)===floorK, op=openId===z.id;
     h+=`<li class="mi${z.br?" br":""}${on?"":" off"}${(cur||selId)===z.id?" sel":""}${z.key?" key":""}${op?" open":""}">
-      <div class="mi-r"><button class="mi-b" data-id="${z.id}" aria-expanded="${op}"><span class="no${z.br?" br":""}">${stopNo(z.id)}</span><span class="mi-t${TIER[z.id]?" t"+TIER[z.id][0]:""}">${esc(z.zh)}${rankHTML(z.id)}</span>${cur?"":`<span class="chev">${op?"▾":"▸"}</span>`}</button>
+      <div class="mi-r"><button class="mi-b" data-id="${z.id}" aria-expanded="${op}"><span class="no${z.br?" br":""}">${stopNo(z.id)}</span><span class="mi-t${TIER[z.id]?" t"+TIER[z.id][0]:""}">${TIER3PART[z.id]?esc(z.zh).replace(esc(TIER3PART[z.id]),`<span class="t3n">${esc(TIER3PART[z.id])}</span>`):esc(z.zh)}${rankHTML(z.id)}</span>${cur?"":`<span class="chev">${op?"▾":"▸"}</span>`}</button>
       ${cur?"":`<a class="mi-go" href="#${z.id}" aria-label="進入${esc(z.zh)}">進入 ›</a>`}</div>
       ${op?summaryHTML(z):""}</li>`;
   }
