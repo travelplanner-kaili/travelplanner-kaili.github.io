@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
 """梵蒂岡博物館導覽：_src/vatican/vatican.html（在 claude.ai 預覽用的單一檔案）→ vatican/index.html
 加上網頁 App 用的 manifest、圖示、service worker 註冊。照片已經用 base64 內嵌在頁面裡，所以離線也看得到。"""
-import os
+import os, json, datetime
+UPD=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=8)).strftime('%Y-%m-%d %H:%M')   # 台北時間
 here=os.path.dirname(os.path.abspath(__file__)); repo=os.path.dirname(os.path.dirname(here))
 s=open(os.path.join(here,'vatican.html'),encoding='utf-8').read()
-s=s.replace('<title>梵蒂岡博物館 館內導覽</title>','<title>梵蒂岡博物館 館內導覽</title>\n<link rel="icon" href="favicon.png" type="image/png">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<meta name="theme-color" content="#9B2C35">',1)
+s=s.replace('<title>梵蒂岡博物館 館內導覽</title>','<title>梵蒂岡博物館 館內導覽</title>\n<link rel="icon" href="favicon.png" type="image/png">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<meta name="theme-color" content="#9B2C35">\n<script>window.MAP_UPDATED="'+UPD+'";</script>',1)
 import json, datetime
-UPD=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=8)).strftime('%Y-%m-%d %H:%M')   # 台北時間
 UPDJS='''<style>.upd-bar{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:3000;display:flex;align-items:center;gap:10px;max-width:min(94vw,520px);background:#222;color:#fff;padding:8px 10px 8px 14px;border-radius:999px;font:600 13.5px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 .upd-bar button{border:0;border-radius:999px;padding:5px 12px;font:700 13px system-ui,sans-serif;cursor:pointer;background:#9B2C35;color:#fff}.upd-bar .upd-x{background:transparent;color:#fff;padding:4px 6px}.upd-bar small{font-size:11.5px;font-weight:500;opacity:.85}
 .upd-foot{text-align:center;font-size:12px;color:#888;margin:4px 0 18px}</style>
 <script>
-const MAP_UPDATED="'''+UPD+'''";
+const MAP_UPDATED=window.MAP_UPDATED;
 if(/[?&]v=/.test(location.search)) history.replaceState(null,"",location.pathname+location.hash);
-(()=>{ const f=document.createElement("div"); f.className="upd-foot"; f.textContent="最新更新："+MAP_UPDATED; document.body.append(f);
-  if(location.protocol!=="https:") return; let shown=false;
+(()=>{ if(location.protocol!=="https:") return; let shown=false;
   const check=()=>{ if(shown||document.hidden) return;
     fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
       if(!v||!v.updated||v.updated<=MAP_UPDATED||shown) return; shown=true;
