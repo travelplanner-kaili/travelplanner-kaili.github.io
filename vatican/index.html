@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#9B2C35">
-<script>window.MAP_UPDATED="2026-12-07 22:46";</script>
+<script>window.MAP_UPDATED="2026-12-07 22:48";</script>
 <style>
 [hidden] { display: none !important; }
 :root{
@@ -842,7 +842,7 @@ Object.assign(ROOMS,{
 <h4>怎麼走</h4>
 <p>地圖上的橘色虛線就是這條路，左邊選單按「⚡ 捷徑」也看得到。</p>
 <ol><li>進館後從<span class="qn">1</span>入口跟著「CAPPELLA SISTINA」的指標走 → <span class="scst sci">★</span>四門前廳上樓（跳過官方建議路線前段的<span class="qn">2</span>埃及館、<span class="qn br">2b</span>基亞拉蒙蒂、<span class="qn">3</span>庇護-克里門提諾） → <span class="qn">5</span>燭台廊 → <span class="qn">6</span>掛毯陳列室 → <span class="qn">7</span>地圖廊。</li>
-<li><span class="scst sci">★</span>地圖廊走到底的小廳，可以看到路牌，標示兩條捷徑：<ul><li><b>左轉：</b>先去<span class="qn">9</span>拉斐爾畫室，再到<span class="qn">11</span>西斯汀。</li><li><b>直走：</b>直達<span class="qn">11</span>西斯汀，跳過<span class="qn">8</span><span class="qn">9</span><span class="qn">10</span>。</li></ul>${SC_SVG}</li></ol>
+<li><span class="scst sci">★</span>地圖廊走到底的小廳，可以看到路牌，標示兩條捷徑：<ul><li><b>左轉：</b>在同一層先去<span class="qn">9</span>拉斐爾畫室，看完再下樓到<span class="qn">11</span>西斯汀。</li><li><b>直走：</b>下樓直達<span class="qn">11</span>西斯汀，跳過<span class="qn">8</span><span class="qn">9</span><span class="qn">10</span>。</li></ul>${SC_SVG}</li></ol>
 <h4>要注意</h4>
 <ul><li>梵蒂岡博物館是單向通行，參觀完<span class="qn">11</span>西斯汀禮拜堂之後，如果要參觀其他展廳，必須回到官方路線 → <span class="qn">12</span>使徒圖書館走廊，在還沒下<span class="qn">13</span>螺旋樓梯出館之前，照官方路線重走一次。</li>
 <li>跳過的展廳能不能逆向，直接回頭看，以現場為準。</li>
@@ -1279,7 +1279,7 @@ let slOpen=false; // 手機版首頁：左邊選單是否拉出
 let slDesk=(()=>{try{return localStorage.getItem("vat-sld")!=="0"}catch(e){return true}})(); // 電腦版：左邊選單是否展開
 let routeMode=(()=>{try{return localStorage.getItem("vat-rmode")||"official"}catch(e){return "official"}})();
 // 捷徑（她定，2026-12-06）：[號碼, 展廳 id, 名稱, 說明]
-const SHORT=[[1,"entrance","入口","驗票、安檢後，只找 CAPPELLA SISTINA 的指標"],[2,"","四門前廳上樓","不進埃及館、八角庭院，直接上樓"],[3,"candelabri","燭台廊",""],[4,"arazzi","掛毯陳列室",""],[5,"carte","地圖廊","📷 拍照點"],[6,"","地圖廊盡頭的小廳","",`左邊牌子 ← 往<span class="qn">9</span>拉斐爾畫室，再到<span class="qn">11</span>西斯汀。<br>趕時間：正前方的門直達<span class="qn">11</span>西斯汀，跳過拉斐爾畫室。`],[7,"raffaello","拉斐爾畫室","看簽字廳的《雅典學院》"],[8,"sistina","西斯汀禮拜堂",""]];
+const SHORT=[[1,"entrance","入口","驗票、安檢後，只找 CAPPELLA SISTINA 的指標"],[2,"","四門前廳上樓","不進埃及館、八角庭院，直接上樓（主樓層 → 樓上）"],[3,"candelabri","燭台廊",""],[4,"arazzi","掛毯陳列室",""],[5,"carte","地圖廊","📷 拍照點"],[6,"","地圖廊盡頭的小廳","",`左轉 ←：在同一層經<span class="qn">8</span>索比斯基廳到<span class="qn">9</span>拉斐爾畫室，看完<u>下樓</u>經<span class="qn">10</span>博吉亞居所到<span class="qn">11</span>西斯汀。<br>直走 ↑：正前方的門<u>下樓</u>直達<span class="qn">11</span>西斯汀，跳過拉斐爾畫室。`],[7,"raffaello","拉斐爾畫室","看簽字廳的《雅典學院》；看完下樓往西斯汀"],[8,"sistina","西斯汀禮拜堂","在主樓層（從樓上下樓來）"]];
 const SHORTNO={}; SHORT.forEach(([n,id])=>{ if(id) SHORTNO[id]=n; });
 const SHORT_TIP=`一早進來，可以直衝最熱門的兩處：[[9]]拉斐爾畫室的《雅典學院》和[[11]]西斯汀禮拜堂。看完之後，照指標走回程路線回到入口一帶，再照官方路線重新走一次。途中會經過兩個熱門拍照點：[[7]]地圖廊、[[13]]螺旋樓梯。`;
 function worksHTML(id){
