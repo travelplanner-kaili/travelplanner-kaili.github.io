@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#9B2C35">
-<script>window.MAP_UPDATED="2026-12-07 16:02";</script>
+<script>window.MAP_UPDATED="2026-12-07 16:04";</script>
 <style>
 [hidden] { display: none !important; }
 :root{
@@ -510,10 +510,11 @@ header .hl:has(#back[hidden]){display:none}
   header{padding-top:7px;padding-bottom:7px}
 }
 @media (max-width:979px){ .rmain>.rsub:first-of-type,.rmain .rsub{padding-left:30px} }
+@media (min-width:980px){ header #hprev{margin-right:10px} header #hnext{margin-left:10px} }
 </style>
 </head>
 <body>
-<header><span class="hl"><button id="back" hidden>← 路線</button><span id="hprev"></span></span><h1 id="ttl">梵蒂岡博物館 館內導覽</h1><span id="hnext"></span><span id="hoff"></span></header>
+<header><span class="hl"><button id="back" hidden>← 路線</button></span><span id="hprev"></span><h1 id="ttl">梵蒂岡博物館 館內導覽</h1><span id="hnext"></span><span id="hoff"></span></header>
 <main id="app"></main>
 
 <script>
