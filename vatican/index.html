@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#9B2C35">
-<script>window.MAP_UPDATED="2026-12-07 19:12";</script>
+<script>window.MAP_UPDATED="2026-12-07 19:16";</script>
 <style>
 [hidden] { display: none !important; }
 :root{
@@ -338,6 +338,7 @@ html.fit main{padding-bottom:0} html.fit .mapwrap{margin-bottom:0}
 .rtabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .rtabs button[data-m="short"].on{background:#e07b1f;border-color:#e07b1f}
 .no.scn2{background:#e07b1f!important;color:#fff}
+.no.scb2{margin-left:-3px}
 .scd{display:block;font-size:12px;color:var(--mute);font-weight:400;margin-top:2px}
 .nos{display:inline-flex;gap:3px;flex:none}
 .scqa{margin:6px 4px;padding:8px 6px;border-top:1px solid var(--line)}
@@ -818,7 +819,7 @@ const SC_SVG=`<svg viewBox="0 0 360 230" class="sc-svg" role="img" aria-label="�
 <path d="M250,52 L192,120" stroke="#b3262d" stroke-width="1.5" stroke-dasharray="3 2"/>
 </svg>`;
 Object.assign(ROOMS,{
- entrance:{intro:"這一區是驗票、安檢、寄物和租語音導覽的地方，沒有必看的作品。大背包和長雨傘通常要先寄放。", alert:`<div class="box sc-box"><h3>⚡ 趕時間的走法</h3><ul><li>進館後只找寫著「CAPPELLA SISTINA」的指標走，可以跳過埃及館、基亞拉蒙蒂、庇護-克里門提諾（八角庭院），直接上樓到燭台廊。</li><li>跳過的展廳之後能不能再回頭看，以現場為準。</li><li>地圖廊走到底還有一條捷徑，可以跳過拉斐爾畫室，請看地圖廊（7）「參觀建議」的最後一題。</li><li><b>最快的走法</b>（地圖上的橘色虛線和橘色號碼；左邊選單按「⚡ 捷徑」也看得到）：1 入口 → 2 四門前廳上樓 → 3 燭台廊 → 4 掛毯陳列室 → 5 地圖廊 → 6 走到底的小廳 → 7 拉斐爾畫室 → 8 西斯汀。真的趕時間，在 6 的小廳走正前方的門，直達西斯汀。</li><li>一早進來，可以直衝最熱門的兩處：拉斐爾畫室的《雅典學院》（藍 9／橘 7）和西斯汀禮拜堂（藍 11／橘 8）。看完之後，照指標走回程路線回到入口一帶，再照官方路線重新走一次。途中會經過兩個熱門拍照點：地圖廊（藍 7／橘 5）、螺旋樓梯（藍 13）。</li></ul></div>`, groups:[]},
+ entrance:{intro:"這一區是驗票、安檢、寄物和租語音導覽的地方，沒有必看的作品。大背包和長雨傘通常要先寄放。", alert:`<div class="box sc-box"><h3>⚡ 趕時間的走法</h3><ul><li>進館後只找寫著「CAPPELLA SISTINA」的指標走，可以跳過埃及館、基亞拉蒙蒂、庇護-克里門提諾（八角庭院），直接上樓到燭台廊。</li><li>跳過的展廳之後能不能再回頭看，以現場為準。</li><li>地圖廊走到底還有一條捷徑，可以跳過拉斐爾畫室，請看<span class="qn">7</span>地圖廊「參觀建議」的最後一題。</li><li><b>最快的走法</b>（地圖上的橘色虛線；左邊選單按「⚡ 捷徑」也看得到）：<span class="qn">1</span>入口 → 四門前廳上樓 → <span class="qn">5</span>燭台廊 → <span class="qn">6</span>掛毯陳列室 → <span class="qn">7</span>地圖廊 → 走到底的小廳 → <span class="qn">9</span>拉斐爾畫室 → <span class="qn">11</span>西斯汀。真的趕時間，在地圖廊走到底的小廳走正前方的門，直達西斯汀。</li><li>一早進來，可以直衝最熱門的兩處：<span class="qn">9</span>拉斐爾畫室的《雅典學院》和<span class="qn">11</span>西斯汀禮拜堂。看完之後，照指標走回程路線回到入口一帶，再照官方路線重新走一次。途中會經過兩個熱門拍照點：<span class="qn">7</span>地圖廊、<span class="qn">13</span>螺旋樓梯。</li></ul></div>`, groups:[]},
  egizio:{intro:"九個展廳，很多房間的牆面還保留 19 世紀仿埃及風格的裝飾。最後一間是半圓形的大廳，外面是松果庭院的大壁龕露台。",
   groups:[{name:"重要作品",items:[
    W("奧西里斯－安提諾烏斯像","Osiride-Antinoo","第 III 廳（照哈德良別墅埃及神廟重建的展廳）","安提諾烏斯是哈德良皇帝的寵臣，在尼羅河溺死後被神化；整間展廳照哈德良別墅的埃及神廟布置。",true),
@@ -1251,9 +1252,9 @@ let slOpen=false; // 手機版首頁：左邊選單是否拉出
 let slDesk=(()=>{try{return localStorage.getItem("vat-sld")!=="0"}catch(e){return true}})(); // 電腦版：左邊選單是否展開
 let routeMode=(()=>{try{return localStorage.getItem("vat-rmode")||"official"}catch(e){return "official"}})();
 // 捷徑（她定，2026-12-06）：[號碼, 展廳 id, 名稱, 說明]
-const SHORT=[[1,"entrance","入口","驗票、安檢後，只找 CAPPELLA SISTINA 的指標"],[2,"","四門前廳上樓","不進埃及館、八角庭院，直接上樓"],[3,"candelabri","燭台廊",""],[4,"arazzi","掛毯陳列室",""],[5,"carte","地圖廊","📷 拍照點"],[6,"","地圖廊盡頭的小廳","",`左邊牌子 ← 往拉斐爾畫室（7），再到西斯汀（8）。<br>趕時間：正前方的門直達西斯汀（8），跳過拉斐爾畫室。`],[7,"raffaello","拉斐爾畫室","看簽字廳的《雅典學院》"],[8,"sistina","西斯汀禮拜堂",""]];
+const SHORT=[[1,"entrance","入口","驗票、安檢後，只找 CAPPELLA SISTINA 的指標"],[2,"","四門前廳上樓","不進埃及館、八角庭院，直接上樓"],[3,"candelabri","燭台廊",""],[4,"arazzi","掛毯陳列室",""],[5,"carte","地圖廊","📷 拍照點"],[6,"","地圖廊盡頭的小廳","",`左邊牌子 ← 往<span class="qn">9</span>拉斐爾畫室，再到<span class="qn">11</span>西斯汀。<br>趕時間：正前方的門直達<span class="qn">11</span>西斯汀，跳過拉斐爾畫室。`],[7,"raffaello","拉斐爾畫室","看簽字廳的《雅典學院》"],[8,"sistina","西斯汀禮拜堂",""]];
 const SHORTNO={}; SHORT.forEach(([n,id])=>{ if(id) SHORTNO[id]=n; });
-const SHORT_TIP=`一早進來，可以直衝最熱門的兩處：拉斐爾畫室的《雅典學院》（藍 9／橘 7）和西斯汀禮拜堂（藍 11／橘 8）。看完之後，照指標走回程路線回到入口一帶，再照官方路線重新走一次。途中會經過兩個熱門拍照點：地圖廊（藍 7／橘 5）、螺旋樓梯（藍 13）。`;
+const SHORT_TIP=`一早進來，可以直衝最熱門的兩處：[[9]]拉斐爾畫室的《雅典學院》和[[11]]西斯汀禮拜堂。看完之後，照指標走回程路線回到入口一帶，再照官方路線重新走一次。途中會經過兩個熱門拍照點：[[7]]地圖廊、[[13]]螺旋樓梯。`;
 function worksHTML(id){
   const r=ROOMS[id]; if(!r) return `<p class="acc-none">作品清單還沒做。</p>`;
   let h=r.intro?`<p class="acc-intro">${esc(r.intro)}</p>`:"";
@@ -1293,19 +1294,19 @@ const rankHTML=id=>RANK[id]?`<span class="rk">${RANK[id].map(([c,t,w])=>`<span c
 function sideList(cur){
   let h=`<div class="rtabs"><button data-m="official" class="${routeMode==="official"?"on":""}">官方路線</button><button data-m="short" class="${routeMode==="short"?"on":""}">⚡ 捷徑</button></div>`;
   if(routeMode==="short"){
-    h+=`<div class="sctip">⚡ ${esc(SHORT_TIP)}</div><ol class="mlist" aria-label="捷徑">`;
+    h+=`<div class="sctip">⚡ ${qesc(SHORT_TIP)}</div><ol class="mlist" aria-label="捷徑">`;
     for(const [n,id,t,d,big] of SHORT){
       const bn=id?stopNo(id):"";
-      h+=`<li class="mi scx${id&&(cur||selId)===id?" sel":""}${big?" scbig":""}"><div class="mi-r"><button class="mi-b"${id?` data-id="${id}"`:""} data-noexp="1"><span class="no scn2">${n}</span><span class="mi-t">${esc(t)}${d?`<small class="scd">${esc(d)}</small>`:""}</span></button></div>${big?`<div class="scbig-t">${big}</div>`:""}</li>`;
+      h+=`<li class="mi scx${id&&(cur||selId)===id?" sel":""}${big?" scbig":""}"><div class="mi-r"><button class="mi-b"${id?` data-id="${id}"`:""} data-noexp="1"><span class="no scn2">${n}</span>${bn?`<span class="no scb2">${bn}</span>`:""}<span class="mi-t">${esc(t)}${d?`<small class="scd">${esc(d)}</small>`:""}</span></button></div>${big?`<div class="scbig-t">${big}</div>`:""}</li>`;
     }
     h+=`</ol><details class="bq scqa"><summary><span class="bq-q">什麼時候去人比較少？</span><span class="bq-a">一般來說，下午 15:30 以後明顯變空。</span></summary><ul>
       <li>上午 09:00–13:00 是大型旅行團和郵輪團的高峰；14:00–15:30 次之；15:30–16:00 以後人明顯變少。</li>
       <li>地圖廊靠兩側窗戶的自然光，天亮的時候看得最清楚。</li>
-      <li>西斯汀 2014 年起改用 LED 照明，天色對它的影響比較小。</li></ul></details><details class="bq scqa"><summary><span class="bq-q">拉斐爾畫室和西斯汀很近嗎？可以先衝西斯汀，再回頭看拉斐爾畫室嗎？</span><span class="bq-a">很近，但不能回頭：要先看拉斐爾畫室（橘 7），再到西斯汀（橘 8）。</span></summary><ul>
+      <li>西斯汀 2014 年起改用 LED 照明，天色對它的影響比較小。</li></ul></details><details class="bq scqa"><summary><span class="bq-q">拉斐爾畫室和西斯汀很近嗎？可以先衝西斯汀，再回頭看拉斐爾畫室嗎？</span><span class="bq-a">很近，但不能回頭：要先看<span class="qn">9</span>拉斐爾畫室，再到<span class="qn">11</span>西斯汀。</span></summary><ul>
       <li>拉斐爾畫室出來，往下穿過博吉亞居所和現代宗教藝術展區，就到西斯汀。</li>
       <li>這段路是單向管制，警衛不讓人從西斯汀逆向走回拉斐爾畫室。</li>
       <li>一旦離開西斯汀，只能走回程路線回到入口一帶，再重新走一次三條長廊，才能再到拉斐爾畫室。</li>
-      <li>所以在 6 的小廳，如果走正前方的門直達西斯汀，就等於放棄拉斐爾畫室。</li></ul></details>`;
+      <li>所以在<span class="qn">7</span>地圖廊走到底的小廳，如果走正前方的門直達西斯汀，就等於放棄拉斐爾畫室。</li></ul></details>`;
     return h;
   }
   h+=`<ol class="mlist" aria-label="參觀順序">`;
