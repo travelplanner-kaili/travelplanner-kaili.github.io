@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#9B2C35">
-<script>window.MAP_UPDATED="2026-12-07 16:10";</script>
+<script>window.MAP_UPDATED="2026-12-07 16:18";</script>
 <style>
 [hidden] { display: none !important; }
 :root{
@@ -32,7 +32,7 @@ header h1{font-size:17px;margin:0;flex:0 1 auto;min-width:0;white-space:nowrap;o
 header h1 .no{margin-right:0;flex:none}
 header h1 .no.br{background:#fff}
 .h-it{font-size:13px;font-weight:400;opacity:.8;overflow:hidden;text-overflow:ellipsis}
-#hprev:empty,#hnext:empty{display:none}
+#hprev:empty,#hnext:empty,#hoff:empty{display:none}
 header .tn{background:rgba(255,255,255,.16);border:0;color:#fff;min-height:36px;padding:4px 8px;border-radius:10px;gap:5px}
 header .tn .ar{color:#fff;font-size:22px}
 header .tn-n{color:#fff;opacity:.9;font-size:13px;max-width:150px}
@@ -515,6 +515,11 @@ header .hl:has(#back[hidden]){display:none}
 .rkc.hot{background:#e8590c;color:#fff;font-size:10.5px;padding:3px 6px;letter-spacing:.5px}
 .rkc.pic{background:none;padding:0 2px;font-size:14px}
 @media (prefers-color-scheme:dark){.rkc.hot{background:#e8590c;color:#fff}.rkc.pic{background:none}}
+/* 2026-12-07 ‹ › 固定在右欄左右兩端，展廳中英文在兩個箭頭中間置中 */
+@media (min-width:980px){
+  header:has(#back:not([hidden])) h1{flex:1 1 auto;justify-content:center;justify-items:center;text-align:center;grid-template-columns:auto auto}
+  header:has(#back:not([hidden])) #hprev,header:has(#back:not([hidden])) #hnext{display:block;width:36px;flex:none;margin:0}
+}
 </style>
 </head>
 <body>
