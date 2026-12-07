@@ -467,6 +467,12 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:24px}
   .vbg-tab,.vhl-tab{display:none!important}
   .vd-tab{top:12px}
 }
+/* 2026-12-07 上方紅色列：左右對齊下面內容（最寬 1100）；前後展廳只留箭頭 */
+header{padding-left:max(14px,calc((100% - 1100px)/2 + 14px));padding-right:max(14px,calc((100% - 1100px)/2 + 14px))}
+body:has(main.vmode) header{padding-left:14px;padding-right:14px}
+header .tn .no,header .tn-n{display:none}
+header .tn{min-width:36px;justify-content:center;padding:4px 10px}
+header #back{white-space:nowrap;flex:none}
 </style>
 </head>
 <body>
