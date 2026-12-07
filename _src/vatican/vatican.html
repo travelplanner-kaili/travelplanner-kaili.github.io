@@ -222,6 +222,7 @@ main.vmode{max-width:none;padding:0!important}
 .badge{cursor:pointer}
 .badge.flash circle{stroke:var(--hl);stroke-width:5}
 html.fit,html.fit body{overflow:hidden}
+html.fit main{padding-bottom:0} html.fit .mapwrap{margin-bottom:0}
 .mnote{margin:8px 4px 0;font-size:12px;color:var(--mute);text-align:center;line-height:1.5}
 .mupd{margin-left:10px;white-space:nowrap}
 .mapwrap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 10px;margin-bottom:8px}
@@ -1162,11 +1163,14 @@ function mapBlock(){
 }
 function fitHome(){ const de=document.documentElement; de.classList.remove("fit"); const mg=app.querySelector(".mgrid"); if(!mg) return;
   if(innerWidth<=700){ mg.style.removeProperty("--mh"); return; }
-  const nt=app.querySelector(".mnote"), nh=nt?nt.offsetHeight+6:0;
-  const top=mg.getBoundingClientRect().top+scrollY; let mh=Math.max(420,innerHeight-top-nh-24); mg.style.setProperty("--mh",mh+"px");
-  const over=de.scrollHeight-innerHeight; if(over>0&&mh-over>=420){ mh-=over; mg.style.setProperty("--mh",mh+"px"); }
-  if(de.scrollHeight<=innerHeight+1){ de.classList.add("fit"); scrollTo(0,0); } }
+  de.classList.add("fit"); const mw=app.querySelector(".mapwrap");
+  let mh=mg.getBoundingClientRect().height||600;
+  for(let k=0;k<3;k++){ const gap=innerHeight-14-(mw.getBoundingClientRect().bottom+scrollY);   // 地圖框底部貼齊螢幕底（留 14px）
+    if(Math.abs(gap)<1) break; mh=Math.max(420,mh+gap); mg.style.setProperty("--mh",mh+"px"); }
+  if(de.scrollHeight<=innerHeight+1) scrollTo(0,0); else de.classList.remove("fit"); }
 addEventListener("resize",()=>fitHome());
+if(document.fonts) document.fonts.ready.then(()=>fitHome());
+new ResizeObserver(()=>fitHome()).observe(document.querySelector("header")||document.body);
 function bindMap(){
   fitHome();
   const slt=app.querySelector(".sl-tab"); if(slt) slt.onclick=()=>{ if(innerWidth<=700){ slOpen=!slOpen; app.querySelector(".slw").classList.toggle("open",slOpen); } else { slDesk=!slDesk; try{localStorage.setItem("vat-sld",slDesk?"1":"0")}catch(e){} app.querySelector(".mgrid").classList.toggle("slc",!slDesk); } };
