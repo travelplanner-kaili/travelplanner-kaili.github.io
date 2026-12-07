@@ -452,6 +452,21 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:24px}
   main .rlay.slc .rside-l{display:block}
   main .rlay .rs-tab,main .rlay:not(.vis) .rs-tab{display:none}
 }
+/* 2026-12-07 大螢幕西斯汀：背景知識、本廳亮點也放在左邊欄，用頁籤切換 */
+.vtb{display:none}
+@media (min-width:900px){
+  main.wide.vmode{max-width:none}
+  .vtb{display:flex;gap:4px;position:sticky;top:-10px;z-index:2;background:var(--bg);padding:4px 0 8px;margin:-4px 0 6px}
+  .vtb button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:8px 4px;font-size:14px;font-weight:700;cursor:pointer}
+  .vtb button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .vdrawer{width:clamp(370px,28vw,480px)}
+  .vstage>.vbg{right:auto;width:clamp(370px,28vw,480px);z-index:8;box-shadow:4px 0 18px rgba(0,0,0,.25)}
+  .vstage>.vbg .vtb{position:static;margin:0;padding:10px 10px 6px}
+  .vstage>.vbg .vbg-top{display:none}
+  .vstage>.vbg .vbg-in{padding:4px 12px 40px}
+  .vbg-tab,.vhl-tab{display:none!important}
+  .vd-tab{top:12px}
+}
 </style>
 </head>
 <body>
@@ -1275,7 +1290,8 @@ function roomVisual(id,z,r){
   // 右上：切換與縮放
   h+=`<div class="vtools"><div class="vzoom"><button data-z="in" aria-label="放大">＋</button><button data-z="out" aria-label="縮小">－</button><button data-z="all" aria-label="看整張">⤢</button></div></div>`;
   // 左：可伸縮的解說
-  h+=`<aside class="vdrawer${drawerOpen?" open":""}" id="vdrawer"><div class="vd-in">`;
+  const vtb=on=>(r.bg||r.hl)?`<div class="vtb"><button data-v="d"${on==="d"?' class="on"':""}>畫作解說</button>${r.bg?`<button data-v="bg"${on==="bg"?' class="on"':""}>背景知識</button>`:""}${r.hl?`<button data-v="hl"${on==="hl"?' class="on"':""}>本廳亮點</button>`:""}</div>`:"";
+  h+=`<aside class="vdrawer${drawerOpen?" open":""}" id="vdrawer"><div class="vd-in">${vtb("d")}`;
   h+=`<p class="rsub"><span class="m-it">${esc(z.it)}</span></p>`;
   if(r.facts||r.tips){
     h+=`<details class="vinfo"><summary>💡 實用資訊${r.facts?`<span class="vf">${r.facts.map(esc).join("・")}</span>`:""}</summary>`;
@@ -1286,9 +1302,9 @@ function roomVisual(id,z,r){
   }
   h+=`<div class="ilist">${itemsAccordion(r)}</div></div>
      <button class="vd-tab" aria-expanded="${drawerOpen}">${drawerOpen?"◀":"畫作解說 ▶"}</button>${r.bg?`<button class="vbg-tab">背景知識</button>`:""}${r.hl?`<button class="vhl-tab">本廳亮點</button>`:""}</aside>`;
-  if(r.hl) h+=`<div class="vbg vhl" id="vhl" hidden><div class="vbg-top"><b>本廳亮點</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in">${r.hl.map((x,i)=>{const ttl=k=>{for(const g of r.groups)for(const it of g.items)if(it.n===k)return k+" "+it.t;return k;};const pics=x.pics||(x.imgs||[]).flatMap(k=>(IMGS[k]||[]).map(v=>[v[0],v[1]||ttl(k)]));return `<section class="hlc"><h3><span class="hln">${i+1}</span>${esc(x.t)}</h3><p class="hlw">📍 ${esc(x.w)}</p>${pics.length?`<div class="ia-img">${pics.map(([u,c],ii)=>`<button class="hl-pic" data-h="${i}" data-i="${ii}"><img loading="lazy" src="${u}" alt=""><span>${esc(c)}</span></button>`).join("")}</div>`:""}<ul>${x.pts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${x.ref?`<button class="hl-go" data-ref="${x.ref}">在照片上看 ${x.ref} ›</button>`:""}</section>`;}).join("")}</div></div>`;
+  if(r.hl) h+=`<div class="vbg vhl" id="vhl" hidden>${vtb("hl")}<div class="vbg-top"><b>本廳亮點</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in">${r.hl.map((x,i)=>{const ttl=k=>{for(const g of r.groups)for(const it of g.items)if(it.n===k)return k+" "+it.t;return k;};const pics=x.pics||(x.imgs||[]).flatMap(k=>(IMGS[k]||[]).map(v=>[v[0],v[1]||ttl(k)]));return `<section class="hlc"><h3><span class="hln">${i+1}</span>${esc(x.t)}</h3><p class="hlw">📍 ${esc(x.w)}</p>${pics.length?`<div class="ia-img">${pics.map(([u,c],ii)=>`<button class="hl-pic" data-h="${i}" data-i="${ii}"><img loading="lazy" src="${u}" alt=""><span>${esc(c)}</span></button>`).join("")}</div>`:""}<ul>${x.pts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${x.ref?`<button class="hl-go" data-ref="${x.ref}">在照片上看 ${x.ref} ›</button>`:""}</section>`;}).join("")}</div></div>`;
   if(r.img) h+=`<div class="lb" id="lb" hidden><div class="lb-top"><span class="lb-t"></span><button class="lb-x">✕ 關閉</button></div><div class="lb-st"><img alt=""></div><div class="lb-nav"><button class="lb-p">‹</button><span class="lb-c"></span><button class="lb-n">›</button></div><div class="lb-cr">圖：Wikimedia Commons（公有領域）　雙指或滾輪放大，拖曳移動</div></div>`;
-  if(r.bg) h+=`<div class="vbg" id="vbg" hidden><div class="vbg-top"><b>背景知識</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in ia-bg">${r.bg.qa.map(x=>`<details class="bq"><summary><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></summary><ul>${x.list.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`).join("")}</div></div>`;
+  if(r.bg) h+=`<div class="vbg" id="vbg" hidden>${vtb("bg")}<div class="vbg-top"><b>背景知識</b><button class="vbg-x">✕ 關閉</button></div><div class="vbg-in ia-bg">${r.bg.qa.map(x=>`<details class="bq"><summary><span class="bq-q">${esc(x.q)}</span><span class="bq-a">${esc(x.a)}</span></summary><ul>${x.list.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`).join("")}</div></div>`;
   return h+`</div>`;
 }
 function bindVisual(){
@@ -1333,7 +1349,7 @@ function bindVisual(){
   });
   // 解說抽屜
   const tab=drawer.querySelector(".vd-tab");
-  const setDrawer=o=>{drawer.classList.toggle("open",o); tab.textContent=o?"◀":"畫作解說 ▶"; tab.setAttribute("aria-expanded",o); try{if(window.innerWidth>=900)localStorage.setItem("vat-drawer",o?"1":"0")}catch(e){}};
+  const setDrawer=o=>{drawer.classList.toggle("open",o); if(!o&&innerWidth>=900) document.querySelectorAll("#vbg,#vhl").forEach(x=>x.hidden=true); tab.textContent=o?"◀":"畫作解說 ▶"; tab.setAttribute("aria-expanded",o); try{if(window.innerWidth>=900)localStorage.setItem("vat-drawer",o?"1":"0")}catch(e){}};
   tab.onclick=()=>setDrawer(!drawer.classList.contains("open"));
   const lb=document.getElementById("lb");
   if(lb){
@@ -1364,6 +1380,10 @@ function bindVisual(){
   if(vhl){ app.querySelector(".vhl-tab").onclick=()=>{vhl.hidden=false; vhl.querySelector(".vbg-in").scrollTop=0;}; vhl.querySelector(".vbg-x").onclick=()=>vhl.hidden=true;
     vhl.querySelectorAll(".hl-go").forEach(b=>b.onclick=()=>{vhl.hidden=true; open(b.dataset.ref,true);}); }
   if(vbg){ app.querySelector(".vbg-tab").onclick=()=>{vbg.hidden=false; vbg.querySelector(".vbg-in").scrollTop=0;}; vbg.querySelector(".vbg-x").onclick=()=>vbg.hidden=true; }
+  // 大螢幕：左邊頁籤切換 畫作解說／背景知識／本廳亮點（照片不動）
+  app.querySelectorAll(".vtb button").forEach(b=>b.onclick=()=>{ const v=b.dataset.v;
+    if(vbg){ vbg.hidden=v!=="bg"; if(v==="bg") vbg.querySelector(".vbg-in").scrollTop=0; }
+    if(vhl){ vhl.hidden=v!=="hl"; if(v==="hl") vhl.querySelector(".vbg-in").scrollTop=0; } });
   // 對照
   const hi=n=>{ app.querySelectorAll(".vview .badge.gone").forEach(q=>q.classList.remove("gone")); };
   const showG=gi=>{ app.querySelectorAll(".ia-tag").forEach(t=>t.classList.toggle("on",t.dataset.g==gi)); app.querySelectorAll(".ia-gp").forEach(g=>g.hidden=g.dataset.g!=gi); };
