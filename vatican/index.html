@@ -251,8 +251,12 @@ main.vmode{max-width:none;padding:0!important}
 .cl{fill:var(--mute);font-style:italic;opacity:.9;pointer-events:none}
 .pin{fill:var(--route)}
 @media (prefers-color-scheme: dark){ .mz.grn .mb{fill:#3B4A2A} .mz.key .mb{fill:#4A2A2E} }
-.zbtn{position:fixed;right:14px;bottom:18px;z-index:40;display:flex;flex-direction:column;gap:8px}
-.zbtn button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer;line-height:1}
+.offl{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.offl-b{border:1px solid var(--brand);background:var(--card);color:var(--brand);font-weight:800;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer}
+.offl-b:disabled{opacity:.6}
+.offl-s{font-size:13px;color:var(--mute)}
+.zbtn{position:fixed;right:max(10px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-direction:column;gap:6px}
+.zbtn button{width:42px;height:42px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;font-weight:500;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer;padding:0}
 .slw{display:flex;flex-direction:column;min-height:0}
 .slw-in{display:flex;flex-direction:column;flex:1;min-height:0}
 .slw .mlist{flex:1;height:0;min-height:0}
@@ -1150,7 +1154,7 @@ function mapBlock(){
   const F=FLOORS.find(f=>f.k===floorK)||FLOORS[1];
   return `<div class="floors">${FLOORS.map(f=>`<button data-f="${f.k}" class="${f.k===floorK?"on":""}">${f.name}</button>`).join("")}</div>
    <p class="fsub">${esc(F.sub)}</p>
-   <div class="mgrid${slDesk?"":" slc"}"><div class="slw${slOpen?" open":""}"><div class="slw-in">${sideList()}</div><button class="sl-tab" aria-label="展開或收起選單"><span class="tm">☰</span><span class="td">路線／展廳</span></button></div><div class="mright"><div class="mbox">${planMuseum()}</div><div class="zbtn"><button data-z="in" aria-label="放大" title="放大">＋</button><button data-z="out" aria-label="縮小" title="縮小">－</button><button data-z="all" aria-label="看整張" title="看整張">⤢</button></div></div></div>`;
+   <div class="mgrid${slDesk?"":" slc"}"><div class="slw${slOpen?" open":""}"><div class="slw-in">${sideList()}</div><button class="sl-tab" aria-label="展開或收起選單"><span class="tm">☰</span><span class="td">路線／展廳</span></button></div><div class="mright"><div class="mbox">${planMuseum()}</div><div class="zbtn"><button data-z="in" aria-label="放大" title="放大">+</button><button data-z="out" aria-label="縮小" title="縮小">−</button><button data-z="all" aria-label="看整張" title="看整張">⤢</button></div></div></div>`;
 }
 function bindMap(){
   const slt=app.querySelector(".sl-tab"); if(slt) slt.onclick=()=>{ if(innerWidth<=700){ slOpen=!slOpen; app.querySelector(".slw").classList.toggle("open",slOpen); } else { slDesk=!slDesk; try{localStorage.setItem("vat-sld",slDesk?"1":"0")}catch(e){} app.querySelector(".mgrid").classList.toggle("slc",!slDesk); } };
@@ -1191,9 +1195,25 @@ const stops=ZONES.filter(z=>z.id);
 function home(){
   back.hidden=true; ttl.textContent="梵蒂岡博物館 館內導覽"; app.classList.remove("wide","vmode"); document.getElementById("hprev").innerHTML=""; document.getElementById("hnext").innerHTML="";
   let h=`<div class="mapwrap">${mapBlock()}</div>
+  <div class="offl"><button class="offl-b">⬇ 存起來離線用</button><span class="offl-s"></span></div>
   <footer>內容會在出發前持續補上；展品位置以現場為準（館方會換展、修復）。</footer>`;
   app.innerHTML=h; window.scrollTo(0,0);
-  bindMap();
+  bindMap(); bindOffline();
+}
+// 離線：網頁本身打開過就存好了；這裡只把各展廳和西斯汀的作品圖片存起來（已經存過的跳過）
+function allImgUrls(){ const u=new Set();
+  Object.values(IMGS).forEach(a=>a.forEach(v=>u.add(v[0]))); Object.values(WIMG).forEach(v=>u.add(v[0]));
+  ((ROOMS.sistina||{}).hl||[]).forEach(x=>(x.pics||[]).forEach(v=>u.add(v[0]))); return [...u]; }
+function bindOffline(){
+  const b=app.querySelector(".offl-b"), st=app.querySelector(".offl-s"); if(!b) return;
+  if(!("caches" in window)||location.protocol!=="https:"){ b.disabled=true; st.textContent="（這個網址不能離線存）"; return; }
+  const urls=allImgUrls();
+  const count=async()=>{ const c=await caches.open("vatican-img"); let n=0; for(const u of urls) if(await c.match(u)) n++; return n; };
+  count().then(n=>{ st.textContent=n>=urls.length?`✓ 已存好，沒網路也能用`:(n?`已存 ${n}／${urls.length} 張圖`:"建議出發前在 Wi-Fi 下按一次"); });
+  b.onclick=async()=>{ b.disabled=true; const c=await caches.open("vatican-img"); let done=0, fail=0;
+    for(const u of urls){ if(!(await c.match(u))){ try{ const r=await fetch(u,{mode:"no-cors"}); await c.put(u,r); }catch(e){ fail++; } }
+      done++; st.textContent=`下載中…${done}／${urls.length}`; }
+    st.textContent=fail?`存好了，但有 ${fail} 張沒下載到，可以再按一次`:"✓ 已存好，沒網路也能用"; b.disabled=false; };
 }
 
 function itemsAccordion(r){
@@ -1465,7 +1485,7 @@ window.addEventListener("hashchange",route); route();
 .upd-bar button{border:0;border-radius:999px;padding:5px 12px;font:700 13px system-ui,sans-serif;cursor:pointer;background:#9B2C35;color:#fff}.upd-bar .upd-x{background:transparent;color:#fff;padding:4px 6px}.upd-bar small{font-size:11.5px;font-weight:500;opacity:.85}
 .upd-foot{text-align:center;font-size:12px;color:#888;margin:4px 0 18px}</style>
 <script>
-const MAP_UPDATED="2026-12-07 13:02";
+const MAP_UPDATED="2026-12-07 13:09";
 if(/[?&]v=/.test(location.search)) history.replaceState(null,"",location.pathname+location.hash);
 (()=>{ const f=document.createElement("div"); f.className="upd-foot"; f.textContent="最新更新："+MAP_UPDATED; document.body.append(f);
   if(location.protocol!=="https:") return; let shown=false;
