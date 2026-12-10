@@ -188,6 +188,7 @@ function dimDots(fit) {
   if (!LM) return;
   Object.entries(mk).forEach(([id, m]) => { const el = m.getElement(); if (!el) return;
     el.classList.toggle("off", !!walkOn && !walkOn.stops.includes(id));
+    el.classList.toggle("inwalk", !!walkOn && walkOn.stops.includes(id)); if (walkOn) el.style.setProperty("--wc", cvar(walkOn.era));
     el.classList.toggle("dim", !walkOn && !m.es.some(x => efOn.has(x))); });
   if (wLine) { wLine.remove(); wLine = null; }
   if (walkOn) {
@@ -230,9 +231,9 @@ function drawMini() {
 /* 標籤互相重疊時，後面的先藏起來（重要景點優先） */
 function declutter() {
   const kept = [];
-  Object.values(mk).sort((a, b) => b.main - a.main).forEach(m => { const el = m.getElement(), sp = el && el.querySelector("span"); if (!sp) return;
+  Object.values(mk).sort((a, b) => (b.main + (b.getElement()?.classList.contains("inwalk") ? 2 : 0)) - (a.main + (a.getElement()?.classList.contains("inwalk") ? 2 : 0))).forEach(m => { const el = m.getElement(), sp = el && el.querySelector("span"); if (!sp) return;
     sp.style.visibility = "";
-    if (el.classList.contains("off") || el.classList.contains("dim") || (!m.main && LM.getZoom() < 15)) { sp.style.visibility = "hidden"; return; }
+    if (el.classList.contains("off") || el.classList.contains("dim") || (!m.main && !el.classList.contains("inwalk") && LM.getZoom() < 15)) { sp.style.visibility = "hidden"; return; }
     const r = sp.getBoundingClientRect();
     if (kept.some(k => r.left < k.right && r.right > k.left && r.top < k.bottom && r.bottom > k.top)) sp.style.visibility = "hidden"; else kept.push(r); });
 }
