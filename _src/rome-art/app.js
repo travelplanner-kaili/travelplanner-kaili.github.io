@@ -410,7 +410,7 @@ try { const v = localStorage.getItem("art-rome-view2"); if (v && v !== "flow") s
 
 /* 2026-12-10 作品配圖：點圖放大（換成 960px 版，失敗就用原本的小圖），附 Commons 原檔連結 */
 document.addEventListener("click", e => {
-  const im = e.target.closest(".imgs.art img"); if (!im) return;
+  const im = e.target.closest(".imgs img"); if (!im) return;
   const fig = im.closest("figure"), src = im.getAttribute("src");
   const m = src.match(/\/commons\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^/]+)\//), file = m ? m[1] : "";
   const big = src.replace(/\/\d+px-([^/]+)$/, "/960px-$1");

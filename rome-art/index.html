@@ -935,6 +935,8 @@ i.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--m
 @media (max-width:600px){.imgs{grid-template-columns:repeat(3,1fr);gap:6px}.imgs img{height:92px}.imgs figcaption{font-size:12.5px}}
 .imgs.art{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .imgs.art img{height:150px;cursor:zoom-in}
+.imgs img{cursor:zoom-in}
+.imgs figcaption small{display:none}  /* 2026-12-10 她：作者／授權只在點開大圖時顯示 */
 .lbox{position:fixed;inset:0;z-index:9999;background:rgba(20,18,15,.88);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
 .lbox figure{margin:0;max-width:min(960px,100%);text-align:center}
 .lbox img{max-width:100%;max-height:calc(100vh - 120px);display:block;margin:0 auto;object-fit:contain}
@@ -1176,7 +1178,7 @@ const WALKS = [
 ];
 const ROUTE = ["vincoli","campidoglio","minerva","pantheon","luigi","navona","castello","sanpietro"];
 
-const BUILT = "2026-12-11 00:02";
+const BUILT = "2026-12-11 00:03";
 </script>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -1597,7 +1599,7 @@ try { const v = localStorage.getItem("art-rome-view2"); if (v && v !== "flow") s
 
 /* 2026-12-10 作品配圖：點圖放大（換成 960px 版，失敗就用原本的小圖），附 Commons 原檔連結 */
 document.addEventListener("click", e => {
-  const im = e.target.closest(".imgs.art img"); if (!im) return;
+  const im = e.target.closest(".imgs img"); if (!im) return;
   const fig = im.closest("figure"), src = im.getAttribute("src");
   const m = src.match(/\/commons\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^/]+)\//), file = m ? m[1] : "";
   const big = src.replace(/\/\d+px-([^/]+)$/, "/960px-$1");
