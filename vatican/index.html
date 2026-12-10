@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#9B2C35">
-<script>window.MAP_UPDATED="2026-12-10 22:59";</script>
+<script>window.MAP_UPDATED="2026-12-10 23:12";</script>
 <style>
 [hidden] { display: none !important; }
 :root{
@@ -299,6 +299,7 @@ html.fit main{padding-bottom:0} html.fit .mapwrap{margin-bottom:0}
 .mgrid{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:10px;align-items:stretch}
 .mlist{list-style:none;margin:0;padding:2px 2px 2px 0;height:0;min-height:100%;overflow:auto;overscroll-behavior:contain}
 .ms{font-size:11.5px;color:var(--mute);font-weight:700;margin:8px 0 3px 2px}
+.ms.ms-fl{width:fit-content;font-size:14px;color:#fff;background:var(--brand);border-radius:8px;padding:4px 12px;margin:12px 0 6px 2px;letter-spacing:.5px}
 .ms:first-child{margin-top:0}
 .mi{display:flex;align-items:stretch;border-radius:9px;margin:2px 0}
 .mi-b{flex:1;display:flex;align-items:center;gap:5px;border:1px solid transparent;background:none;color:var(--ink);text-align:left;padding:4px 4px;border-radius:9px;font-size:13.5px;line-height:1.25;min-height:36px;cursor:pointer}
@@ -359,8 +360,10 @@ html.fit main{padding-bottom:0} html.fit .mapwrap{margin-bottom:0}
 .no.nob{visibility:hidden}
 .sclink{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14.5px!important;text-decoration:none}
 .sctip{font-size:13px;line-height:1.6;background:#fff3e6;color:#8a4300;border:1px solid #f3c9a0;border-radius:10px;padding:8px 10px;margin:0 4px 8px}
-.scbig-t{margin:2px 6px 8px 40px;font-size:15px;font-weight:700;line-height:1.6;color:#b85a00;background:#fff3e6;border-radius:8px;padding:8px 10px}
+.scbig-t{margin:2px 6px 8px 40px;font-size:13.5px;font-weight:400;line-height:1.6;color:var(--ink);background:#fff3e6;border-radius:8px;padding:8px 10px}
+.scbig-t .scdir{display:block;font-size:15px;font-weight:700;color:#b85a00;margin:6px 0 2px}.scbig-t .scdir:first-child{margin-top:0}.scbig-t u{font-weight:700}
 @media (prefers-color-scheme:dark){.sctip,.scbig-t{background:#3a2412;color:#ffc58f;border-color:#6b3d14}}
+@media (prefers-color-scheme:dark){.scbig-t{color:#f3e6da}.scbig-t .scdir{color:#ffb066}}
 .rs-tab{display:none}
 .rs-tab .tm{display:none}.rs-tab .td{writing-mode:vertical-rl;letter-spacing:2px}
 @media (max-width:979px){ .rs-tab .tm{display:inline} .rs-tab .td{display:none} }
@@ -609,7 +612,7 @@ const ZONES = [
  {id:"pio", zh:"庇護-克里門提諾博物館", it:"Museo Pio Clementino", key:true,
   sub:"八角庭院（勞孔群像、望景樓的阿波羅）、繆斯廳、圓廳、希臘十字廳"},
  {id:"etrusco", br:true, zh:"伊特魯斯坎館", it:"Museo Gregoriano Etrusco", opt:true, sub:"在樓上，看完要下來接回正路，可以略過"},
- {seg:"上樓：三條長廊"},
+ {seg:"⬆ 上樓（到樓上）",fl:1},
  {id:"biga", zh:"雙輪馬車廳", it:"Sala della Biga", sub:"大理石雙輪馬車"},
  {id:"candelabri", zh:"燭台廊", it:"Galleria dei Candelabri", sub:"大理石燭台和雕像"},
  {id:"arazzi", zh:"掛毯陳列室", it:"Galleria degli Arazzi", key:true, sub:"拉斐爾學生設計的掛毯"},
@@ -617,12 +620,12 @@ const ZONES = [
  {id:"sobieski", zh:"索比斯基廳、無染原罪廳", it:"Sala Sobieski・Sala dell'Immacolata", sub:"走向拉斐爾畫室前的兩個大廳：整面牆的巨畫〈索比斯基在維也納〉和無染原罪廳，都是 19 世紀的作品，抬頭看一眼就好"},
  {id:"raffaello", zh:"拉斐爾畫室", it:"Stanze di Raffaello", key:true,
   sub:"原本是教宗儒略二世在梵蒂岡宮樓上的私人套房。1508 年，25 歲的拉斐爾來到羅馬，接手裝飾這四個相連的房間；同一時間，33 歲的米開朗基羅正在不遠處的西斯汀畫天花板。四個房間看得到拉斐爾畫風的變化：從簽字廳的古典和諧，到後來更戲劇化的光影和構圖。"},
- {seg:"下樓：西斯汀"},
+ {seg:"⬇ 下樓（回到主樓層）",fl:1},
  {id:"borgia", zh:"博吉亞居所、現代宗教藝術", it:"Appartamento Borgia・Arte Contemporanea", opt:true,
   sub:"往西斯汀的路上會經過"},
  {id:"sistina", zh:"西斯汀禮拜堂", it:"Cappella Sistina", key:true, done:true,
   sub:"米開朗基羅的天花板和《最後的審判》"},
- {seg:"回程（主樓層）"},
+ {seg:"看完西斯汀：往出口走"},
  {id:"biblioteca", zh:"使徒圖書館走廊", it:"Sala degli Indirizzi・Nozze Aldobrandine・Sala dei Papiri・Museo Cristiano",
   sub:"一條長走廊，從西斯汀一路走回入口那一帶"},
  {id:"pinacoteca", br:true, zh:"梵蒂岡畫廊", it:"Pinacoteca", key:true,
@@ -1438,7 +1441,7 @@ let slOpen=false; // 手機版首頁：左邊選單是否拉出
 let slDesk=(()=>{try{return localStorage.getItem("vat-sld")!=="0"}catch(e){return true}})(); // 電腦版：左邊選單是否展開
 let routeMode=(()=>{try{return localStorage.getItem("vat-rmode")||"official"}catch(e){return "official"}})();
 // 捷徑（她定，2026-12-06）：[號碼, 展廳 id, 名稱, 說明]
-const SHORT=[[1,"entrance","入口","驗票、安檢後，只找 CAPPELLA SISTINA 的指標"],[2,"","四門前廳上樓","不進埃及館、八角庭院，直接上樓（主樓層 → 樓上）"],[3,"candelabri","燭台廊",""],[4,"arazzi","掛毯陳列室",""],[5,"carte","地圖廊","📷 拍照點"],[6,"","地圖廊盡頭的小廳","",`左轉 ←：在同一層經<span class="qn">8</span>索比斯基廳到<span class="qn">9</span>拉斐爾畫室，看完<u>下樓</u>經<span class="qn">10</span>博吉亞居所到<span class="qn">11</span>西斯汀。<br>直走 ↑：正前方的門<u>下樓</u>直達<span class="qn">11</span>西斯汀，跳過拉斐爾畫室。`],[7,"raffaello","拉斐爾畫室","看簽字廳的《雅典學院》；看完下樓往西斯汀"],[8,"sistina","西斯汀禮拜堂","在主樓層（從樓上下樓來）"]];
+const SHORT=[[1,"entrance","入口","驗票、安檢後，只找 CAPPELLA SISTINA 的指標"],[2,"","四門前廳上樓","不進埃及館、八角庭院，直接上樓（主樓層 → 樓上）"],[3,"candelabri","燭台廊",""],[4,"arazzi","掛毯陳列室",""],[5,"carte","地圖廊","📷 拍照點"],[6,"","地圖廊盡頭的小廳","一個白色拱門，左側有路牌，指示兩個方向",`<b class="scdir">左轉 ←　往拉斐爾畫室</b>在同一層經<span class="qn">8</span>索比斯基廳到<span class="qn">9</span>拉斐爾畫室，看完<u>下樓</u>經<span class="qn">10</span>博吉亞居所到<span class="qn">11</span>西斯汀。<b class="scdir">直走 ↑　直達西斯汀</b>正前方的門<u>下樓</u>直達<span class="qn">11</span>西斯汀，跳過拉斐爾畫室。`],[7,"raffaello","拉斐爾畫室","看簽字廳的《雅典學院》；看完下樓往西斯汀"],[8,"sistina","西斯汀禮拜堂","在主樓層（從樓上下樓來）"]];
 // 2026-12-08 她定：同一站裡屬於第三級的那一段，選單用黑字
 const TIER3PART={borgia:"現代宗教藝術",chiaramonti:"基亞拉蒙蒂博物館、"};   // 2026-12-10 她要基亞拉蒙蒂博物館改黑色、新翼保留紅色
 const SHORTNO={}; SHORT.forEach(([n,id])=>{ if(id) SHORTNO[id]=n; });
@@ -1485,7 +1488,7 @@ function sideList(cur){
     h+=`<a class="sctip sclink" href="#entrance">⚡ 誰適合走捷徑 <span aria-hidden="true">›</span></a><ol class="mlist" aria-label="捷徑">`;
     for(const [n,id,t,d,big] of SHORT){
       const bn=id?stopNo(id):"";
-      h+=`<li class="mi scx${id&&(cur||selId)===id?" sel":""}${big?" scbig":""}"><div class="mi-r"><button class="mi-b"${id?` data-id="${id}"`:""} data-noexp="1"><span class="scn3">${n}.</span>${bn?`<span class="no scb2">${bn}</span>`:`<span class="scst" aria-label="捷徑經過的地點">★</span>`}<span class="mi-t">${esc(t)}${d?`<small class="scd">${esc(d)}</small>`:""}</span></button></div>${big?`<div class="scbig-t">${big}</div>`:""}</li>`;
+      h+=`<li class="mi scx${id&&(cur||selId)===id?" sel":""}${big?" scbig":""}"><div class="mi-r"><button class="mi-b"${id?` data-id="${id}"`:""} data-noexp="1"><span class="scn3">${n}.</span>${bn?`<span class="no scb2">${bn}</span>`:`<span class="scst" aria-label="捷徑經過的地點">★</span>`}<span class="mi-t">${esc(t)}${d?`<small class="scd">${esc(d)}</small>`:""}</span></button>${id&&!cur?`<a class="mi-go" href="#${id}" aria-label="進入${esc(t)}">進入 ›</a>`:""}</div>${big?`<div class="scbig-t">${big}</div>`:""}</li>`;
     }
     h+=`</ol><details class="bq scqa"><summary><span class="bq-q">什麼時候去人比較少？</span><span class="bq-a">一般來說，下午 15:30 以後明顯變空。</span></summary><ul>
       <li>上午 09:00–13:00 是大型旅行團和郵輪團的高峰；14:00–15:30 次之；15:30–16:00 以後人明顯變少。</li>
@@ -1495,7 +1498,7 @@ function sideList(cur){
   }
   h+=`<ol class="mlist" aria-label="參觀順序">`;
   for(const z of ZONES){
-    if(z.seg){ h+=`<li class="ms">${esc(z.seg)}</li>`; continue; }
+    if(z.seg){ h+=`<li class="ms${z.fl?" ms-fl":""}">${esc(z.seg)}</li>`; continue; }   // 2026-12-10 她要上下樓清楚一點：fl＝換樓層，紅底白字
     const on=cur?true:floorOf(z.id)===floorK, op=openId===z.id;
     h+=`<li class="mi${z.br?" br":""}${on?"":" off"}${(cur||selId)===z.id?" sel":""}${z.key?" key":""}${op?" open":""}">
       <div class="mi-r"><button class="mi-b" data-id="${z.id}" aria-expanded="${op}"><span class="no${z.br?" br":""}">${stopNo(z.id)}</span><span class="mi-t${TIER[z.id]?" t"+TIER[z.id][0]:""}">${TIER3PART[z.id]?esc(z.zh).replace(esc(TIER3PART[z.id]),`<span class="t3n">${esc(TIER3PART[z.id])}</span>`):esc(z.zh)}${rankHTML(z.id)}</span>${cur?"":`<span class="chev">${op?"▾":"▸"}</span>`}</button>
