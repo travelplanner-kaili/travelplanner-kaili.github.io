@@ -1515,6 +1515,14 @@ document.addEventListener("click",e=>{const b=e.target.closest(".rtabs button");
   const w=app.querySelector(".mapwrap"); if(w){ w.innerHTML=mapBlock(); bindMap(); return; }
   const L2=app.querySelector(".rside-l"); if(L2){ L2.innerHTML=sideList(location.hash.slice(1)); app._rebind&&app._rebind(); }
 });
+// 2026-12-10 她說：小螢幕在展廳頁的選單裡點「誰適合走捷徑」（或點現在這一廳），網址沒變、選單沒關，看起來像沒反應。
+// 點到「就是現在這一頁」的連結時：關掉選單，捲到對應的內容（捷徑說明框，或頁首）。
+document.addEventListener("click",e=>{ const a=e.target.closest('.rside a[href^="#"], .slw a[href^="#"]'); if(!a) return;
+  if(a.getAttribute("href")!==location.hash) return;
+  e.preventDefault(); const rs=document.querySelector(".rside.open"); if(rs) rs.classList.remove("open");
+  const tgt=a.classList.contains("sclink")?document.querySelector(".sc-box"):null;
+  if(tgt) tgt.scrollIntoView({behavior:"smooth",block:"start"}); else scrollTo({top:0,behavior:"smooth"});
+},true);
 function selectZone(id){
   openId=(openId===id&&selId===id)?null:id;
   selId=id;
