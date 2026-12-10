@@ -1146,7 +1146,7 @@ const WALKS = [
 ];
 const ROUTE = ["vincoli","campidoglio","minerva","pantheon","luigi","navona","castello","sanpietro"];
 
-const BUILT = "2026-12-10 23:28";
+const BUILT = "2026-12-10 23:34";
 </script>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -1184,7 +1184,8 @@ function parseMD(src) {
 }
 (async () => {
 let SECS_ALL = SECS_EMBED;
-try { const r = await fetch("rome_art.md", { cache: "no-cache" }); if (r.ok) { const p = parseMD(await r.text()); if (p.some(x => x.qs.length)) SECS_ALL = p; const lm = r.headers.get("last-modified"); if (lm) { const d = new Date(lm); window.__upd = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; } } } catch (e) {}
+// 2026-12-10 她說頁面超慢：實測 GitHub 有時要 20 秒才回 rome_art.md，整頁就卡著不出來。最多等 2.5 秒，等不到就先用網頁裡內嵌的版本（建置時的內容），有新內容時右上角的「內容有更新」會提示。
+try { const ac = new AbortController(), to = setTimeout(() => ac.abort(), 2500); const r = await fetch("rome_art.md", { cache: "no-cache", signal: ac.signal }); if (r.ok) { const tx = await r.text(); clearTimeout(to); const p = parseMD(tx); if (p.some(x => x.qs.length)) SECS_ALL = p; const lm = r.headers.get("last-modified"); if (lm) { const d = new Date(lm); window.__upd = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; } } } catch (e) {}
 
 const MAP_URL = "https://travelplanner-kaili.github.io/rome/";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1389,6 +1390,7 @@ function drawMini() {
     gpsL = L.layerGroup([L.circle(e.latlng, { radius: e.accuracy, color: "#2F7DE1", weight: 1, fillOpacity: .12, interactive: false }), L.circleMarker(e.latlng, { radius: 7, color: "#fff", weight: 2.5, fillColor: "#2F7DE1", fillOpacity: 1, interactive: false })]).addTo(LM); });
   LM.on("locationerror", () => { const b = $(".mctl .gps"); b.classList.remove("wait"); b.title = "無法取得你的位置（請允許定位）"; b.classList.add("err"); setTimeout(() => b.classList.remove("err"), 2500); });
   LM.on("zoomend moveend", declutter);
+  LM.on("click", () => spClose());   // 點地圖空白處關掉景點選單
   dimDots(false); romeData();
 }
 /* 標籤互相重疊時，後面的先藏起來（重要景點優先） */
@@ -1424,6 +1426,8 @@ function spOpen(html) {
 }
 function spClose() { SP.classList.remove("on"); document.body.classList.remove("sp-on"); Object.values(mk).forEach(m => m.getElement()?.classList.remove("sel")); }
 document.addEventListener("keydown", e => { if (e.key === "Escape") spClose(); });
+// 2026-12-10 她要：跟羅馬地圖一樣，點空白處就關掉
+document.addEventListener("click", e => { if (SP.classList.contains("on") && !SP.contains(e.target) && !e.target.closest(".mdot, .mctl")) spClose(); });
 function pulse(id) {
   const m = mk[id]; if (!m) return; const el = m.getElement();
   Object.values(mk).forEach(x => x.getElement()?.classList.remove("sel", "pulse"));
