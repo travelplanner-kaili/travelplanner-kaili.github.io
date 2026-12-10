@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#1A1714">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
+/*LEAFLET_CSS*/
 [hidden]{display:none!important}
 :root{color-scheme:light dark;
   --bg:#F6F2EA;--card:#FFFDF8;--ink:#2B2622;--ink2:#4A423B;--mute:#7A7068;--line:#E3DBCE;--soft:#EFE8DC;
@@ -181,7 +182,6 @@ mark.hit{background:color-mix(in srgb,#E8B04B 40%,transparent);color:inherit;bor
 @media (max-width:960px){.sv{grid-template-columns:1fr;max-width:var(--read);margin:0 auto}}
 .mapbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:var(--shadow);position:sticky;top:110px;align-self:start}
 @media (max-width:960px){.mapbox{position:static}}
-.mapbox svg{width:100%;height:auto;display:block}
 .mapbox .cap{font-size:13px;color:var(--mute);padding:4px 4px 0}
 .dot{cursor:pointer} .dot text{font-size:11.5px;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:3px;font-weight:600}
 .dot.dim{opacity:.15}
@@ -278,6 +278,42 @@ i.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--m
 #mini .tiber{fill:none;stroke:#5B8DB8;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
 @media (prefers-color-scheme:dark){#mini .tiles{opacity:.55}}
 .efilt{margin-top:4px}
+
+/* 2026-12-10 景點對照改成 Leaflet 地圖（只剩地圖） */
+#v-spots .mapbox{position:static;max-width:1088px;margin:0 auto;padding:6px}
+#mini{height:min(72vh,640px);border-radius:2px;background:#e8e4dc;z-index:0}
+@media (max-width:640px){#mini{height:66vh}}
+.efilt{max-width:1088px;margin:4px auto 12px;align-items:center}
+.ef-sep{font-size:13px;color:var(--mute);margin:0 2px 0 8px}
+.mdot i{position:absolute;left:-6.5px;top:-6.5px;width:13px;height:13px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4);box-sizing:border-box}
+.mdot:not(.main) i{width:9px;height:9px;left:-4.5px;top:-4.5px;border-width:1.5px}
+.mdot span{position:absolute;left:9px;top:-10px;white-space:nowrap;font:700 12.5px/1.4 var(--sans);color:#1A1714;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;pointer-events:none}
+.mdot:not(.main) span{font-weight:500;font-size:11.5px}
+.mdot.dim{opacity:.18}.mdot.off{display:none}
+.mctl{display:flex;flex-direction:column;gap:6px}
+.mctl button{width:38px;height:38px;border:1px solid #cfc6b8;border-radius:6px;background:#fff;color:#1A1714;font:700 20px/1 var(--sans);box-shadow:0 1px 4px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;padding:0}
+.mctl button svg{width:20px;height:20px}
+.mctl .gps.wait{color:#2F7DE1;animation:blink 1s infinite}.mctl .gps.err{color:#c0392b}
+@keyframes blink{50%{opacity:.4}}
+@media (prefers-color-scheme:dark){#mini .leaflet-tile-pane{filter:brightness(.78) saturate(.7)}}
+.rspot .latin{margin:-4px 0 8px;color:var(--mute);font-style:italic;font-family:Georgia,serif}
+.rspot .d-icons{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.rspot .icon-act{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px 5px 9px;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink)}
+.rspot .icon-act svg{width:17px;height:17px}
+.rspot .share-note{font-size:13px;color:var(--mute)}
+.rspot .stars{margin:0 0 8px;color:#C9A45C;font-size:15px}.rspot .stars span{color:var(--mute);font-size:13px;margin-right:6px}.rspot .stars i{font-style:normal;color:var(--line)}
+.rt-tabs{display:flex;border-bottom:1px solid var(--line);margin:6px 0 12px}
+.rt-tab{border:0;background:none;padding:8px 14px;font-size:15px;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px}
+.rt-tab[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--c,var(--ink))}
+.tab-alert{display:inline-block;margin-left:4px;background:#c0392b;color:#fff;border-radius:50%;width:16px;height:16px;font-size:11px;line-height:16px;text-align:center}
+.rspot dl{margin:0}.rspot dl>div{margin:0 0 14px}
+.rspot dt{font-weight:700;font-size:14px;color:var(--c,var(--ink));margin-bottom:3px}
+.rspot dd{margin:0;font-size:15.5px;line-height:1.8;color:var(--ink2)}
+.rspot dd ul,.rspot dd ol{margin:4px 0;padding-left:1.2em}.rspot dd li{margin:4px 0}
+.rspot dd h4{margin:10px 0 2px;font-size:14.5px}
+.rspot .warn{background:#fbeae5;color:#8a2a17;border-radius:8px;padding:10px 12px;font-size:14.5px;line-height:1.7;margin:0 0 12px}
+.rspot .warn-jump{border:0;background:#fbeae5;color:#8a2a17;border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600;margin:0 0 12px;text-align:left}
+.rspot .site{color:var(--ren)}
 </style>
 </head>
 <body>
@@ -310,16 +346,7 @@ i.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--m
 
   <section class="view" id="v-spots">
     <div class="efilt" id="efilt"></div>
-    <div class="sv">
-      <div class="mapbox"><svg id="mini" viewBox="0 0 600 470"></svg><div class="cap">■ 是飯店，點圓點開 Google 地圖。底圖 © OpenStreetMap</div></div>
-      <div>
-        <div id="layers"></div>
-        <h3 class="h2" style="margin-top:22px">大師 City Walk</h3>
-        <div id="walks"></div>
-        <h3 class="h2" style="margin-top:22px">一次看四位大師的路線（Q10-1）</h3>
-        <div class="walk" style="--c:var(--ren)"><small>從競技場旁出發，一路往西北走。</small><ol id="r52"></ol></div>
-      </div>
-    </div>
+    <div class="mapbox"><div id="mini"></div><div class="cap">點地圖上的景點看介紹（內容跟羅馬地圖同步）。</div></div>
   </section>
 </main>
 <footer>景點座標取自<a href="../rome/">羅馬地圖</a>。最新更新：<span id="upd"></span>　<a href="https://github.com/travelplanner-kaili/travelplanner-kaili.github.io/edit/main/rome-art/rome_art.md" target="_blank" rel="noopener" style="color:var(--mute)">（作者用）編輯內容</a></footer>
@@ -330,6 +357,7 @@ const SECS_EMBED = /*QA*/[];
 const SPOTS = /*SPOTS*/{};
 /*CONTENT*/
 </script>
+<script>/*LEAFLET_JS*/</script>
 <script src="app.js"></script>
 </body>
 </html>

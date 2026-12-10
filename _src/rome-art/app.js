@@ -160,61 +160,134 @@ function buildFlow() {
 }
 
 /* ---------- 景點對照 ---------- */
-let drawn = false, efOn = new Set(ERAS.map(e => e.id));
+/* 2026-12-10 她改：文字景點列表全刪，只留地圖。地圖改成 Leaflet（跟羅馬地圖同一種底圖），右下角放大／縮小／GPS；
+   上面一排時代按鈕＋路線按鈕（大師 City Walk、Q10-1），按路線只顯示那條路上的景點。
+   點地圖上的景點 → 打開抽屜，內容直接讀羅馬地圖（../rome/index.html 裡的 SPOTS），所以兩邊永遠同步。 */
+let drawn = false, efOn = new Set(ERAS.map(e => e.id)), walkOn = null, LM = null, wLine = null, gpsL = null;
+const mk = {};
+const RTS = WALKS.concat([{ id: "q10-1", name: "四位大師一次看（Q10-1）", era: "ren", stops: ROUTE }]);
+const rc = v => v.startsWith("var(") ? getComputedStyle(document.documentElement).getPropertyValue(v.slice(4, -1)).trim() : v;
 function buildSpots() {
-  $("#efilt").innerHTML = ERAS.map(e => `<button data-e="${e.id}" aria-pressed="true" style="--c:${cvar(e.id)}">${e.name}</button>`).join("");
-  $("#layers").innerHTML = ERAS.map(e => {
-    const list = Object.keys(SPOTINFO).filter(id => spotEras(id).includes(e.id));
-    return `<div class="layer" data-e="${e.id}" style="--c:${cvar(e.id)}"><h3>${e.name}<small>${e.yr}</small></h3>${list.map(id => `<div class="sc" data-s="${id}" style="--c:${cvar(spotEras(id)[0])}"><span class="d"></span><div><b>${esc(SPOTS[id].n)}</b><small>${linkify(esc(SPOTINFO[id][1]))}</small></div></div>`).join("")}</div>`;
-  }).join("");
-  $("#walks").innerHTML = WALKS.map(w => `<div class="walk" style="--c:${cvar(w.era)}"><b>${w.name}</b><ol>${w.stops.map(s => `<li><button class="sp" data-s="${s}">${esc(SPOTS[s].n)}</button></li>`).join("")}</ol></div>`).join("");
-  $("#r52").innerHTML = ROUTE.map(s => `<li><button class="sp" data-s="${s}">${esc(SPOTS[s].n)}</button></li>`).join("");
-  $$("#efilt button").forEach(b => b.addEventListener("click", () => {
-    const e = b.dataset.e;
+  $("#efilt").innerHTML = ERAS.map(e => `<button data-e="${e.id}" aria-pressed="true" style="--c:${cvar(e.id)}">${e.name}</button>`).join("")
+    + `<span class="ef-sep">路線</span>` + RTS.map(w => `<button data-w="${w.id}" aria-pressed="false" style="--c:${cvar(w.era)}">${esc(w.name)}</button>`).join("");
+  $$("#efilt button[data-e]").forEach(b => b.addEventListener("click", () => {
+    const e = b.dataset.e; walkOn = null;
     if (efOn.size === ERAS.length) efOn = new Set([e]); else if (efOn.has(e) && efOn.size > 1) efOn.delete(e); else efOn.add(e);
-    $$("#efilt button").forEach(x => x.setAttribute("aria-pressed", efOn.has(x.dataset.e)));
-    $$("#layers .layer").forEach(l => l.hidden = !efOn.has(l.dataset.e));
-    dimDots();
+    paintFilt(); dimDots(true);
+  }));
+  $$("#efilt button[data-w]").forEach(b => b.addEventListener("click", () => {
+    const w = RTS.find(x => x.id === b.dataset.w); walkOn = walkOn === w ? null : w;
+    paintFilt(); dimDots(true);
   }));
 }
-const dimDots = () => $$("#mini .dot").forEach(d => d.classList.toggle("dim", !d.dataset.e.split(" ").some(x => efOn.has(x))));
-const TIBER = [[41.923, 12.466801], [41.918, 12.468999], [41.914, 12.470499], [41.910001, 12.4724], [41.906501, 12.4741], [41.904001, 12.472801], [41.9024, 12.470499], [41.901599, 12.466801], [41.900501, 12.464801], [41.8985, 12.463399], [41.8955, 12.465701], [41.8925, 12.470499], [41.8913, 12.473999], [41.890499, 12.476999], [41.8893, 12.479301], [41.8862, 12.4795], [41.883, 12.477801], [41.8805, 12.474201], [41.877999, 12.4718], [41.876, 12.47], [41.8735, 12.468999]]; // 台伯河：跟羅馬地圖用同一條線
+function paintFilt() {
+  $$("#efilt button[data-e]").forEach(x => x.setAttribute("aria-pressed", !walkOn && efOn.has(x.dataset.e)));
+  $$("#efilt button[data-w]").forEach(x => x.setAttribute("aria-pressed", !!walkOn && walkOn.id === x.dataset.w));
+}
+function dimDots(fit) {
+  if (!LM) return;
+  Object.entries(mk).forEach(([id, m]) => { const el = m.getElement(); if (!el) return;
+    el.classList.toggle("off", !!walkOn && !walkOn.stops.includes(id));
+    el.classList.toggle("dim", !walkOn && !m.es.some(x => efOn.has(x))); });
+  if (wLine) { wLine.remove(); wLine = null; }
+  if (walkOn) {
+    const ll = walkOn.stops.filter(id => SPOTS[id]).map(id => [SPOTS[id].lat, SPOTS[id].lon]);
+    wLine = L.polyline(ll, { color: rc(cvar(walkOn.era)), weight: 4, opacity: .85, dashArray: "8 7", interactive: false }).addTo(LM);
+    if (fit) LM.fitBounds(wLine.getBounds(), { paddingTopLeft: [30, 30], paddingBottomRight: [110, 60], animate: false });
+  } else if (fit) LM.fitBounds(allB, { paddingTopLeft: [16, 16], paddingBottomRight: [90, 16], animate: false });
+  setTimeout(declutter, 350);
+}
+let allB = null;
+const TIBER = [[41.923, 12.466801], [41.918, 12.468999], [41.914, 12.470499], [41.910001, 12.4724], [41.906501, 12.4741], [41.904001, 12.472801], [41.9024, 12.470499], [41.901599, 12.466801], [41.900501, 12.464801], [41.8985, 12.463399], [41.8955, 12.465701], [41.8925, 12.470499], [41.8913, 12.473999], [41.890499, 12.476999], [41.8893, 12.479301], [41.8862, 12.4795], [41.883, 12.477801], [41.8805, 12.474201], [41.877999, 12.4718], [41.876, 12.47], [41.8735, 12.468999]];
 function drawMini() {
-  const all = [...new Set(Object.keys(SPOTINFO).concat(WALKS.flatMap(w => w.stops)))].filter(id => SPOTS[id]);
-  const pts = all.concat("hotel").map(id => SPOTS[id]);
-  const la0 = Math.min(...pts.map(p => p.lat)) - .0025, la1 = Math.max(...pts.map(p => p.lat)) + .0025;
-  const lo0 = Math.min(...pts.map(p => p.lon)) - .006, lo1 = Math.max(...pts.map(p => p.lon)) + .006;
-  // 2026-12-10 改用網路麥卡托投影，底下墊 OpenStreetMap 圖磚（跟羅馬地圖同一種底圖），再畫台伯河
-  const z = Math.round(Math.log2(5.5 * 360 / (lo1 - lo0)));
-  const mx = lon => (lon + 180) / 360 * 256 * 2 ** z, my = lat => { const r = lat * Math.PI / 180; return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 256 * 2 ** z; };
-  const X0 = mx(lo0), Y0 = my(la1), W = 600, sx = W / (mx(lo1) - X0), H = (my(la0) - Y0) * sx;
-  $("#mini").setAttribute("viewBox", `0 0 ${W} ${H.toFixed(0)}`);
-  const P = s => [(mx(s.lon) - X0) * sx, (my(s.lat) - Y0) * sx];
-  let g = `<g class="tiles">`;
-  for (let tx = Math.floor(X0 / 256); tx * 256 < mx(lo1); tx++) for (let ty = Math.floor(Y0 / 256); ty * 256 < my(la0); ty++)
-    g += `<image href="https://tile.openstreetmap.org/${z}/${tx}/${ty}.png" x="${((tx * 256 - X0) * sx).toFixed(2)}" y="${((ty * 256 - Y0) * sx).toFixed(2)}" width="${(256 * sx + .6).toFixed(2)}" height="${(256 * sx + .6).toFixed(2)}" preserveAspectRatio="none"/>`;
-  g += `</g><path class="tiber" d="M${TIBER.map(([a, o]) => P({ lat: a, lon: o }).map(v => v.toFixed(1)).join(",")).join(" L")}"/>`;
+  const all = [...new Set(Object.keys(SPOTINFO).concat(RTS.flatMap(w => w.stops)))].filter(id => SPOTS[id]);
+  LM = L.map("mini", { zoomControl: false, zoomSnap: .5 });
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(LM);
+  LM.attributionControl.setPrefix(false);
+  L.polyline(TIBER, { color: "#5B8DB8", weight: 5, opacity: .65, interactive: false }).addTo(LM);   // 台伯河：跟羅馬地圖同一條線
   all.forEach(id => {
-    const [x, y] = P(SPOTS[id]); const es = spotEras(id); const main = SPOTINFO[id];
-    const ring = es.length > 1 ? `<circle r="10" fill="none" stroke="${cvar(es[1])}" stroke-width="2.5"/>` : "";
-    g += `<g class="dot" data-s="${id}" data-e="${es.join(" ") || "x"}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})">${ring}<circle r="${main ? 6.5 : 4.5}" fill="${main ? cvar(es[0]) : "var(--mute)"}" stroke="var(--card)" stroke-width="1.5"/>${main ? `<text>${esc(SPOTS[id].n)}</text>` : ""}<circle r="16" fill="transparent"/></g>`;
+    const s = SPOTS[id], es = spotEras(id), main = !!SPOTINFO[id], c = main ? cvar(es[0]) : "var(--mute)";
+    const ring = es.length > 1 ? `box-shadow:0 0 0 2px #fff,0 0 0 4.5px ${cvar(es[1])};` : "";
+    const icon = L.divIcon({ className: "mdot" + (main ? " main" : ""), iconSize: [0, 0], html: `<i style="background:${c};${ring}"></i><span>${esc(s.n)}</span>` });
+    mk[id] = L.marker([s.lat, s.lon], { icon, keyboard: false, riseOnHover: true }).addTo(LM).on("click", () => mapSpot(id));
+    mk[id].es = es; mk[id].main = main;
   });
-  const [hx, hy] = P(SPOTS.hotel);
-  g += `<g transform="translate(${hx},${hy})"><rect x="-6" y="-6" width="12" height="12" fill="var(--ink)" stroke="var(--card)" stroke-width="1.5"/></g>`;
-  $("#mini").innerHTML = g;
-  const vb = $("#mini").viewBox.baseVal, ob = [];
-  $$("#mini g").forEach(gr => { if (!gr.transform.baseVal.length) return; const m = gr.transform.baseVal[0].matrix; ob.push([m.e - 7, m.f - 7, m.e + 7, m.f + 7]); });
-  const hit = r => r[0] < 2 || r[2] > vb.width - 2 || r[1] < 2 || r[3] > vb.height - 2 || ob.some(o => r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1]);
-  $$("#mini .dot text").forEach(t => {
-    const b = t.getBBox(), m = t.parentNode.transform.baseVal[0].matrix, w = b.width, h = b.height;
-    const opts = [[10, 4, "start"], [-10, 4, "end"], [-w / 2, -10, "start"], [-w / 2, 17, "start"], [10, -8, "start"], [10, 16, "start"], [-10, -8, "end"], [-10, 16, "end"]];
-    for (const [dx, dy, an] of opts) {
-      const x0 = an === "end" ? m.e + dx - w : m.e + dx, r = [x0, m.f + dy - h * .78, x0 + w, m.f + dy + h * .22];
-      if (!hit(r)) { t.setAttribute("x", dx); t.setAttribute("y", dy); t.setAttribute("text-anchor", an); ob.push(r); return; }
-    }
-    t.remove();
-  });
-  dimDots();
+  allB = L.latLngBounds(all.map(id => [SPOTS[id].lat, SPOTS[id].lon]));
+  LM.fitBounds(allB, { paddingTopLeft: [16, 16], paddingBottomRight: [90, 16], animate: false });
+  const Ctl = L.Control.extend({ options: { position: "bottomright" }, onAdd() {
+    const d = L.DomUtil.create("div", "mctl");
+    d.innerHTML = `<button type="button" data-z="1" aria-label="放大" title="放大">＋</button><button type="button" data-z="-1" aria-label="縮小" title="縮小">－</button><button type="button" class="gps" aria-label="我的位置" title="我的位置"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5" stroke="currentColor" stroke-width="2"/></svg></button>`;
+    L.DomEvent.disableClickPropagation(d);
+    d.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.z) LM.setZoom(LM.getZoom() + +b.dataset.z); else { b.classList.add("wait"); LM.locate({ setView: true, maxZoom: 16 }); } });
+    return d; } });
+  new Ctl().addTo(LM);
+  LM.on("locationfound", e => { $(".mctl .gps").classList.remove("wait"); if (gpsL) gpsL.remove();
+    gpsL = L.layerGroup([L.circle(e.latlng, { radius: e.accuracy, color: "#2F7DE1", weight: 1, fillOpacity: .12, interactive: false }), L.circleMarker(e.latlng, { radius: 7, color: "#fff", weight: 2.5, fillColor: "#2F7DE1", fillOpacity: 1, interactive: false })]).addTo(LM); });
+  LM.on("locationerror", () => { const b = $(".mctl .gps"); b.classList.remove("wait"); b.title = "無法取得你的位置（請允許定位）"; b.classList.add("err"); setTimeout(() => b.classList.remove("err"), 2500); });
+  LM.on("zoomend moveend", declutter);
+  dimDots(false); romeData();
+}
+/* 標籤互相重疊時，後面的先藏起來（重要景點優先） */
+function declutter() {
+  const kept = [];
+  Object.values(mk).sort((a, b) => b.main - a.main).forEach(m => { const el = m.getElement(), sp = el && el.querySelector("span"); if (!sp) return;
+    sp.style.visibility = "";
+    if (el.classList.contains("off") || el.classList.contains("dim") || (!m.main && LM.getZoom() < 15)) { sp.style.visibility = "hidden"; return; }
+    const r = sp.getBoundingClientRect();
+    if (kept.some(k => r.left < k.right && r.right > k.left && r.top < k.bottom && r.bottom > k.top)) sp.style.visibility = "hidden"; else kept.push(r); });
+}
+/* 羅馬地圖的景點資料：每次打開頁面直接讀 ../rome/index.html，羅馬地圖改了這裡就跟著變 */
+let RMP = null;
+const romeData = () => RMP || (RMP = fetch("../rome/index.html", { cache: "no-cache" }).then(r => r.text()).then(h => {
+  const grab = k => { const i = h.indexOf(k); if (i < 0) return null; const j = i + k.length; let d = 0, q = false;
+    for (let n = j; n < h.length; n++) { const ch = h[n];
+      if (q) { if (ch === "\\") n++; else if (ch === '"') q = false; continue; }
+      if (ch === '"') q = true; else if (ch === "[" || ch === "{") d++; else if (ch === "]" || ch === "}") { if (!--d) return JSON.parse(h.slice(j, n + 1)); } }
+    return null; };
+  const S = grab("const SPOTS = ") || [], GQ = grab("const GQ = ") || {}, CAT = {};
+  ((h.match(/const CAT = \{[\s\S]*?\n\};/) || [""])[0]).replace(/(\w+): \{ label: "([^"]+)"/g, (_, k, l) => { CAT[k] = l; });
+  return { S: Object.fromEntries(S.map(s => [s.id, s])), GQ, CAT };
+}).catch(() => ({ S: {}, GQ: {}, CAT: {} })));
+const GPIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5c0 4.9 6.5 12.5 6.5 12.5s6.5-7.6 6.5-12.5A6.5 6.5 0 0 0 12 2.5zm0 9a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>';
+const SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6" fill="currentColor"/><circle cx="6" cy="12" r="2.6" fill="currentColor"/><circle cx="18" cy="18.5" r="2.6" fill="currentColor"/><path d="M8.3 10.8 15.7 6.7M8.3 13.2l7.4 4.1" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
+async function mapSpot(id) {
+  const D = await romeData(), s = D.S[id], a = SPOTS[id], es = spotEras(id);
+  const L2 = x => `<ul>${x.map(t => typeof t === "string" ? `<li>${esc(t)}</li>` : `<li>${esc(t.t)} ${(t.links || []).map(l => `<a class="site" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l[1])}" target="_blank" rel="noopener">📍 ${esc(l[0])} ↗</a>`).join(" ")}</li>`).join("")}</ul>`;
+  const g = s ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((D.GQ[id] || s.latin.split(/ \/ | – /)[0]) + " Roma") : spotG(id);
+  const top = `<div class="eyebrow" style="--c:${cvar(es[0])}">${s && D.CAT[s.cat] ? esc(D.CAT[s.cat]) : es.map(e => ERA[e].name).join("・")}</div>
+    <h2>${esc(s ? s.name : a.n)}</h2><p class="latin">${esc(s ? s.latin : a.l)}</p>
+    <div class="d-icons"><a class="icon-act" href="${esc(g)}" target="_blank" rel="noopener" title="Google 地圖" aria-label="在 Google 地圖開啟">${GPIN}<span>Google 地圖</span></a><button class="icon-act" type="button" id="d-share" title="分享" aria-label="分享 Google 地圖連結">${SHARE}<span>分享</span></button><span class="share-note" role="status" aria-live="polite"></span></div>`;
+  if (!s) { openDrawer(`<div class="rspot">${top}</div>`); bindShare(g, a.n); return; }
+  const hasPrac = !!(s.warn || s.remind || s.hours || s.when || s.stay || s.price || s.site || s.pass || s.transport);
+  openDrawer(`<div class="rspot" style="--c:${cvar(es[0])}">${top}
+    ${s.stars ? `<p class="stars"><span>必去指數</span>${"★".repeat(s.stars)}<i>${"★".repeat(5 - s.stars)}</i></p>` : ""}
+    ${hasPrac ? `<div class="rt-tabs" role="tablist"><button class="rt-tab" type="button" data-tab="info" aria-selected="true">介紹</button><button class="rt-tab" type="button" data-tab="tips" aria-selected="false">💡 實用資訊${s.warn ? '<span class="tab-alert">!</span>' : ""}</button></div>` : ""}
+    <div class="rt-panel" data-panel="info">
+      ${s.warn ? `<button class="warn-jump" type="button">⚠ 有開放或預約限制，點這裡看「實用資訊」</button>` : ""}
+      <dl><div><dt>特色</dt><dd>${esc(s.feature)}</dd></div>
+      ${s.tips ? `<div><dt>看點</dt><dd>${L2(s.tips)}</dd></div>` : ""}
+      ${s.howto ? `<div><dt>怎麼玩：一個下午到晚上</dt><dd><p>${esc(s.howto.intro)}</p><ol>${s.howto.items.map(([h, x]) => `<li><b>${esc(h)}</b><br>${esc(x)}</li>`).join("")}</ol></dd></div>` : ""}
+      ${s.links ? `<div><dt>相關連結</dt><dd><ul>${s.links.map(l => `<li><a class="site" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])} ↗</a></li>`).join("")}</ul></dd></div>` : ""}</dl></div>
+    ${hasPrac ? `<div class="rt-panel" data-panel="tips" hidden>
+      ${s.warn ? `<div class="warn">⚠ ${esc(s.warn)}</div>` : ""}<dl>
+      ${s.hours ? `<div><dt>${s.cat === "base" ? "服務資訊" : "營業時間"}</dt><dd>${L2(s.hours)}</dd></div>` : ""}
+      ${s.when ? `<div><dt>合適旅遊時段</dt><dd>${esc(s.when)}</dd></div>` : ""}
+      ${s.stay ? `<div><dt>建議停留時間</dt><dd>${esc(s.stay)}</dd></div>` : ""}
+      ${s.transport ? `<div><dt>交通方式</dt><dd>${s.transport.map(([h, items]) => `<h4>${esc(h)}</h4>${L2(items)}`).join("")}</dd></div>` : ""}
+      ${s.price ? `<div><dt>票價</dt><dd>${esc(s.price)}</dd></div>` : ""}
+      ${s.pass ? `<div><dt>聯票包含</dt><dd>${L2(s.pass)}</dd></div>` : ""}
+      ${s.site ? `<div><dt>官方網站</dt><dd><a class="site" href="${esc(s.site[1])}" target="_blank" rel="noopener">${esc(s.site[0])} ↗</a></dd></div>` : ""}
+      ${s.remind ? `<div><dt>小提醒</dt><dd>${L2(s.remind)}</dd></div>` : ""}</dl></div>` : ""}</div>`);
+  const tab = t => { dr.querySelectorAll(".rt-tab").forEach(x => x.setAttribute("aria-selected", x.dataset.tab === t)); dr.querySelectorAll(".rt-panel").forEach(p => p.hidden = p.dataset.panel !== t); };
+  dr.querySelectorAll(".rt-tab").forEach(b => b.addEventListener("click", () => tab(b.dataset.tab)));
+  dr.querySelector(".warn-jump")?.addEventListener("click", () => tab("tips"));
+  bindShare(g, s.name);
+}
+function bindShare(url, name) {
+  $("#d-share").addEventListener("click", async () => { const n = dr.querySelector(".share-note");
+    if (navigator.share) { try { await navigator.share({ title: name, url }); } catch (e) {} return; }
+    try { await navigator.clipboard.writeText(url); n.textContent = "已複製 Google 地圖連結"; } catch (e) { n.textContent = url; }
+    setTimeout(() => { n.textContent = ""; }, 3000); });
 }
 
 /* ---------- drawer ---------- */
@@ -248,7 +321,7 @@ function setView(v, keep) {
   $$("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === v));
   $$("section.view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
   if (!keep) window.scrollTo(0, 0);
-  if (v === "spots" && !drawn) { drawMini(); drawn = true; }
+  if (v === "spots") { if (!drawn) { drawMini(); drawn = true; } else LM.invalidateSize(); }
   try { localStorage.setItem("art-rome-view2", v); } catch (e) {}
 }
 function gotoQ(id) {
