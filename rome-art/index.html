@@ -1199,7 +1199,7 @@ const WALKS = [
 ];
 const ROUTE = ["vincoli","campidoglio","minerva","pantheon","luigi","navona","castello","sanpietro"];
 
-const BUILT = "2026-12-11 00:13";
+const BUILT = "2026-12-11 00:22";
 </script>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -1613,7 +1613,7 @@ try { const v = localStorage.getItem("art-rome-view2"); if (v && v !== "flow") s
       if (!s || s === base || shown) return; shown = true;
       const bar = document.createElement("div"); bar.className = "upd-bar"; bar.setAttribute("role", "status");
       bar.innerHTML = '<span>內容有更新</span><button type="button" class="upd-go">更新</button><button type="button" class="upd-x" aria-label="先不要">×</button>';
-      bar.querySelector(".upd-go").addEventListener("click", () => location.replace(location.pathname + "?v=" + Date.now() + location.hash));
+      bar.querySelector(".upd-go").addEventListener("click", () => { bar.remove(); location.replace(location.pathname + "?v=" + Date.now() + location.hash); });   // 2026-12-10 她說按了更新條不會馬上消失：新頁面下載要幾秒，先把提示拿掉
       bar.querySelector(".upd-x").addEventListener("click", () => bar.remove());
       document.body.append(bar);
     }); };
