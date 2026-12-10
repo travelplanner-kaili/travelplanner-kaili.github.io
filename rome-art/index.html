@@ -948,7 +948,8 @@ i.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--m
 .ef-sep{font-size:13px;color:var(--mute);margin:0 2px 0 8px}
 .mdot i{position:absolute;left:-6.5px;top:-6.5px;width:13px;height:13px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4);box-sizing:border-box}
 .mdot:not(.main) i{width:9px;height:9px;left:-4.5px;top:-4.5px;border-width:1.5px}
-.mdot span{position:absolute;left:9px;top:-10px;white-space:nowrap;font:700 12.5px/1.4 var(--sans);color:#1A1714;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;pointer-events:none}
+.mdot span{position:absolute;left:9px;top:-10px;white-space:nowrap;font:700 12.5px/1.4 var(--sans);color:#1A1714;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;cursor:pointer}
+.mdot i:after{content:"";position:absolute;inset:-9px;border-radius:50%}  /* 手指好點：圓點外圍多 9px 可以點 */
 .mdot:not(.main) span{font-weight:500;font-size:11.5px}
 .mdot.inwalk:not(.main) i{background:var(--wc)!important;width:13px;height:13px;left:-6.5px;top:-6.5px;border-width:2px}
 .mdot.inwalk span{font-weight:700;font-size:12.5px}
@@ -977,6 +978,19 @@ i.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--m
 .rspot .warn{background:#fbeae5;color:#8a2a17;border-radius:8px;padding:10px 12px;font-size:14.5px;line-height:1.7;margin:0 0 12px}
 .rspot .warn-jump{border:0;background:#fbeae5;color:#8a2a17;border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600;margin:0 0 12px;text-align:left}
 .rspot .site{color:var(--ren)}
+
+/* 2026-12-10 景點選單：電腦從左邊滑出（不加遮罩，地圖照樣能點），手機從下面滑出 */
+.sp-panel{position:fixed;z-index:35;left:0;top:0;bottom:0;width:min(420px,92vw);background:var(--card);box-shadow:6px 0 30px rgba(0,0,0,.2);overflow:auto;overscroll-behavior:contain;padding:18px 22px 40px;transform:translateX(-105%);transition:transform .25s ease}
+.sp-panel.on{transform:none}
+.sp-panel .x{position:sticky;top:0;float:right;border:0;background:var(--soft);border-radius:50%;width:34px;height:34px;font-size:19px;line-height:34px;margin-left:8px}
+.sp-panel h2{font:700 22px/1.4 var(--serif);margin:4px 0 4px}
+.sp-panel .eyebrow{font-size:13px;font-weight:700;color:var(--c,var(--mute))}
+@media (max-width:640px){.sp-panel{left:0;right:0;top:auto;width:auto;max-height:52vh;border-radius:16px 16px 0 0;transform:translateY(105%);box-shadow:0 -6px 30px rgba(0,0,0,.2);padding:8px 18px 32px}
+  .sp-panel:before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}}
+.mdot.sel i{transform:scale(1.35);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--pc),0 1px 4px rgba(0,0,0,.4)!important}
+.mdot.pulse:before,.mdot.pulse:after{content:"";position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;border:3px solid var(--pc);box-sizing:border-box;animation:mpulse 1.3s ease-out 2;pointer-events:none}
+.mdot.pulse:after{animation-delay:.45s;opacity:0}
+@keyframes mpulse{0%{transform:scale(1);opacity:.95}100%{transform:scale(4.2);opacity:0}}
 </style>
 </head>
 <body>
@@ -1117,7 +1131,7 @@ const WALKS = [
 ];
 const ROUTE = ["vincoli","campidoglio","minerva","pantheon","luigi","navona","castello","sanpietro"];
 
-const BUILT = "2026-12-10 23:08";
+const BUILT = "2026-12-10 23:16";
 </script>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -1379,18 +1393,39 @@ const romeData = () => RMP || (RMP = fetch("../rome/index.html", { cache: "no-ca
 }).catch(() => ({ S: {}, GQ: {}, CAT: {} })));
 const GPIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5c0 4.9 6.5 12.5 6.5 12.5s6.5-7.6 6.5-12.5A6.5 6.5 0 0 0 12 2.5zm0 9a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>';
 const SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6" fill="currentColor"/><circle cx="6" cy="12" r="2.6" fill="currentColor"/><circle cx="18" cy="18.5" r="2.6" fill="currentColor"/><path d="M8.3 10.8 15.7 6.7M8.3 13.2l7.4 4.1" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
+/* 2026-12-10 她要：點地圖上的景點 → 圈圈同心圓往外擴散＋從左邊滑出景點選單（電腦）；手機從下面滑出，地圖留在上面看得到 */
+const SP = document.createElement("aside"); SP.className = "sp-panel"; SP.setAttribute("aria-live", "polite"); document.body.appendChild(SP);
+const narrow = () => innerWidth <= 640;
+function spOpen(html) {
+  SP.innerHTML = `<button class="x" type="button" aria-label="關閉">×</button>` + html; SP.scrollTop = 0;
+  SP.querySelector(".x").addEventListener("click", spClose);
+  SP.classList.add("on"); document.body.classList.add("sp-on");
+}
+function spClose() { SP.classList.remove("on"); document.body.classList.remove("sp-on"); Object.values(mk).forEach(m => m.getElement()?.classList.remove("sel")); }
+document.addEventListener("keydown", e => { if (e.key === "Escape") spClose(); });
+function pulse(id) {
+  const m = mk[id]; if (!m) return; const el = m.getElement();
+  Object.values(mk).forEach(x => x.getElement()?.classList.remove("sel", "pulse"));
+  el.style.setProperty("--pc", m.main ? cvar(m.es[0]) : walkOn ? cvar(walkOn.era) : "var(--ink2)");
+  void el.offsetWidth; el.classList.add("sel", "pulse"); clearTimeout(el._pt); el._pt = setTimeout(() => el.classList.remove("pulse"), 2700);
+  // 讓景點留在選單沒蓋到的地方
+  const r = $("#mini").getBoundingClientRect();
+  if (narrow()) { window.scrollTo({ top: scrollY + r.top - 96, behavior: "smooth" }); const vis = innerHeight * .48 - 96, cover = Math.max(0, r.height - vis); LM.panInside(m.getLatLng(), { paddingTopLeft: [30, 30], paddingBottomRight: [30, cover + 24] }); }
+  else { const cover = Math.max(0, Math.min(440, innerWidth) - r.left); LM.panInside(m.getLatLng(), { paddingTopLeft: [cover + 40, 40], paddingBottomRight: [60, 40] }); }
+}
 let RMD = null;
 async function mapSpot(id) {
-  if (!RMD) { const a0 = SPOTS[id]; openDrawer(`<div class="rspot"><h2>${esc(a0.n)}</h2><p class="latin">${esc(a0.l)}</p><p style="color:var(--mute)">介紹載入中…</p></div>`); RMD = await romeData(); if (!dr.classList.contains("on")) return; }
+  pulse(id);
+  if (!RMD) { const a0 = SPOTS[id]; spOpen(`<div class="rspot"><h2>${esc(a0.n)}</h2><p class="latin">${esc(a0.l)}</p><p style="color:var(--mute)">介紹載入中…</p></div>`); RMD = await romeData(); if (!SP.classList.contains("on")) return; }
   const D = RMD, s = D.S[id], a = SPOTS[id], es = spotEras(id);
   const L2 = x => `<ul>${x.map(t => typeof t === "string" ? `<li>${esc(t)}</li>` : `<li>${esc(t.t)} ${(t.links || []).map(l => `<a class="site" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l[1])}" target="_blank" rel="noopener">📍 ${esc(l[0])} ↗</a>`).join(" ")}</li>`).join("")}</ul>`;
   const g = s ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((D.GQ[id] || s.latin.split(/ \/ | – /)[0]) + " Roma") : spotG(id);
   const top = `<div class="eyebrow" style="--c:${cvar(es[0])}">${s && D.CAT[s.cat] ? esc(D.CAT[s.cat]) : es.map(e => ERA[e].name).join("・")}</div>
     <h2>${esc(s ? s.name : a.n)}</h2><p class="latin">${esc(s ? s.latin : a.l)}</p>
     <div class="d-icons"><a class="icon-act" href="${esc(g)}" target="_blank" rel="noopener" title="Google 地圖" aria-label="在 Google 地圖開啟">${GPIN}<span>Google 地圖</span></a><button class="icon-act" type="button" id="d-share" title="分享" aria-label="分享 Google 地圖連結">${SHARE}<span>分享</span></button><span class="share-note" role="status" aria-live="polite"></span></div>`;
-  if (!s) { openDrawer(`<div class="rspot">${top}</div>`); bindShare(g, a.n); return; }
+  if (!s) { spOpen(`<div class="rspot">${top}</div>`); bindShare(g, a.n); return; }
   const hasPrac = !!(s.warn || s.remind || s.hours || s.when || s.stay || s.price || s.site || s.pass || s.transport);
-  openDrawer(`<div class="rspot" style="--c:${cvar(es[0])}">${top}
+  spOpen(`<div class="rspot" style="--c:${cvar(es[0])}">${top}
     ${s.stars ? `<p class="stars"><span>必去指數</span>${"★".repeat(s.stars)}<i>${"★".repeat(5 - s.stars)}</i></p>` : ""}
     ${hasPrac ? `<div class="rt-tabs" role="tablist"><button class="rt-tab" type="button" data-tab="info" aria-selected="true">介紹</button><button class="rt-tab" type="button" data-tab="tips" aria-selected="false">💡 實用資訊${s.warn ? '<span class="tab-alert">!</span>' : ""}</button></div>` : ""}
     <div class="rt-panel" data-panel="info">
@@ -1409,13 +1444,13 @@ async function mapSpot(id) {
       ${s.pass ? `<div><dt>聯票包含</dt><dd>${L2(s.pass)}</dd></div>` : ""}
       ${s.site ? `<div><dt>官方網站</dt><dd><a class="site" href="${esc(s.site[1])}" target="_blank" rel="noopener">${esc(s.site[0])} ↗</a></dd></div>` : ""}
       ${s.remind ? `<div><dt>小提醒</dt><dd>${L2(s.remind)}</dd></div>` : ""}</dl></div>` : ""}</div>`);
-  const tab = t => { dr.querySelectorAll(".rt-tab").forEach(x => x.setAttribute("aria-selected", x.dataset.tab === t)); dr.querySelectorAll(".rt-panel").forEach(p => p.hidden = p.dataset.panel !== t); };
-  dr.querySelectorAll(".rt-tab").forEach(b => b.addEventListener("click", () => tab(b.dataset.tab)));
-  dr.querySelector(".warn-jump")?.addEventListener("click", () => tab("tips"));
+  const tab = t => { SP.querySelectorAll(".rt-tab").forEach(x => x.setAttribute("aria-selected", x.dataset.tab === t)); SP.querySelectorAll(".rt-panel").forEach(p => p.hidden = p.dataset.panel !== t); };
+  SP.querySelectorAll(".rt-tab").forEach(b => b.addEventListener("click", () => tab(b.dataset.tab)));
+  SP.querySelector(".warn-jump")?.addEventListener("click", () => tab("tips"));
   bindShare(g, s.name);
 }
 function bindShare(url, name) {
-  $("#d-share").addEventListener("click", async () => { const n = dr.querySelector(".share-note");
+  SP.querySelector("#d-share").addEventListener("click", async () => { const n = SP.querySelector(".share-note");
     if (navigator.share) { try { await navigator.share({ title: name, url }); } catch (e) {} return; }
     try { await navigator.clipboard.writeText(url); n.textContent = "已複製 Google 地圖連結"; } catch (e) { n.textContent = url; }
     setTimeout(() => { n.textContent = ""; }, 3000); });
