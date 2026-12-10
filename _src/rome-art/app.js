@@ -68,7 +68,7 @@ function body(b) {
     close();
     if (t === "imgs") { h += `<div class="imgs${x.every(([, u]) => /\.svg/i.test(u)) ? "" : " art"}">${x.map(([c, u, cr]) => `<figure><img loading="lazy" src="${esc(u)}" alt="${esc(c.replace(/\*/g, ""))}"><figcaption>${rich(c)}${cr ? `<small>${esc(cr)}</small>` : ""}</figcaption></figure>`).join("")}</div>`; return; }
     if (t === "box") { h += `<div class="flowbox">${x.map(l => `<div>${rich(l)}</div>`).join("")}</div>`; return; }
-    if (t === "tbl") { const [hd, ...rows] = x; const ec = hd.map(c => { const e = ERAS.find(e => c.replace(/\*/g, "").startsWith(e.name)); return e ? ` class="era" style="--c:${cvar(e.id)}"` : ""; }); h += `<div class="tbl"><table><thead><tr>${hd.map((c, i) => `<th${ec[i]}>${rich(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${ec[i]} data-h="${esc(hd[i] || "")}">${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; return; }
+    if (t === "tbl") { const [hd, ...rows] = x; const ec = hd.map(c => { const e = ERAS.find(e => c.replace(/\*/g, "").startsWith(e.name)); return e ? ` class="era" style="--c:${cvar(e.id)}"` : ""; }); h += `<div class="tbl${ec.slice(1).some(Boolean) && ec[1] ? " hasEt" : ""}">${ec[1] ? `<div class="etabs">${hd.slice(1).map((c, i) => `<button data-et="${i}"${ec[i + 1]}${i === 0 ? ' aria-pressed="true"' : ""}>${esc(c.replace(/\*/g, "").split("（")[0])}</button>`).join("")}</div>${hd.slice(1).map((c, i) => `<div class="epanel"${ec[i + 1]}${i ? " hidden" : ""}><div class="ehd">${rich(c)}</div>${rows.map(r => `<div class="erow"><h5>${rich(r[0])}</h5><p>${rich(r[i + 1] || "")}</p></div>`).join("")}</div>`).join("")}` : ""}<table><thead><tr>${hd.map((c, i) => `<th${ec[i]}>${rich(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${ec[i]} data-h="${esc(hd[i] || "")}">${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; return; }
     h += t === "h" ? (x.startsWith("↳") ? `<h4 class="fq"><span>接著問</span>${rich(x.slice(1).trim())}</h4>` : `<h4>${rich(x)}</h4>`) : `<p>${rich(x)}</p>`;
   });
   close(); if (deep) h += "</details>"; return h;
@@ -421,3 +421,6 @@ document.addEventListener("click", e => {
   document.body.appendChild(lb);
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".lbox").forEach(x => x.remove()); });
+// 手機版時代分頁（Q0-1 對照表）：點時代鈕切換該時代的四個線索
+document.addEventListener("click", e => { const b = e.target.closest(".etabs button"); if (!b) return; const w = b.closest(".tbl"), i = +b.dataset.et;
+  w.querySelectorAll(".etabs button").forEach((x, j) => x.setAttribute("aria-pressed", i === j)); w.querySelectorAll(".epanel").forEach((x, j) => x.hidden = i !== j); });

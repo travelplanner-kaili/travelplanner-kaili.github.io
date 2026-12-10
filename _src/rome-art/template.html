@@ -383,6 +383,21 @@ i.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--m
 .efilt button[aria-pressed=true]{background:var(--c);color:#fff;border:1.5px solid var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 35%,transparent)}
 .efilt button[aria-pressed=true]:before{content:"✓ ";font-weight:700}
 @media (prefers-color-scheme:dark){.efilt button[aria-pressed=false]{border-color:#4A443D}.efilt button[aria-pressed=true]{box-shadow:0 0 0 2px #EEE7DC55}}
+
+/* 手機：時代對照表改成時代分頁（2026-12-10 她同意） */
+.etabs,.epanel{display:none}
+@media (max-width:640px){
+  .tbl.hasEt table{display:none!important}
+  .tbl.hasEt .etabs{display:flex;gap:4px;margin:4px 0 12px}
+  .etabs button{flex:1;font:inherit;font-size:13.5px;font-weight:700;padding:7px 2px;border-radius:8px;border:1.5px solid var(--c);background:transparent;color:var(--c)}
+  .etabs button[aria-pressed=true]{background:var(--c);color:#fff}
+  .tbl.hasEt .epanel:not([hidden]){display:block;border-left:3px solid var(--c);padding-left:12px}
+  .epanel .ehd{font-size:12.5px;color:var(--mute);margin-bottom:2px}.epanel .ehd b{font-weight:400}
+  .erow{padding:10px 0;border-top:1px solid var(--line)}.ehd+.erow{border-top:0}
+  .erow h5{margin:0 0 3px;font-size:13px;color:var(--c);letter-spacing:.04em}
+  .erow h5 b{background:none;color:var(--c);padding:0}
+  .erow p{margin:0;font-size:15px;line-height:1.7;color:var(--ink2)}.erow p b{color:var(--ink)}
+}
 </style>
 </head>
 <body>
@@ -418,7 +433,7 @@ i.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--m
     <div class="mapbox"><div id="mini"></div><div class="cap">點地圖上的景點看介紹（內容跟羅馬地圖同步）。</div></div>
   </section>
 </main>
-<footer>景點座標取自<a href="../rome/">羅馬地圖</a>。最新更新：<span id="upd"></span>　<a id="edit-link" hidden href="https://github.com/travelplanner-kaili/travelplanner-kaili.github.io/edit/main/rome-art/rome_art.md" target="_blank" rel="noopener" style="color:var(--mute)">編輯內容</a><script>/* 2026-12-10 她要：編輯連結不給訪客看，網址加 ?edit 才出現 */if(/[?&]edit\b/.test(location.search))document.getElementById("edit-link").hidden=false;</script></footer>
+<footer><span id="upd" hidden></span><a id="edit-link" hidden href="https://github.com/travelplanner-kaili/travelplanner-kaili.github.io/edit/main/rome-art/rome_art.md" target="_blank" rel="noopener" style="color:var(--mute)">編輯內容</a><script>/* 2026-12-10 她要：編輯連結不給訪客看，網址加 ?edit 才出現 */if(/[?&]edit\b/.test(location.search))document.getElementById("edit-link").hidden=false;</script></footer>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="dr" aria-live="polite"></aside>
 <script>
