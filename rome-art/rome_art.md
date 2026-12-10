@@ -393,7 +393,7 @@
 - 他用玻璃做心臟模型，觀察血流在主動脈瓣附近形成的漩渦，這個發現到 20 世紀後半才被現代醫學證實。
 - 他把人體一層一層剝開、從不同角度畫同一個器官，這種畫法到今天還用在解剖圖譜上。
 
-![**解剖手稿**｜達文西](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Leonardo_da_Vinci_-_RCIN_919128,_Recto_Studies_of_geometry,_notes_on_the_foetus_in_the_womb,_and_the_anatomy_of_the_arm.jpg/330px-Leonardo_da_Vinci_-_RCIN_919128,_Recto_Studies_of_geometry,_notes_on_the_foetus_in_the_womb,_and_the_anatomy_of_the_arm.jpg "公有領域")
+![**子宮裡的胎兒**｜達文西解剖手稿](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Leonardo_da_Vinci_-_Studies_of_the_foetus_in_the_womb.jpg/330px-Leonardo_da_Vinci_-_Studies_of_the_foetus_in_the_womb.jpg "公有領域")
 
 #### 米開朗基羅
 十幾歲時獲得佛羅倫斯聖靈修道院院長的允許，用醫院裡等待下葬的遺體研究解剖。他特別注意肌肉在用力時的變化，這成為他日後《大衛》、《摩西》和西斯汀天頂畫裡那些充滿力量的身體的基礎。
