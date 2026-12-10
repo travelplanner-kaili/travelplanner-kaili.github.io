@@ -377,6 +377,12 @@ i.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--m
   .secidx button[style*="--dp:0"]{color:var(--ink)}
   .secidx button[style*="--dp:0"] b{font-weight:700}
 }
+
+/* 景點對照篩選鈕：選取／未選要一眼分得出來（2026-12-10） */
+.efilt button[aria-pressed=false]{background:transparent;color:var(--mute);border:1px dashed var(--line);font-weight:500}
+.efilt button[aria-pressed=true]{background:var(--c);color:#fff;border:1.5px solid var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 35%,transparent)}
+.efilt button[aria-pressed=true]:before{content:"✓ ";font-weight:700}
+@media (prefers-color-scheme:dark){.efilt button[aria-pressed=false]{border-color:#4A443D}.efilt button[aria-pressed=true]{box-shadow:0 0 0 2px #EEE7DC55}}
 </style>
 </head>
 <body>
