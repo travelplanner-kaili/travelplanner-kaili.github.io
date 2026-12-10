@@ -403,5 +403,6 @@ const SPOTS = /*SPOTS*/{};
 </script>
 <script>/*LEAFLET_JS*/</script>
 <script src="app.js"></script>
+<script>/* 2026-12-10 跟地圖一樣註冊 service worker：可安裝成 App、沒網路也能看 */if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>
 </html>

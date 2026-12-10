@@ -1578,5 +1578,6 @@ try { const v = localStorage.getItem("art-rome-view2"); if (v && v !== "flow") s
   document.addEventListener("visibilitychange", check); setInterval(check, 30 * 60 * 1000); setTimeout(check, 60 * 1000);
 })();
 </script>
+<script>/* 2026-12-10 跟地圖一樣註冊 service worker：可安裝成 App、沒網路也能看 */if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>
 </html>
