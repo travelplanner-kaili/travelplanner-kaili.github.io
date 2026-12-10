@@ -330,6 +330,21 @@ i.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--m
 .mdot.pulse:before,.mdot.pulse:after{content:"";position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;border:3px solid var(--pc);box-sizing:border-box;animation:mpulse 1.3s ease-out 2;pointer-events:none}
 .mdot.pulse:after{animation-delay:.45s;opacity:0}
 @keyframes mpulse{0%{transform:scale(1);opacity:.95}100%{transform:scale(4.2);opacity:0}}
+
+/* 2026-12-10 目錄好掃讀：章節用時代色條、問句加粗、鋪陳變淡、延伸題收起 */
+.ol-grp{margin-bottom:14px;padding-bottom:4px;border-bottom:0}
+.ol-sec{font:700 15px/1.45 var(--serif);color:#fff;background:var(--c);border-radius:2px;padding:7px 10px;margin-bottom:6px}
+.ol-sec:hover{background:var(--c);filter:brightness(1.08)}
+.ol-grp.cur .ol-sec{background:var(--c);box-shadow:inset 4px 0 0 #C9A45C}
+@media (prefers-color-scheme:dark){.ol-sec,.ol-sec:hover{color:#141210}}
+.ol-q{padding:6px 8px 6px calc(10px + var(--dp,0)*12px);margin:2px 0;line-height:1.55;font-size:14px}
+.ol-q i{display:block;font-size:11.5px;letter-spacing:.06em;margin:0 0 1px}
+.ol-q b{color:var(--ink);font-weight:700}
+.ol-q .ol-ctx{color:var(--mute);font-size:13px}
+.ol-q[style*="--dp:2"]{border-left:2px solid color-mix(in srgb,var(--c) 30%,transparent);margin-left:22px;width:calc(100% - 22px);padding-left:10px;border-radius:0}
+.ol-q .ol-n{display:block;font-style:normal;font-size:12px;color:var(--c);margin-top:2px}
+#outline .ol-q.d2{display:none}#outline .ol-q.d2.open{display:block}
+.ol-q.on{background:color-mix(in srgb,var(--c) 14%,transparent)}
 </style>
 </head>
 <body>

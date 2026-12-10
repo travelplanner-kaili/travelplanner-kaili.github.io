@@ -88,8 +88,11 @@ function card(id) {
     <p class="sa">${rich(q.s).replace(/\n/g, "<br>")}</p><div class="qb">${body(q.b)}</div></article>${q.after ? `<div class="after">${q.after.map(x => `<p>${rich(x)}</p>`).join("")}</div>` : ""}`;
 }
 const secTitle = s => { const [a, b] = s.title.split("｜"); return b ? `<em>${esc(a)}</em>${esc(b)}` : esc(a); };
+/* 2026-12-10 她說目錄一堆字看不到重點：題目不改字，只把「真正的問句」（最後一個逗號／句號之後）加粗，前面的鋪陳變淡 */
+const olTitle = q => { const m = q.match(/^(.*[，。：])([^，。：]+[？?].*)$/); return m && m[1].length > 3 ? `<span class="ol-ctx">${esc(m[1])}</span><b>${esc(m[2])}</b>` : `<b>${esc(q)}</b>`; };
 function buildOutline(el) {
-  el.innerHTML = SECS.map((s, i) => `<div class="ol-grp" data-g="${i}" style="--c:${cvar(s.era)}"><button class="ol-sec" data-sec="${i}">${esc(s.title)}</button>${s.qs.map(q => `<button class="ol-q" data-oq="${q.id}" style="--dp:${depth(q.id)}"><i>${q.id}</i>${esc(q.q)}</button>`).join("")}</div>`).join("");
+  el.innerHTML = SECS.map((s, i) => `<div class="ol-grp" data-g="${i}" style="--c:${cvar(s.era)}"><button class="ol-sec" data-sec="${i}">${esc(s.title)}</button>${s.qs.map(q => { const d = depth(q.id), n = s.qs.filter(x => x.id.startsWith(q.id + "-") && depth(x.id) === d + 1).length;
+    return `<button class="ol-q${d >= 2 ? " d2" : ""}" data-oq="${q.id}" style="--dp:${Math.min(d, 2)}"><i>${q.id}</i>${olTitle(q.q)}${d === 1 && n ? `<em class="ol-n">＋${n} 題延伸</em>` : ""}</button>`; }).join("")}</div>`).join("");
 }
 function showSec(i, qid) {
   curSec = i; const s = SECS[i];
@@ -113,6 +116,8 @@ function watch() {
     const vis = $$("#pane .qi").filter(el => { const r = el.getBoundingClientRect(); return r.top < innerHeight * .45 && r.bottom > 130; });
     const el = vis[0]; if (!el) return;
     $$("#outline .ol-q").forEach(b => b.classList.toggle("on", b.dataset.oq === el.dataset.id));
+    const fam = el.dataset.id.split("-").slice(0, 2).join("-");   // 延伸題（Q1-2-x）平常收起，讀到那一組才打開
+    $$("#outline .ol-q.d2").forEach(b => b.classList.toggle("open", b.dataset.oq.startsWith(fam + "-")));
     const ob = $(`#outline .ol-q[data-oq="${el.dataset.id}"]`); if (ob) { const sd = $("#side"), r = ob.getBoundingClientRect(), rs = sd.getBoundingClientRect(); if (r.top < rs.top + 40 || r.bottom > rs.bottom - 20) sd.scrollTop += r.top - rs.top - rs.height / 3; }
   }, { rootMargin: "-120px 0px -50% 0px", threshold: [0, .01] });
   $$("#pane .qi").forEach(el => io.observe(el));
