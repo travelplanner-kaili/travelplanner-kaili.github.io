@@ -349,7 +349,7 @@ i.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--m
     <div class="mapbox"><div id="mini"></div><div class="cap">點地圖上的景點看介紹（內容跟羅馬地圖同步）。</div></div>
   </section>
 </main>
-<footer>景點座標取自<a href="../rome/">羅馬地圖</a>。最新更新：<span id="upd"></span>　<a href="https://github.com/travelplanner-kaili/travelplanner-kaili.github.io/edit/main/rome-art/rome_art.md" target="_blank" rel="noopener" style="color:var(--mute)">（作者用）編輯內容</a></footer>
+<footer>景點座標取自<a href="../rome/">羅馬地圖</a>。最新更新：<span id="upd"></span>　<a id="edit-link" hidden href="https://github.com/travelplanner-kaili/travelplanner-kaili.github.io/edit/main/rome-art/rome_art.md" target="_blank" rel="noopener" style="color:var(--mute)">編輯內容</a><script>/* 2026-12-10 她要：編輯連結不給訪客看，網址加 ?edit 才出現 */if(/[?&]edit\b/.test(location.search))document.getElementById("edit-link").hidden=false;</script></footer>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="dr" aria-live="polite"></aside>
 <script>
