@@ -66,7 +66,7 @@ function body(b) {
     if (t === "li" || t === "ol") { const tag = t === "li" ? "ul" : "ol"; if (list !== tag) { close(); h += `<${tag}>`; list = tag; } h += `<li>${richLi(x)}</li>`; return; }
     close();
     close();
-    if (t === "imgs") { h += `<div class="imgs">${x.map(([c, u, cr]) => `<figure><img loading="lazy" src="${esc(u)}" alt="${esc(c.replace(/\*/g, ""))}"><figcaption>${rich(c)}${cr ? `<small>${esc(cr)}</small>` : ""}</figcaption></figure>`).join("")}</div>`; return; }
+    if (t === "imgs") { h += `<div class="imgs${x.every(([, u]) => /\.svg/i.test(u)) ? "" : " art"}">${x.map(([c, u, cr]) => `<figure><img loading="lazy" src="${esc(u)}" alt="${esc(c.replace(/\*/g, ""))}"><figcaption>${rich(c)}${cr ? `<small>${esc(cr)}</small>` : ""}</figcaption></figure>`).join("")}</div>`; return; }
     if (t === "box") { h += `<div class="flowbox">${x.map(l => `<div>${rich(l)}</div>`).join("")}</div>`; return; }
     if (t === "tbl") { const [hd, ...rows] = x; const ec = hd.map(c => { const e = ERAS.find(e => c.replace(/\*/g, "").startsWith(e.name)); return e ? ` class="era" style="--c:${cvar(e.id)}"` : ""; }); h += `<div class="tbl"><table><thead><tr>${hd.map((c, i) => `<th${ec[i]}>${rich(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${ec[i]} data-h="${esc(hd[i] || "")}">${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; return; }
     h += t === "h" ? (x.startsWith("↳") ? `<h4 class="fq"><span>接著問</span>${rich(x.slice(1).trim())}</h4>` : `<h4>${rich(x)}</h4>`) : `<p>${rich(x)}</p>`;
@@ -407,3 +407,17 @@ try { const v = localStorage.getItem("art-rome-view2"); if (v && v !== "flow") s
     }); };
   document.addEventListener("visibilitychange", check); setInterval(check, 30 * 60 * 1000); setTimeout(check, 60 * 1000);
 })();
+
+/* 2026-12-10 作品配圖：點圖放大（換成 960px 版，失敗就用原本的小圖），附 Commons 原檔連結 */
+document.addEventListener("click", e => {
+  const im = e.target.closest(".imgs.art img"); if (!im) return;
+  const fig = im.closest("figure"), src = im.getAttribute("src");
+  const m = src.match(/\/commons\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^/]+)\//), file = m ? m[1] : "";
+  const big = src.replace(/\/\d+px-([^/]+)$/, "/960px-$1");
+  const lb = document.createElement("div"); lb.className = "lbox";
+  lb.innerHTML = `<figure><img alt=""><figcaption>${fig.querySelector("figcaption").innerHTML}${file ? `<a href="https://commons.wikimedia.org/wiki/File:${file}" target="_blank" rel="noopener">Wikimedia Commons 原始檔 ↗</a>` : ""}</figcaption></figure><button aria-label="關閉">✕</button>`;
+  const bi = lb.querySelector("img"); bi.onerror = () => { bi.onerror = null; bi.src = src; }; bi.src = big;
+  lb.addEventListener("click", ev => { if (!ev.target.closest("a")) lb.remove(); });
+  document.body.appendChild(lb);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".lbox").forEach(x => x.remove()); });

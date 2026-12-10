@@ -272,6 +272,16 @@ i.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--m
 .imgs figcaption b{background:none!important}
 .imgs figcaption small{display:block;font-size:10.5px;color:var(--mute);margin-top:2px;word-break:break-word}
 @media (max-width:600px){.imgs{grid-template-columns:repeat(3,1fr);gap:6px}.imgs img{height:92px}.imgs figcaption{font-size:12.5px}}
+.imgs.art{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.imgs.art img{height:150px;cursor:zoom-in}
+.lbox{position:fixed;inset:0;z-index:9999;background:rgba(20,18,15,.88);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lbox figure{margin:0;max-width:min(960px,100%);text-align:center}
+.lbox img{max-width:100%;max-height:calc(100vh - 120px);display:block;margin:0 auto;object-fit:contain}
+.lbox figcaption{color:#f3efe6;font-size:15px;margin-top:10px;line-height:1.5}
+.lbox figcaption small{display:block;color:#bdb6a8;font-size:12px}
+.lbox figcaption a{color:#e9c98b;font-size:12px}
+.lbox button{position:absolute;top:10px;right:12px;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+@media (max-width:600px){.imgs.art{grid-template-columns:repeat(2,1fr)}.imgs.art img{height:120px}}
 
 /* 2026-12-10 景點簡圖：墊 OSM 底圖＋台伯河 */
 #mini .tiles{opacity:.8;filter:saturate(.55)}
