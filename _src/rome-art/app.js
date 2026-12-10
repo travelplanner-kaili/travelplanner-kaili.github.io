@@ -132,6 +132,7 @@ function search(v) {
 
 /* ---------- 脈絡圖 ---------- */
 function buildFlow() {
+  if (PRE && $("#pretitle")) $("#pretitle").textContent = PRE.title;
   if (PRE) $("#preqa").innerHTML = PRE.qs.map(q => card(q.id).replace('<div class="qb">', '<button class="fold" aria-expanded="false">看詳答 ▾</button><div class="qb">')).join("");
   const head = e => `<div class="eh" style="background:${cvar(e.id)}"><b>${e.n}. ${e.name}</b>${e.sub ? `<small>（${e.sub}）</small>` : ""}<small>${e.yr}</small></div>`;
   const sp = ([id, lab]) => id[0] === "@" ? `<button class="chip" data-g="${esc(id.slice(1))}" style="--c:${cvar("aft")}"><span class="d"></span>${esc(lab || id.slice(1))}</button>`
