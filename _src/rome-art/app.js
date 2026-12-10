@@ -167,7 +167,7 @@ function buildSpots() {
     const list = Object.keys(SPOTINFO).filter(id => spotEras(id).includes(e.id));
     return `<div class="layer" data-e="${e.id}" style="--c:${cvar(e.id)}"><h3>${e.name}<small>${e.yr}</small></h3>${list.map(id => `<div class="sc" data-s="${id}" style="--c:${cvar(spotEras(id)[0])}"><span class="d"></span><div><b>${esc(SPOTS[id].n)}</b><small>${linkify(esc(SPOTINFO[id][1]))}</small></div></div>`).join("")}</div>`;
   }).join("");
-  $("#walks").innerHTML = WALKS.map(w => `<div class="walk" style="--c:${cvar(w.era)}"><b>${w.name}</b>　<small>在羅馬地圖按 City Walk 就看得到</small><ol>${w.stops.map(s => `<li><button class="sp" data-s="${s}">${esc(SPOTS[s].n)}</button></li>`).join("")}</ol></div>`).join("");
+  $("#walks").innerHTML = WALKS.map(w => `<div class="walk" style="--c:${cvar(w.era)}"><b>${w.name}</b><ol>${w.stops.map(s => `<li><button class="sp" data-s="${s}">${esc(SPOTS[s].n)}</button></li>`).join("")}</ol></div>`).join("");
   $("#r52").innerHTML = ROUTE.map(s => `<li><button class="sp" data-s="${s}">${esc(SPOTS[s].n)}</button></li>`).join("");
   $$("#efilt button").forEach(b => b.addEventListener("click", () => {
     const e = b.dataset.e;
@@ -178,15 +178,22 @@ function buildSpots() {
   }));
 }
 const dimDots = () => $$("#mini .dot").forEach(d => d.classList.toggle("dim", !d.dataset.e.split(" ").some(x => efOn.has(x))));
+const TIBER = [[41.923, 12.466801], [41.918, 12.468999], [41.914, 12.470499], [41.910001, 12.4724], [41.906501, 12.4741], [41.904001, 12.472801], [41.9024, 12.470499], [41.901599, 12.466801], [41.900501, 12.464801], [41.8985, 12.463399], [41.8955, 12.465701], [41.8925, 12.470499], [41.8913, 12.473999], [41.890499, 12.476999], [41.8893, 12.479301], [41.8862, 12.4795], [41.883, 12.477801], [41.8805, 12.474201], [41.877999, 12.4718], [41.876, 12.47], [41.8735, 12.468999]]; // 台伯河：跟羅馬地圖用同一條線
 function drawMini() {
   const all = [...new Set(Object.keys(SPOTINFO).concat(WALKS.flatMap(w => w.stops)))].filter(id => SPOTS[id]);
   const pts = all.concat("hotel").map(id => SPOTS[id]);
   const la0 = Math.min(...pts.map(p => p.lat)) - .0025, la1 = Math.max(...pts.map(p => p.lat)) + .0025;
   const lo0 = Math.min(...pts.map(p => p.lon)) - .006, lo1 = Math.max(...pts.map(p => p.lon)) + .006;
-  const W = 600, k = Math.cos(41.9 * Math.PI / 180), sx = W / ((lo1 - lo0) * k), H = (la1 - la0) * sx;
+  // 2026-12-10 改用網路麥卡托投影，底下墊 OpenStreetMap 圖磚（跟羅馬地圖同一種底圖），再畫台伯河
+  const z = Math.round(Math.log2(5.5 * 360 / (lo1 - lo0)));
+  const mx = lon => (lon + 180) / 360 * 256 * 2 ** z, my = lat => { const r = lat * Math.PI / 180; return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 256 * 2 ** z; };
+  const X0 = mx(lo0), Y0 = my(la1), W = 600, sx = W / (mx(lo1) - X0), H = (my(la0) - Y0) * sx;
   $("#mini").setAttribute("viewBox", `0 0 ${W} ${H.toFixed(0)}`);
-  const P = s => [((s.lon - lo0) * k * sx), ((la1 - s.lat) * sx)];
-  let g = "";
+  const P = s => [(mx(s.lon) - X0) * sx, (my(s.lat) - Y0) * sx];
+  let g = `<g class="tiles">`;
+  for (let tx = Math.floor(X0 / 256); tx * 256 < mx(lo1); tx++) for (let ty = Math.floor(Y0 / 256); ty * 256 < my(la0); ty++)
+    g += `<image href="https://tile.openstreetmap.org/${z}/${tx}/${ty}.png" x="${((tx * 256 - X0) * sx).toFixed(2)}" y="${((ty * 256 - Y0) * sx).toFixed(2)}" width="${(256 * sx + .6).toFixed(2)}" height="${(256 * sx + .6).toFixed(2)}" preserveAspectRatio="none"/>`;
+  g += `</g><path class="tiber" d="M${TIBER.map(([a, o]) => P({ lat: a, lon: o }).map(v => v.toFixed(1)).join(",")).join(" L")}"/>`;
   all.forEach(id => {
     const [x, y] = P(SPOTS[id]); const es = spotEras(id); const main = SPOTINFO[id];
     const ring = es.length > 1 ? `<circle r="10" fill="none" stroke="${cvar(es[1])}" stroke-width="2.5"/>` : "";
@@ -196,7 +203,7 @@ function drawMini() {
   g += `<g transform="translate(${hx},${hy})"><rect x="-6" y="-6" width="12" height="12" fill="var(--ink)" stroke="var(--card)" stroke-width="1.5"/></g>`;
   $("#mini").innerHTML = g;
   const vb = $("#mini").viewBox.baseVal, ob = [];
-  $$("#mini g").forEach(gr => { const m = gr.transform.baseVal[0].matrix; ob.push([m.e - 7, m.f - 7, m.e + 7, m.f + 7]); });
+  $$("#mini g").forEach(gr => { if (!gr.transform.baseVal.length) return; const m = gr.transform.baseVal[0].matrix; ob.push([m.e - 7, m.f - 7, m.e + 7, m.f + 7]); });
   const hit = r => r[0] < 2 || r[2] > vb.width - 2 || r[1] < 2 || r[3] > vb.height - 2 || ob.some(o => r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1]);
   $$("#mini .dot text").forEach(t => {
     const b = t.getBBox(), m = t.parentNode.transform.baseVal[0].matrix, w = b.width, h = b.height;
@@ -232,6 +239,8 @@ function showSpot(id) {
     ${walks.length ? `<p style="font-size:15px"><b>地圖上的 City Walk：</b>${walks.map(w => w.name).join("、")}</p>` : ""}
     ${qs.length ? `<div class="more"><b>相關問答</b>${qs.map(x => qChip(x, true)).join("")}</div>` : ""}`);
 }
+const gUrl = q => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+const spotG = id => { const s = SPOTS[id]; return s ? gUrl(s.l.includes("Roma") ? s.l : s.l + ", Roma") : ""; };
 function showG(name) {
   openDrawer(`<div class="eyebrow">羅馬地圖上還沒有這個點</div><h2>${esc(name)}</h2><div class="btns"><a class="btn pri" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ", Roma")}" target="_blank" rel="noopener">Google 地圖 ↗</a></div>`);
 }
@@ -259,7 +268,7 @@ document.addEventListener("click", ev => {
   if (t.dataset.oq) { closeDrawer(); $("#q").value = ""; const q = Q[t.dataset.oq]; showSec(SECS.indexOf(q.sec), q.id); return; }
   if (t.dataset.goto) return gotoQ(t.dataset.goto);
   ev.stopPropagation();
-  if (t.dataset.q) showQ(t.dataset.q); else if (t.dataset.s) showSpot(t.dataset.s); else if (t.dataset.g) showG(t.dataset.g);
+  if (t.dataset.q) showQ(t.dataset.q); else if (t.dataset.s) window.open(spotG(t.dataset.s), "_blank", "noopener"); else if (t.dataset.g) window.open(gUrl(t.dataset.g + ", Roma"), "_blank", "noopener"); // 2026-12-10 她要：景點一律直接開 Google 地圖，不跳選單
 }, true);
 scrim.addEventListener("click", closeDrawer);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });

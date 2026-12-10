@@ -272,6 +272,12 @@ i.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--m
 .imgs figcaption b{background:none!important}
 .imgs figcaption small{display:block;font-size:10.5px;color:var(--mute);margin-top:2px;word-break:break-word}
 @media (max-width:600px){.imgs{grid-template-columns:repeat(3,1fr);gap:6px}.imgs img{height:92px}.imgs figcaption{font-size:12.5px}}
+
+/* 2026-12-10 景點簡圖：墊 OSM 底圖＋台伯河 */
+#mini .tiles{opacity:.8;filter:saturate(.55)}
+#mini .tiber{fill:none;stroke:#5B8DB8;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+@media (prefers-color-scheme:dark){#mini .tiles{opacity:.55}}
+.efilt{margin-top:4px}
 </style>
 </head>
 <body>
@@ -303,13 +309,12 @@ i.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--m
   </section>
 
   <section class="view" id="v-spots">
-    <p class="lead read">問答裡提到的羅馬地點，依時代分好。點地點可以打開你的羅馬地圖或 Google 地圖。</p>
     <div class="efilt" id="efilt"></div>
     <div class="sv">
-      <div class="mapbox"><svg id="mini" viewBox="0 0 600 470"></svg><div class="cap">依實際座標畫的位置示意。■ 是飯店，點圓點看介紹。</div></div>
+      <div class="mapbox"><svg id="mini" viewBox="0 0 600 470"></svg><div class="cap">■ 是飯店，點圓點開 Google 地圖。底圖 © OpenStreetMap</div></div>
       <div>
         <div id="layers"></div>
-        <h3 class="h2" style="margin-top:22px">羅馬地圖上的大師 City Walk</h3>
+        <h3 class="h2" style="margin-top:22px">大師 City Walk</h3>
         <div id="walks"></div>
         <h3 class="h2" style="margin-top:22px">一次看四位大師的路線（Q10-1）</h3>
         <div class="walk" style="--c:var(--ren)"><small>從競技場旁出發，一路往西北走。</small><ol id="r52"></ol></div>
