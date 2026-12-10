@@ -1131,7 +1131,7 @@ const WALKS = [
 ];
 const ROUTE = ["vincoli","campidoglio","minerva","pantheon","luigi","navona","castello","sanpietro"];
 
-const BUILT = "2026-12-10 23:23";
+const BUILT = "2026-12-10 23:25";
 </script>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -1425,12 +1425,12 @@ async function mapSpot(id) {
     <h2>${esc(s ? s.name : a.n)}</h2><p class="latin">${esc(s ? s.latin : a.l)}</p>
     <div class="d-icons"><a class="icon-act" href="${esc(g)}" target="_blank" rel="noopener" title="Google 地圖" aria-label="在 Google 地圖開啟">${GPIN}<span>Google 地圖</span></a><button class="icon-act" type="button" id="d-share" title="分享" aria-label="分享 Google 地圖連結">${SHARE}<span>分享</span></button><span class="share-note" role="status" aria-live="polite"></span></div>`;
   if (!s) { spOpen(`<div class="rspot">${top}</div>`); bindShare(g, a.n); return; }
-  const hasPrac = !!(s.warn || s.remind || s.hours || s.when || s.stay || s.price || s.site || s.pass || s.transport);
+  const hasPrac = false;   // 2026-12-10 她說：左側選單不要「實用資訊」，只留介紹
   spOpen(`<div class="rspot" style="--c:${cvar(es[0])}">${top}
     ${s.stars ? `<p class="stars"><span>必去指數</span>${"★".repeat(s.stars)}<i>${"★".repeat(5 - s.stars)}</i></p>` : ""}
+    <div class="rt-tabs"><span class="rt-tab" aria-selected="true">介紹</span></div>
     ${hasPrac ? `<div class="rt-tabs" role="tablist"><button class="rt-tab" type="button" data-tab="info" aria-selected="true">介紹</button><button class="rt-tab" type="button" data-tab="tips" aria-selected="false">💡 實用資訊${s.warn ? '<span class="tab-alert">!</span>' : ""}</button></div>` : ""}
     <div class="rt-panel" data-panel="info">
-      ${s.warn ? `<button class="warn-jump" type="button">⚠ 有開放或預約限制，點這裡看「實用資訊」</button>` : ""}
       <dl><div><dt>特色</dt><dd>${esc(s.feature)}</dd></div>
       ${s.tips ? `<div><dt>看點</dt><dd>${L2(s.tips)}</dd></div>` : ""}
       ${s.howto ? `<div><dt>怎麼玩：一個下午到晚上</dt><dd><p>${esc(s.howto.intro)}</p><ol>${s.howto.items.map(([h, x]) => `<li><b>${esc(h)}</b><br>${esc(x)}</li>`).join("")}</ol></dd></div>` : ""}
