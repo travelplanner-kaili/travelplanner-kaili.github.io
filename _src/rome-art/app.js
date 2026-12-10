@@ -173,7 +173,7 @@ function buildFlow() {
 let drawn = false, efOn = new Set(ERAS.map(e => e.id)), walkOn = null, LM = null, wLine = null, gpsL = null;
 const mk = {};
 const RTS = WALKS.concat([{ id: "q10-1", name: "四位大師一次看（Q10-1）", era: "ren", stops: ROUTE }]);
-const rc = v => v.startsWith("var(") ? getComputedStyle(document.documentElement).getPropertyValue(v.slice(4, -1)).trim() : v;
+const rc = v => v.startsWith("var(") ? getComputedStyle($("#mini") || document.documentElement).getPropertyValue(v.slice(4, -1)).trim() : v;
 function buildSpots() {
   $("#efilt").innerHTML = ERAS.map(e => `<button data-e="${e.id}" aria-pressed="true" style="--c:${cvar(e.id)}">${e.name}</button>`).join("")
     + `<span class="ef-sep">路線</span>` + RTS.map(w => `<button data-w="${w.id}" aria-pressed="false" style="--c:${cvar(w.era)}">${esc(w.name)}</button>`).join("");
@@ -200,8 +200,9 @@ function dimDots(fit) {
   if (wLine) { wLine.remove(); wLine = null; }
   if (walkOn) {
     const ll = walkOn.stops.filter(id => SPOTS[id]).map(id => [SPOTS[id].lat, SPOTS[id].lon]);
-    wLine = L.polyline(ll, { color: rc(cvar(walkOn.era)), weight: 4, opacity: .85, dashArray: "8 7", interactive: false }).addTo(LM);
-    if (fit) LM.fitBounds(wLine.getBounds(), { paddingTopLeft: [30, 30], paddingBottomRight: [110, 60], animate: false });
+    // 2026-12-10 她說手機上路線看不到：底圖是淺色，加白色外框、線加粗、顏色用深色版
+    wLine = L.featureGroup([L.polyline(ll, { color: "#fff", weight: 9, opacity: .9, interactive: false }), L.polyline(ll, { color: rc(cvar(walkOn.era)), weight: 5, opacity: 1, dashArray: "10 6", interactive: false })]).addTo(LM);
+    if (fit) LM.fitBounds(wLine.getBounds(), { paddingTopLeft: [30, 30], paddingBottomRight: narrow() ? [64, 30] : [110, 60], animate: false });
   } else if (fit) LM.fitBounds(allB, { paddingTopLeft: [16, 16], paddingBottomRight: [90, 16], animate: false });
   setTimeout(declutter, 350);
 }
