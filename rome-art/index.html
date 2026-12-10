@@ -34,6 +34,8 @@ section.view{display:none} section.view.on{display:block}
 .upd-bar button{border:0;border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px;cursor:pointer;background:#c0562f;color:#fff}
 .upd-bar .upd-x{background:transparent;color:#fbf8f2;padding:4px 6px}
 #v-flow{max-width:1088px}
+.tbl th.era{color:#fff;background:var(--c);font-size:15px}
+@media (max-width:640px){.tbl td.era:before{color:var(--c)!important}}
 #v-flow .preqa,#v-flow .nextq,#v-flow .chain,#v-flow .lead{max-width:none}
 .read{max-width:var(--read);margin-left:auto;margin-right:auto}
 .lead{color:var(--ink2);font-size:16.5px;margin:0 auto 20px}
@@ -226,10 +228,6 @@ footer{max-width:var(--read);margin:0 auto;padding:0 20px 40px;color:var(--mute)
   <section class="view on" id="v-flow">
     <h2 class="sech" id="pretitle" style="--c:var(--ink)">序｜看藝術可以從哪裡開始</h2>
     <div class="preqa" id="preqa"></div>
-    <div class="nextq"><span class="id">接著問</span><h3>把這些線索套到羅馬，會是什麼樣子？</h3></div>
-    <p class="lead"><span class="wide-only">左到右是時代，上到下是檢索維度；「怎麼變過來」那一列寫的是每個時代如何從上一個時代轉變。</span><span class="narrow-only">由上往下是時代，卡片之間寫的是時代怎麼變過來。</span>點地名看地圖，點題號看問答。</p>
-    <div class="mx" id="mx"></div>
-    <div class="stk" id="stk"></div>
   </section>
 
   <section class="view" id="v-qa">
@@ -365,7 +363,7 @@ const WALKS = [
 ];
 const ROUTE = ["vincoli","campidoglio","minerva","pantheon","luigi","navona","castello","sanpietro"];
 
-const BUILT = "2026-12-10 21:31";
+const BUILT = "2026-12-10 21:33";
 </script>
 <script>
 
@@ -431,7 +429,7 @@ function body(b) {
     close();
     close();
     if (t === "box") { h += `<div class="flowbox">${x.map(l => `<div>${rich(l)}</div>`).join("")}</div>`; return; }
-    if (t === "tbl") { const [hd, ...rows] = x; h += `<div class="tbl"><table><thead><tr>${hd.map(c => `<th>${rich(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td data-h="${esc(hd[i] || "")}">${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; return; }
+    if (t === "tbl") { const [hd, ...rows] = x; const ec = hd.map(c => { const e = ERAS.find(e => c.replace(/\*/g, "").startsWith(e.name)); return e ? ` class="era" style="--c:${cvar(e.id)}"` : ""; }); h += `<div class="tbl"><table><thead><tr>${hd.map((c, i) => `<th${ec[i]}>${rich(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${ec[i]} data-h="${esc(hd[i] || "")}">${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; return; }
     h += t === "h" ? (x.startsWith("↳") ? `<h4 class="fq"><span>接著問</span>${rich(x.slice(1).trim())}</h4>` : `<h4>${rich(x)}</h4>`) : `<p>${rich(x)}</p>`;
   });
   close(); if (deep) h += "</details>"; return h;
@@ -518,8 +516,8 @@ function buildFlow() {
   ];
   let h = `<div class="rl corner">檢索維度</div>` + ERAS.map(head).join("");
   rows.forEach(([lab, f]) => { h += `<div class="rl">${lab}</div>` + ERAS.map(f).join(""); });
-  $("#mx").innerHTML = h;
-  $("#stk").innerHTML = ERAS.map((e, i) => (i ? `<div class="hinge" style="--c:${cvar(e.id)}">${rows[1][1](e).replace('class="hg"', 'class="hg0"')}</div><div class="gap"></div>` : "")
+  if ($("#mx")) $("#mx").innerHTML = h;
+  if ($("#stk")) $("#stk").innerHTML = ERAS.map((e, i) => (i ? `<div class="hinge" style="--c:${cvar(e.id)}">${rows[1][1](e).replace('class="hg"', 'class="hg0"')}</div><div class="gap"></div>` : "")
     + `<div class="ec">${head(e)}${rows.filter((r, k) => k !== 1 || i === 0).map(([lab, f]) => `<div class="row"><i>${lab.replace(/<small>.*<\/small>/, "")}</i>${f(e)}</div>`).join("")}</div><div class="gap"></div>`).join("");
 }
 

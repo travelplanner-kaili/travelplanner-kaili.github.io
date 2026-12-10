@@ -61,7 +61,7 @@ function body(b) {
     close();
     close();
     if (t === "box") { h += `<div class="flowbox">${x.map(l => `<div>${rich(l)}</div>`).join("")}</div>`; return; }
-    if (t === "tbl") { const [hd, ...rows] = x; h += `<div class="tbl"><table><thead><tr>${hd.map(c => `<th>${rich(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td data-h="${esc(hd[i] || "")}">${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; return; }
+    if (t === "tbl") { const [hd, ...rows] = x; const ec = hd.map(c => { const e = ERAS.find(e => c.replace(/\*/g, "").startsWith(e.name)); return e ? ` class="era" style="--c:${cvar(e.id)}"` : ""; }); h += `<div class="tbl"><table><thead><tr>${hd.map((c, i) => `<th${ec[i]}>${rich(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${ec[i]} data-h="${esc(hd[i] || "")}">${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; return; }
     h += t === "h" ? (x.startsWith("↳") ? `<h4 class="fq"><span>接著問</span>${rich(x.slice(1).trim())}</h4>` : `<h4>${rich(x)}</h4>`) : `<p>${rich(x)}</p>`;
   });
   close(); if (deep) h += "</details>"; return h;
@@ -148,8 +148,8 @@ function buildFlow() {
   ];
   let h = `<div class="rl corner">檢索維度</div>` + ERAS.map(head).join("");
   rows.forEach(([lab, f]) => { h += `<div class="rl">${lab}</div>` + ERAS.map(f).join(""); });
-  $("#mx").innerHTML = h;
-  $("#stk").innerHTML = ERAS.map((e, i) => (i ? `<div class="hinge" style="--c:${cvar(e.id)}">${rows[1][1](e).replace('class="hg"', 'class="hg0"')}</div><div class="gap"></div>` : "")
+  if ($("#mx")) $("#mx").innerHTML = h;
+  if ($("#stk")) $("#stk").innerHTML = ERAS.map((e, i) => (i ? `<div class="hinge" style="--c:${cvar(e.id)}">${rows[1][1](e).replace('class="hg"', 'class="hg0"')}</div><div class="gap"></div>` : "")
     + `<div class="ec">${head(e)}${rows.filter((r, k) => k !== 1 || i === 0).map(([lab, f]) => `<div class="row"><i>${lab.replace(/<small>.*<\/small>/, "")}</i>${f(e)}</div>`).join("")}</div><div class="gap"></div>`).join("");
 }
 
