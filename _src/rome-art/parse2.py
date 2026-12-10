@@ -21,7 +21,7 @@ for line in src.splitlines():
         if all(set(c) <= set('-: ') for c in cells): continue
         if q['b'] and q['b'][-1][0] == 'tbl': q['b'][-1][1].append(cells)
         else: q['b'].append(['tbl', [cells]])
-    elif s.strip() == '---': continue
+    elif s.strip() == '---': q['end'] = True; continue
     elif s.startswith('#### '): q['b'].append(['h', s[5:].strip()])
     elif s.startswith(':: '):
         if q['b'] and q['b'][-1][0] == 'box': q['b'][-1][1].append(s[3:].strip())
@@ -29,6 +29,7 @@ for line in src.splitlines():
     elif s.startswith('* '): q['b'].append(['sub', s[2:].strip()])
     elif s.startswith('- '): q['b'].append(['li', s[2:].strip()])
     elif re.match(r'\d+\. ', s): q['b'].append(['ol', re.sub(r'^\d+\.\s', '', s)])
+    elif q.get('end'): q.setdefault('after', []).append(s.strip())
     else: q['b'].append(['p', s.strip()])
 json.dump(secs, open('qa2.json', 'w', encoding='utf-8'), ensure_ascii=False)
 ids = [x['id'] for c in secs for x in c['qs']]

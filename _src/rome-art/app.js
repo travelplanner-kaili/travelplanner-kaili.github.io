@@ -12,13 +12,14 @@ function parseMD(src) {
     else if (s.startsWith("> ")) q.s = (q.s ? q.s + "\n" : "") + s.slice(2).trim();
     else if (t === "=== 深究") q.b.push(["deep", ""]);
     else if (s.startsWith("|")) { const cells = t.replace(/^\||\|$/g, "").split("|").map(c => c.trim()); if (cells.every(c => /^[-: ]*$/.test(c))) continue; const l = q.b[q.b.length - 1]; if (l && l[0] === "tbl") l[1].push(cells); else q.b.push(["tbl", [cells]]); }
-    else if (t === "---") continue;
+    else if (t === "---") { q.end = true; continue; }   // 一行 --- 之後的一般段落放到框框外面的下方
     else if (s.startsWith("#### ")) q.b.push(["h", s.slice(5).trim()]);
     else if (s.startsWith("### ")) q.b.push(["h", s.slice(4).trim()]);
     else if (s.startsWith(":: ")) { const l = q.b[q.b.length - 1]; if (l && l[0] === "box") l[1].push(s.slice(3).trim()); else q.b.push(["box", [s.slice(3).trim()]]); }
     else if (s.startsWith("* ")) q.b.push(["sub", s.slice(2).trim()]);
     else if (s.startsWith("- ")) q.b.push(["li", s.slice(2).trim()]);
     else if (/^\d+\.\s/.test(s)) q.b.push(["ol", s.replace(/^\d+\.\s/, "")]);
+    else if (q.end) (q.after = q.after || []).push(t);
     else q.b.push(["p", t]);
   }
   return secs;
@@ -80,7 +81,7 @@ function card(id) {
   return `<article class="qi${p ? " sub" : ""}" id="qi-${id}" data-id="${id}" style="--c:${cvar(q.era)}">
     ${p ? `<div class="from">接續 ${p}　${esc(Q[p].q)}</div>` : ""}
     <div class="qt"><span class="id">${id}</span><h3>${esc(q.q)}</h3></div>
-    <p class="sa">${rich(q.s).replace(/\n/g, "<br>")}</p><div class="qb">${body(q.b)}</div></article>`;
+    <p class="sa">${rich(q.s).replace(/\n/g, "<br>")}</p><div class="qb">${body(q.b)}</div></article>${q.after ? `<div class="after">${q.after.map(x => `<p>${rich(x)}</p>`).join("")}</div>` : ""}`;
 }
 const secTitle = s => { const [a, b] = s.title.split("｜"); return b ? `<em>${esc(a)}</em>${esc(b)}` : esc(a); };
 function buildOutline(el) {
@@ -89,7 +90,8 @@ function buildOutline(el) {
 function showSec(i, qid) {
   curSec = i; const s = SECS[i];
   const prev = SECS[i - 1], next = SECS[i + 1];
-  $("#pane").innerHTML = (i === 0 && INTRO ? `<div class="intro">${INTRO.intro.map(p => `<p>${rich(p)}</p>`).join("")}</div>` : "")
+  $("#pane").innerHTML = ""   // 前言框框 2026-12-10 她要求拿掉（文字還留在 rome_art.md 的 @intro）
+
     + `<h2 class="sech" style="--c:${cvar(s.era)}">${secTitle(s)}</h2><p class="secnote">共 ${s.qs.length} 題</p>`
     + s.qs.map(q => card(q.id)).join("")
     + `<div class="pn">${prev ? `<button data-sec="${i - 1}"><small>← 上一段</small>${esc(prev.title)}</button>` : "<span></span>"}${next ? `<button class="nx" data-sec="${i + 1}"><small>下一段 →</small>${esc(next.title)}</button>` : "<span></span>"}</div>`;
