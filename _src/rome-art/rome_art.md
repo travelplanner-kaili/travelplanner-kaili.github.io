@@ -155,20 +155,34 @@
 - **發明火山灰混凝土（Roman Concrete）：** 便宜、堅固、可以灌漿塑形，讓羅馬人不必受限於巨石搬運，能快速蓋出超大型建築。
 - **把「圓拱（Arch）」與「穹頂（Dome）」玩到極致：** 利用圓拱將重量往兩側分散，疊出多層拱門的**羅馬競技場**；把圓拱旋轉一圈，就變成了直徑 43.3 公尺、無需任何柱子支撐的**萬神殿大穹頂**，這個紀錄保持了一千多年無人能破。
 
+![**帕德嫩神殿**｜古希臘](https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/The_Parthenon_in_Athens.jpg/330px-The_Parthenon_in_Athens.jpg "Steve Swayne／CC BY 2.0")
+![**羅馬競技場**](https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/330px-Colosseo_2020.jpg "Diliff 等／CC BY-SA 4.0")
+![**萬神殿大穹頂**](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Interior_oculus_of_the_Rome_Pantheon.jpg/330px-Interior_oculus_of_the_Rome_Pantheon.jpg "T. Le Berre／CC BY-SA 4.0")
+
 #### 2. 雕刻：拒絕美化修圖，追求連皺紋都刻出來的「超寫實主義」
 如果你把古希臘雕像和古羅馬雕像放在一起，一眼就能看出差別：
 - **古希臘人愛「理想美」：** 希臘雕塑裡的人無論老少，臉龐都像天神一樣完美無瑕、肌肉勻稱、表情平靜。
 - **古羅馬人愛「真像本人（Verism）」：** 羅馬貴族流行在家中供奉祖先的死亡面具，因此發展出極度寫實的肖像傳統。古羅馬元老或將軍的雕像，**皺紋、禿頭、雙下巴、鷹勾鼻甚至臉上的痣**都會如實刻出來——在羅馬人眼裡，滿臉皺紋代表經驗老道、為國操勞，這比長得帥更有政治說服力。
 - **皇帝的「政治宣傳照」：** 到了帝國時期，皇帝雖然會稍微修飾身材（例如穿上威風的盔甲、擺出指點江山的手勢），但五官依然保持高度辨識度，讓帝國邊疆的百姓一看雕像就知道「這就是現任皇帝」。
 
+![**希臘理想美**｜《持矛者》（羅馬複製品）](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/02_10_2024_Photo_Paolo_Villa-Napoli-mann-Museo_Archeologico-FO232526tris-Arte_Greca_copia_romana-Policleto_Doriforo_Polykleitos_Doryphoros_from_Pompeii-marmo_marble_carrara.jpg/330px-02_10_2024_Photo_Paolo_Villa-Napoli-mann-Museo_Archeologico-FO232526tris-Arte_Greca_copia_romana-Policleto_Doriforo_Polykleitos_Doryphoros_from_Pompeii-marmo_marble_carrara.jpg "Paolo Villa／CC BY 4.0")
+![**羅馬寫實肖像**｜共和時期老人像](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Ritratto_maschile_detto_il_vecchio_di_otricoli,_50_ac_ca._(busto_moderno),_da_otircoli,_poi_coll._visconti,_MT533,_01.jpg/330px-Ritratto_maschile_detto_il_vecchio_di_otricoli,_50_ac_ca._(busto_moderno),_da_otircoli,_poi_coll._visconti,_MT533,_01.jpg "Sailko／CC BY 3.0")
+![**奧古斯都像**｜皇帝的宣傳照](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Statue-Augustus.jpg/330px-Statue-Augustus.jpg "Till Niermann／公有領域")
+
 #### 3. 浮雕與紀念碑：石頭上的「戰地新聞紀錄片」
 古羅馬沒有報紙和電視，皇帝打贏勝仗回國，最直接的宣傳方式就是蓋**凱旋門**與**紀功柱**，上面刻滿密密麻麻的連續浮雕：
 - **寫實記錄軍功：** 像**圖拉真紀功柱（Trajan's Column）**，整根柱子像一幅長達 200 公尺的螺旋連環畫，鉅細靡遺刻出羅馬軍團如何搭浮橋、砍樹蓋營地、攻城掠地，連敵軍長什麼樣子、穿什麼衣服都考據得一清二楚，簡直是石頭版的戰地紀錄片。
+
+![**圖拉真柱**](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Trajan's_Column_HD.jpg/330px-Trajan's_Column_HD.jpg "Livioandronico2013／CC BY-SA 4.0")
+![**君士坦丁凱旋門**](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Arch_of_Constantine_(Rome)_-_South_side,_from_Via_triumphalis.jpg/330px-Arch_of_Constantine_(Rome)_-_South_side,_from_Via_triumphalis.jpg "NikonZ7II／CC BY-SA 4.0")
 
 #### 4. 壁畫與馬賽克：擅長「用假風景放大室內空間」
 古羅馬富豪的宅邸（在羅馬帕拉丁山或龐貝古城都能看到）往往採光有限，為了讓房間看起來更氣派，羅馬畫師發展出非常高明的空間錯覺技法：
 - **牆面透視壁畫：** 畫師會在實心牆壁上畫出逼真的「假窗戶、假柱廊與花園風景」，讓狹小的客廳在視覺上瞬間向外延伸。
 - **實用又華麗的馬賽克地板：** 羅馬人愛用彩色小石子拼貼地板，題材從幾何圖案、神話故事到宴會剩菜殘渣（一種炫耀家裡吃得很好的幽默題材）無所不包，既防水耐磨又展現屋主財力。
+
+![**假花園壁畫**｜莉維亞別墅](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Villa_of_Livia_-_Garden_fresco_005.jpg/330px-Villa_of_Livia_-_Garden_fresco_005.jpg "Gleb Simonov／CC0")
+![**「沒掃的地板」馬賽克**](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Asarotos_Oikos.jpg/330px-Asarotos_Oikos.jpg "Wikiangie14／CC BY-SA 3.0")
 
 ### Q2-1 | 古羅馬在羅馬留下了什麼？有有名的藝術家嗎？
 > 留下的不只萬神殿和競技場，還有凱旋門、紀念柱、浴場和寫實的肖像雕刻。古羅馬幾乎沒有留下名字的藝術家，因為當時做雕刻和繪畫被當成工匠的工作，作品上刻的是出錢的皇帝。
@@ -180,6 +194,15 @@
 - **圖拉真柱**：在圖拉真市集旁，柱身螺旋刻著兩千多個人物，記錄皇帝出征的過程。
 - **卡拉卡拉浴場**：皇帝蓋給市民的大型公共浴場。
 - **肖像雕刻**：共和時期到維斯帕先皇帝的肖像，連皺紋都照實雕出來；奧古斯都則刻意把自己雕得年輕完美。
+
+![**萬神殿**](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Pantheon_(Rome)_-_Right_side_and_front.jpg/330px-Pantheon_(Rome)_-_Right_side_and_front.jpg "NikonZ7II／CC BY-SA 4.0")
+![**羅馬競技場**](https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/330px-Colosseo_2020.jpg "Diliff 等／CC BY-SA 4.0")
+![**君士坦丁凱旋門**](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Arch_of_Constantine_(Rome)_-_South_side,_from_Via_triumphalis.jpg/330px-Arch_of_Constantine_(Rome)_-_South_side,_from_Via_triumphalis.jpg "NikonZ7II／CC BY-SA 4.0")
+![**圖拉真柱**](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Trajan's_Column_HD.jpg/330px-Trajan's_Column_HD.jpg "Livioandronico2013／CC BY-SA 4.0")
+![**卡拉卡拉浴場**](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Baths_of_Caracalla,_facing_Caldarium.jpg/330px-Baths_of_Caracalla,_facing_Caldarium.jpg "Ethan Doyle White／CC BY-SA 4.0")
+![**羅馬寫實肖像**｜共和時期老人像](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Ritratto_maschile_detto_il_vecchio_di_otricoli,_50_ac_ca._(busto_moderno),_da_otircoli,_poi_coll._visconti,_MT533,_01.jpg/330px-Ritratto_maschile_detto_il_vecchio_di_otricoli,_50_ac_ca._(busto_moderno),_da_otircoli,_poi_coll._visconti,_MT533,_01.jpg "Sailko／CC BY 3.0")
+![**維斯帕先皇帝像**](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Bust_of_Vespasian_(loan_from_Ny_Carlsberg_Glyptotek)_-_Glyptothek_-_Munich_-_Germany_2017.jpg/330px-Bust_of_Vespasian_(loan_from_Ny_Carlsberg_Glyptotek)_-_Glyptothek_-_Munich_-_Germany_2017.jpg "José Luiz／CC BY-SA 4.0")
+![**奧古斯都像**｜皇帝的宣傳照](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Statue-Augustus.jpg/330px-Statue-Augustus.jpg "Till Niermann／公有領域")
 
 #### 羅馬以外
 南義的龐貝和赫庫蘭尼姆被火山灰掩埋，完整保存了貴族住宅裡的彩色壁畫和馬賽克地板。
@@ -201,6 +224,9 @@
 #### 金色馬賽克
 工匠把貼了金箔的玻璃小方塊，用不同角度嵌在祭壇後方的半圓形牆面上。燭光一照，整面牆會閃閃發亮。人物沒有立體感，表情嚴肅，目的是讓人感受到神聖，而不是像真人。
 
+![**金色馬賽克**｜越台伯河聖母大殿](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Santa_Maria_in_Trastevere_-_Apse.jpg/330px-Santa_Maria_in_Trastevere_-_Apse.jpg "Livioandronico2013／CC BY-SA 4.0")
+![**9 世紀馬賽克**｜聖巴西德聖殿](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Santa_Prassede_-_apse_and_apse_arch.jpg/330px-Santa_Prassede_-_apse_and_apse_arch.jpg "Sibeaster／公有領域")
+
 ### Q3-1 | 為什麼現在逛羅馬，中世紀好像不見了？
 > 有三個原因：中世紀的羅馬本來就窮，蓋得少；14 世紀教廷搬去法國，羅馬更加荒廢；16、17 世紀教宗有錢以後，又把很多中世紀教堂拆掉重建或重新裝修。
 
@@ -219,6 +245,8 @@
 #### 低頭看腳下的「科斯馬蒂地板」
 除了抬頭看祭壇馬賽克，羅馬老教堂最常保留下來的中世紀真跡其實在腳底下。12 到 13 世紀羅馬當地的科斯馬蒂（Cosmati）工匠家族，擅長把古羅馬遺址撿來的彩色大理石與斑岩切成幾何碎片，拼出極度繁複華麗的馬賽克地板，幾乎走進任何一座羅馬古老教堂都能踩得到。
 
+![**科斯馬蒂地板**｜天壇聖母堂](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Araceli_-_cosmatesca_2015.jpg/330px-Araceli_-_cosmatesca_2015.jpg "Al Silonov／CC BY-SA 4.0")
+
 #### 想看「純中世紀」要去哪裡？
 如果在羅馬市區看不過癮，想看整座城市都停留在中世紀的樣子，必須離開羅馬往外走：例如距離羅馬約一兩小時車程的托斯卡納山城（如西耶納、盧卡、聖吉米尼亞諾），或東北部受拜占庭直接統治的拉文納（Ravenna）——因為這些城市後來沒有經歷羅馬那樣大規模的巴洛克翻修，中世紀的城牆、高塔與滿牆金光馬賽克才得以完整保存下來。
 
@@ -229,6 +257,12 @@
 - **聖母大殿**：中殿和凱旋拱上的馬賽克是 5 世紀的，祭壇後方的是 13 世紀的。外觀已改成 18 世紀的樣子。
 - **拉特朗聖若望大殿**：羅馬第一座官方教堂，不過現在的內部是 17 世紀波羅米尼改建的。
 - **聖巴西德聖殿**：在聖母大殿旁的小教堂，有 9 世紀的金色馬賽克。
+
+![**金色馬賽克**｜越台伯河聖母大殿](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Santa_Maria_in_Trastevere_-_Apse.jpg/330px-Santa_Maria_in_Trastevere_-_Apse.jpg "Livioandronico2013／CC BY-SA 4.0")
+![**13 世紀馬賽克**｜聖母大殿](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Jacopo_Torriti,_Dormitio,_mosaici_dell'abside_di_Santa_Maria_Maggiore_a_Roma,_datati_1296_-FG.jpg/330px-Jacopo_Torriti,_Dormitio,_mosaici_dell'abside_di_Santa_Maria_Maggiore_a_Roma,_datati_1296_-FG.jpg "Fabrizio Garrisi／CC0")
+![**聖母大殿**｜18 世紀外觀](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Basilica_di_Santa_Maria_Maggiore_-_Roma.jpg/330px-Basilica_di_Santa_Maria_Maggiore_-_Roma.jpg "NikonZ7II／CC BY-SA 4.0")
+![**拉特朗聖若望大殿**｜波羅米尼改建的內部](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/San_Giovanni_in_Laterano_(Rome)_-_Interior_10.jpg/330px-San_Giovanni_in_Laterano_(Rome)_-_Interior_10.jpg "Antoine Taveneaux／CC BY-SA 3.0")
+![**9 世紀馬賽克**｜聖巴西德聖殿](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Santa_Prassede_-_apse_and_apse_arch.jpg/330px-Santa_Prassede_-_apse_and_apse_arch.jpg "Sibeaster／公有領域")
 
 ### Q3-3 | 為什麼你說的都是建築，畫呢？
 > 中世紀羅馬之所以幾乎不談「畫」，是因為當時還沒有發明我們今天熟悉的「畫布油畫」，中世紀的「畫」就是濕壁畫、馬賽克和木板聖像畫——而羅馬潮濕多雨的氣候讓中世紀濕壁畫幾乎全數剝落毀損，木板畫又在後代改建中大量遺失或被替換，只有用玻璃與石頭拼貼的馬賽克撐過了一千年，成為今天唯一能看到的中世紀平面圖像。
@@ -243,8 +277,12 @@
 - **濕壁畫（Fresco）受不了潮濕與重畫：** 羅馬冬季多雨潮濕，中世紀教堂屋頂一旦漏水，畫在灰泥牆上的壁畫就會發黴剝落；加上 16、17 世紀教宗翻修教堂時，常直接把舊牆壁刮掉重抹灰泥、覆蓋上新的巴洛克壁畫，導致中世紀壁畫幾乎全軍覆沒（只有極少數像聖克萊門特聖殿的地下層因為被掩埋在土裡，反而意外保留了 11 世紀的壁畫）。
 - **木板聖像畫（Icon）被新風格取代：** 中世紀教堂祭壇原本擺放許多金色背景的木板聖母像，但到了文藝復興與巴洛克時期，教會嫌這些「紙片人」太過時，紛紛撤下來換成拉斐爾或卡拉瓦喬的新潮祭壇畫，舊木板畫大多損毀或只剩零星幾幅（例如聖母大殿保存的《羅馬人民的救星》聖像畫）。
 
+![**《羅馬人民的救星》**｜聖母大殿](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Salus_Populi_Romani_after_restoration.jpg/330px-Salus_Populi_Romani_after_restoration.jpg "LossRom／公有領域")
+
 #### 為什麼只有「馬賽克」活了下來？
 在所有平面圖像裡，只有馬賽克（Mosaic）是不怕潮濕、不會褪色、也沒有紙張或木頭會腐爛的。工匠把夾了金箔的彩色玻璃小塊嵌進牆裡，一千年過去依然閃閃發亮——所以這也是為什麼在羅馬講到中世紀的「平面圖像」，大家永遠只會提到馬賽克，因為它就是中世紀留下來的「石頭版繪畫」。
+
+![**金色馬賽克**｜越台伯河聖母大殿](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Santa_Maria_in_Trastevere_-_Apse.jpg/330px-Santa_Maria_in_Trastevere_-_Apse.jpg "Livioandronico2013／CC BY-SA 4.0")
 
 ### Q3-3-1 | 畫布是什麼時候發明的？是因為它才開啟文藝復興嗎？
 > 畫布大約在 15 世紀末於威尼斯普及（因為當地潮濕、又盛產船帆亞麻布），但它不是文藝復興的原因——文藝復興在 15 世紀初就靠透視法與人文觀念在佛羅倫斯展開了（當時畫在木板與牆壁上）。畫布的真正貢獻是讓畫作從此能「捲起來搬運與買賣」，把文藝復興推進色彩更濃郁的盛期階段。
@@ -252,6 +290,10 @@
 但文藝復興不是因為畫布發明而開始的，時間點也不同。
 - **文藝復興的起點靠的是「觀念」與「透視法」，不是畫布：** 15 世紀初文藝復興在佛羅倫斯爆發時，畫布還沒流行。達文西的《最後的晚餐》畫在修道院牆壁上（濕壁畫），《蒙娜麗莎》和波提切利的《春》都是畫在厚木板上的。
 - **畫布與油畫是「文藝復興後半段」的技術升級：** 15 世紀中期，法蘭德斯（今比利時一帶）的畫家改良了油畫顏料，傳入義大利後與威尼斯的亞麻畫布一拍即合。油畫乾燥慢、可以層層疊加出半透明光澤，畫布又有彈性、不反光，這才把文藝復興帶進了色彩更濃郁、光影更細膩的盛期階段。
+
+![**《最後的晚餐》**｜達文西](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg/330px-The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg "公有領域")
+![**《蒙娜麗莎》**｜達文西](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg/330px-Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg "公有領域")
+![**《春》**｜波提切利](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Botticelli-primavera.jpg/330px-Botticelli-primavera.jpg "公有領域")
 
 ### Q3-3-2 | 畫布普及帶來的影響是什麼？
 > 畫布普及帶來真正革命：畫作終於可以「搬家與買賣」了。
@@ -271,8 +313,12 @@
 #### 向「古希臘羅馬」借靈感（文藝「復興」的真正意思）
 所謂「文藝復興（Renaissance）」，字面意思就是「重生」，也就是讓失落了一千年的古希臘羅馬文化重新復活。當時義大利學者重新翻譯了古希臘哲學與科學著作，工匠也從土裡挖出古羅馬時期寫實的大理石雕像（例如《拉奧孔》）。藝術家看到這些作品才驚覺：原來一千年前的人類已經能把肌肉、比例和情感刻得這麼逼真！於是大家決定告別中世紀那種扁平的「紙片人」，重新把人畫得像真實有血有肉的個體。
 
+![**《拉奧孔》**｜梵蒂岡博物館](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Laoco%C3%B6n_and_his_sons_group.jpg/330px-Laoco%C3%B6n_and_his_sons_group.jpg "Wilfredo Rodríguez／CC0")
+
 #### 用「數學透視法」把世界變立體
 光有想法還不夠，佛羅倫斯藝術家把商人的「數學測量精神」帶進畫室。15 世紀初，建築師布魯內列斯基（Brunelleschi）發明了「單點線性透視法」，畫家只要在畫面上定出一個消失點，就能用幾何線條精準算出建築物的遠近大小；同時畫家也開始偷偷研究人體解剖，搞清楚皮膚底下的骨骼與肌肉怎麼運作。這兩大技術突破，讓繪畫正式從平面的宗教符號，變成彷彿「透過一扇窗戶看出去的真實三度空間」。
+
+![**《雅典學院》**｜拉斐爾](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/330px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg "公有領域")
 
 #### 教宗重返羅馬，把藝術中心帶到羅馬
 文藝復興在佛羅倫斯成熟後，15 世紀末到 16 世紀初，重返羅馬的教宗（如儒略二世）為了重振教廷威權、重建聖彼得大教堂，直接砸重金把佛羅倫斯最頂尖的大師（如米開朗基羅、拉斐爾）全部挖角到羅馬。這才讓羅馬接棒成為「盛期文藝復興」的舞台，留下了西斯汀小堂與梵蒂岡博物館裡的世界級傑作。
@@ -285,11 +331,20 @@
 #### 空間感：從「金色平牆」變成「立體房間與風景」
 中世紀畫作的背景幾乎都是一片閃亮的金箔或單一色塊，沒有天地線，人物彷彿飄浮在半空中；到了文藝復興，畫家運用「單點透視法」，在畫裡蓋出了精準向遠方延伸的柱廊、磁磚地板與山水風景，整幅畫就像在牆壁上開了一扇窗，讓人一眼望進深邃的三度空間。
 
+![中世紀｜**金色馬賽克**｜越台伯河聖母大殿](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Santa_Maria_in_Trastevere_-_Apse.jpg/330px-Santa_Maria_in_Trastevere_-_Apse.jpg "Livioandronico2013／CC BY-SA 4.0")
+![文藝復興｜**《雅典學院》**｜拉斐爾](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/330px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg "公有領域")
+
 #### 人物身體：從「沒有重量的紙片人」變成「有骨有肉的真人」
 中世紀因為神學避諱肉體，人物被畫得扁平瘦長、比例失真（連聖嬰耶穌都像縮小版大人），衣服底下完全看不出身體結構；文藝復興畫家透過解剖學與光影明暗，畫出了皮膚底下的骨骼、肌肉起伏與站立時的重心轉移，人物的腳底有了影子、衣褶有了垂墜重量，真正「站穩」在地面上。
 
+![中世紀｜**《羅馬人民的救星》**｜聖母大殿](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Salus_Populi_Romani_after_restoration.jpg/330px-Salus_Populi_Romani_after_restoration.jpg "LossRom／公有領域")
+![文藝復興｜**《創造亞當》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Michelangelo_-_Creation_of_Adam_(cropped).jpg/330px-Michelangelo_-_Creation_of_Adam_(cropped).jpg "公有領域")
+
 #### 表情與構圖：從「呆板排排站」變成「自然互動的金字塔」
 中世紀人物多半正面對著觀眾、表情嚴肅冰冷，大家像拍大合照一樣排排站，重要人物就畫得特別大隻；文藝復興則取消了「大人物畫大隻」的規矩，改用穩重和諧的「金字塔形構圖」，畫中人物會彼此眼神交會、低頭微笑或交談，流露出真實而克制的人類情感。
+
+![中世紀｜**13 世紀馬賽克**｜聖母大殿](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Jacopo_Torriti,_Dormitio,_mosaici_dell'abside_di_Santa_Maria_Maggiore_a_Roma,_datati_1296_-FG.jpg/330px-Jacopo_Torriti,_Dormitio,_mosaici_dell'abside_di_Santa_Maria_Maggiore_a_Roma,_datati_1296_-FG.jpg "Fabrizio Garrisi／CC0")
+![文藝復興｜**《草地上的聖母》**｜拉斐爾](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Raphael_-_Madonna_in_the_Meadow_-_Google_Art_Project.jpg/330px-Raphael_-_Madonna_in_the_Meadow_-_Google_Art_Project.jpg "公有領域")
 
 ### Q4-2 | 文藝復興的作品有什麼特點？
 > 文藝復興作品最核心的特點是「科學寫實」與「理性平衡」。畫家運用數學透視法打造真實的三度空間，並透過人體解剖讓人物擁有精準的肌肉與自然重心；同時在構圖上追求「金字塔式的穩定對稱」，人物表情優雅克制、充滿人文溫度——即使是聖經裡的神明與聖人，看起來也像是比例完美、有血有肉的真實人類。
@@ -299,11 +354,18 @@
 #### 數學精算出的「立體空間」（單點透視法）
 文藝復興藝術家把繪畫當成一門科學，他們在畫面上定出一個「消失點」，讓建築柱廊、地板磁磚與遠方風景都按照精準的幾何比例向深處縮小（例如拉斐爾的《雅典學院》）。觀眾站在畫前，會覺得這不是一塊平面牆壁，而是一扇真正通往立體大廳的窗戶。
 
+![**《雅典學院》**｜拉斐爾](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/330px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg "公有領域")
+
 #### 有骨有肉的「人體美學」（解剖學與對立式平衡）
 畫家透過大體解剖徹底摸清了骨骼與肌肉的運作，不再把人畫成衣服底下的扁平紙片。人物站立時會自然呈現一腳受力、一腳放鬆的「S形重心偏移（Contrapposto）」，肌肉線條充滿力量感（例如米開朗基羅在西斯汀小堂畫的《創世紀》裸體群像），連衣褶都順著身體曲線自然垂墜。
 
+![**《西斯汀小堂天頂畫》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Sistine_Chapel_ceiling_02_(brightened).jpg/330px-Sistine_Chapel_ceiling_02_(brightened).jpg "Antoine Taveneaux／CC BY-SA 3.0")
+![**《大衛》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/'David'_by_Michelangelo_Fir_JBU004.jpg/330px-'David'_by_Michelangelo_Fir_JBU004.jpg "Jörg Bittner Unna／CC BY 3.0")
+
 #### 冷靜優雅的「黃金秩序」（金字塔構圖與克制表情）
 不同於後來巴洛克的狂風暴雨，盛期文藝復興追求的是「理性、和諧與永恆的穩定感」。畫家最愛使用上尖下寬的「金字塔形構圖」來安排人物，畫面左右對稱平衡；畫中人物即使處在戲劇事件中，表情依然保持優雅、內斂與尊嚴，展現出文藝復興「人文主義」所崇尚的理想人類典範。
+
+![**《草地上的聖母》**｜拉斐爾](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Raphael_-_Madonna_in_the_Meadow_-_Google_Art_Project.jpg/330px-Raphael_-_Madonna_in_the_Meadow_-_Google_Art_Project.jpg "公有領域")
 
 ### Q4-3 | 透視、真人表情這些，現在的畫都有，為什麼文藝復興還這麼重要？
 > 因為今天我們覺得「理所當然」的寫實技巧：包括透視法、人體解剖、光影立體感，甚至畫家作為獨立創作者的社會地位，這些全都是文藝復興從零摸索並定下標準的。
@@ -317,6 +379,8 @@
 #### 「真實的人」走進畫作，開啟了個人自我意識
 中世紀畫作裡只有神明與聖徒，普通活人沒有資格出現在聖殿裡；但到了文藝復興，隨著富商與教宗的自我意識高漲，「真實的現代人」開始走進畫布。出資的金主會要求畫家把自己畫進聖經故事角落（稱為「供養人」），同時像《蒙娜麗莎》這樣純粹記錄凡人容貌與個性的「獨立肖像畫」也正式誕生：這代表西方文化正式從「只關注死後靈魂與神明」，轉向肯定「現世的個人價值」。
 
+![**《蒙娜麗莎》**｜達文西](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg/330px-Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg "公有領域")
+
 #### 藝術家從「無名工匠」變成「獨立創作者」
 在中世紀，畫畫和雕刻被視為和木匠、石匠一樣的體力勞動，作品很少簽名；但文藝復興大師因為掌握了數學、解剖與文學知識，成功讓社會承認「繪畫是一門高尚的腦力創作」。米開朗基羅敢跟教宗拍桌子爭執創作理念、拉斐爾受到王公貴族平起平坐的禮遇——正是文藝復興確立了「藝術家擁有個人風格與創作自主權」的現代觀念，這才讓後世有了「大師」的概念。
 
@@ -329,8 +393,14 @@
 - 他用玻璃做心臟模型，觀察血流在主動脈瓣附近形成的漩渦，這個發現到 20 世紀後半才被現代醫學證實。
 - 他把人體一層一層剝開、從不同角度畫同一個器官，這種畫法到今天還用在解剖圖譜上。
 
+![**解剖手稿**｜達文西](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Leonardo_da_Vinci_-_RCIN_919128,_Recto_Studies_of_geometry,_notes_on_the_foetus_in_the_womb,_and_the_anatomy_of_the_arm.jpg/330px-Leonardo_da_Vinci_-_RCIN_919128,_Recto_Studies_of_geometry,_notes_on_the_foetus_in_the_womb,_and_the_anatomy_of_the_arm.jpg "公有領域")
+
 #### 米開朗基羅
 十幾歲時獲得佛羅倫斯聖靈修道院院長的允許，用醫院裡等待下葬的遺體研究解剖。他特別注意肌肉在用力時的變化，這成為他日後《大衛》、《摩西》和西斯汀天頂畫裡那些充滿力量的身體的基礎。
+
+![**《大衛》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/'David'_by_Michelangelo_Fir_JBU004.jpg/330px-'David'_by_Michelangelo_Fir_JBU004.jpg "Jörg Bittner Unna／CC BY 3.0")
+![**《摩西》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Michelangelo's_Moses_(Rome).jpg/330px-Michelangelo's_Moses_(Rome).jpg "Livioandronico2013／CC BY-SA 4.0")
+![**《西斯汀小堂天頂畫》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Sistine_Chapel_ceiling_02_(brightened).jpg/330px-Sistine_Chapel_ceiling_02_(brightened).jpg "Antoine Taveneaux／CC BY-SA 3.0")
 
 ## 五、文藝復興在羅馬 @ren
 
@@ -343,11 +413,18 @@
 #### 拆掉千年老教堂，蓋出「比古羅馬更宏偉」的新地標
 在佛羅倫斯，文藝復興多半是富商家族出錢蓋禮拜堂或私人宅邸，規模精緻優雅；但到了羅馬，出錢的是擁有全歐洲稅收的教宗，格局瞬間放大成「帝國級的史詩排場」。教宗儒略二世甚至下令拆掉已經有一千多年歷史、但老舊狹小的舊聖彼得大教堂，請布拉曼帖與米開朗基羅重新設計一座擁有巨大穹頂的全新聖彼得大教堂，並重新規劃卡比托利歐山廣場，目的就是要蓋出規模超越萬神殿與羅馬競技場的建築奇蹟。
 
+![**聖彼得大教堂**｜米開朗基羅的大圓頂](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg/330px-Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg "Alvesgaspar／CC BY-SA 4.0")
+
 #### 大師同場較勁，留下梵蒂岡裡的三大巔峰傑作
 1508 年前後，幾位巨匠同時在梵蒂岡宮廷裡各自領軍創作，形成藝術史上最傳奇的「同場競技」，直接留下了羅馬文藝復興最核心的三件代表作：
 - **米開朗基羅的《西斯汀小堂天頂畫》（1508–1512）：** 被教宗半強迫接下繪畫任務，獨自一人仰頭畫了四年，將舊約聖經的《創世紀》畫成充滿雕塑般肌肉張力的壯闊史詩（包含著名的《創造亞當》）。
 - **拉斐爾的《拉斐爾畫室》（1508–1524）：** 就在西斯汀小堂隔壁，年輕的拉斐爾替教宗私人書房繪製壁畫，其中最著名的《雅典學院》將古希臘哲學家（柏拉圖、亞里斯多德）與文藝復興大師（達文西、米開朗基羅、拉斐爾本人）畫在同一個透視大廳裡，完美展現「古典智慧與基督教信仰和諧共存」的盛期文藝復興理想。
 - **米開朗基羅晚年的《最後的審判》（1536–1541）：** 經過 1527 年「羅馬之劫」（外敵洗劫羅馬）與宗教改革的衝擊，羅馬文藝復興的樂觀氣氛畫下句點。晚年的米開朗基羅重回西斯汀小堂祭壇牆面畫下《最後的審判》，畫面充滿扭曲掙扎的肢體與末日焦慮，也正式預告了下一階段「巴洛克時代」的到來。
+
+![**《西斯汀小堂天頂畫》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Sistine_Chapel_ceiling_02_(brightened).jpg/330px-Sistine_Chapel_ceiling_02_(brightened).jpg "Antoine Taveneaux／CC BY-SA 3.0")
+![**《創造亞當》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Michelangelo_-_Creation_of_Adam_(cropped).jpg/330px-Michelangelo_-_Creation_of_Adam_(cropped).jpg "公有領域")
+![**《雅典學院》**｜拉斐爾](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/330px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg "公有領域")
+![**《最後的審判》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Last_Judgement_(Michelangelo).jpg/330px-Last_Judgement_(Michelangelo).jpg "公有領域")
 
 ### Q5-1 | 所以我該如何理解羅馬文藝復興的脈絡？
 > 理解羅馬文藝復興最清晰的方式，就是把它看成一場「由教宗出錢、把佛羅倫斯技術搬來羅馬放大、最後卻因戰亂與宗教危機而走向焦慮轉折」的三階段歷程。羅馬本身不是文藝復興的發源地，它是「總驗收的舞台」——教廷用全歐洲的財富將佛羅倫斯大師請來，把原本精緻的人文寫實放大成帝國級的史詩建築與壁畫，並在短短三十年內走完從「黃金自信」到「末日動盪」的劇烈轉折。
@@ -360,8 +437,13 @@
 #### 第二階段：教廷砸重金打造「基督教新帝國」（1503–1520 年代）
 到了野心勃勃的教宗儒略二世時期，出資目的從佛羅倫斯富商的「個人與家族榮耀」，升級為天主教廷的「世界中心宣示」。教宗下令拆掉千年老舊的聖彼得大教堂重新蓋大穹頂，同時讓米開朗基羅在西斯汀小堂畫《創世紀》、拉斐爾在教宗書房畫《雅典學院》。這個階段的羅馬作品充滿自信、和諧與史詩般的宏大感，是古典知識與基督教信仰結合得最完美的黃金時刻。
 
+![**《西斯汀小堂天頂畫》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Sistine_Chapel_ceiling_02_(brightened).jpg/330px-Sistine_Chapel_ceiling_02_(brightened).jpg "Antoine Taveneaux／CC BY-SA 3.0")
+![**《雅典學院》**｜拉斐爾](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/330px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg "公有領域")
+
 #### 第三階段：1527 年「羅馬之劫」打破黃金夢，轉向巴洛克前夕（1527–1540 年代）
 這場黃金盛世並沒有持續太久。1517 年德國爆發宗教改革，緊接著 1527 年神聖羅馬帝國軍隊攻陷並洗劫羅馬（史稱「羅馬之劫」），教宗被困在聖天使堡，城市再次遭到重創。這場災難徹底粉碎了文藝復興對「人類理性與完美世界」的樂觀幻想——最好的證明就是米開朗基羅晚年重回西斯汀小堂畫的《最後的審判》（1536–1541）：畫面不再是《創世紀》那種穩重和諧的黃金比例，而是充滿扭曲、焦慮與審判恐懼的扭動人體，也正式為下一章「巴洛克時代」拉開序幕。
+
+![**《最後的審判》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Last_Judgement_(Michelangelo).jpg/330px-Last_Judgement_(Michelangelo).jpg "公有領域")
 
 ### Q5-2 | 文藝復興時期教宗砸錢的藝術家，就是米開朗基羅、拉斐爾、建築師布拉曼帖嗎？
 > 這三位是盛期文藝復興（1500 年代初期）最核心的「教廷三巨頭」，分別掌管雕刻壁畫、宮廷繪畫與聖彼得大教堂建築。但實際上教宗砸錢的清單更長——早在他們之前，教宗就已經重金禮聘過波提切利、佩魯吉諾等佛羅倫斯畫師來畫西斯汀小堂的兩側牆壁；而在他們之後，也有小桑加洛等人接棒，只是這三位的光芒與代表作太過巨大，成了羅馬文藝復興的代名詞。
@@ -369,8 +451,15 @@
 #### 教宗儒略二世時期的「黃金鐵三角」
 在羅馬文藝復興最輝煌的 1503 到 1513 年間（教宗儒略二世在位時），教廷確實把絕大部分的核心資源都押在這三位大師身上，三人分工非常明確：布拉曼帖負責設計全新的聖彼得大教堂與梵蒂岡庭院（建築總監）、米開朗基羅負責教宗陵墓雕刻與西斯汀小堂天頂畫、拉斐爾則負責教宗私人書房壁畫。三人幾乎包辦了當時梵蒂岡最頂尖的皇家級工程。
 
+![**聖彼得大教堂**｜米開朗基羅的大圓頂](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg/330px-Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg "Alvesgaspar／CC BY-SA 4.0")
+![**《西斯汀小堂天頂畫》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Sistine_Chapel_ceiling_02_(brightened).jpg/330px-Sistine_Chapel_ceiling_02_(brightened).jpg "Antoine Taveneaux／CC BY-SA 3.0")
+![**《雅典學院》**｜拉斐爾](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/330px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg "公有領域")
+
 #### 在他們之前，其實還有一批「先鋒部隊」
 在 1480 年代（盛期文藝復興正式爆發前），教宗西斯都四世為了裝飾剛蓋好的西斯汀小堂，就已經從佛羅倫斯請來一批一線名家——包括畫《維納斯的誕生》的波提切利（Botticelli）、拉斐爾的老師佩魯吉諾（Perugino），以及米開朗基羅的老師吉蘭達約（Ghirlandaio）。今天你走進西斯汀小堂，除了抬頭看米開朗基羅的天頂畫，左右兩側牆壁上的摩西與耶穌生平壁畫，正是這批「先鋒部隊」的傑作。
+
+![**《維納斯的誕生》**｜波提切利](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/330px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg "公有領域")
+![**《交付天國之鑰》**｜佩魯吉諾，西斯汀小堂側牆](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Perugino_-_Entrega_de_las_llaves_a_San_Pedro_(Capilla_Sixtina,_1481-82).jpg/330px-Perugino_-_Entrega_de_las_llaves_a_San_Pedro_(Capilla_Sixtina,_1481-82).jpg "公有領域")
 
 #### 為什麼最後大家只記得這三位？
 因為波提切利那批畫家在羅馬畫完壁畫後就各自回鄉了，留下的屬於「早期文藝復興」的優雅敘事風格；唯有布拉曼帖、米開朗基羅、拉斐爾真正把古羅馬的宏大氣魄融入作品中，定調了羅馬「盛期文藝復興」的最高標準，因此成為歷史教科書上的三大代表。
@@ -384,8 +473,12 @@
 #### 聖彼得大教堂的風頭，全被接棒的米開朗基羅搶走了
 布拉曼帖一生最偉大的作品，就是受教宗委託設計全新的聖彼得大教堂，他提出了極具古典和諧美感的「希臘十字對稱平面」與巨大中央圓頂構想，奠定了整座教堂的骨架。然而他在 1514 年過世時，教堂才剛打好四根主柱地基；後來接手的米開朗基羅簡化並放大了設計、親自設計了今天最醒目的大圓頂，再後來的貝尼尼又加上了超震撼的廣場柱廊。結果後世遊客提起聖彼得大教堂，只記得米開朗基羅和貝尼尼，反而忘了最初畫出藍圖的布拉曼帖。
 
+![**聖彼得大教堂**｜米開朗基羅的大圓頂](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg/330px-Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg "Alvesgaspar／CC BY-SA 4.0")
+
 #### 在羅馬留下的完整代表作太少
 布拉曼帖 55 歲才來到羅馬，15 年後便過世，除了未完成的聖彼得大教堂與梵蒂岡「松果庭院（Cortile della Pigna）」外，他在羅馬最完整、純粹的代表作只有藏在賈尼科洛山丘修道院裡的《坦比哀多禮拜堂（Tempietto）》。這座小圓亭雖然被建築系視為文藝復興最完美的幾何比例教科書，但因為規模小、不在一般觀光客的熱門動線上，導致他在大眾旅遊圈的知名度遠不如其他大師。
+
+![**坦比哀多小禮拜堂**｜布拉曼帖](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Tempietto_di_San_Pietro_in_Montorio.jpg/330px-Tempietto_di_San_Pietro_in_Montorio.jpg "Labicanense／CC BY 4.0")
 
 ### Q5-2-2 | 達文西不也是文藝復興三傑之一嗎？他在羅馬做了什麼？
 > 幾乎沒有。他 61 歲到羅馬時，教廷需要的是能快速完成大型壁畫的畫家，而他把時間花在科學研究上，待了三年沒有留下大作，就去了法國。
@@ -396,8 +489,12 @@
 #### 去了法國
 1516 年他接受法國國王法蘭索瓦一世的邀請，帶著《蒙娜麗莎》前往法國，三年後在那裡過世。
 
+![**《蒙娜麗莎》**｜達文西](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg/330px-Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg "公有領域")
+
 #### 在羅馬能看到他的什麼
 梵蒂岡博物館的畫廊有一幅他未完成的《曠野中的聖葉理諾》。這幅是他早年在佛羅倫斯畫的，19 世紀才進入梵蒂岡收藏，並不是在羅馬畫的。
+
+![**《曠野中的聖葉理諾》**｜達文西](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Leonardo_da_Vinci_%E2%80%94_Jerome.jpg/330px-Leonardo_da_Vinci_%E2%80%94_Jerome.jpg "Gleb Simonov／CC0")
 
 ### Q5-2-3 | 忍者龜不是以文藝復興大師取名的嗎？為什麼主角有四隻，比三傑多一個？
 > 多那太羅是文藝復興早期的雕刻家，比達文西早出生約 70 年。《忍者龜》的作者用四位義大利藝術家替烏龜命名，在三傑之外多加了他。
@@ -410,11 +507,21 @@
 #### 雕刻：從少年成名的《聖殤》到充滿怒氣的《摩西》
 米開朗基羅 23 歲初到羅馬時，便雕出了震驚全城的《聖殤（Pietà）》（現藏於聖彼得大教堂），將冰冷大理石雕出絲綢般的柔順與母愛哀傷，也是他一生唯一簽名的作品。中年後，他受教宗儒略二世委託製作陵墓，雕出了肌肉緊繃、眼神充滿威嚴與怒氣的《摩西（Moses）》（現藏於聖伯多祿鎖鏈堂），展現出他最擅長的「壓抑卻即將爆發的力量感」。
 
+![**《聖殤》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Pieta_de_Michelangelo_-_Vaticano.jpg/330px-Pieta_de_Michelangelo_-_Vaticano.jpg "Stanislav Traykov／CC BY 2.5")
+![**《摩西》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Michelangelo's_Moses_(Rome).jpg/330px-Michelangelo's_Moses_(Rome).jpg "Livioandronico2013／CC BY-SA 4.0")
+
 #### 壁畫：用雕刻家的肌肉邏輯畫出「西斯汀小堂」
 雖然自認是雕塑家而非畫家，米開朗基羅卻在教宗半強迫下獨自完成了西斯汀小堂的兩面巨作：1508 至 1512 年仰頭畫出氣勢磅礴的《創世紀》天頂畫（包含經典的《創造亞當》），把每個人物都畫得像立體雕塑般充滿肌肉張力；二十多年後（1536–1541 年），經歷戰亂與宗教危機的他重返祭壇牆面畫下《最後的審判》，扭曲掙扎的肢體徹底打破文藝復興的平靜，預告了巴洛克時代的來臨。
 
+![**《西斯汀小堂天頂畫》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Sistine_Chapel_ceiling_02_(brightened).jpg/330px-Sistine_Chapel_ceiling_02_(brightened).jpg "Antoine Taveneaux／CC BY-SA 3.0")
+![**《創造亞當》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Michelangelo_-_Creation_of_Adam_(cropped).jpg/330px-Michelangelo_-_Creation_of_Adam_(cropped).jpg "公有領域")
+![**《最後的審判》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Last_Judgement_(Michelangelo).jpg/330px-Last_Judgement_(Michelangelo).jpg "公有領域")
+
 #### 建築與都市設計：撐起羅馬天際線的「聖彼得大圓頂」
 70 歲以後，米開朗基羅將重心轉向建築，接手了布拉曼帖未完成的聖彼得大教堂工程，簡化結構並設計出今天羅馬最醒目的巨大中央圓頂（成為後來全球無數國會與教堂圓頂的原型）。同時，他也重新設計了古羅馬政治中心卡比托利歐山（Campidoglio）的梯形廣場、幾何地面與對稱宮殿立面，為羅馬留下了第一座整體規劃的文藝復興廣場。
+
+![**聖彼得大教堂**｜米開朗基羅的大圓頂](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg/330px-Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg "Alvesgaspar／CC BY-SA 4.0")
+![**卡比托利歐廣場**｜米開朗基羅設計](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Piazza_del_Campidoglio_with_the_Marcus_Aurelius_replica,_Rome_02.jpg/330px-Piazza_del_Campidoglio_with_the_Marcus_Aurelius_replica,_Rome_02.jpg "Wilfredo Rodríguez／CC0")
 
 ### Q5-3-1 | 我在羅馬可以看到全部米開朗基羅的作品嗎？
 > 沒辦法，但你能看到他一生中最重量級的一半傑作。米開朗基羅這輩子留下的完整作品不到 50 件，主要分散在佛羅倫斯（故鄉與青年時期）和羅馬（壯年與晚年巔峰）兩座城市。去羅馬雖然看不到他最有名的《大衛像》或梅第奇禮拜堂，但你能看到他唯一的簽名作《聖殤》、震撼全世界的《西斯汀小堂》壁畫，以及聖彼得大教堂的大圓頂——可以說，他的大型壁畫與建築傑作幾乎全都在羅馬。
@@ -422,11 +529,25 @@
 #### 羅馬看得到什麼？（他的大型壁畫、建築與晚年傑作）
 米開朗基羅在羅馬住了超過三十年，替歷任教宗工作，因此他一生中尺幅最大、工程最浩大的作品全都在羅馬。只要走訪羅馬市區與梵蒂岡，你就能集滿他的三大代表領域：雕刻有聖彼得大教堂的《聖殤》、聖伯多祿鎖鏈堂的《摩西》，以及神廟遺址聖母堂的《背負十字架的基督》；壁畫有西斯汀小堂的《創世紀》與《最後的審判》；建築則有聖彼得大教堂大圓頂與卡比托利歐山廣場。
 
+![**《聖殤》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Pieta_de_Michelangelo_-_Vaticano.jpg/330px-Pieta_de_Michelangelo_-_Vaticano.jpg "Stanislav Traykov／CC BY 2.5")
+![**《摩西》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Michelangelo's_Moses_(Rome).jpg/330px-Michelangelo's_Moses_(Rome).jpg "Livioandronico2013／CC BY-SA 4.0")
+![**《背負十字架的基督》**｜神廟遺址聖母堂](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Michelangelo-Christ.jpg/330px-Michelangelo-Christ.jpg "Ricardo André Frantz／CC BY-SA 3.0")
+![**《西斯汀小堂天頂畫》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Sistine_Chapel_ceiling_02_(brightened).jpg/330px-Sistine_Chapel_ceiling_02_(brightened).jpg "Antoine Taveneaux／CC BY-SA 3.0")
+![**《最後的審判》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Last_Judgement_(Michelangelo).jpg/330px-Last_Judgement_(Michelangelo).jpg "公有領域")
+
 #### 哪些代表作不在羅馬？（大衛像在佛羅倫斯）
 米開朗基羅是佛羅倫斯人，他早期的成名作以及替梅第奇家族創作的雕塑大多留在故鄉佛羅倫斯。最著名的《大衛像》（佛羅倫斯學院美術館）、唯一的圓形木板油畫《多尼圓幅》（烏菲茲美術館），以及為梅第奇家族設計的《新聖器室》陵墓群像（聖羅倫佐大殿），都必須專程去佛羅倫斯才看得到。
 
+![**《大衛》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/'David'_by_Michelangelo_Fir_JBU004.jpg/330px-'David'_by_Michelangelo_Fir_JBU004.jpg "Jörg Bittner Unna／CC BY 3.0")
+![**《多尼圓幅》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Tondo_Doni_2015.png/330px-Tondo_Doni_2015.png "公有領域")
+![**《新聖器室》**｜佛羅倫斯](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/The_Sagrestia_Nuova_at_the_Medici_Chapel.jpg/330px-The_Sagrestia_Nuova_at_the_Medici_Chapel.jpg "George M. Groutas／CC BY 2.0")
+
 #### 少數流落海外與北義的遺珠
 除了羅馬與佛羅倫斯這兩大主場，只有極少數作品散落在其他地方：例如早期雕的《布魯日聖母》遠在比利時布魯日、《垂死的奴隸》被法國拿破崙帶走（現藏巴黎羅浮宮），而他過世前幾天還在敲打的最後遺作《隆達尼尼的聖殤》，則收藏在北義的米蘭斯福爾扎城堡。換句話說，在羅馬雖然看不到「全部」，但已經足以體驗他藝術生涯最壯闊的精華。
+
+![**《布魯日聖母》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Madonna_michelangelo.jpg/330px-Madonna_michelangelo.jpg "Elya／CC BY-SA 3.0")
+![**《垂死的奴隸》**｜羅浮宮](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Dying_Slave_by_Michelangelo,_Mus%C3%A9e_de_Louvre,_8_May_2013.jpg/330px-Dying_Slave_by_Michelangelo,_Mus%C3%A9e_de_Louvre,_8_May_2013.jpg "Neil Turner／CC BY-SA 2.0")
+![**《隆達尼尼的聖殤》**｜米蘭](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Piet%C3%A0_Rondanini.jpg/330px-Piet%C3%A0_Rondanini.jpg "Julius Barclay／CC BY 4.0")
 
 ### Q5-3-2 | 米開朗基羅到底是畫家還是雕刻家？
 > 他一直認為自己是雕刻家。即使被教宗要求畫西斯汀天頂，他在信件上的署名還是「雕刻家米開朗基羅」。他的雕刻作品也遠多於繪畫。
@@ -434,8 +555,15 @@
 #### 從小就是雕刻天才
 他十五、六歲在梅第奇家族的花園學習時，就完成了浮雕《階梯聖母》和《半人馬之戰》。26 歲開始雕《大衛》，用的是一塊被別人刻壞、放了幾十年的大理石，29 歲完成（現在在佛羅倫斯學院美術館）。
 
+![**《階梯聖母》**｜約 16 歲](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Michelangelo,_madonna_della_scala,_1491_ca,_01.JPG/330px-Michelangelo,_madonna_della_scala,_1491_ca,_01.JPG "Sailko／CC BY 3.0")
+![**《半人馬之戰》**｜約 17 歲](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Michelangelo,_centauromachia,_1492_ca._01.JPG/330px-Michelangelo,_centauromachia,_1492_ca._01.JPG "Sailko／CC BY-SA 3.0")
+![**《大衛》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/'David'_by_Michelangelo_Fir_JBU004.jpg/330px-'David'_by_Michelangelo_Fir_JBU004.jpg "Jörg Bittner Unna／CC BY 3.0")
+
 #### 作品數量
 雕刻有四十多件；確定是他親筆的繪畫很少：西斯汀的天頂和《最後的審判》、梵蒂岡保祿小堂的兩幅晚年壁畫（一般不開放參觀），以及在佛羅倫斯的木板畫《多尼圓形畫》。
+
+![**《最後的審判》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Last_Judgement_(Michelangelo).jpg/330px-Last_Judgement_(Michelangelo).jpg "公有領域")
+![**《多尼圓幅》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Tondo_Doni_2015.png/330px-Tondo_Doni_2015.png "公有領域")
 
 #### 生前的地位
 他活到 88 歲，服務過多位教宗，生前就有人為他寫傳記，被稱為「神聖的米開朗基羅」。名利雙收，但個性孤僻，常為了接不想接的工作而痛苦。
@@ -446,11 +574,15 @@
 #### 一生唯一的簽名：偷偷溜進教堂刻在《聖殤》胸前
 23 歲的米開朗基羅在羅馬完成《聖殤（Pietà）》後，某天混在人群裡聽見外地遊客誤以為這座精美雕像是另一位米蘭雕刻家的作品。年輕氣盛的他氣得當天夜裡提著燈籠與鑿子偷偷潛入聖彼得大教堂，在聖母瑪利亞胸前的肩帶上刻下「佛羅倫斯人米開朗基羅・博納羅蒂製造」——這也成為他一生所有雕塑中唯一一件有簽名的作品（之後他覺得出於虛榮刻字很幼稚，發誓再也不簽名）。
 
+![**《聖殤》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Pieta_de_Michelangelo_-_Vaticano.jpg/330px-Pieta_de_Michelangelo_-_Vaticano.jpg "Stanislav Traykov／CC BY 2.5")
+
 #### 敢對教宗發脾氣：畫西斯汀小堂時把教宗趕下鷹架
 教宗儒略二世強迫自認是雕塑家的米開朗基羅去畫西斯汀小堂天花板，米開朗基羅把所有助手都趕走、鎖上大門獨自仰頭苦畫四年，畫到脖子僵硬、顏料不斷滴進眼睛裡。期間心急的教宗不斷爬上鷹架催問「什麼時候才畫完？」，米開朗基羅每次都頂嘴回答「等我能畫完的時候！」，甚至有一次教宗氣得拿手杖打他，米開朗基羅直接收拾行李罷工逃回佛羅倫斯，最後還得由教宗低頭寫信道歉才把他請回來。
 
 #### 用畫筆報復酸民：把教廷禮儀官畫進《最後的審判》地獄裡
 晚年他在西斯汀小堂畫《最後的審判》時，因為畫了大量全裸人物，被教廷禮儀官切塞納（Biagio da Cesena）當眾批評「這簡直像公共澡堂或酒館裡的淫穢畫，不配出現在教宗教堂」。米開朗基羅聽完一言不發，轉頭就把畫面右下角地獄判官米諾斯（Minos）的臉畫成這位禮儀官的長相，還幫他加上一對驢耳朵、讓一條大蛇死死咬住他的下體。切塞納氣得跑去向教宗告狀要求塗掉，教宗卻幽默地回答：「我的權力只管得到人間和煉獄，管不到地獄，你就待在那裡吧！」
+
+![**《最後的審判》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Last_Judgement_(Michelangelo).jpg/330px-Last_Judgement_(Michelangelo).jpg "公有領域")
 
 ### Q5-3-4 | 聽說他畫西斯汀天頂時還跟人吵架？
 > 沒錯！他在畫西斯汀小堂天頂畫的四年裡幾乎從頭吵到尾，主要跟兩組人馬起衝突：一組是跟他搶地盤的「建築師布拉曼帖與拉斐爾陣營」（米開朗基羅深信是他們設局害他接下這份不擅長的壁畫苦差事，想看他出糗），另一組則是天天爬上鷹架催進度的「出資人教宗儒略二世」。這場明爭暗鬥不僅逼出了他的創作潛能，更讓他在畫裡留下偷看對手與回擊的戲劇故事。
@@ -461,6 +593,9 @@
 #### 防賊一樣防著拉斐爾：鎖門趕助手、深夜偷看對手
 因為布拉曼帖與年輕的拉斐爾（Raphael）是同鄉兼好友，米開朗基羅連帶把拉斐爾也當成競爭假想敵。為了不讓技術外流，米開朗基羅把從佛羅倫斯請來的畫師助手全部趕走，鎖上西斯汀小堂大門一人獨自苦畫；不料有一次他暫時離開羅馬，負責保管鑰匙的布拉曼帖竟然偷偷開門放拉斐爾進去參觀未完成的天頂畫！拉斐爾看過後大受震撼，立刻在隔壁的《雅典學院》裡把米開朗基羅畫進畫面致敬，但米開朗基羅知道後依然氣得大罵兩人「像強盜一樣偷竊他的點子」。
 
+![**《西斯汀小堂天頂畫》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Sistine_Chapel_ceiling_02_(brightened).jpg/330px-Sistine_Chapel_ceiling_02_(brightened).jpg "Antoine Taveneaux／CC BY-SA 3.0")
+![**《雅典學院》**｜拉斐爾](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/330px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg "公有領域")
+
 #### 跟大金主教宗對罵：拆掉鷹架、差點被手杖打
 除了跟同行吵，他跟出資的教宗儒略二世更是三天一小吵、五天一大吵。教宗嫌他畫太慢，三不五時就爬上十幾公尺高的鷹架催進度，兩人常在半空中直接互吼——有一次教宗氣到舉起手杖威脅要打他，喊著「再不畫完就把你從鷹架上扔下去！」，米開朗基羅也毫不示弱回嗆，教宗一走他就立刻下令工人拆掉鷹架、提早公開前半段畫面，結果全羅馬（包括拉斐爾）看完都驚為天人，這才讓這場持續四年的「鷹架吵架大戲」以米開朗基羅大獲全勝收場。
 
@@ -469,6 +604,9 @@
 
 #### 在世時就是「活傳奇」，財富與地位無人能及
 不同於梵谷那種死後才成名的悲劇畫家，米開朗基羅在 25 歲雕出《聖殤》與《大衛》後就已經紅遍全義大利，一生服務過九位羅馬教宗，是第一位在世時就被出版傳記的藝術家。他靠著教廷與王公貴族的高額報酬與精明投資，晚年在羅馬與佛羅倫斯擁有大片房產與土地，遺產價值在當時堪稱天文數字——他從來不缺案子，只有他挑案子、沒有案子挑他。
+
+![**《聖殤》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Pieta_de_Michelangelo_-_Vaticano.jpg/330px-Pieta_de_Michelangelo_-_Vaticano.jpg "Stanislav Traykov／CC BY 2.5")
+![**《大衛》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/'David'_by_Michelangelo_Fir_JBU004.jpg/330px-'David'_by_Michelangelo_Fir_JBU004.jpg "Jörg Bittner Unna／CC BY 3.0")
 
 #### 他吵架是因為「專業傲氣」：容不得金主外行干涉
 既然這麼得志，為什麼還整天跟教宗和同行翻臉？核心原因是他把創作視為神聖使命，極度痛恨出資者像對待普通工匠一樣指手畫腳。他跟教宗儒略二世吵架，是因為教宗不斷催進度、擅自更改陵墓預算，或想干涉西斯汀小堂的構圖；米開朗基羅深知全歐洲只有他畫得出這種等級的作品，因此每次吵架都敢直接罷工走人，逼得教宗反過來寫信低頭拜託他回來。
@@ -482,11 +620,16 @@
 #### 壁畫巔峰：在梵蒂岡畫出《雅典學院》與「拉斐爾畫室」
 拉斐爾 25 歲受教宗儒略二世徵召來到羅馬，起初只是替教宗的私人書房與寓所畫壁畫，沒想到畫出的《雅典學院（The School of Athens）》一鳴驚人——他把柏拉圖、亞里斯多德等古希臘哲學家安排在宏偉的透視拱廊大廳中，並偷偷把達文西、米開朗基羅與自己的臉畫進哲學家群像裡，用清晰構圖與溫和表情，完美詮釋了盛期文藝復興「理性、和諧與古典傳承」的理想。後來教宗甚至把原本請別人畫的房間也交給拉斐爾重畫，整套「拉斐爾畫室」成為羅馬文藝復興壁畫的典範。
 
+![**拉斐爾畫室**｜簽字廳](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Raffael_Stanza_della_Segnatura.jpg/330px-Raffael_Stanza_della_Segnatura.jpg "Lure／公有領域")
+![**《雅典學院》**｜拉斐爾](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/330px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg "公有領域")
+
 #### 跨足建築與貴族宅邸：接棒聖彼得大教堂與優雅宮殿
 不同於米開朗基羅那種充滿掙扎與肌肉爆發力的風格，拉斐爾的作品給人一種從容、明亮、甚至帶點貴族氣質的優雅感。他在羅馬除了接手布拉曼帖過世後的聖彼得大教堂建築設計、提倡「保存古羅馬遺址」的考古觀念外，也替富商與教廷高官設計了許多精緻作品——例如基吉禮拜堂（Chigi Chapel）（位於人民聖母教堂內，融合建築、穹頂馬賽克與雕塑的早期整體藝術嘗試）以及充滿古典神話壁畫的法爾內西納別墅（Villa Farnesina）。
 
 #### 建立「大型工作室制度」與英年早逝的傳奇
 拉斐爾性格溫和、善於協調人際，在羅馬帶領著數十位畫家與學徒組成的龐大創作團隊，像一位高效的藝術總監，同時推進壁畫、祭壇畫、掛毯設計與建築工程。正當他聲望如日中天、甚至一度傳出教宗有意提拔他當樞機主教時，卻在 1520 年 37 歲生日當天因突發高燒驟逝，葬在萬神殿裡。他的早逝讓羅馬失去了一股優雅平衡的力量，隨後經歷戰亂與宗教改革，羅馬藝術也逐漸從拉斐爾式的「和諧典範」走向更動盪激烈的轉折。
+
+![**拉斐爾之墓**｜萬神殿](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Rome_Pantheon_2020_P07_Raphael's_grave.jpg/330px-Rome_Pantheon_2020_P07_Raphael's_grave.jpg "Fallaner／CC BY-SA 4.0")
 
 ### Q5-4-1 | 我在羅馬可以看到全部拉斐爾的作品嗎？
 > 沒辦法，但你能看到他一生中最宏大、最核心的「大型壁畫」與成熟期巔峰作品。拉斐爾一生創作量極大，且畫作尺寸多半便於移動，因此他的油畫作品大量分散在佛羅倫斯（早期代表作）以及巴黎羅浮宮、馬德里普拉多美術館、倫敦國家美術館等歐洲各大美術館。不過，因為壁畫「搬不走」，他藝術生涯最輝煌的《拉斐爾畫室》（包含《雅典學院》）、最終遺作《基督顯聖容》，以及他的陵墓（萬神殿）全都在羅馬，離開羅馬就絕對看不到他作為壁畫大師的真正高度。
@@ -494,11 +637,24 @@
 #### 羅馬看得到什麼？（搬不走的壁畫巔峰與最終遺作）
 拉斐爾人生最後 12 年都在羅馬為教宗與頂級富商創作，因此他規模最大、構圖最複雜的大型濕壁畫全都在羅馬——最核心的就是梵蒂岡博物館裡的《拉斐爾畫室》（包含《雅典學院》），以及他過世前完成的最後一件油畫傑作《基督顯聖容（Transfiguration）》（現藏梵蒂岡畫廊）。此外，市區教堂與別墅裡還留有神話壁畫（如法爾內西納別墅的《凱旋的加拉泰亞》）、教堂壁畫《女先知》（和平聖母教堂），以及由他設計建築與馬賽克的基吉禮拜堂（人民聖母教堂內）。
 
+![**拉斐爾畫室**｜簽字廳](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Raffael_Stanza_della_Segnatura.jpg/330px-Raffael_Stanza_della_Segnatura.jpg "Lure／公有領域")
+![**《雅典學院》**｜拉斐爾](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/330px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg "公有領域")
+![**《基督顯聖容》**｜拉斐爾](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Transfiguration_Raphael.jpg/330px-Transfiguration_Raphael.jpg "公有領域")
+![**《凱旋的加拉泰亞》**｜法爾內西納別墅](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Galatea_Raphael.jpg/330px-Galatea_Raphael.jpg "公有領域")
+![**《女先知》**｜和平聖母堂](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Santa_Maria_della_Pace_Raffael_Sibyllen.jpg/330px-Santa_Maria_della_Pace_Raffael_Sibyllen.jpg "Peter1936F／CC BY-SA 3.0")
+
 #### 哪些代表作不在羅馬？（柔美聖母像與王公肖像散布全歐）
 不同於米開朗基羅以「搬不動的大型雕刻與壁畫」為主，拉斐爾在佛羅倫斯時期畫了大量適合私人收藏與教堂祭壇的木板油畫（尤其是各種溫柔甜美的聖母子像），成名後又替各國王公貴族畫了無數肖像畫。這些畫作因為容易運輸與買賣，早在幾百年前就被歐洲各國皇室收購——因此像《金翅雀聖母》、《椅子上的聖母》留在佛羅倫斯（烏菲茲與彼提宮），《草地上的聖母》在維也納，《西斯汀聖母》在德國德勒斯登，而巴黎羅浮宮與馬德里普拉多美術館也各自收藏了十幾幅他的油畫名作。
 
+![**《金翅雀聖母》**｜佛羅倫斯](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Raffaello_Sanzio_-_Madonna_del_Cardellino_-_Google_Art_Project.jpg/330px-Raffaello_Sanzio_-_Madonna_del_Cardellino_-_Google_Art_Project.jpg "公有領域")
+![**《椅子上的聖母》**｜佛羅倫斯](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Raphael_Madonna_della_seggiola.jpg/330px-Raphael_Madonna_della_seggiola.jpg "公有領域")
+![**《草地上的聖母》**｜拉斐爾](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Raphael_-_Madonna_in_the_Meadow_-_Google_Art_Project.jpg/330px-Raphael_-_Madonna_in_the_Meadow_-_Google_Art_Project.jpg "公有領域")
+![**《西斯汀聖母》**｜德勒斯登](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/RAFAEL_-_Madonna_Sixtina_(Gem%C3%A4ldegalerie_Alter_Meister,_Dresden,_1513-14._%C3%93leo_sobre_lienzo,_265_x_196_cm).jpg/330px-RAFAEL_-_Madonna_Sixtina_(Gem%C3%A4ldegalerie_Alter_Meister,_Dresden,_1513-14._%C3%93leo_sobre_lienzo,_265_x_196_cm).jpg "公有領域")
+
 #### 拉斐爾本人也長眠在羅馬（萬神殿）
 除了作品之外，羅馬還有一個其他城市取代不了的特殊意義：拉斐爾的遺體就安葬在羅馬萬神殿裡。1520 年他 37 歲驟逝時，全羅馬陷入哀悼，教宗破例讓他葬在萬神殿這個古羅馬神聖殿堂中，墓碑上刻著著名的拉丁文墓誌銘：「他活著時，大自然害怕被他超越；他死去時，大自然害怕自己也隨之死去。」走一趟梵蒂岡加上萬神殿，就等於走完了他藝術生涯最璀璨的終章。
+
+![**拉斐爾之墓**｜萬神殿](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Rome_Pantheon_2020_P07_Raphael's_grave.jpg/330px-Rome_Pantheon_2020_P07_Raphael's_grave.jpg "Fallaner／CC BY-SA 4.0")
 
 ### Q5-4-2 | 拉斐爾也有身分認同的問題嗎？他是畫家還是雕刻家？
 > 沒有，拉斐爾完全沒有米開朗基羅那種「被迫跨界」的身分糾結！他從頭到尾都是百分百純粹的「畫家」（後來自然延伸到建築設計與古蹟考古），幾乎不自己動手雕刻。相較於米開朗基羅總是一臉痛苦地喊著「我是雕塑家、不是畫家」，拉斐爾性格隨和靈活，只要教宗出題目——無論是畫壁畫、設計掛毯、蓋教堂還是畫舞台佈景——他都欣然接下，把自己定位為一位全能的「視覺與空間總監」。
@@ -518,11 +674,19 @@
 #### 最有風度的致敬：把暴躁的米開朗基羅畫進《雅典學院》
 米開朗基羅一直把拉斐爾當成抄襲點子的假想敵，但拉斐爾卻對這位前輩充滿敬佩。1511 年布拉曼帖偷偷放拉斐爾進西斯汀小堂看未完成的天頂畫後，拉斐爾深受震撼，立刻在隔壁教宗書房的《雅典學院》正中央階梯上，臨時補畫了一位身穿工作長靴、手托下巴沉思的孤獨哲學家（赫拉克利特）——那張臉畫的正是米開朗基羅本人，而且還特意模仿米開朗基羅那種厚重如雕塑的畫風；而他自己則低調躲在畫面最右邊的角落，只露出一顆頭望向觀眾，高下立判的氣度成為藝術史美談。
 
+![**《雅典學院》**｜拉斐爾](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/330px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg "公有領域")
+![**《雅典學院》局部**｜被畫進去的米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Heraclitus_in_the_form_of_Michelangelo,_detail_from_Raphael's_The_School_of_Athens_(1510%E2%80%931511),_fresco_in_the_Stanza_della_Segnatura,_Vatican.jpg/330px-Heraclitus_in_the_form_of_Michelangelo,_detail_from_Raphael's_The_School_of_Athens_(1510%E2%80%931511),_fresco_in_the_Stanza_della_Segnatura,_Vatican.jpg "公有領域")
+
 #### 為了愛人無心工作：金主乾脆把他的情婦「接進工地一起住」
 拉斐爾雖然受教廷重用、甚至一度傳出教宗有意提拔他當樞機主教（為此他還婉拒了樞機主教姪女的婚事），但他私底下是個不折不扣的風流才子，與羅馬麵包師的女兒瑪格麗塔（La Fornarina）陷入熱戀。據文藝復興傳記作家瓦薩里記載，拉斐爾替富商基吉（Agostino Chigi）畫《法爾內西納別墅》壁畫時，因為太想念情人而頻頻溜班、進度嚴重落後；精明的金主基吉乾脆直接把瑪格麗塔接進別墅裡陪他住，拉斐爾這才心滿意足地留在工地乖乖把壁畫畫完。
 
+![**《法爾內西納別墅》**｜賽姬涼廊](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Villa_farnesina,_loggia_di_psiche_13.JPG/330px-Villa_farnesina,_loggia_di_psiche_13.JPG "Combusken／CC BY-SA 3.0")
+![**《凱旋的加拉泰亞》**｜法爾內西納別墅](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Galatea_Raphael.jpg/330px-Galatea_Raphael.jpg "公有領域")
+
 #### 37 歲生日當天驟逝，全羅馬哀悼並破例葬入萬神殿
 1520 年 4 月 6 日（耶穌受難日），拉斐爾在自己 37 歲生日當天因突發高燒驟逝（當時盛傳是過度沉溺愛欲加上醫生誤診放血所致）。由於他人緣極好、幾乎沒有敵人，消息傳出後連教宗都痛哭失聲，全羅馬市民自動湧上街頭送葬，教廷更破例將他安葬在古羅馬神聖殿堂萬神殿（Pantheon）裡。他的好友紅衣主教本博（Pietro Bembo）在墓碑上為他寫下經典的拉丁文墓誌銘：「這裡躺著拉斐爾，他在世時，大自然害怕被他超越；他死去時，大自然害怕自己也隨之死去。」
+
+![**拉斐爾之墓**｜萬神殿](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Rome_Pantheon_2020_P07_Raphael's_grave.jpg/330px-Rome_Pantheon_2020_P07_Raphael's_grave.jpg "Fallaner／CC BY-SA 4.0")
 
 ### Q5-4-4 | 拉斐爾跟米開朗基羅的關係如何？
 > 兩人的關係可以概括為「單方面的猜忌敵對，與另一方面的崇拜致敬」——簡直是藝術史上最經典的「I 人與 E 人」對決。性格孤僻多疑的米開朗基羅（長 8 歲）一直把年輕帥氣、人緣極好的拉斐爾當成「抄襲自己點子的假想敵與競爭對手」；但性格溫和圓滑的拉斐爾卻打從心底敬佩米開朗基羅的才華，不僅在畫作中模仿他的風格向他致敬，甚至直接把他的臉畫進《雅典學院》的正中央。
@@ -535,6 +699,10 @@
 
 #### 一牆之隔的良性競爭，逼出兩人的最高巔峰
 雖然私下沒有交情、甚至互不往來，但兩人在梵蒂岡宮廷「只隔幾道牆」同時創作的這幾年（1508–1512 年），卻成了藝術史上最精彩的良性競爭。教宗儒略二世刻意讓兩位天才打對台，兩人都知道隔壁房間正在誕生不朽傑作，誰也不敢掉以輕心——米開朗基羅在西斯汀小堂拼命把人體張力推向極限，拉斐爾則在隔壁畫室把空間構圖與色彩和諧做到完美，最終聯手把羅馬推上了盛期文藝復興的最高峰。
+
+![**《西斯汀小堂天頂畫》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Sistine_Chapel_ceiling_02_(brightened).jpg/330px-Sistine_Chapel_ceiling_02_(brightened).jpg "Antoine Taveneaux／CC BY-SA 3.0")
+![**《雅典學院》**｜拉斐爾](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/330px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg "公有領域")
+![**《雅典學院》局部**｜被畫進去的米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Heraclitus_in_the_form_of_Michelangelo,_detail_from_Raphael's_The_School_of_Athens_(1510%E2%80%931511),_fresco_in_the_Stanza_della_Segnatura,_Vatican.jpg/330px-Heraclitus_in_the_form_of_Michelangelo,_detail_from_Raphael's_The_School_of_Athens_(1510%E2%80%931511),_fresco_in_the_Stanza_della_Segnatura,_Vatican.jpg "公有領域")
 
 ### Q5-4-5 | 聽起來後世對拉斐爾的評價比較好？
 > 這取決於你在「哪個時代」問這個問題！後世對兩人的評價其實經歷了一場有趣的風水輪流轉：在 17 到 19 世紀（古典學院派時期），拉斐爾的評價全面壓倒米開朗基羅，被奉為「畫聖」與完美繪畫的最高教科書；但到了 19 世紀末至今（現代審美時期），風向大逆轉，現代人反而更推崇米開朗基羅那種打破常規、充滿痛苦掙扎與個人靈魂張力的「叛逆天才」，拉斐爾有時反而被嫌「太四平八穩、太甜美」。
@@ -550,6 +718,9 @@
 #### 總結兩人的歷史定位：「完美典範」vs.「突破極限」
 簡單來說，藝術史對兩人的評價不是誰高誰低，而是兩種截然不同的最高境界：拉斐爾代表的是「和諧的極致」——他把前人累積的透視、色彩與構圖融合得無懈可擊，集大成卻不張揚；米開朗基羅代表的則是「力量的極致」——他不斷打破當時的審美規矩，親手把文藝復興推向巴洛克的大門。在羅馬同時看過《拉斐爾畫室》的優雅平靜與《西斯汀小堂》的排山倒海後，你就能親身體會這兩種截然不同的美學震撼。
 
+![完美典範｜**《雅典學院》**｜拉斐爾](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/330px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg "公有領域")
+![突破極限｜**《最後的審判》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Last_Judgement_(Michelangelo).jpg/330px-Last_Judgement_(Michelangelo).jpg "公有領域")
+
 ### Q5-4-6 | 如果他這麼厲害，為什麼很少看到他的作品？
 > 拉斐爾作品看起來「少」，其實是一個「壽命太短＋作品體積太大」的錯覺！他 37 歲就英年早逝，整個獨立創作生涯只有短短十幾年；而且他人生最後 12 年在羅馬幾乎把所有精力都投入在《拉斐爾畫室》巨幅壁畫、聖彼得大教堂建築工程，以及梵蒂岡掛毯設計這些超級大專案上——光是一面《雅典學院》壁畫的工作量就抵得上幾十幅普通油畫。如果把壁畫、祭壇畫、掛毯與素描全部算進去，他在短短十幾年內的產量其實驚人地高，只是能掛在美術館裡的「單幅油畫」比例較少而已。
 
@@ -562,6 +733,8 @@
 #### 原因三：晚期「工作室代筆」爭議，讓學界剔除不少作品
 因為教宗和王公貴族的訂單多到接不完，拉斐爾在羅馬晚期成立了高達數十人的大型工作室，許多作品是由他畫草圖、再交給弟子上色完成（例如《拉斐爾畫室》最後一間《君士坦丁大廳》，以及許多晚期肖像畫）。後世藝術史學家為了區分「拉斐爾親筆真跡」與「工作室代筆」，把大量弟子參與度較高的作品從他的正式目錄中剔除，這也讓嚴格認證的「拉斐爾親筆油畫」數量看起來比實際更精簡。
 
+![**《君士坦丁大廳》**｜弟子完成](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Hall_of_Constantine_Raphael_rooms_Vatican_Museums.jpg/330px-Hall_of_Constantine_Raphael_rooms_Vatican_Museums.jpg "Gracchus Tiberius／CC BY 4.0")
+
 ### Q5-5 | 除了三傑，還有哪些文藝復興藝術家值得認識？
 > 在羅馬可以再認識建築師布拉曼帖、畫家塞巴斯蒂亞諾和拉斐爾的大弟子朱利歐·羅馬諾。放眼全義大利，還有佛羅倫斯的波提切利、多那太羅，威尼斯的提香，以及帕爾馬的柯雷喬。
 
@@ -570,15 +743,24 @@
 - **塞巴斯蒂亞諾**：來自威尼斯的畫家，和米開朗基羅交好，把米開朗基羅的人體和威尼斯的色彩結合（代表作在聖伯多祿蒙托里奧堂）。
 - **朱利歐·羅馬諾**：拉斐爾的大弟子，拉斐爾過世後接手完成梵蒂岡的壁畫。
 
+![**坦比哀多小禮拜堂**｜布拉曼帖](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Tempietto_di_San_Pietro_in_Montorio.jpg/330px-Tempietto_di_San_Pietro_in_Montorio.jpg "Labicanense／CC BY 4.0")
+![**《鞭打基督》**｜塞巴斯蒂亞諾，聖伯多祿蒙托里奧堂](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/San_Pietro_in_Montorio;_Geisselung_(Sebastiano_del_Piombo).jpg/330px-San_Pietro_in_Montorio;_Geisselung_(Sebastiano_del_Piombo).jpg "Peter1936F／CC BY-SA 4.0")
+![**《君士坦丁大廳》**｜弟子完成](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Hall_of_Constantine_Raphael_rooms_Vatican_Museums.jpg/330px-Hall_of_Constantine_Raphael_rooms_Vatican_Museums.jpg "Gracchus Tiberius／CC BY 4.0")
+
 #### 義大利其他地方
 - **佛羅倫斯**：波提切利（《維納斯的誕生》；西斯汀小堂側牆也有他的壁畫）、透視法先驅馬薩其奧、雕刻家多那太羅。
 - **威尼斯**：提香、喬爾喬內、維洛內塞。
 - **帕爾馬**：柯雷喬，他畫的教堂圓頂讓人物像飛向天空，比巴洛克早了將近一百年。
 
+![**《維納斯的誕生》**｜波提切利](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/330px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg "公有領域")
+![**帕爾馬主教座堂圓頂**｜柯雷喬](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Cathedral_(Parma)_-_Assumption_by_Correggio.jpg/330px-Cathedral_(Parma)_-_Assumption_by_Correggio.jpg "Livioandronico2013／CC BY-SA 4.0")
+
 ### Q5-5-1 | 提香是誰？為什麼大家好像比較不熟？
 > 提香是威尼斯最重要的畫家，以色彩著稱，在 16 世紀歐洲王室眼中地位不輸三傑。大家比較不熟，是因為他專心畫油畫，沒有發明、建築這類話題，作品又分散在威尼斯和各國的博物館。
 
 他常直接用顏料在畫布上一層層堆出光影和肌膚的質感。相傳神聖羅馬帝國皇帝查理五世曾親自彎腰幫他撿起掉落的畫筆。羅馬的博爾蓋賽美術館有他的名作《神聖與世俗之愛》。
+
+![**《神聖與世俗之愛》**｜提香](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Tiziano_-_Amor_Sacro_y_Amor_Profano_(Galer%C3%ADa_Borghese,_Roma,_1514).jpg/330px-Tiziano_-_Amor_Sacro_y_Amor_Profano_(Galer%C3%ADa_Borghese,_Roma,_1514).jpg "公有領域")
 
 ### Q5-6 | 整理一下：在羅馬看文藝復興，要看什麼？
 > 先知道教宗為什麼出錢，再認清米開朗基羅和拉斐爾兩人的風格，最後在作品前找三個特徵：透視、真實的人體比例、像真人一樣的臉。
@@ -617,6 +799,11 @@
 - **情緒激烈**：表情停在驚恐、狂喜或痛苦最強烈的那一刻。
 - **空間錯覺**：繪畫、雕塑和建築結合，天花板畫得像屋頂打開、直通天空，例如聖依納爵教堂的天頂畫。
 
+![**《聖馬太蒙召》**｜卡拉瓦喬](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Caravaggio_%E2%80%94_The_Calling_of_Saint_Matthew.jpg/330px-Caravaggio_%E2%80%94_The_Calling_of_Saint_Matthew.jpg "Gleb Simonov／CC0")
+![**《劫掠普洛塞庇娜》**｜貝尼尼](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Rape_of_Prosepina_September_2015-3a.jpg/330px-Rape_of_Prosepina_September_2015-3a.jpg "Alvesgaspar／CC BY-SA 4.0")
+![**《聖女大德蘭的神魂超拔》**｜貝尼尼](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Ecstasy_of_St._Teresa_HDR.jpg/330px-Ecstasy_of_St._Teresa_HDR.jpg "Livioandronico2013／CC BY-SA 4.0")
+![**聖依納爵教堂天頂畫**｜波佐](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Triumph_of_St._Ignatius_of_Loyola,_ceiling_fresco_by_Andrea_Pozzo.jpg/330px-Triumph_of_St._Ignatius_of_Loyola,_ceiling_fresco_by_Andrea_Pozzo.jpg "Wilfredo Rodríguez／CC0")
+
 ### Q6-2 | 和文藝復興比，巴洛克哪些是延續，哪些是改變？
 > 透視、真人表情、用真人當模特兒，這三點巴洛克都繼續往前推；只有「冷靜優雅」被完全改掉，換成動態和戲劇性。
 
@@ -624,6 +811,11 @@
 - **表情：更強烈**。文藝復興的表情含蓄，例如《聖殤》裡隱忍的哀傷；巴洛克直接畫出大叫、流淚、狂喜。
 - **模特兒：更貼近真實**。文藝復興雖然用真人，但會美化；卡拉瓦喬找街上的工人、農民來演聖人，連髒污的腳底都照實畫出來，強調神蹟就發生在普通人身邊。
 - **冷靜優雅：完全改變**。教廷認為站得端正、左右對稱的畫面太冷靜，打動不了信徒，所以改用扭轉的身體、飛揚的衣袍和斜射的光。
+
+![文藝復興｜**《聖殤》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Pieta_de_Michelangelo_-_Vaticano.jpg/330px-Pieta_de_Michelangelo_-_Vaticano.jpg "Stanislav Traykov／CC BY 2.5")
+![巴洛克｜**《聖女大德蘭的神魂超拔》**｜貝尼尼](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Ecstasy_of_St._Teresa_HDR.jpg/330px-Ecstasy_of_St._Teresa_HDR.jpg "Livioandronico2013／CC BY-SA 4.0")
+![巴洛克｜**《洛雷托聖母》**｜髒污的腳底](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Caravaggio_%E2%80%94_Madonna_di_Loreto.jpg/330px-Caravaggio_%E2%80%94_Madonna_di_Loreto.jpg "Gleb Simonov／CC0")
+![巴洛克｜**聖依納爵教堂天頂畫**｜波佐](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Triumph_of_St._Ignatius_of_Loyola,_ceiling_fresco_by_Andrea_Pozzo.jpg/330px-Triumph_of_St._Ignatius_of_Loyola,_ceiling_fresco_by_Andrea_Pozzo.jpg "Wilfredo Rodríguez／CC0")
 
 ### Q6-3 | 文藝復興和巴洛克，哪一個比較偉大？
 > 沒有誰比較偉大。文藝復興建立了透視和人體的規則；巴洛克在這些規則上，把光影、動態和情緒推到極致。在羅馬兩者都看，才是完整的羅馬。
@@ -661,11 +853,24 @@
 - **聖彼得大教堂**：教堂前環抱廣場的柱廊、教堂裡的青銅華蓋。
 - **勝利之后聖母堂**：《聖女大德蘭的神魂超拔》。
 
+![**《阿波羅與達芙妮》**｜貝尼尼](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Apollo_and_Daphne_(Bernini)_(cropped).jpg/330px-Apollo_and_Daphne_(Bernini)_(cropped).jpg "Architas／CC BY-SA 4.0")
+![**《劫掠普洛塞庇娜》**｜貝尼尼](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Rape_of_Prosepina_September_2015-3a.jpg/330px-Rape_of_Prosepina_September_2015-3a.jpg "Alvesgaspar／CC BY-SA 4.0")
+![**《大衛》**｜貝尼尼](https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Bernini's_David_02.jpg/330px-Bernini's_David_02.jpg "Burkhard Mücke／CC BY-SA 4.0")
+![**四河噴泉**｜納沃納廣場](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Obelisco_Fontana_dei_Fiumi_Piazza_Navona_Roma.jpg/330px-Obelisco_Fontana_dei_Fiumi_Piazza_Navona_Roma.jpg "Wolfgang Moroder／CC BY-SA 3.0")
+![**聖天使橋**](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Sant'Angelo_bridge,_dusk,_Rome,_Italy.jpg/330px-Sant'Angelo_bridge,_dusk,_Rome,_Italy.jpg "Jebulon／CC0")
+![**聖彼得廣場柱廊**](https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/St_Peter's_Square,_Vatican_City_-_April_2007.jpg/330px-St_Peter's_Square,_Vatican_City_-_April_2007.jpg "Diliff／CC BY-SA 3.0")
+![**青銅華蓋**｜聖彼得大教堂](https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Baldaquin_Bernin_Saint-Pierre_Vatican.jpg/330px-Baldaquin_Bernin_Saint-Pierre_Vatican.jpg "Jebulon／CC0")
+![**《聖彼得寶座》**｜貝尼尼](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Rom,_Vatikan,_Petersdom,_Cathedra_Petri_(Bernini)_4.jpg/330px-Rom,_Vatikan,_Petersdom,_Cathedra_Petri_(Bernini)_4.jpg "Dnalor 01／CC BY-SA 3.0")
+![**《聖女大德蘭的神魂超拔》**｜貝尼尼](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Ecstasy_of_St._Teresa_HDR.jpg/330px-Ecstasy_of_St._Teresa_HDR.jpg "Livioandronico2013／CC BY-SA 4.0")
+
 #### 他是什麼樣的人
 他活到 81 歲，經營一個龐大的工作室，帶著數十位助手完成大量作品。據早期傳記記載，他也畫了不少油畫，多是肖像，但只是業餘興趣。
 
 #### 和米開朗基羅比較
 米開朗基羅過世 34 年後貝尼尼才出生，兩人沒有同時代過。兩人都深受教宗重用；米開朗基羅的雕像肌肉緊繃、力量內斂，貝尼尼則把大理石雕出皮膚的柔軟和動作的瞬間。貝尼尼一生崇拜米開朗基羅，他的《大衛》就是一個正在投石的動態版本。
+
+![**《大衛》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/'David'_by_Michelangelo_Fir_JBU004.jpg/330px-'David'_by_Michelangelo_Fir_JBU004.jpg "Jörg Bittner Unna／CC BY 3.0")
+![**《大衛》**｜貝尼尼](https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Bernini's_David_02.jpg/330px-Bernini's_David_02.jpg "Burkhard Mücke／CC BY-SA 4.0")
 
 ### Q7-1-2 | 卡拉瓦喬在羅馬留下了什麼？他是個什麼樣的人？
 > 他的畫有很多免費掛在羅馬的教堂裡，最有名的是聖王路易堂的聖馬太三幅畫。他個性暴烈，1606 年在羅馬殺了人，之後一路逃亡，四年後死在路上。
@@ -677,6 +882,13 @@
 - **博爾蓋賽美術館**：《提著歌利亞頭的大衛》、《捧果籃的少年》等多幅。
 - **多利亞潘菲利美術館**、**巴貝里尼宮**：也各有收藏。
 
+![**《聖馬太蒙召》**｜卡拉瓦喬](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Caravaggio_%E2%80%94_The_Calling_of_Saint_Matthew.jpg/330px-Caravaggio_%E2%80%94_The_Calling_of_Saint_Matthew.jpg "Gleb Simonov／CC0")
+![**《聖保羅的皈依》**｜人民聖母教堂](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Conversion_on_the_Way_to_Damascus-Caravaggio_(c.1600-1).jpg/330px-Conversion_on_the_Way_to_Damascus-Caravaggio_(c.1600-1).jpg "公有領域")
+![**《聖彼得受難》**｜人民聖母教堂](https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Crucifixion_of_Saint_Peter-Caravaggio_(c.1600).jpg/330px-Crucifixion_of_Saint_Peter-Caravaggio_(c.1600).jpg "公有領域")
+![**《洛雷托聖母》**｜髒污的腳底](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Caravaggio_%E2%80%94_Madonna_di_Loreto.jpg/330px-Caravaggio_%E2%80%94_Madonna_di_Loreto.jpg "Gleb Simonov／CC0")
+![**《提著歌利亞頭的大衛》**｜博爾蓋賽美術館](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/David_with_the_Head_of_Goliath-Caravaggio_(1610).jpg/330px-David_with_the_Head_of_Goliath-Caravaggio_(1610).jpg "公有領域")
+![**《捧果籃的少年》**｜博爾蓋賽美術館](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Boy_with_a_Basket_of_Fruit_by_Caravaggio.jpg/330px-Boy_with_a_Basket_of_Fruit_by_Caravaggio.jpg "公有領域")
+
 #### 他的一生
 他隨身帶劍，在羅馬多次因鬥毆被捕。1606 年在一場爭執中殺了人（常見的說法是網球比賽的賭注），被判死刑，只好逃離羅馬，先後到了拿坡里、馬爾他和西西里。1610 年他在等待教宗特赦的途中過世，年僅 38 歲。
 
@@ -687,6 +899,10 @@
 - **四泉聖嘉祿堂**：外牆像波浪一樣起伏，內部是橢圓形圓頂，天花板布滿幾何圖案。
 - **聖依華堂**：螺旋形的尖塔，內部平面是六角星形。
 - **聖依搦斯堂**：在納沃納廣場，正對貝尼尼的四河噴泉。
+
+![**四泉聖嘉祿堂**｜波羅米尼](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/San_Carlo_alle_Quattro_Fontane_-_Front.jpg/330px-San_Carlo_alle_Quattro_Fontane_-_Front.jpg "Architas／CC BY-SA 4.0")
+![**聖依華堂**｜波羅米尼](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Sant'Ivo_alla_Sapienza_-Rome.jpg/330px-Sant'Ivo_alla_Sapienza_-Rome.jpg "Paris Orlando／CC BY-SA 4.0")
+![**聖依搦斯堂**｜波羅米尼](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Fa%C3%A7ade_of_Sant'Agnese_in_Agone,_Rome,_Italy.jpg/330px-Fa%C3%A7ade_of_Sant'Agnese_in_Agone,_Rome,_Italy.jpg "Julian Lupyan／CC0")
 
 #### 為什麼比較少人知道
 - 一般人記住藝術家，多半是靠人物雕像或畫作，建築比較抽象。
@@ -701,12 +917,23 @@
 - **科爾托納**：巴貝里尼宮的天頂壁畫，後來也去佛羅倫斯畫彼提宮。
 - **瓜里尼**：在杜林設計了層層交疊的鏤空圓頂。
 
+![**法爾內塞宮天頂畫**｜卡拉奇](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Volta_della_Galleria_Farnese_dopo_il_restauro_del_2015.jpg/330px-Volta_della_Galleria_Farnese_dopo_il_restauro_del_2015.jpg "公有領域")
+![**《曙光女神》**｜圭多·雷尼](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Guido_Reni_-_L'Aurora_di_Guido_Reni_nelle_arti_decorative.jpg/330px-Guido_Reni_-_L'Aurora_di_Guido_Reni_nelle_arti_decorative.jpg "公有領域")
+![**巴貝里尼宮天頂壁畫**｜科爾托納](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Il_trionfo_della_Divina_Provvidenza,Palazzo_Barberini.jpg/330px-Il_trionfo_della_Divina_Provvidenza,Palazzo_Barberini.jpg "Livioandronico2013／CC BY-SA 4.0")
+![**聖老楞佐教堂圓頂**｜瓜里尼，杜林](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Guarino_Guarini_cupola_san_Lorenzo.jpg/330px-Guarino_Guarini_cupola_san_Lorenzo.jpg "Elisa Marianini／CC BY-SA 4.0")
+
 ### Q7-2 | 這些巴洛克作品現在都還在羅馬嗎？
 > 貝尼尼和波羅米尼的作品幾乎都在原地，因為噴泉、廣場和建築搬不走。卡拉瓦喬的畫羅馬最多，但也有不少因為他逃亡和各國收藏，分散在南義、馬爾他和歐洲的大博物館。
 
 #### 卡拉瓦喬在羅馬以外
 - **逃亡路線上**：馬爾他瓦萊塔的聖約翰副主教座堂有《施洗者聖約翰被斬首》，是他唯一簽了名的畫；拿坡里和西西里也有他的作品。
 - **歐洲博物館**：《聖母之死》在巴黎羅浮宮，《以馬忤斯的晚餐》在倫敦國家藝廊，佛羅倫斯烏菲茲美術館有《酒神巴克斯》和《美杜莎》。
+
+![**《施洗者聖約翰被斬首》**｜馬爾他](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/La_decapitaci%C3%B3n_de_San_Juan_Bautista,_por_Caravaggio.jpg/330px-La_decapitaci%C3%B3n_de_San_Juan_Bautista,_por_Caravaggio.jpg "公有領域")
+![**《聖母之死》**｜羅浮宮](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Death_of_the_Virgin-Caravaggio_(1606).jpg/330px-Death_of_the_Virgin-Caravaggio_(1606).jpg "公有領域")
+![**《以馬忤斯的晚餐》**｜倫敦](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/1602-3_Caravaggio,Supper_at_Emmaus_National_Gallery,_London.jpg/330px-1602-3_Caravaggio,Supper_at_Emmaus_National_Gallery,_London.jpg "公有領域")
+![**《酒神巴克斯》**｜佛羅倫斯](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Bacchus_by_Caravaggio_1.jpg/330px-Bacchus_by_Caravaggio_1.jpg "公有領域")
+![**《美杜莎》**｜佛羅倫斯](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Caravaggio_-_Medusa_-_Google_Art_Project.jpg/330px-Caravaggio_-_Medusa_-_Google_Art_Project.jpg "公有領域")
 
 ## 八、巴洛克傳出羅馬 @bar
 
@@ -718,6 +945,11 @@
 - **西西里**：1693 年大地震摧毀了東南部，當地用金黃色的石灰岩重建了諾托、莫迪卡等整座巴洛克城鎮。
 - **威尼斯**：代表是安康聖母大殿。18 世紀的威尼斯繪畫也帶出了較輕快的洛可可。
 
+![**聖老楞佐教堂圓頂**｜瓜里尼，杜林](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Guarino_Guarini_cupola_san_Lorenzo.jpg/330px-Guarino_Guarini_cupola_san_Lorenzo.jpg "Elisa Marianini／CC BY-SA 4.0")
+![**《蒙紗的基督》**｜局部，拿坡里](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Cristo_Velato_Volto.jpg/330px-Cristo_Velato_Volto.jpg "David Sivyer／CC BY-SA 2.0")
+![**諾托主教座堂**｜西西里](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Noto_Cathedral_BW_2025-04-26_11-08-40.jpg/330px-Noto_Cathedral_BW_2025-04-26_11-08-40.jpg "Berthold Werner／CC BY-SA 4.0")
+![**安康聖母大殿**｜威尼斯](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Basilica_Santa_Maria_della_Salute_Dorsoduro_Venezia.jpg/330px-Basilica_Santa_Maria_della_Salute_Dorsoduro_Venezia.jpg "Wolfgang Moroder／CC BY 3.0")
+
 ### Q8-1 | 佛羅倫斯沒有巴洛克嗎？
 > 有，但多半在室內。佛羅倫斯的街道在文藝復興時就已經蓋滿，也沒人想拆掉那些建築；巴洛克主要出現在梅第奇家族的彼提宮天花板上。
 
@@ -726,6 +958,8 @@
 
 #### 在宮殿裡
 17 世紀的梅第奇家族已是托斯卡尼大公，他們從羅馬請來科爾托納，在彼提宮的廳室天花板畫了金色灰泥裝飾和眾神壁畫。佛羅倫斯本地的巴洛克畫家（例如卡洛·多爾奇）也保留了細膩、克制的畫風，不像羅馬和拿坡里那麼強烈。
+
+![**彼提宮天花板**｜科爾托納](https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Ceiling_of_Hall_of_Venus_in_Palazzo_Pitti_(Florence)_-_crop.jpg/330px-Ceiling_of_Hall_of_Venus_in_Palazzo_Pitti_(Florence)_-_crop.jpg "公有領域")
 
 ### Q8-2 | 巴洛克在歐洲其他國家怎麼發展？
 > 出錢的人不同，巴洛克就長得不同：法國由國王出錢，變成莊嚴對稱的宮廷風格；荷蘭由商人出錢，變成描繪日常生活的光影畫；西班牙和葡萄牙把它帶到中南美洲，變成貼滿金飾的教堂。
@@ -737,6 +971,11 @@
 - **奧地利和南德**：皇室和修道院把金箔、粉彩和天頂畫用到極致，例如維也納的美景宮。
 - **中南美洲**：西班牙和葡萄牙的傳教士把巴洛克帶到墨西哥、秘魯和巴西，教堂貼滿金飾和繁複雕刻，有時還融入當地的植物和圖騰。
 
+![**凡爾賽宮**](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Versailles_Palace_(FRA)_%E2%80%93_Equestrian_Olympic_Venue.jpg/330px-Versailles_Palace_(FRA)_%E2%80%93_Equestrian_Olympic_Venue.jpg "ToucanWings／CC BY-SA 3.0")
+![**《戴珍珠耳環的少女》**｜維梅爾](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/330px-1665_Girl_with_a_Pearl_Earring.jpg "公有領域")
+![**《宮女》**｜委拉斯開茲](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Las_Meninas,_by_Diego_Vel%C3%A1zquez,_from_Prado_in_Google_Earth.jpg/330px-Las_Meninas,_by_Diego_Vel%C3%A1zquez,_from_Prado_in_Google_Earth.jpg "公有領域")
+![**美景宮**｜維也納](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Upper_Belvedere_LCD-toneedit2_NR.jpg/330px-Upper_Belvedere_LCD-toneedit2_NR.jpg "Murdockcrc／CC BY 3.0")
+
 ## 九、巴洛克之後 @aft
 
 ### Q9 | 巴洛克是怎麼結束的？
@@ -745,11 +984,15 @@
 #### 變成洛可可
 18 世紀初的法國貴族不需要沉重的宗教作品，把巴洛克的曲線搬進私人客廳，顏色改成粉紅、粉藍，題材變成貴族的戀愛和遊樂。
 
+![**《鞦韆》**｜福拉哥納爾，洛可可](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/The_Swing_(P430).jpg/330px-The_Swing_(P430).jpg "公有領域")
+
 #### 啟蒙運動
 伏爾泰等思想家批評王室和教會奢華。藝術史學家溫克爾曼提出藝術應該追求「高貴的單純、靜穆的偉大」。
 
 #### 龐貝出土
 1748 年開始大規模挖掘龐貝，古羅馬簡潔、對稱的壁畫和雕像讓全歐洲著迷，掀起新古典主義，代表人物是法國畫家大衛。
+
+![**《荷拉斯兄弟之誓》**｜大衛，新古典](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Le_Serment_des_Horaces_-_Jacques-Louis_David_-_Mus%C3%A9e_du_Louvre_Peintures_INV_3692_;_MI_141.jpg/330px-Le_Serment_des_Horaces_-_Jacques-Louis_David_-_Mus%C3%A9e_du_Louvre_Peintures_INV_3692_;_MI_141.jpg "公有領域")
 
 ### Q9-1 | 巴洛克之後，羅馬還留下了什麼？
 > 有三樣比較明顯：卡諾瓦的新古典雕塑、義大利統一後蓋的維托里亞諾紀念堂，以及墨索里尼時期在城南蓋的 EUR 區。
@@ -759,6 +1002,10 @@
 - **EUR 區（1930–40 年代）**：墨索里尼時期在城南建的新區，代表建築「義大利文明宮」用現代的方正造型模仿古羅馬的拱門。
 
 這些作品多半是在向羅馬過去的輝煌致敬，所以導覽的重點還是放在古羅馬、文藝復興和巴洛克。
+
+![**《寶琳娜·波拿巴》**｜卡諾瓦](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Paolina_Borghese_(Canova).jpg/330px-Paolina_Borghese_(Canova).jpg "Architas／CC BY-SA 4.0")
+![**維托里亞諾**](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Vittoriano_Altare_della_Patria_2013-09-16.jpg/330px-Vittoriano_Altare_della_Patria_2013-09-16.jpg "Max Ryazanov／CC BY-SA 3.0")
+![**義大利文明宮**｜EUR 區](https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Palazzo_della_civilt%C3%A0_del_lavoro_(EUR,_Rome)_(5904657870).jpg/330px-Palazzo_della_civilt%C3%A0_del_lavoro_(EUR,_Rome)_(5904657870).jpg "Jean-Pierre Dalbéra／CC BY 2.0")
 
 ## 十、總結 @
 
@@ -783,3 +1030,13 @@
 6. **納沃納廣場與和平聖母堂**：貝尼尼的四河噴泉；步行 3 分鐘到和平聖母堂看拉斐爾的《女先知》。
 7. **聖天使城堡與聖天使橋**：過橋時看貝尼尼設計的十尊天使。
 8. **梵蒂岡**：聖彼得大教堂裡有米開朗基羅的《聖殤》和圓頂、貝尼尼的柱廊和青銅華蓋；梵蒂岡博物館裡有拉斐爾房間和西斯汀小堂（博物館務必提前預約，週日休館；教堂和博物館都不能穿無袖、露肩或短褲短裙）。
+
+![**《摩西》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Michelangelo's_Moses_(Rome).jpg/330px-Michelangelo's_Moses_(Rome).jpg "Livioandronico2013／CC BY-SA 4.0")
+![**卡比托利歐廣場**｜米開朗基羅設計](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Piazza_del_Campidoglio_with_the_Marcus_Aurelius_replica,_Rome_02.jpg/330px-Piazza_del_Campidoglio_with_the_Marcus_Aurelius_replica,_Rome_02.jpg "Wilfredo Rodríguez／CC0")
+![**《復活的基督》**｜神廟遺址聖母堂](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Michelangelo-Christ.jpg/330px-Michelangelo-Christ.jpg "Ricardo André Frantz／CC BY-SA 3.0")
+![**拉斐爾之墓**｜萬神殿](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Rome_Pantheon_2020_P07_Raphael's_grave.jpg/330px-Rome_Pantheon_2020_P07_Raphael's_grave.jpg "Fallaner／CC BY-SA 4.0")
+![**《聖馬太蒙召》**｜卡拉瓦喬](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Caravaggio_%E2%80%94_The_Calling_of_Saint_Matthew.jpg/330px-Caravaggio_%E2%80%94_The_Calling_of_Saint_Matthew.jpg "Gleb Simonov／CC0")
+![**四河噴泉**｜納沃納廣場](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Obelisco_Fontana_dei_Fiumi_Piazza_Navona_Roma.jpg/330px-Obelisco_Fontana_dei_Fiumi_Piazza_Navona_Roma.jpg "Wolfgang Moroder／CC BY-SA 3.0")
+![**《女先知》**｜和平聖母堂](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Santa_Maria_della_Pace_Raffael_Sibyllen.jpg/330px-Santa_Maria_della_Pace_Raffael_Sibyllen.jpg "Peter1936F／CC BY-SA 3.0")
+![**聖天使橋**](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Sant'Angelo_bridge,_dusk,_Rome,_Italy.jpg/330px-Sant'Angelo_bridge,_dusk,_Rome,_Italy.jpg "Jebulon／CC0")
+![**《聖殤》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Pieta_de_Michelangelo_-_Vaticano.jpg/330px-Pieta_de_Michelangelo_-_Vaticano.jpg "Stanislav Traykov／CC BY 2.5")
