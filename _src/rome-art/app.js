@@ -271,7 +271,9 @@ function spOpen(html) {
 function spClose() { SP.classList.remove("on"); document.body.classList.remove("sp-on"); Object.values(mk).forEach(m => m.getElement()?.classList.remove("sel")); }
 document.addEventListener("keydown", e => { if (e.key === "Escape") spClose(); });
 // 2026-12-10 她要：跟羅馬地圖一樣，點空白處就關掉
-document.addEventListener("click", e => { if (SP.classList.contains("on") && !SP.contains(e.target) && !e.target.closest(".mdot, .mctl")) spClose(); });
+document.addEventListener("click", e => { if (SP.classList.contains("on") && !SP.contains(e.target) && !e.target.closest(".mdot, .mctl, [data-s], [data-g]")) spClose(); });
+// 不在羅馬地圖資料裡的景點（@名稱）：選單只放名稱、Google 地圖、分享
+function gSpot(name) { const g = gUrl(name + ", Roma"); spOpen(`<div class="rspot"><h2>${esc(name)}</h2><div class="d-icons"><a class="icon-act" href="${esc(g)}" target="_blank" rel="noopener" title="Google 地圖" aria-label="在 Google 地圖開啟">${GPIN}<span>Google 地圖</span></a><button class="icon-act" type="button" id="d-share" title="分享" aria-label="分享 Google 地圖連結">${SHARE}<span>分享</span></button><span class="share-note" role="status" aria-live="polite"></span></div></div>`); bindShare(g, name); }
 function pulse(id) {
   const m = mk[id]; if (!m) return; const el = m.getElement();
   Object.values(mk).forEach(x => x.getElement()?.classList.remove("sel", "pulse"));
@@ -376,7 +378,7 @@ document.addEventListener("click", ev => {
   if (t.dataset.oq) { closeDrawer(); $("#q").value = ""; const q = Q[t.dataset.oq]; showSec(SECS.indexOf(q.sec), q.id); return; }
   if (t.dataset.goto) return gotoQ(t.dataset.goto);
   ev.stopPropagation();
-  if (t.dataset.q) showQ(t.dataset.q); else if (t.dataset.s) window.open(spotG(t.dataset.s), "_blank", "noopener"); else if (t.dataset.g) window.open(gUrl(t.dataset.g + ", Roma"), "_blank", "noopener"); // 2026-12-10 她要：景點一律直接開 Google 地圖，不跳選單
+  if (t.dataset.q) showQ(t.dataset.q); else if (t.dataset.s) mapSpot(t.dataset.s); else if (t.dataset.g) gSpot(t.dataset.g); // 2026-12-10 晚她改要：內文提到的景點也打開跟景點對照地圖一樣的摺疊選單
 }, true);
 scrim.addEventListener("click", closeDrawer);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
