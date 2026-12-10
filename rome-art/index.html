@@ -365,7 +365,7 @@ const WALKS = [
 ];
 const ROUTE = ["vincoli","campidoglio","minerva","pantheon","luigi","navona","castello","sanpietro"];
 
-const BUILT = "2026-12-10 21:30";
+const BUILT = "2026-12-10 21:31";
 </script>
 <script>
 
@@ -638,14 +638,14 @@ try { const v = localStorage.getItem("art-rome-view2"); if (v && v !== "flow") s
 /* ---- 頁面有更新：跟地圖一樣，回到頁面時（或每 30 分鐘）檢查 rome_art.md 和 index.html 有沒有改過；有就提示一鍵更新 ---- */
 (() => {
   if (location.protocol !== "https:") return;
-  const files = ["rome_art.md", "index.html"];
-  const sig = () => Promise.all(files.map(f => fetch(f + "?t=" + Date.now(), { method: "HEAD", cache: "no-store" })
-    .then(r => r.ok ? (r.headers.get("etag") || r.headers.get("last-modified") || "") : "").catch(() => ""))).then(a => a.join("|"));
+  // GitHub Pages 每次部署都會換掉所有檔案的 ETag，所以比內容：rome_art.md 的文字＋ version.json 的建置時間
+  const get = (f, j) => fetch(f + "?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? (j ? r.json().then(v => v.built || "") : r.text()) : "").catch(() => "");
+  const sig = () => Promise.all([get("rome_art.md"), get("version.json", 1)]).then(([m, v]) => m && v ? v + "|" + m : "");
   let base = null, shown = false;
   sig().then(s => { base = s; });
   const check = () => { if (shown || document.hidden || !base) return;
     sig().then(s => {
-      if (!s || s === base || s.split("|").some(x => !x) || shown) return; shown = true;
+      if (!s || s === base || shown) return; shown = true;
       const bar = document.createElement("div"); bar.className = "upd-bar"; bar.setAttribute("role", "status");
       bar.innerHTML = '<span>內容有更新</span><button type="button" class="upd-go">更新</button><button type="button" class="upd-x" aria-label="先不要">×</button>';
       bar.querySelector(".upd-go").addEventListener("click", () => location.replace(location.pathname + "?v=" + Date.now() + location.hash));

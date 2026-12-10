@@ -8,5 +8,6 @@ built=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strf
 t=t.replace('/*CONTENT*/',open('content.js',encoding='utf-8').read()+'\nconst BUILT = "'+built+'";')
 t=t.replace('<script src="app.js"></script>','<script>\n'+open('app.js',encoding='utf-8').read()+'</script>')
 open('../../rome-art/index.html','w',encoding='utf-8').write(t)
+open('../../rome-art/version.json','w').write(json.dumps({'built': datetime.datetime.now().isoformat(timespec='seconds')}))
 import shutil; shutil.copy('rome_art.md','../../rome-art/rome_art.md')
 print('built', built, len(t))
