@@ -132,6 +132,7 @@
 ## 真地圖版（2026-11-18，盧卡先做樣品：claude/盧卡真地圖版.html；原始碼 lucca/real/build_real.py + engine.js）
 - 底圖：用網址開啟時用 OpenStreetMap 標準圖；電腦直接開檔（file://）用 Esri World Street Map（CARTO 從檔案開會要金鑰、OSM 從檔案開會被拒）。不用 Google 底圖（要金鑰、綁卡）。Leaflet、Sortable 直接內嵌在檔案裡。
   - 2026-12-10 改（她決定）：用網址開啟時改用 CARTO Voyager（OSM 資料、走 CDN）。原因：OSM 官方圖磚伺服器對她限流，一張 4～17 秒；CARTO 約 0.05～0.25 秒。直接開檔仍用 Esri。sw.js 也快取 cartocdn 圖磚。
+  - 2026-12-10 晚：CARTO 在她手機上變成「API KEY REQUIRED」浮水印圖，全部改用 Esri World_Street_Map（不需金鑰，實測 0.2～0.5 秒/張）。sw.js 啟動時刪掉快取裡的 cartocdn 圖磚。
 - 真地圖不能放 claude.ai 連結（CSP 擋外部圖磚），要放 GitHub Pages 之類的網址；放上去之前用桌面的檔案測試。
 - 景點座標用 Google 地點座標；原手繪地圖的 x,y 用仿射轉換補（誤差 < 70 m）。
 - 景點框每次縮放都重新排：主要 → 住宿車站 → 推薦 → 次要，找不重疊的位置；放不下先縮成只有名稱，再放不下只留點。簡潔模式完全照使用者按的，只有拉很遠（zoom < 13.5）才自動收起框。

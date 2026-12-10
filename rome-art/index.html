@@ -1169,7 +1169,7 @@ const WALKS = [
 ];
 const ROUTE = ["vincoli","campidoglio","minerva","pantheon","luigi","navona","castello","sanpietro"];
 
-const BUILT = "2026-12-10 23:48";
+const BUILT = "2026-12-10 23:51";
 </script>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -1391,7 +1391,7 @@ function drawMini() {
   const all = [...new Set(Object.keys(SPOTINFO).concat(RTS.flatMap(w => w.stops)))].filter(id => SPOTS[id]);
   LM = L.map("mini", { zoomControl: false, zoomSnap: .5 });
   // 2026-12-10 底圖改 CARTO（她說地圖載很久：OSM 官方圖磚伺服器有限流，一張要等 10～17 秒；CARTO 走 CDN，約 0.05～0.25 秒）
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>' }).addTo(LM);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 20, maxNativeZoom: 19, attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' }).addTo(LM);
   LM.attributionControl.setPrefix(false);
   L.polyline(TIBER, { color: "#3F7FC0", weight: 4, opacity: .6, interactive: false }).addTo(LM);   // 台伯河
   all.forEach(id => {

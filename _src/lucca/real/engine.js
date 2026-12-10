@@ -25,13 +25,10 @@ const mapEl = document.getElementById("lmap");
 const dark = matchMedia("(prefers-color-scheme: dark)").matches && document.documentElement.dataset.theme !== "light";
 const map = L.map(mapEl, { zoomControl: false, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 90, maxZoom: 20, minZoom: 12, tapTolerance: 12 });
 /* base map (2026-12-10 她決定改快速底圖): CARTO Voyager (OSM data on a CDN) when served from a web address — OSM's own tile server throttled her to 4–17 s per tile;
-   Esri street map when the file is opened straight from the computer (file://), where OSM tiles are refused */
+   Esri street map everywhere (2026-12-10: CARTO started showing "API KEY REQUIRED" watermarks) */
 const FILE_MODE = location.protocol === "file:";
-const BASE = (FILE_MODE
-  ? L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 20, maxNativeZoom: 19,
+const BASE = (L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 20, maxNativeZoom: 19,
       attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' })
-  : L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 20, maxNativeZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>' })
 ).addTo(map);
 map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
 map.createPane("planRoute").style.zIndex = 640; map.getPane("planRoute").style.pointerEvents = "none";
