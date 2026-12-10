@@ -2160,7 +2160,8 @@ function room(id){
       hp.forEach((b,i)=>b.onclick=()=>openLB(HL,i)); }
     if(vb){ rsd.append(vb); vb.hidden=false; }
     const bar=document.createElement("div"); bar.className="rtb";
-    bar.innerHTML=[["hl","參觀建議"],["bg","背景知識"],["d","作品解析"],["r","回到展廳"]].map(x=>`<button data-t="${x[0]}">${x[1]}</button>`).join("");
+    const TABHIDE={entrance:["bg","d"]};   // 2026-12-10 她要：入口與語音導覽拿掉背景知識、作品解析
+    bar.innerHTML=[["hl","參觀建議"],["bg","背景知識"],["d","作品解析"],["r","回到展廳"]].filter(x=>!(TABHIDE[id]||[]).includes(x[0])).map(x=>`<button data-t="${x[0]}">${x[1]}</button>`).join("");
     rsd.prepend(bar); rsd.classList.add("vside");
     const sel=v=>{ for(const k in P) P[k].classList.toggle("tp-on",k===v); bar.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.t===v)); };
     bar.querySelectorAll("button").forEach(b=>b.onclick=()=>sel(b.dataset.t));
