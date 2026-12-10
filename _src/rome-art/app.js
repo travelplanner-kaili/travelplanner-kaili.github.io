@@ -79,7 +79,6 @@ const SHORT = ["一 羅馬這座城市","二 古羅馬","三 中世紀","四 文
 function card(id) {
   const q = Q[id], p = FROM[id] || parentOf(id);
   return `<article class="qi${p ? " sub" : ""}" id="qi-${id}" data-id="${id}" style="--c:${cvar(q.era)}">
-    ${p ? `<div class="from">接續 ${p}　${esc(Q[p].q)}</div>` : ""}
     <div class="qt"><span class="id">${id}</span><h3>${esc(q.q)}</h3></div>
     <p class="sa">${rich(q.s).replace(/\n/g, "<br>")}</p><div class="qb">${body(q.b)}</div></article>${q.after ? `<div class="after">${q.after.map(x => `<p>${rich(x)}</p>`).join("")}</div>` : ""}`;
 }
