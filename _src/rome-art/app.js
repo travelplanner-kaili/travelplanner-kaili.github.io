@@ -101,6 +101,7 @@ function showSec(i, qid) {
   $("#pane").innerHTML = ""   // 前言框框 2026-12-10 她要求拿掉（文字還留在 rome_art.md 的 @intro）
 
     + `<h2 class="sech" style="--c:${cvar(s.era)}">${secTitle(s)}</h2><p class="secnote">共 ${s.qs.length} 題</p>`
+    + `<nav class="secidx">${s.qs.map(q => `<button data-oq="${q.id}" style="--dp:${Math.min(depth(q.id), 2)}"><i>${q.id}</i><span>${olTitle(q.q)}</span></button>`).join("")}</nav>`
     + s.qs.map(q => card(q.id)).join("")
     + `<div class="pn">${prev ? `<button data-sec="${i - 1}"><small>← 上一段</small>${esc(prev.title)}</button>` : "<span></span>"}${next ? `<button class="nx" data-sec="${i + 1}"><small>下一段 →</small>${esc(next.title)}</button>` : "<span></span>"}</div>`;
   $$(".ol-grp").forEach(g => g.classList.toggle("cur", +g.dataset.g === i));

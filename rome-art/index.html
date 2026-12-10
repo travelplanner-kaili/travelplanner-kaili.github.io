@@ -1006,6 +1006,19 @@ i.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--m
 .ol-q .ol-n{display:block;font-style:normal;font-size:12px;color:var(--c);margin-top:2px}
 #outline .ol-q.d2{display:none}#outline .ol-q.d2.open{display:block}
 .ol-q.on{background:color-mix(in srgb,var(--c) 14%,transparent)}
+
+/* 手機：標題下放本段題目索引，取代「共 N 題」與目錄按鈕（2026-12-10） */
+.secidx{display:none}
+@media (max-width:980px){
+  .secnote,#tocbtn{display:none}
+  .secidx{display:block;margin:0 0 22px;border-top:1px solid var(--line,#d8d2c8);border-bottom:1px solid var(--line,#d8d2c8);padding:6px 0}
+  .secidx button{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;padding:7px 0 7px calc(var(--dp)*14px);font:inherit;font-size:14.5px;line-height:1.45;color:var(--ink);cursor:pointer}
+  .secidx button+button{border-top:1px dotted var(--line,#d8d2c8)}
+  .secidx i{flex:none;font-style:normal;font-family:"Noto Serif TC",serif;color:var(--mute);min-width:3.2em;font-size:13px;padding-top:1px}
+  .secidx .ol-ctx{color:var(--mute)}
+  .secidx b{font-weight:700}
+  .secidx button[style*="--dp:2"]{font-size:13.5px}
+}
 </style>
 </head>
 <body>
@@ -1146,7 +1159,7 @@ const WALKS = [
 ];
 const ROUTE = ["vincoli","campidoglio","minerva","pantheon","luigi","navona","castello","sanpietro"];
 
-const BUILT = "2026-12-10 23:34";
+const BUILT = "2026-12-10 23:41";
 </script>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -1258,6 +1271,7 @@ function showSec(i, qid) {
   $("#pane").innerHTML = ""   // 前言框框 2026-12-10 她要求拿掉（文字還留在 rome_art.md 的 @intro）
 
     + `<h2 class="sech" style="--c:${cvar(s.era)}">${secTitle(s)}</h2><p class="secnote">共 ${s.qs.length} 題</p>`
+    + `<nav class="secidx">${s.qs.map(q => `<button data-oq="${q.id}" style="--dp:${Math.min(depth(q.id), 2)}"><i>${q.id}</i><span>${olTitle(q.q)}</span></button>`).join("")}</nav>`
     + s.qs.map(q => card(q.id)).join("")
     + `<div class="pn">${prev ? `<button data-sec="${i - 1}"><small>← 上一段</small>${esc(prev.title)}</button>` : "<span></span>"}${next ? `<button class="nx" data-sec="${i + 1}"><small>下一段 →</small>${esc(next.title)}</button>` : "<span></span>"}</div>`;
   $$(".ol-grp").forEach(g => g.classList.toggle("cur", +g.dataset.g === i));
