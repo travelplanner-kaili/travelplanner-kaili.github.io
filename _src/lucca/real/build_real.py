@@ -82,7 +82,7 @@ def _add_help(html):
 hint = '''  <div class="hint">
     <span class="mobile-only">單指拖曳移動、雙指縮放，點景點看介紹；長按景點看附近範圍</span>
     <span>地圖拉很遠時只留景點點位，放大就會出現景點框</span>
-    <span>底圖 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 貢獻者（電腦直接開檔時用 Esri 街道圖）</span>
+    <span>底圖 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 貢獻者、© <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>（電腦直接開檔時用 Esri 街道圖）</span>
     <span><a class="foot-report" id="foot-report" href="#" target="_blank" rel="noopener">⚠ 發現錯誤？匿名回報給作者</a></span>
   </div>
 '''

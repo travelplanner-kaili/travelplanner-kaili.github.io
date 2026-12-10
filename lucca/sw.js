@@ -26,7 +26,7 @@ self.addEventListener("fetch", e => {
       .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match("./index.html"))));
     return;
   }
-  const isTile = /tile\.openstreetmap\.org|arcgisonline\.com/.test(url.host);
+  const isTile = /tile\.openstreetmap\.org|basemaps\.cartocdn\.com|arcgisonline\.com/.test(url.host);
   const isFont = /fonts\.(googleapis|gstatic)\.com/.test(url.host);
   if (isTile || isFont) {
     const name = isTile ? TILES : FONTS;
