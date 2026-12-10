@@ -11,6 +11,7 @@ function parseMD(src) {
     else if (!q) (cur.intro = cur.intro || []).push(t);
     else if (s.startsWith("> ")) q.s = (q.s ? q.s + "\n" : "") + s.slice(2).trim();
     else if (t === "=== 深究") q.b.push(["deep", ""]);
+    else if (/^!\[[^\]]*\]\(\S+/.test(t)) { const m = t.match(/^!\[([^\]]*)\]\((\S+)(?:\s+"([^"]*)")?\)/); const it = [m[1], m[2], m[3] || ""]; const l = q.b[q.b.length - 1]; if (l && l[0] === "imgs") l[1].push(it); else q.b.push(["imgs", [it]]); } // 圖片：![說明](網址 "作者／授權")，連續幾行排成一排
     else if (s.startsWith("|")) { const cells = t.replace(/^\||\|$/g, "").split("|").map(c => c.trim()); if (cells.every(c => /^[-: ]*$/.test(c))) continue; const l = q.b[q.b.length - 1]; if (l && l[0] === "tbl") l[1].push(cells); else q.b.push(["tbl", [cells]]); }
     else if (t === "---") { q.end = true; continue; }   // 一行 --- 之後的一般段落放到框框外面的下方
     else if (s.startsWith("#### ")) q.b.push(["h", s.slice(5).trim()]);
@@ -53,7 +54,7 @@ QA.forEach(q => { const all = q.q + q.s + q.b.map(x => [].concat(x[1]).join(""))
 const linkify = s => s.replace(alRe, m => { const id = alMap[m]; return id[0] === "@" ? `<button class="sp g" data-g="${esc(id.slice(1))}">${m}</button>` : `<button class="sp" data-s="${id}">${m}</button>`; });
 const rich = s => linkify(esc(s)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
   .replace(/《([^《》]{1,60})》/g, '<cite>《$1》</cite>')                       // 作品名：明體＋時代色
-  .replace(/（([A-Za-z][^（）<]{0,80})）/g, '（<i class="en">$1</i>）');     // 括號裡的外文：西文斜體
+  .replace(/（([A-Za-z][A-Za-z0-9 .,'’&-]*[A-Za-z0-9.])/g, '（<i class="en">$1</i>');     // 括號裡的外文：西文斜體
 const richLi = s => rich(s).replace(/^<b>(.+?)[：:]\s*<\/b>\s*/, '<b class="lab">$1</b>'); // 條列開頭的粗體小標獨立成一行
 function body(b) {
   let h = "", list = null, deep = false;
@@ -64,6 +65,7 @@ function body(b) {
     if (t === "li" || t === "ol") { const tag = t === "li" ? "ul" : "ol"; if (list !== tag) { close(); h += `<${tag}>`; list = tag; } h += `<li>${richLi(x)}</li>`; return; }
     close();
     close();
+    if (t === "imgs") { h += `<div class="imgs">${x.map(([c, u, cr]) => `<figure><img loading="lazy" src="${esc(u)}" alt="${esc(c.replace(/\*/g, ""))}"><figcaption>${rich(c)}${cr ? `<small>${esc(cr)}</small>` : ""}</figcaption></figure>`).join("")}</div>`; return; }
     if (t === "box") { h += `<div class="flowbox">${x.map(l => `<div>${rich(l)}</div>`).join("")}</div>`; return; }
     if (t === "tbl") { const [hd, ...rows] = x; const ec = hd.map(c => { const e = ERAS.find(e => c.replace(/\*/g, "").startsWith(e.name)); return e ? ` class="era" style="--c:${cvar(e.id)}"` : ""; }); h += `<div class="tbl"><table><thead><tr>${hd.map((c, i) => `<th${ec[i]}>${rich(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${ec[i]} data-h="${esc(hd[i] || "")}">${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; return; }
     h += t === "h" ? (x.startsWith("↳") ? `<h4 class="fq"><span>接著問</span>${rich(x.slice(1).trim())}</h4>` : `<h4>${rich(x)}</h4>`) : `<p>${rich(x)}</p>`;

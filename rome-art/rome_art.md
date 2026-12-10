@@ -137,6 +137,12 @@
 - **三隻蜜蜂（Barberini 巴貝里尼家族）：** 烏爾巴諾八世（1623–1644，巴洛克時期，常見於聖彼得大教堂華蓋與羅馬噴泉）。
 - **六座山丘與一顆八角星（Chigi 基吉家族）：** 亞歷山大七世（1655–1667，盛期巴洛克，常見於聖彼得廣場柱廊與大象方尖碑頂端）。
 
+![**橡樹**｜儒略二世](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/C_o_a_popes_Della_Rovere.svg/330px-C_o_a_popes_Della_Rovere.svg.png "Echando una mano／CC BY-SA 3.0")
+![**圓球**｜利奧十世等](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/C_o_a_Medici_popes.svg/330px-C_o_a_Medici_popes.svg.png "Echando una mano／CC BY-SA 4.0")
+![**百合花**｜保祿三世](https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/C_o_a_Paulus_III.svg/330px-C_o_a_Paulus_III.svg.png "Echando una mano／CC BY-SA 4.0")
+![**蜜蜂**｜烏爾巴諾八世](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/C_o_a_Urbanus_VIII.svg/330px-C_o_a_Urbanus_VIII.svg.png "Echando una mano／CC BY-SA 4.0")
+![**山丘與星**｜亞歷山大七世](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/C_o_a_Alexander_VII.svg/330px-C_o_a_Alexander_VII.svg.png "Echando una mano／CC BY-SA 4.0")
+
 ## 二、第一個時代：古羅馬 @anc
 
 ### Q2 | 古羅馬的藝術特色是什麼？

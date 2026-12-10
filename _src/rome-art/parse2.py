@@ -16,6 +16,10 @@ for line in src.splitlines():
         cur.setdefault('intro', []).append(s.strip()); continue
     elif s.startswith('> '): q['s'] = (q['s'] + '\n' if q['s'] else '') + s[2:].strip()
     elif s.strip() == '=== 深究': q['b'].append(['deep', ''])
+    elif re.match(r'!\[[^\]]*\]\(\S+', s.strip()):
+        m = re.match(r'!\[([^\]]*)\]\((\S+)(?:\s+"([^"]*)")?\)', s.strip()); it = [m.group(1), m.group(2), m.group(3) or '']
+        if q['b'] and q['b'][-1][0] == 'imgs': q['b'][-1][1].append(it)
+        else: q['b'].append(['imgs', [it]])
     elif s.startswith('|'):
         cells = [c.strip() for c in s.strip().strip('|').split('|')]
         if all(set(c) <= set('-: ') for c in cells): continue
