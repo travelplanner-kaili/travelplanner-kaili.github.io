@@ -51,14 +51,17 @@ const alMap = Object.fromEntries(AL);
 const mentions = {};
 QA.forEach(q => { const all = q.q + q.s + q.b.map(x => [].concat(x[1]).join("")).join(""); all.replace(alRe, m => { const id = alMap[m]; if (id[0] !== "@") (mentions[id] = mentions[id] || new Set()).add(q.id); return m; }); });
 const linkify = s => s.replace(alRe, m => { const id = alMap[m]; return id[0] === "@" ? `<button class="sp g" data-g="${esc(id.slice(1))}">${m}</button>` : `<button class="sp" data-s="${id}">${m}</button>`; });
-const rich = s => linkify(esc(s)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+const rich = s => linkify(esc(s)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+  .replace(/《([^《》]{1,60})》/g, '<cite>《$1》</cite>')                       // 作品名：明體＋時代色
+  .replace(/（([A-Za-z][^（）<]{0,80})）/g, '（<i class="en">$1</i>）');     // 括號裡的外文：西文斜體
+const richLi = s => rich(s).replace(/^<b>(.+?)[：:]\s*<\/b>\s*/, '<b class="lab">$1</b>'); // 條列開頭的粗體小標獨立成一行
 function body(b) {
   let h = "", list = null, deep = false;
   const close = () => { if (list) { h += `</${list}>`; list = null; } };
   b.forEach(([t, x]) => {
     if (t === "deep") { if (list) { h += `</${list}>`; list = null; } h += `<details class="deep"><summary>深究</summary>`; deep = true; return; }
     if (t === "sub") { if (list) { h = h.replace(/<\/li>$/, "") + `<div class="subli">${rich(x)}</div></li>`; } else h += `<div class="subli">${rich(x)}</div>`; return; }
-    if (t === "li" || t === "ol") { const tag = t === "li" ? "ul" : "ol"; if (list !== tag) { close(); h += `<${tag}>`; list = tag; } h += `<li>${rich(x)}</li>`; return; }
+    if (t === "li" || t === "ol") { const tag = t === "li" ? "ul" : "ol"; if (list !== tag) { close(); h += `<${tag}>`; list = tag; } h += `<li>${richLi(x)}</li>`; return; }
     close();
     close();
     if (t === "box") { h += `<div class="flowbox">${x.map(l => `<div>${rich(l)}</div>`).join("")}</div>`; return; }
