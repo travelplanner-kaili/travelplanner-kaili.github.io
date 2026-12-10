@@ -30,6 +30,9 @@ nav button{border:0;background:none;padding:8px 14px 10px;font-size:16px;color:v
 nav button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--ink)}
 main{max-width:1180px;margin:0 auto;padding:24px 20px 90px}
 section.view{display:none} section.view.on{display:block}
+.upd-bar{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:3000;display:flex;align-items:center;gap:10px;max-width:min(94vw,520px);background:#2b2620;color:#fbf8f2;padding:8px 10px 8px 14px;border-radius:999px;font-weight:600;font-size:13.5px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.upd-bar button{border:0;border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px;cursor:pointer;background:#c0562f;color:#fff}
+.upd-bar .upd-x{background:transparent;color:#fbf8f2;padding:4px 6px}
 #v-flow{max-width:1088px}
 #v-flow .preqa,#v-flow .nextq,#v-flow .chain,#v-flow .lead{max-width:none}
 .read{max-width:var(--read);margin-left:auto;margin-right:auto}

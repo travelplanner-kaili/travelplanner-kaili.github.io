@@ -264,3 +264,23 @@ buildQA(); buildFlow(); buildSpots();
 const u = document.getElementById("upd"); if (u) u.textContent = window.__upd || BUILT;
 try { const v = localStorage.getItem("art-rome-view2"); if (v && v !== "flow") setView(v); } catch (e) {}
 })();
+
+/* ---- 頁面有更新：跟地圖一樣，回到頁面時（或每 30 分鐘）檢查 rome_art.md 和 index.html 有沒有改過；有就提示一鍵更新 ---- */
+(() => {
+  if (location.protocol !== "https:") return;
+  const files = ["rome_art.md", "index.html"];
+  const sig = () => Promise.all(files.map(f => fetch(f + "?t=" + Date.now(), { method: "HEAD", cache: "no-store" })
+    .then(r => r.ok ? (r.headers.get("etag") || r.headers.get("last-modified") || "") : "").catch(() => ""))).then(a => a.join("|"));
+  let base = null, shown = false;
+  sig().then(s => { base = s; });
+  const check = () => { if (shown || document.hidden || !base) return;
+    sig().then(s => {
+      if (!s || s === base || s.split("|").some(x => !x) || shown) return; shown = true;
+      const bar = document.createElement("div"); bar.className = "upd-bar"; bar.setAttribute("role", "status");
+      bar.innerHTML = '<span>內容有更新</span><button type="button" class="upd-go">更新</button><button type="button" class="upd-x" aria-label="先不要">×</button>';
+      bar.querySelector(".upd-go").addEventListener("click", () => location.replace(location.pathname + "?v=" + Date.now() + location.hash));
+      bar.querySelector(".upd-x").addEventListener("click", () => bar.remove());
+      document.body.append(bar);
+    }); };
+  document.addEventListener("visibilitychange", check); setInterval(check, 30 * 60 * 1000); setTimeout(check, 60 * 1000);
+})();
