@@ -413,6 +413,8 @@ main.wide{max-width:1100px;padding-bottom:80px}
 .mini-m text{display:none}
 .mini-m .nb text{display:block}
 .mini-m .sct{display:block}
+.mini-m .nbl{display:block;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round;cursor:pointer}
+.mini-m .nb{cursor:pointer}
 .mini-fl{display:flex;gap:4px;padding:6px 8px;border-bottom:1px solid var(--line)}
 .mini-fl button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 0;font-size:13px;font-weight:700;cursor:pointer}
 .mini-fl button.on{background:var(--brand);border-color:var(--brand);color:#fff}
@@ -1387,7 +1389,10 @@ function planMuseum(fk,hl,view){
     if(z.hole) s+=`<polygon points="${G[z.hole]}" class="hole"/>`;
     const [tx,lx,ly,an,fs]=z.lab;
     s+=`<text class="ml" x="${lx}" y="${ly}" text-anchor="${an}" font-size="${fs||7.5}">${esc(tx)}</text>`;
-    const no=stopNo(z.id); if(no){const [bx,by]=z.n||zoneCenter(z); const k=hl?1.9:1; nbs+=`<g class="nb${isBr(z.id)?" br":""}${hl===z.id?" cur":""}"><circle cx="${bx}" cy="${by}" r="${(no.length>1?8:7)*k}"/><text x="${bx}" y="${by+2.7*k}" text-anchor="middle" font-size="${(no.length>2?6:no.length>1?7:8)*k}">${no}</text></g>`;
+    const no=stopNo(z.id); if(no){const [bx,by]=z.n||zoneCenter(z); const k=hl?1.9:1; nbs+=`<g class="nb${isBr(z.id)?" br":""}${hl===z.id?" cur":""}" data-id="${z.id}"><circle cx="${bx}" cy="${by}" r="${(no.length>1?8:7)*k}"/><text x="${bx}" y="${by+2.7*k}" text-anchor="middle" font-size="${(no.length>2?6:no.length>1?7:8)*k}">${no}</text></g>`;
+      if(hl&&t){ const nm=MININM[z.id]||t.zh.split("、")[0].replace(/（.*）/,""), ps=MINIPOS[z.id]||"r", dx=no.length>1?16:14;
+        const [lx2,ly2,an2]=ps==="l"?[bx-dx,by+3.5,"end"]:ps==="u"?[bx,by-17,"middle"]:ps==="d"?[bx,by+25,"middle"]:[bx+dx,by+3.5,"start"];
+        nbs+=`<text class="nbl" data-id="${z.id}" x="${lx2}" y="${ly2}" text-anchor="${an2}" font-size="10.5">${esc(nm)}</text>`; }   // 2026-12-10 她要：小地圖的號碼旁邊有展廳名
       const sn=SHORTNO[z.id]; if(sn){const ox=bx-(no.length>1?16:15)*k; nbs+=`<text class="sct" x="${ox+k}" y="${by+3.2*k}" text-anchor="middle" font-size="${9.5*k}">${sn}.</text>`;}}
     s+=`</g>`;
   }
@@ -1420,6 +1425,9 @@ function zoneCenter(z){
   return [(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2];
 }
 const MINIVB={x:-80,y:-262,w:300,h:470};
+// 2026-12-10 小地圖號碼旁的展廳名：太長的用短名，會重疊或超出邊界的換位置（l 左、u 上、d 下，預設右）
+const MININM={pio:"庇護-克里門提諾",chiaramonti:"基亞拉蒙蒂",entrance:"入口",uscita:"螺旋樓梯",biblioteca:"使徒圖書館走廊",pinacoteca:"梵蒂岡畫廊",sobieski:"索比斯基廳"};
+const MINIPOS={raffaello:"u",pinacoteca:"l",entrance:"u",pio:"d"};
 function floorOf(id){ const F=FLOORS.find(f=>(f.z||[]).some(z=>z.id===id)); return F?F.k:null; }
 function miniMap(id){
   const fk=floorOf(id); if(!fk) return "";
@@ -2184,6 +2192,12 @@ function room(id){
       mini.querySelector(".mini-m").innerHTML=planMuseum(k,mini.dataset.id,MINIVB);
       mini.querySelector(".mini-l").textContent="📍 地圖・"+F.name; mini.querySelector(".mini-a").dataset.f=k;
       mini.querySelectorAll(".mini-fl button").forEach(x=>x.classList.toggle("on",x===b)); });
+    // 2026-12-10 她要：點號碼或展廳名就進那個展廳；點空白處（地圖上沒有展廳的地方、或小地圖外面）就收起小地圖
+    const miniClose=()=>{ if(!mini.classList.contains("open")) return; mini.classList.remove("open"); tab.setAttribute("aria-expanded",false); mini.querySelector(".mini-c").textContent="▴"; try{localStorage.setItem("vat-mini","0")}catch(_){} };
+    mini.querySelector(".mini-m").addEventListener("click",e=>{ const g=e.target.closest("[data-id]"); if(g&&g.dataset.id){ if(g.dataset.id!==mini.dataset.id) location.hash=g.dataset.id; else miniClose(); return; } miniClose(); });
+    if(window.__miniOut) document.removeEventListener("click",window.__miniOut,true);
+    window.__miniOut=e=>{ const m=document.getElementById("mini"); if(m&&!m.contains(e.target)&&m.classList.contains("open")) miniClose(); };
+    document.addEventListener("click",window.__miniOut,true);
     mini.querySelector(".mini-a").onclick=e=>{e.preventDefault(); floorK=e.currentTarget.dataset.f; try{localStorage.setItem("vat-floor",floorK)}catch(_){} vb={...VB0}; location.hash="";};
   }
   const flash=el=>{el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"),1400);};
