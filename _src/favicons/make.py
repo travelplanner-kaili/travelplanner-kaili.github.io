@@ -4,7 +4,7 @@ import os
 REPO=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FONT="/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 # 資料夾: (字, 底色)
-ICONS={"":("義","#e07b1f"),"rome":("羅","#b3262d"),"lucca":("盧","#4f7a2c"),"venice":("威","#1f78c1"),"vatican":("梵","#e8b400"),"rome-art":("藝","#7b3f9e")}
+ICONS={"":("義","#e07b1f"),"rome":("羅","#b3262d"),"lucca":("盧","#4f7a2c"),"venice":("威","#1f78c1"),"vatican":("梵","#e8b400")}  # rome-art 的圖示改由 _src/rome-art/icons.py 產生（2026-12-10 博物館展牌風）
 def make(ch,bg,size):
     S=size*8; im=Image.new("RGBA",(S,S),(0,0,0,0)); d=ImageDraw.Draw(im)
     d.rounded_rectangle([0,0,S-1,S-1],radius=S*0.22,fill=bg)
