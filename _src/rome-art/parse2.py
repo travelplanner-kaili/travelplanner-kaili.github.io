@@ -1,5 +1,6 @@
 import re, json, sys
 src = open(sys.argv[1], encoding='utf-8').read()
+src = re.sub(r'<!--.*?-->', '', src, flags=re.S)  # 編輯註解不顯示
 secs = []; cur = None; q = None
 for line in src.splitlines():
     s = line.rstrip()

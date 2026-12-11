@@ -1,6 +1,7 @@
 
 /* 讀 rome_art.md：作者直接在 GitHub 改這份檔案，網頁就會更新 */
 function parseMD(src) {
+  src = src.replace(/<!--[\s\S]*?-->/g, "");  // 編輯註解不顯示
   const secs = []; let cur = null, q = null;
   for (const raw of src.split(/\r?\n/)) {
     const s = raw.replace(/\s+$/, ""), t = s.trim();

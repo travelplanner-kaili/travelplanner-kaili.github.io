@@ -1202,7 +1202,7 @@ const WALKS = [
 ];
 const ROUTE = ["vincoli","campidoglio","minerva","pantheon","luigi","navona","castello","sanpietro"];
 
-const BUILT = "2026-12-11 12:17";
+const BUILT = "2026-12-11 14:10";
 </script>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -1214,6 +1214,7 @@ const BUILT = "2026-12-11 12:17";
 
 /* 讀 rome_art.md：作者直接在 GitHub 改這份檔案，網頁就會更新 */
 function parseMD(src) {
+  src = src.replace(/<!--[\s\S]*?-->/g, "");  // 編輯註解不顯示
   const secs = []; let cur = null, q = null;
   for (const raw of src.split(/\r?\n/)) {
     const s = raw.replace(/\s+$/, ""), t = s.trim();
