@@ -525,6 +525,103 @@ Eastman 說，他其實比較喜歡巴洛克時期的雕刻家貝尼尼（Gian L
 
 所以，如果當初硬幣翻到另一面，我們今天看到的可能是：李奧納多、米開朗基羅、拉斐爾、貝尼尼！貝尼尼的作品在羅馬到處都看得到，後面巴洛克的章節會再談到他。
 
+### Q5-2-4 | 為什麼多那太羅這麼不有名？
+> 其實，多那太羅並沒有想像中那麼不有名。**在專業藝術史的地位上，他是文藝復興最重要的奠基者之一；只是一般人對他的熟悉程度，遠遠不及達文西、米開朗基羅和拉斐爾。**
+
+這個落差有幾個原因。
+
+#### 1. 他比另外三傑早了兩個世代
+多那太羅約 1386 年出生，1466 年去世。而另外三位：
+
+| 藝術家 | 出生年份 |
+| --- | --- |
+| 多那太羅 | 約 1386 |
+| 達文西 | 1452 |
+| 米開朗基羅 | 1475 |
+| 拉斐爾 | 1483 |
+
+會發現，多那太羅去世時，達文西才 14 歲，米開朗基羅和拉斐爾甚至還沒出生。
+
+他屬於**早期文藝復興（Early Renaissance）**，另外三位則是盛期文藝復興（High Renaissance）的代表。這個差異很重要：多那太羅是在建立新的藝術語言，而另外三位是在這個基礎上，創造出後世最熟悉的文藝復興巔峰作品。
+
+#### 2. 他是雕刻家，另外三位的作品更容易成為大眾文化符號
+這可能是最直接的原因。看看四位的代表作：
+
+- **達文西**：《蒙娜麗莎》、《最後的晚餐》
+- **米開朗基羅**：《大衛》、西斯汀小堂天頂畫
+- **拉斐爾**：《雅典學院》
+- **多那太羅**：青銅《大衛》、《懺悔的抹大拉的馬利亞》
+
+![**《蒙娜麗莎》**｜達文西](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg/330px-Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg "公有領域")
+![**《最後的晚餐》**｜達文西](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg/330px-The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg "公有領域")
+![**《大衛》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/'David'_by_Michelangelo_Fir_JBU004.jpg/330px-'David'_by_Michelangelo_Fir_JBU004.jpg "Jörg Bittner Unna／CC BY 3.0")
+![**《西斯汀小堂天頂畫》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Sistine_Chapel_ceiling_02_(brightened).jpg/330px-Sistine_Chapel_ceiling_02_(brightened).jpg "Antoine Taveneaux／CC BY-SA 3.0")
+![**《雅典學院》**｜拉斐爾](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/330px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg "公有領域")
+
+這裡有一個傳播上的差異：
+
+- 達文西有《蒙娜麗莎》，幾乎成為全世界都認識的藝術符號。
+- 米開朗基羅有《大衛》和西斯汀小堂，作品具有非常強烈的視覺震撼。
+- 拉斐爾有《雅典學院》，構圖和人物都很容易被藝術教育引用。
+- 多那太羅的成就主要集中在雕塑領域，而且作品分散在佛羅倫斯、帕多瓦等不同城市的教堂和博物館。
+
+雕塑當然也能成為文化符號，但對一般人而言，繪畫更容易透過課本、印刷品、海報和複製品傳播。
+
+#### 3. 多那太羅的藝術其實沒有那麼「漂亮」
+這是最值得從藝術角度理解的地方。多那太羅的作品有時候不追求我們今天印象中那種優雅、完美、和諧的美感。
+
+例如他的木雕《懺悔的抹大拉的馬利亞》（Penitent Magdalene，約 1440 年代，現藏佛羅倫斯主教座堂博物館）。這件作品非常特別：
+
+- 人物不是年輕漂亮的聖女，而是一位飽經風霜、形銷骨立的女子。
+- 身體瘦削、面容憔悴，幾乎看不到傳統理想化的人體美。
+- 她的表情和姿態呈現出強烈的痛苦、虔誠與懺悔。
+
+![**《懺悔的抹大拉的馬利亞》**｜多那太羅／佛羅倫斯主教座堂博物館](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Donatello%2C_maria_maddalena_02.JPG/330px-Donatello%2C_maria_maddalena_02.JPG "sailko／CC BY 2.5")
+
+這種寫實程度在當時相當驚人。多那太羅不只想呈現一個美麗的人體，而是想讓觀眾感受到人物內在的精神狀態。倫敦 V&A 博物館介紹他時，也特別強調他強烈的情感表現力，以及不斷嘗試新材料與新形式。
+
+這也意味著，他的藝術有時候不像拉斐爾那麼容易讓人一眼感受到優雅與和諧。
+
+#### 4. 他的影響力很大，但不像其他三位那麼容易被單獨記住
+多那太羅的重要性，其實有一部分藏在後來藝術家的作品裡。例如：
+
+- 他的青銅《大衛》是古代之後西方第一件獨立站立的裸體雕像。
+- 他在帕多瓦做的《加塔梅拉塔騎馬像》，是文藝復興第一座真人尺寸的青銅騎馬像，復興了古羅馬騎馬紀念像的傳統。
+- 他發展出非常淺、像素描一樣的「壓扁浮雕」（rilievo schiacciato），在幾公分厚的石板上做出透視空間。
+- 他的雕塑對後來的米開朗基羅等藝術家產生重要影響。
+
+![**青銅《大衛》**｜多那太羅／佛羅倫斯巴傑羅美術館](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/David%2C_Donatello%2C_ca._1440%2C_Bargello_Florenz-02.jpg/330px-David%2C_Donatello%2C_ca._1440%2C_Bargello_Florenz-02.jpg "Rufus46／CC BY-SA 3.0")
+![**《大衛》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/'David'_by_Michelangelo_Fir_JBU004.jpg/330px-'David'_by_Michelangelo_Fir_JBU004.jpg "Jörg Bittner Unna／CC BY 3.0")
+
+後來米開朗基羅也創作了自己的《大衛》，但兩件作品的風格、時代背景和藝術觀念非常不同：多那太羅的大衛是個稚氣的少年，已經打完仗、腳踩著巨人的頭；米開朗基羅的大衛則是個肌肉結實的青年，正準備迎戰。
+
+多那太羅的影響力，並不一定表現在大眾每天都會看到他的名字，而是他改變了後來藝術家可以如何創作。
+
+#### 5. 藝術史界正在重新讓大眾認識他
+2022 年，佛羅倫斯的史特羅齊宮和巴傑羅美術館聯合舉辦了大型的多那太羅特展，之後移展到柏林；2023 年倫敦 V&A 博物館也舉辦了《Donatello: Sculpting the Renaissance》展覽。這些展覽的目的之一，就是讓更多人重新認識這位對文藝復興具有奠基性影響的雕刻家。
+
+#### 如果去義大利，可以特別看這三件
+這三件都不在羅馬：前兩件在佛羅倫斯，騎馬像在威尼斯附近的帕多瓦。
+
+- **青銅《大衛》**：佛羅倫斯巴傑羅美術館（Museo Nazionale del Bargello）。看他如何重新詮釋古典裸體雕塑。
+- **《聖喬治》**：原作在佛羅倫斯巴傑羅美術館，原本所在的奧桑米凱萊教堂（Orsanmichele）外牆壁龕現在放的是複製品。看他如何讓雕塑人物從中世紀較為僵硬的姿態，轉變成具有真實身體感與心理活動的人。下方台座的浮雕《聖喬治屠龍》，就是前面說的「壓扁浮雕」的早期代表。
+- **《加塔梅拉塔騎馬像》**：帕多瓦聖安東尼聖殿前的廣場（Piazza del Santo）。看他如何復興古羅馬的騎馬紀念像形式。
+
+![**《聖喬治》**｜多那太羅／佛羅倫斯巴傑羅美術館](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/St._Georg%2C_Donatello%2C_1416-17%2C_Bargello_Florenz-01.jpg/330px-St._Georg%2C_Donatello%2C_1416-17%2C_Bargello_Florenz-01.jpg "Rufus46／CC BY-SA 3.0")
+![**《加塔梅拉塔騎馬像》**｜多那太羅／帕多瓦](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Statue_of_Gattamelata_by_Donatello_-_Padua_2016_%282%29.jpg/330px-Statue_of_Gattamelata_by_Donatello_-_Padua_2016_%282%29.jpg "José Luiz／CC BY-SA 4.0")
+
+#### 四個人各自的入口
+如果要用一句話記住四位，大致可以這樣分：
+
+- 多那太羅：重新發現人體與古典雕塑。
+- 達文西：讓藝術與科學、觀察、自然研究結合。
+- 米開朗基羅：把人體的力量與精神性推向極致。
+- 拉斐爾：將人物、空間與構圖整合成高度和諧的藝術語言。
+
+這不是嚴格的藝術史分類，但可以作為認識他們的入口。
+
+所以忍者龜其實選得很好：四隻烏龜並不是四個同時代、同類型的藝術家，而是四個在不同階段改變義大利藝術史的人物。如果之後去佛羅倫斯，很值得把巴傑羅美術館排進行程，它會讓人真正理解，為什麼多那太羅值得跟另外三位放在同一個名字系列裡。
+
 ### Q5-3 | 米開朗基羅在羅馬做了什麼？
 > 米開朗基羅一生中有超過一半的創作時光都在羅馬度過，他以雕塑家的思維橫跨雕刻、壁畫與建築三大領域，在羅馬留下了定義盛期文藝復興與開啟巴洛克的重量級傑作——包括《聖殤》與《摩西》雕像、西斯汀小堂的《創世紀》天頂畫與《最後的審判》，以及聖彼得大教堂的巨大圓頂與卡比托利歐山廣場，幾乎親手重塑了文藝復興羅馬的天際線與藝術高度。
 
