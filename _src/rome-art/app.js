@@ -99,7 +99,7 @@ function buildOutline(el) {
 function showSec(i, qid) {
   curSec = i; const s = SECS[i];
   const prev = SECS[i - 1], next = SECS[i + 1];
-  $("#pane").innerHTML = ""   // 前言框框 2026-12-10 她要求拿掉（文字還留在 rome_art.md 的 @intro）
+  $("#pane").innerHTML = ""   // 舊前言框框已移除；2026-12-11 起前言改為 序 裡的「閱讀前言」
 
     + `<h2 class="sech" style="--c:${cvar(s.era)}">${secTitle(s)}</h2><p class="secnote">共 ${s.qs.length} 題</p>`
     + `<details class="secidx" style="--c:${cvar(s.era)}"><summary>本段 ${s.qs.length} 題<span>目錄</span></summary><div>${s.qs.map(q => `<button data-oq="${q.id}" style="--dp:${Math.min(depth(q.id), 2)}"><i>${q.id}</i><span>${olTitle(q.q)}</span></button>`).join("")}</div></details>`
@@ -147,6 +147,7 @@ function search(v) {
 /* ---------- 脈絡圖 ---------- */
 function buildFlow() {
   if (PRE && $("#pretitle")) $("#pretitle").textContent = PRE.title;
+  if (PRE && $("#preintro")) $("#preintro").innerHTML = (PRE.intro || []).map(t => t.startsWith("#### ") ? `<h3>${esc(t.slice(5))}</h3>` : `<p>${rich(t)}</p>`).join(""), $("#preintro").hidden = !(PRE.intro || []).length;  // 2026-12-11 她的「閱讀前言」，放在 Q0 前
   if (PRE) $("#preqa").innerHTML = PRE.qs.map(q => card(q.id).replace('<div class="qb">', '<button class="fold" aria-expanded="false">看詳答 ▾</button><div class="qb">')).join("");
   const head = e => `<div class="eh" style="background:${cvar(e.id)}"><b>${e.n}. ${e.name}</b>${e.sub ? `<small>（${e.sub}）</small>` : ""}<small>${e.yr}</small></div>`;
   const sp = ([id, lab]) => id[0] === "@" ? `<button class="chip" data-g="${esc(id.slice(1))}" style="--c:${cvar("aft")}"><span class="d"></span>${esc(lab || id.slice(1))}</button>`
