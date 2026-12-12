@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#9B2C35">
-<script>window.MAP_UPDATED="2026-12-12 11:24";</script>
+<script>window.MAP_UPDATED="2026-12-12 11:32";</script>
 <style>
 [hidden] { display: none !important; }
 :root{
@@ -550,6 +550,15 @@ header #back{white-space:nowrap;flex:none}
   .rmain.mt>.vbg.fix .vbg-in{padding:0 2px 30px;overflow:visible}
   .rmain.mt .mt-off{display:none!important}
 }
+/* 2026-12-12 她說進展廳後的切換選單和首頁（外面）的進入選單長得太像：裡面加「切換展廳」標題、目前這一廳整列紅底白字＋「目前位置」、其他列只有 › */
+.swh{font-size:15px;font-weight:800;color:var(--brand);margin:2px 6px 6px;display:flex;align-items:baseline;gap:8px}
+.swh small{font-size:12px;font-weight:500;color:var(--mute)}
+.rside .mi.sel .mi-r{background:var(--brand);border-radius:10px}
+.rside .mi.sel .mi-b,.rside .mi.sel .mi-b{background:none!important;border-color:transparent!important}
+.rside .mi.sel .mi-t,.rside .mi.sel .mi-t *{color:#fff!important}
+.rside .mi.sel .no{background:#fff!important;color:var(--brand)!important;border-color:#fff!important}
+.mi-here{align-self:center;flex:none;font-size:11.5px;font-weight:700;color:var(--brand);background:#fff;border-radius:999px;padding:2px 8px;margin-right:6px;white-space:nowrap}
+.mi-sw{align-self:center;flex:none;color:var(--mute);font-size:18px;padding:0 8px}
 /* 2026-12-07 電腦版：展廳名稱對齊右欄內容；中文、原文分兩行小字 */
 header .hl{display:flex;align-items:center;gap:10px;flex:none}
 header .hl:has(#back[hidden]){display:none}
@@ -1519,13 +1528,14 @@ function sideList(cur){
       <li>西斯汀 2014 年起改用 LED 照明，天色對它的影響比較小。</li></ul></details>`;
     return h;
   }
+  if(cur) h+=`<div class="swh">切換展廳<small>點名稱直接換到那一廳</small></div>`;   // 2026-12-12 她說展廳裡的選單和首頁的長得太像：裡面加標題、標出目前位置
   h+=`<ol class="mlist" aria-label="參觀順序">`;
   for(const z of ZONES){
     if(z.seg){ h+=`<li class="ms${z.fl?" ms-fl":""}">${esc(z.seg)}</li>`; continue; }   // 2026-12-10 她要上下樓清楚一點：fl＝換樓層，紅底白字
     const on=cur?true:floorOf(z.id)===floorK, op=openId===z.id;
     h+=`<li class="mi${z.br?" br":""}${on?"":" off"}${(cur||selId)===z.id?" sel":""}${z.key?" key":""}${op?" open":""}">
       <div class="mi-r"><button class="mi-b" data-id="${z.id}" aria-expanded="${op}"><span class="no${z.br?" br":""}">${stopNo(z.id)}</span><span class="mi-t${TIER[z.id]?" t"+TIER[z.id][0]:""}">${TIER3PART[z.id]?esc(z.zh).replace(esc(TIER3PART[z.id]),`<span class="t3n">${esc(TIER3PART[z.id])}</span>`):esc(z.zh)}${rankHTML(z.id)}</span>${cur?"":`<span class="chev">${op?"▾":"▸"}</span>`}</button>
-      ${cur?"":`<a class="mi-go" href="#${z.id}" aria-label="進入${esc(z.zh)}">進入 ›</a>`}</div>
+      ${cur?(z.id===cur?`<span class="mi-here">目前位置</span>`:`<span class="mi-sw" aria-hidden="true">›</span>`):`<a class="mi-go" href="#${z.id}" aria-label="進入${esc(z.zh)}">進入 ›</a>`}</div>
       ${op?summaryHTML(z):""}</li>`;
   }
   return h+`</ol>`;
