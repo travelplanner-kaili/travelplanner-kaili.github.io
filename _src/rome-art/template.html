@@ -409,6 +409,23 @@ i.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--m
 @keyframes swr{from{opacity:.3;transform:translateX(-40px)}to{opacity:1;transform:none}}
 #pane.sw-l{animation:swl .25s ease-out}#pane.sw-r{animation:swr .25s ease-out}
 @media (prefers-reduced-motion:reduce){#pane.sw-l,#pane.sw-r{animation:none}}
+
+/* 2026-12-12 手機版：她選 A 時代封面＋內文多一點層次與空氣 */
+.ecover{display:none}
+@media (max-width:640px){
+  .ecover{display:block;margin:-4px -12px 14px;padding:28px 20px 22px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 40%,#0e0c0a),#0e0c0a 88%);border-bottom:3px solid var(--c)}
+  .ecover small{display:block;font-size:12.5px;letter-spacing:.25em;color:var(--c)}
+  .ecover b{display:block;font:900 44px/1.2 var(--serif);color:#fff;letter-spacing:.08em;margin:4px 0 4px}
+  .ecover i{font-style:normal;font-size:13.5px;color:#cfc6ba}
+  .ecover p{margin:12px 0 0;font:700 17px/1.5 var(--serif);color:#EEE7DC}
+  .sech.hascover{display:none}
+  .secbar{box-shadow:inset 0 -3px 0 var(--c,transparent)}
+  .qi{margin-left:-12px;margin-right:-12px;border-left:0!important;border-right:0!important}
+  .qb p{margin:16px 0;line-height:1.95}
+  .qb h4{font-size:19.5px;margin-top:32px;padding-top:20px}
+  .qb ul>li{margin:20px 0}
+  .qb b:not(.lab){background:linear-gradient(transparent 58%,color-mix(in srgb,var(--c) 34%,transparent) 0)}
+}
 </style>
 </head>
 <body>

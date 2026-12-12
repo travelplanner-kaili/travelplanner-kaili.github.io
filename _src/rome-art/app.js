@@ -101,12 +101,14 @@ function showSec(i, qid) {
   const prev = SECS[i - 1], next = SECS[i + 1];
   $("#pane").innerHTML = ""   // 舊前言框框已移除；2026-12-11 起前言改為 序 裡的「閱讀前言」
 
-    + `<h2 class="sech" style="--c:${cvar(s.era)}">${secTitle(s)}</h2><p class="secnote">共 ${s.qs.length} 題</p>`
+    + (ERAS.find(e => e.id === s.era) ? (e => `<div class="ecover" style="--c:${cvar(s.era)}"><small>第 ${e.n} 個時代</small><b>${esc(e.name)}</b><i>${esc(e.yr)}・${esc(e.role)}</i><p>${esc(s.title)}</p></div>`)(ERAS.find(e => e.id === s.era)) : "")   // 2026-12-12 她選 A：手機版每個時代開頭是大封面
+    + `<h2 class="sech${ERAS.find(e => e.id === s.era) ? " hascover" : ""}" style="--c:${cvar(s.era)}">${secTitle(s)}</h2><p class="secnote">共 ${s.qs.length} 題</p>`
     + `<details class="secidx" style="--c:${cvar(s.era)}"><summary>本段 ${s.qs.length} 題<span>目錄</span></summary><div>${s.qs.map(q => `<button data-oq="${q.id}" style="--dp:${Math.min(depth(q.id), 2)}"><i>${q.id}</i><span>${olTitle(q.q)}</span></button>`).join("")}</div></details>`
     + s.qs.map(q => card(q.id)).join("")
     + `<div class="pn">${prev ? `<button data-sec="${i - 1}"><small>← 上一段</small>${esc(prev.title)}</button>` : "<span></span>"}${next ? `<button class="nx" data-sec="${i + 1}"><small>下一段 →</small>${esc(next.title)}</button>` : "<span></span>"}</div>`;
   $$(".ol-grp").forEach(g => g.classList.toggle("cur", +g.dataset.g === i));
   $$("#secs button").forEach(b => b.classList.toggle("on", +b.dataset.sec === i));
+  $("#secbar")?.style.setProperty("--c", cvar(s.era));
   const chip = $(`#secs button[data-sec="${i}"]`); if (chip) chip.scrollIntoView({ inline: "center", block: "nearest" });
   if (qid) { const el = $("#qi-" + qid); if (el) el.scrollIntoView({ block: "start" }); } else window.scrollTo(0, 0);
   watch();
