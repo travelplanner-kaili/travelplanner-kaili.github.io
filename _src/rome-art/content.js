@@ -45,7 +45,7 @@ const ERAS = [
 /* ===== 文字裡提到的地點 → 羅馬地圖的景點 id（@ 開頭的是地圖上沒有的，用 Google 地圖） ===== */
 const ALIASES = [
   ["天使與殉教者聖母大殿","angeli"],["拉特朗聖若望大殿","laterano"],["越台伯河聖母大殿","smtrastevere"],
-  ["梵蒂岡博物館","vaticani"],["拉斐爾房間","vaticani"],["西斯汀小堂","sistina"],["西斯汀禮拜堂","sistina"],["聖彼得大教堂","sanpietro"],
+  ["梵蒂岡博物館","vaticani"],["拉斐爾房間","vaticani"],["拉斐爾畫室","vaticani"],["西斯汀小堂","sistina"],["西斯汀禮拜堂","sistina"],["聖彼得大教堂","sanpietro"],
   ["博爾蓋賽美術館","borghese"],["聖天使城堡","castello"],["羅馬競技場","colosseo"],["古羅馬廣場","foro"],["萬神殿","pantheon"],
   ["特雷維噴泉","trevi"],["四河噴泉","navona"],["納沃納廣場","navona"],["卡比托利歐山","campidoglio"],["聖伯多祿鎖鏈堂","vincoli"],
   ["神廟遺址聖母堂","minerva"],["密涅瓦聖母堂","minerva"],["聖王路易堂","luigi"],["人民聖母教堂","popolochurch"],["勝利之后聖母堂","vittoria"],["四泉聖嘉祿堂","carlino"],
@@ -71,7 +71,7 @@ const SPOTINFO = {
   maggiore:["med","5 世紀和 13 世紀的金色馬賽克","Q3-2"],
   smtrastevere:["med","樣式不一的古羅馬石柱＋12 世紀金色馬賽克","Q3-2"],
   sistina:["ren","米開朗基羅的天頂畫和《最後的審判》","Q5-3 Q5-3-4"],
-  vaticani:["ren","拉斐爾房間《雅典學院》；畫廊裡達文西的《聖葉理諾》","Q5-4 Q5-2-2"],
+  vaticani:["ren","拉斐爾畫室《雅典學院》；畫廊裡達文西的《聖葉理諾》","Q5-4 Q5-2-2"],
   sanpietro:["ren bar","米開朗基羅《聖殤》和圓頂；貝尼尼的柱廊和青銅華蓋","Q5-3 Q7-1-1"],
   vincoli:["ren","米開朗基羅《摩西》","Q5-3"],
   campidoglio:["ren","米開朗基羅設計的廣場和星形地面","Q5-3"],
