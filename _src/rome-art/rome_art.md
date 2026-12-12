@@ -686,11 +686,11 @@ Eastman 說，他其實比較喜歡巴洛克時期的雕刻家貝尼尼（Gian L
 > 沒辦法，但你能看到他一生中最重量級的一半傑作。米開朗基羅這輩子留下的完整作品不到 50 件，主要分散在佛羅倫斯（故鄉與青年時期）和羅馬（壯年與晚年巔峰）兩座城市。去羅馬雖然看不到他最有名的《大衛像》或梅第奇禮拜堂，但你能看到他唯一的簽名作《聖殤》、震撼全世界的《西斯汀小堂》壁畫，以及聖彼得大教堂的大圓頂——可以說，他的大型壁畫與建築傑作幾乎全都在羅馬。
 
 #### 羅馬看得到什麼？（他的大型壁畫、建築與晚年傑作）
-米開朗基羅在羅馬住了超過三十年，替歷任教宗工作，因此他一生中尺幅最大、工程最浩大的作品全都在羅馬。只要走訪羅馬市區與梵蒂岡，你就能集滿他的三大代表領域：雕刻有聖彼得大教堂的《聖殤》、聖伯多祿鎖鏈堂的《摩西》，以及密涅瓦聖母堂的《背負十字架的基督》；壁畫有西斯汀小堂的《創世紀》與《最後的審判》；建築則有聖彼得大教堂大圓頂與卡比托利歐山廣場。
+米開朗基羅在羅馬住了超過三十年，替歷任教宗工作，因此他一生中尺幅最大、工程最浩大的作品全都在羅馬。只要走訪羅馬市區與梵蒂岡，你就能集滿他的三大代表領域：雕刻有聖彼得大教堂的《聖殤》、聖伯多祿鎖鏈堂的《摩西》，以及密涅瓦聖母堂的《復活的基督》；壁畫有西斯汀小堂的《創世紀》與《最後的審判》；建築則有聖彼得大教堂大圓頂與卡比托利歐山廣場。
 
 ![**《聖殤》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Pieta_de_Michelangelo_-_Vaticano.jpg/330px-Pieta_de_Michelangelo_-_Vaticano.jpg "Stanislav Traykov／CC BY 2.5")
 ![**《摩西》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Michelangelo's_Moses_(Rome).jpg/330px-Michelangelo's_Moses_(Rome).jpg "Livioandronico2013／CC BY-SA 4.0")
-![**《背負十字架的基督》**｜密涅瓦聖母堂](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Michelangelo-Christ.jpg/330px-Michelangelo-Christ.jpg "Ricardo André Frantz／CC BY-SA 3.0")
+![**《復活的基督》**｜密涅瓦聖母堂](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Michelangelo-Christ.jpg/330px-Michelangelo-Christ.jpg "Ricardo André Frantz／CC BY-SA 3.0")
 ![**《西斯汀小堂天頂畫》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Sistine_Chapel_ceiling_02_(brightened).jpg/330px-Sistine_Chapel_ceiling_02_(brightened).jpg "Antoine Taveneaux／CC BY-SA 3.0")
 ![**《最後的審判》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Last_Judgement_(Michelangelo).jpg/330px-Last_Judgement_(Michelangelo).jpg "公有領域")
 
