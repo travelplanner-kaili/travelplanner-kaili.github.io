@@ -1509,8 +1509,13 @@ const RANK={   // 2026-12-07 她改：熱門、塞車合併成 HOT；拍照點�
   uscita:[["pic","📷","拍照點"]]
 };
 const rankHTML=id=>RANK[id]?`<span class="rk">${RANK[id].map(([c,t,w])=>`<span class="rkc ${c}"${w?` title="${esc(w)}"`:""}>${esc(t)}</span>`).join("")}</span>`:"";
+// 2026-12-12 左右滑：往左滑＝下一個、往右滑＝上一個；橫向可捲動的東西（表格、照片）上不算
+function swipeOn(el,go){ let sx=0,sy=0,ok=false;
+  const hs=t=>{ for(let n=t;n&&n!==el;n=n.parentElement){ if(n.scrollWidth>n.clientWidth+2&&/(auto|scroll)/.test(getComputedStyle(n).overflowX)) return true; } return false; };
+  el.addEventListener("touchstart",e=>{ if(e.touches.length!==1){ok=false;return;} const t=e.touches[0]; sx=t.clientX; sy=t.clientY; ok=!e.target.closest(".mtb,.vtb,svg,img,input,textarea")&&!hs(e.target); },{passive:true});
+  el.addEventListener("touchend",e=>{ if(!ok) return; ok=false; const t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy; if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5) return; go(dx<0?1:-1); },{passive:true}); }
 function sideList(cur){
-  let h=`<div class="rtabs"><button data-m="official" class="${routeMode==="official"?"on":""}">官方路線</button><button data-m="short" class="${routeMode==="short"?"on":""}">⚡ 捷徑</button></div>`;
+  let h=cur?`<div class="swh">展廳切換<small>點名稱直接換到那一廳</small></div>`:`<div class="rtabs"><button data-m="official" class="${routeMode==="official"?"on":""}">官方路線</button><button data-m="short" class="${routeMode==="short"?"on":""}">⚡ 捷徑</button></div>`;   // 2026-12-12 她要：展廳裡不放「官方路線｜捷徑」切換（照外面選好的路線顯示），只留展廳切換
   if(routeMode==="short"){
     h+=`<a class="sctip sclink" href="#entrance">⚡ 誰適合走捷徑 <span aria-hidden="true">›</span></a><ol class="mlist" aria-label="捷徑">`;
     for(const [n,id,t,d,big] of SHORT){
@@ -1523,7 +1528,6 @@ function sideList(cur){
       <li>西斯汀 2014 年起改用 LED 照明，天色對它的影響比較小。</li></ul></details>`;
     return h;
   }
-  if(cur) h+=`<div class="swh">切換展廳<small>點名稱直接換到那一廳</small></div>`;   // 2026-12-12 她說展廳裡的選單和首頁的長得太像：裡面加標題、標出目前位置
   h+=`<ol class="mlist" aria-label="參觀順序">`;
   for(const z of ZONES){
     if(z.seg){ h+=`<li class="ms${z.fl?" ms-fl":""}">${esc(z.seg)}</li>`; continue; }   // 2026-12-10 她要上下樓清楚一點：fl＝換樓層，紅底白字
@@ -1542,6 +1546,16 @@ document.addEventListener("click",e=>{const b=e.target.closest(".rtabs button");
 });
 // 2026-12-10 她說：小螢幕在展廳頁的選單裡點「誰適合走捷徑」（或點現在這一廳），網址沒變、選單沒關，看起來像沒反應。
 // 點到「就是現在這一頁」的連結時：關掉選單，捲到對應的內容（捷徑說明框，或頁首）。
+let __dx0=0,__dy0=0; addEventListener("pointerdown",e=>{__dx0=e.clientX;__dy0=e.clientY;window.__dragged=false;},true); addEventListener("pointerup",e=>{window.__dragged=Math.hypot(e.clientX-__dx0,e.clientY-__dy0)>6;},true);   // 拖曳地圖後不算「點外面」
+// 2026-12-12 她要：點選單外面，選單就收起（手機的展廳選單、首頁選單；電腦版首頁的浮動選單）
+document.addEventListener("click",e=>{
+  const rs=document.querySelector(".rside.open");
+  if(rs&&!rs.contains(e.target)){ rs.classList.remove("open"); e.preventDefault(); e.stopPropagation(); return; }
+  const sw=document.querySelector(".slw.open");
+  if(sw&&innerWidth<=700&&!sw.contains(e.target)){ slOpen=false; sw.classList.remove("open"); e.preventDefault(); e.stopPropagation(); return; }
+  const mg=document.querySelector(".mgrid:not(.slc)"), sw2=mg&&mg.querySelector(".slw");
+  if(sw2&&innerWidth>700&&!window.__dragged&&!sw2.contains(e.target)&&mg.contains(e.target)&&!e.target.closest("[data-id],button,a,.floors")){ slDesk=false; try{localStorage.setItem("vat-sld","0")}catch(_){} mg.classList.add("slc"); }
+},true);
 document.addEventListener("click",e=>{ const a=e.target.closest('.rside a[href^="#"], .slw a[href^="#"]'); if(!a) return;
   if(a.getAttribute("href")!==location.hash) return;
   e.preventDefault(); const rs=document.querySelector(".rside.open"); if(rs) rs.classList.remove("open");
@@ -1761,13 +1775,15 @@ function bindVisual(){
     if(vbg){ vbg.hidden=v!=="bg"; if(v==="bg") vbg.querySelector(".vbg-in").scrollTop=0; }
     if(vhl){ vhl.hidden=v!=="hl"; if(v==="hl") vhl.querySelector(".vbg-in").scrollTop=0; }
     if(v==="d"&&innerWidth<900&&!drawer.classList.contains("open")) setDrawer(true); });
+  // 2026-12-12 她要：手機版左右滑切換參觀建議／背景知識／作品解析
+  if(innerWidth<900) [vhl,vbg,drawer].forEach(pn=>pn&&swipeOn(pn,dir=>{ const bs=[...pn.querySelectorAll(".vtb button")], i=bs.findIndex(b=>b.classList.contains("on"))+dir; if(i>=0&&i<bs.length) bs[i].click(); }));
   // 2026-12-07 電腦版：畫作解說、背景知識、本廳亮點搬進左邊選單欄，和「路線」共用（四個頁籤），右邊只放照片
   window.__vsel=null;
   const rsd=app.querySelector(".rside");
   if(rsd&&innerWidth>=980){
     const P={r:rsd.querySelector(".rside-l"),d:drawer,bg:vbg,hl:vhl};
     const bar=document.createElement("div"); bar.className="rtb";
-    bar.innerHTML=[["hl","參觀建議"],["bg","背景知識"],["d","作品解析"],["r","回到展廳"]].filter(x=>P[x[0]]).map(x=>`<button data-t="${x[0]}">${x[1]}</button>`).join("");
+    bar.innerHTML=[["hl","參觀建議"],["bg","背景知識"],["d","作品解析"],["r","展廳切換"]].filter(x=>P[x[0]]).map(x=>`<button data-t="${x[0]}">${x[1]}</button>`).join("");
     rsd.prepend(bar); rsd.classList.add("vside");
     [drawer,vbg,vhl].forEach(x=>{ if(x){ rsd.append(x); x.hidden=false; } });
     drawer.classList.add("open");
@@ -2210,7 +2226,7 @@ function room(id){
     if(vb){ rsd.append(vb); vb.hidden=false; }
     const bar=document.createElement("div"); bar.className="rtb";
     const TABHIDE={entrance:["bg","d"]};   // 2026-12-10 她要：入口與語音導覽拿掉背景知識、作品解析
-    bar.innerHTML=[["hl","參觀建議"],["bg","背景知識"],["d","作品解析"],["r","回到展廳"]].filter(x=>!(TABHIDE[id]||[]).includes(x[0])).map(x=>`<button data-t="${x[0]}">${x[1]}</button>`).join("");
+    bar.innerHTML=[["hl","參觀建議"],["bg","背景知識"],["d","作品解析"],["r","展廳切換"]].filter(x=>!(TABHIDE[id]||[]).includes(x[0])).map(x=>`<button data-t="${x[0]}">${x[1]}</button>`).join("");
     rsd.prepend(bar); rsd.classList.add("vside");
     const sel=v=>{ for(const k in P) P[k].classList.toggle("tp-on",k===v); bar.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.t===v)); };
     bar.querySelectorAll("button").forEach(b=>b.onclick=()=>sel(b.dataset.t));
@@ -2231,6 +2247,7 @@ function room(id){
         if(scroll){ const y=bar.getBoundingClientRect().top+scrollY-parseFloat(bar.style.top); if(scrollY>y) scrollTo(0,y); } };
       bar.querySelectorAll("button").forEach(b=>b.onclick=()=>sel(b.dataset.t,true));
       sel(T[0][0]);
+      swipeOn(rm,dir=>{ const ks=T.map(x=>x[0]), i=ks.indexOf(bar.querySelector(".on").dataset.t)+dir; if(i>=0&&i<ks.length) sel(ks[i],true); });   // 2026-12-12 她要：左右滑切換
       addEventListener("resize",function rr2(){ if(location.hash.slice(1)!==id){removeEventListener("resize",rr2);return;} if(innerWidth>=980){removeEventListener("resize",rr2); route();} }); } }
   const rs=app.querySelector(".rside"), rst=app.querySelector(".rs-tab");
   if(rst) rst.onclick=()=>{ if(innerWidth<980){ rs.classList.toggle("open"); } else { app.querySelector(".rlay").classList.toggle("slc"); } };
