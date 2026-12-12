@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#9B2C35">
-<script>window.MAP_UPDATED="2026-12-11 00:33";</script>
+<script>window.MAP_UPDATED="2026-12-12 11:24";</script>
 <style>
 [hidden] { display: none !important; }
 :root{
@@ -486,6 +486,13 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:24px}
 }
 /* 2026-12-07 大螢幕西斯汀：背景知識、本廳亮點也放在左邊欄，用頁籤切換 */
 .vtb{display:none}
+/* 2026-12-12 她要：手機版西斯汀也一點就切換（參觀建議｜背景知識｜作品解析），不用先關再開 */
+@media (max-width:899px){
+  .vtb{display:flex;gap:4px;position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0;margin:0 0 6px}
+  .vtb button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:9px 2px;font-size:14.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .vtb button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .vstage>.vbg>.vtb{position:static;margin:0;padding:10px 14px 4px}
+}
 @media (min-width:900px){
   main.wide.vmode{max-width:none}
   .vtb{display:flex;gap:4px;position:sticky;top:-10px;z-index:2;background:var(--bg);padding:4px 0 8px;margin:-4px 0 6px}
@@ -532,6 +539,16 @@ header #back{white-space:nowrap;flex:none}
   main .rside.vside>.vbg.tp-on{display:flex!important;position:static;flex:1;min-height:0;width:auto;box-shadow:none;background:var(--card);border:1px solid var(--line);border-radius:12px}
   main .rside.vside .vtb,main .rside.vside .vd-tab,main .rside.vside .vbg-top{display:none!important}
   main .rside.vside .vd-in{padding:8px 8px 40px}
+}
+/* 2026-12-12 她要：手機版展廳裡「參觀建議｜背景知識｜作品解析」一點就切換（原本要開、關全螢幕視窗） */
+@media (max-width:979px){
+  .rmain.mt>.bg-open,.rmain.mt .vbg-top{display:none!important}
+  .mtb{position:sticky;top:52px;z-index:20;display:flex;gap:4px;background:var(--bg);padding:6px 0 8px;margin:0 0 6px}
+  .mtb button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:9px 2px;font-size:14.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .mtb button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .rmain.mt>.vbg.fix{position:static;inset:auto;z-index:auto;display:block;background:none}
+  .rmain.mt>.vbg.fix .vbg-in{padding:0 2px 30px;overflow:visible}
+  .rmain.mt .mt-off{display:none!important}
 }
 /* 2026-12-07 電腦版：展廳名稱對齊右欄內容；中文、原文分兩行小字 */
 header .hl{display:flex;align-items:center;gap:10px;flex:none}
@@ -1737,7 +1754,8 @@ function bindVisual(){
   // 大螢幕：左邊頁籤切換 畫作解說／背景知識／本廳亮點（照片不動）
   app.querySelectorAll(".vtb button").forEach(b=>b.onclick=()=>{ const v=b.dataset.v;
     if(vbg){ vbg.hidden=v!=="bg"; if(v==="bg") vbg.querySelector(".vbg-in").scrollTop=0; }
-    if(vhl){ vhl.hidden=v!=="hl"; if(v==="hl") vhl.querySelector(".vbg-in").scrollTop=0; } });
+    if(vhl){ vhl.hidden=v!=="hl"; if(v==="hl") vhl.querySelector(".vbg-in").scrollTop=0; }
+    if(v==="d"&&innerWidth<900&&!drawer.classList.contains("open")) setDrawer(true); });
   // 2026-12-07 電腦版：畫作解說、背景知識、本廳亮點搬進左邊選單欄，和「路線」共用（四個頁籤），右邊只放照片
   window.__vsel=null;
   const rsd=app.querySelector(".rside");
@@ -2195,6 +2213,20 @@ function room(id){
     sel("hl");
     const w0=true; addEventListener("resize",function rr(){ if(location.hash.slice(1)!==id){removeEventListener("resize",rr);return;} if(innerWidth<980){removeEventListener("resize",rr); route();} });
   }
+  // 2026-12-12 她要：手機版三塊內容一點就切換（頁籤固定在標題列下面），預設參觀建議，跟電腦版一樣
+  if(!isVis&&innerWidth<980){ const rm=app.querySelector(".rmain"), vh=document.getElementById("vhl2"), vbb=document.getElementById("vbg"), sub=rm&&rm.querySelector(".rsub");
+    const T=[["hl","參觀建議",vh],["bg","背景知識",vbb],["d","作品解析",null]].filter(x=>x[0]==="d"?!!(r&&r.groups&&r.groups.length):!!x[2]);
+    if(rm&&T.length>1){ rm.classList.add("mt");
+      const bar=document.createElement("div"); bar.className="mtb"; bar.innerHTML=T.map(x=>`<button data-t="${x[0]}">${x[1]}</button>`).join("");
+      (sub||rm.firstChild).after(bar); let at=bar; for(const x of T) if(x[2]){ x[2].hidden=false; at.after(x[2]); at=x[2]; }
+      const works=[...rm.children].filter(c=>c!==bar&&c!==sub&&c!==vh&&c!==vbb&&!c.classList.contains("bg-open")&&c.id!=="mini");
+      const hd=document.querySelector("header"); bar.style.top=(hd?hd.getBoundingClientRect().height:52)+"px";
+      const sel=(v,scroll)=>{ bar.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.t===v));
+        if(vh) vh.classList.toggle("mt-off",v!=="hl"); if(vbb) vbb.classList.toggle("mt-off",v!=="bg"); works.forEach(c=>c.classList.toggle("mt-off",v!=="d"));
+        if(scroll){ const y=bar.getBoundingClientRect().top+scrollY-parseFloat(bar.style.top); if(scrollY>y) scrollTo(0,y); } };
+      bar.querySelectorAll("button").forEach(b=>b.onclick=()=>sel(b.dataset.t,true));
+      sel(T[0][0]);
+      addEventListener("resize",function rr2(){ if(location.hash.slice(1)!==id){removeEventListener("resize",rr2);return;} if(innerWidth>=980){removeEventListener("resize",rr2); route();} }); } }
   const rs=app.querySelector(".rside"), rst=app.querySelector(".rs-tab");
   if(rst) rst.onclick=()=>{ if(innerWidth<980){ rs.classList.toggle("open"); } else { app.querySelector(".rlay").classList.toggle("slc"); } };
   const cur=app.querySelector(".rside .mi.sel"), L=app.querySelector(".rside-l"); if(cur&&L) L.scrollTop=Math.max(0,cur.offsetTop-L.offsetTop-80);
