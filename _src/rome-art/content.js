@@ -48,7 +48,7 @@ const ALIASES = [
   ["梵蒂岡博物館","vaticani"],["拉斐爾房間","vaticani"],["西斯汀小堂","sistina"],["西斯汀禮拜堂","sistina"],["聖彼得大教堂","sanpietro"],
   ["博爾蓋賽美術館","borghese"],["聖天使城堡","castello"],["羅馬競技場","colosseo"],["古羅馬廣場","foro"],["萬神殿","pantheon"],
   ["特雷維噴泉","trevi"],["四河噴泉","navona"],["納沃納廣場","navona"],["卡比托利歐山","campidoglio"],["聖伯多祿鎖鏈堂","vincoli"],
-  ["神廟遺址聖母堂","minerva"],["聖王路易堂","luigi"],["人民聖母教堂","popolochurch"],["勝利之后聖母堂","vittoria"],["四泉聖嘉祿堂","carlino"],
+  ["神廟遺址聖母堂","minerva"],["密涅瓦聖母堂","minerva"],["聖王路易堂","luigi"],["人民聖母教堂","popolochurch"],["勝利之后聖母堂","vittoria"],["四泉聖嘉祿堂","carlino"],
   ["聖母大殿","maggiore"],["卡拉卡拉浴場","caracalla"],["維托里亞諾","vittoriano"],["法爾內西納別墅","farnesina"],["圖拉真市集","traiano"],
   ["巴貝里尼宮","barberini"],["帕拉丁山","palatino"],["聖奧斯定聖殿","agostino"],["多利亞潘菲利美術館","doria"],["聖依納爵教堂","ignazio"],
   ["威尼斯廣場","venezia"],

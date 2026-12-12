@@ -1186,28 +1186,28 @@ Eastman 說，他其實比較喜歡巴洛克時期的雕刻家貝尼尼（Gian L
 ### Q10 | 今天的羅馬，主要是由哪些藝術家塑造的？
 > 米開朗基羅、拉斐爾、貝尼尼、波羅米尼和卡拉瓦喬，再加上無數沒有留下名字的工匠。
 
-- **米開朗基羅**：聖彼得大教堂的圓頂、卡比托利歐山的廣場、西斯汀小堂的壁畫。
+- **米開朗基羅**：聖彼得大教堂圓頂（由他設計，後由其他建築師完成）、卡比托利歐山的廣場、西斯汀小堂的壁畫。
 - **拉斐爾**：梵蒂岡的拉斐爾房間；葬在萬神殿。
 - **貝尼尼**：四河噴泉、聖天使橋、聖彼得大教堂前的柱廊。
 - **波羅米尼**：四泉聖嘉祿堂、聖依華堂。
-- **卡拉瓦喬**：聖王路易堂、人民聖母教堂等教堂裡的祭壇畫。
+- **卡拉瓦喬**：聖王路易堂、人民聖母教堂等教堂內的重要畫作。
 - **無名工匠**：採石工、石匠、青銅鑄造師和馬賽克工匠，把藝術家的設計變成實物。
 
 ### Q10-1 | 怎麼安排一條路線，一次看米開朗基羅、拉斐爾、貝尼尼和卡拉瓦喬？
-> 從競技場旁的聖伯多祿鎖鏈堂出發，一路往西北走：卡比托利歐山 → 神廟遺址聖母堂 → 萬神殿 → 聖王路易堂 → 納沃納廣場與和平聖母堂 → 聖天使城堡 → 梵蒂岡。建議分兩天走。
+> 從競技場旁的聖伯多祿鎖鏈堂出發，一路往西北走：卡比托利歐山 → 密涅瓦聖母堂（Santa Maria sopra Minerva） → 萬神殿 → 聖王路易堂 → 納沃納廣場與和平聖母堂 → 聖天使城堡 → 梵蒂岡。建議分兩天走。
 
 1. **聖伯多祿鎖鏈堂**：米開朗基羅的《摩西》。
 2. **卡比托利歐山**：米開朗基羅設計的廣場和星形地面。
-3. **神廟遺址聖母堂**：米開朗基羅的《復活的基督》；門外是貝尼尼設計的大象方尖碑。
+3. **密涅瓦聖母堂**：米開朗基羅的《復活的基督》；門外是貝尼尼設計、埃爾科萊·費拉塔完成的大象方尖碑。
 4. **萬神殿**：拉斐爾的墓（要買票，建議先預約）。
 5. **聖王路易堂**：卡拉瓦喬的聖馬太三幅畫（免費）。
 6. **納沃納廣場與和平聖母堂**：貝尼尼的四河噴泉；步行 3 分鐘到和平聖母堂看拉斐爾的《女先知》。
-7. **聖天使城堡與聖天使橋**：過橋時看貝尼尼設計的十尊天使。
-8. **梵蒂岡**：聖彼得大教堂裡有米開朗基羅的《聖殤》和圓頂、貝尼尼的柱廊和青銅華蓋；梵蒂岡博物館裡有拉斐爾房間和西斯汀小堂（博物館務必提前預約，週日休館；教堂和博物館都不能穿無袖、露肩或短褲短裙）。
+7. **聖天使城堡與聖天使橋**：過橋時可欣賞依貝尼尼設計製作的十尊天使；其中貝尼尼親自雕刻的兩尊原作，現藏於附近的聖安德肋德弗拉特堂，橋上展示的是複製品。
+8. **梵蒂岡**：聖彼得大教堂裡有米開朗基羅的《聖殤》和圓頂、貝尼尼的柱廊和青銅華蓋；梵蒂岡博物館裡有拉斐爾房間和西斯汀小堂（梵蒂岡博物館建議提前預約，通常週日休館，但每月最後一個週日通常開放免費參觀，仍須以官方日曆為準；進入聖彼得大教堂與梵蒂岡博物館，肩膀與膝蓋都必須適當遮蓋）。
 
 ![**《摩西》**｜米開朗基羅](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Michelangelo's_Moses_(Rome).jpg/330px-Michelangelo's_Moses_(Rome).jpg "Livioandronico2013／CC BY-SA 4.0")
 ![**卡比托利歐廣場**｜米開朗基羅設計](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Piazza_del_Campidoglio_with_the_Marcus_Aurelius_replica,_Rome_02.jpg/330px-Piazza_del_Campidoglio_with_the_Marcus_Aurelius_replica,_Rome_02.jpg "Wilfredo Rodríguez／CC0")
-![**《復活的基督》**｜神廟遺址聖母堂](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Michelangelo-Christ.jpg/330px-Michelangelo-Christ.jpg "Ricardo André Frantz／CC BY-SA 3.0")
+![**《復活的基督》**｜密涅瓦聖母堂](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Michelangelo-Christ.jpg/330px-Michelangelo-Christ.jpg "Ricardo André Frantz／CC BY-SA 3.0")
 ![**拉斐爾之墓**｜萬神殿](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Rome_Pantheon_2020_P07_Raphael's_grave.jpg/330px-Rome_Pantheon_2020_P07_Raphael's_grave.jpg "Fallaner／CC BY-SA 4.0")
 ![**《聖馬太蒙召》**｜卡拉瓦喬](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Caravaggio_%E2%80%94_The_Calling_of_Saint_Matthew.jpg/330px-Caravaggio_%E2%80%94_The_Calling_of_Saint_Matthew.jpg "Gleb Simonov／CC0")
 ![**四河噴泉**｜納沃納廣場](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Obelisco_Fontana_dei_Fiumi_Piazza_Navona_Roma.jpg/330px-Obelisco_Fontana_dei_Fiumi_Piazza_Navona_Roma.jpg "Wolfgang Moroder／CC BY-SA 3.0")
