@@ -391,6 +391,24 @@ let tm; $("#q").addEventListener("input", e => { clearTimeout(tm); tm = setTimeo
 buildQA(); buildFlow(); buildSpots();
 const u = document.getElementById("upd"); if (u) u.textContent = window.__upd || BUILT;
 try { const v = localStorage.getItem("art-rome-view2"); if (v && v !== "flow") setView(v); } catch (e) {}
+/* 2026-12-12 她要：手機版左右滑就到下一個／上一個時代（只在「關於羅馬」的內文區；表格、圖片、時代鈕等本來就能橫向捲動的地方不算） */
+(() => {
+  const pane = $("#pane"); let x0 = 0, y0 = 0, t0 = 0, ok = false;
+  pane.addEventListener("touchstart", e => {
+    ok = innerWidth <= 980 && e.touches.length === 1 && !$("#q").value.trim() && !SP.classList.contains("on")
+      && !e.target.closest(".tbl, .etabs, .imgs, img, input, textarea, pre, [data-noswipe]");
+    if (!ok) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
+  }, { passive: true });
+  pane.addEventListener("touchend", e => {
+    if (!ok) return; ok = false;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Date.now() - t0 > 700 || Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * .5) return;
+    if (getSelection && String(getSelection()).length) return;   // 正在選字就不要換頁
+    const i = curSec + (dx < 0 ? 1 : -1); if (i < 0 || i >= SECS.length) return;
+    showSec(i);
+    pane.classList.remove("sw-l", "sw-r"); void pane.offsetWidth; pane.classList.add(dx < 0 ? "sw-l" : "sw-r");
+  }, { passive: true });
+})();
 })();
 
 /* ---- 頁面有更新：跟地圖一樣，回到頁面時（或每 30 分鐘）檢查 rome_art.md 和 index.html 有沒有改過；有就提示一鍵更新 ---- */
@@ -411,6 +429,7 @@ try { const v = localStorage.getItem("art-rome-view2"); if (v && v !== "flow") s
       document.body.append(bar);
     }); };
   document.addEventListener("visibilitychange", check); setInterval(check, 30 * 60 * 1000); setTimeout(check, 60 * 1000);
+
 })();
 
 /* 2026-12-10 作品配圖：點圖放大（換成 960px 版，失敗就用原本的小圖），附 Commons 原檔連結 */

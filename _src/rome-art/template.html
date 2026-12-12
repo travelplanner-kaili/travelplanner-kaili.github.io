@@ -403,6 +403,12 @@ i.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--m
 
 /* 地圖底圖永遠是淺色：地圖上的點和路線一律用淺色模式的深色系時代色（深色模式下的粉色太淡看不到） */
 #mini{--anc:#B4533A;--med:#A8821C;--ren:#2F6EA8;--bar:#7D3F93;--aft:#6E7781}
+
+/* 手機左右滑換時代：新內容從滑動方向滑入 */
+@keyframes swl{from{opacity:.3;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes swr{from{opacity:.3;transform:translateX(-40px)}to{opacity:1;transform:none}}
+#pane.sw-l{animation:swl .25s ease-out}#pane.sw-r{animation:swr .25s ease-out}
+@media (prefers-reduced-motion:reduce){#pane.sw-l,#pane.sw-r{animation:none}}
 </style>
 </head>
 <body>
