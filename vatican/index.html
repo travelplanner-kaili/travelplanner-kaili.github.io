@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#9B2C35">
-<script>window.MAP_UPDATED="2026-12-12 11:39";</script>
+<script>window.MAP_UPDATED="2026-12-12 13:39";</script>
 <style>
 [hidden] { display: none !important; }
 :root{
@@ -559,6 +559,17 @@ header #back{white-space:nowrap;flex:none}
 .rside .mi.sel .no{background:#fff!important;color:var(--brand)!important;border-color:#fff!important}
 .mi-here{align-self:center;flex:none;font-size:11.5px;font-weight:700;color:var(--brand);background:#fff;border-radius:999px;padding:2px 8px;margin-right:6px;white-space:nowrap}
 .mi-sw{align-self:center;flex:none;color:var(--mute);font-size:18px;padding:0 8px}
+/* 2026-12-12 她要：外面（首頁地圖）紅色、裡面（展廳）換藍綠色系，初次使用的人一眼分得出在哪一層。只換頂部列、頁籤和選單的底色，不加高度或線條 */
+html.inroom{--room:#1E5A66;--roomtint:#EDF4F5}
+@media (prefers-color-scheme:dark){ html.inroom{--room:#2E6F7B;--roomtint:#1D2729} }
+html.inroom header{background:var(--room)}
+html.inroom .rtb button.on,html.inroom .mtb button.on,html.inroom .vtb button.on{background:var(--room)!important;border-color:var(--room)!important;color:#fff!important}
+html.inroom .swh{color:var(--room)}
+html.inroom .rside .rside-l{background:var(--roomtint)!important}
+html.inroom .rside .mi.sel .mi-r{background:var(--room)}
+html.inroom .rside .mi.sel .no{color:var(--room)!important}
+html.inroom .mi-here{color:var(--room)}
+html.inroom .rs-tab{background:var(--room)!important}
 /* 2026-12-07 電腦版：展廳名稱對齊右欄內容；中文、原文分兩行小字 */
 header .hl{display:flex;align-items:center;gap:10px;flex:none}
 header .hl:has(#back[hidden]){display:none}
@@ -2325,7 +2336,7 @@ function markRooms(root){
   }
 }
 let _mrq=0; new MutationObserver(()=>{ if(_mrq) return; _mrq=requestAnimationFrame(()=>{ _mrq=0; markRooms(app); }); }).observe(app,{childList:true,subtree:true});
-function route(){ document.documentElement.classList.remove("fit"); { const g=document.getElementById("glb"); if(g) g.hidden=true; } const id=location.hash.slice(1); id?room(id):home(); }
+function route(){ document.documentElement.classList.remove("fit"); document.documentElement.classList.toggle("inroom",!!location.hash.slice(1)); /* 2026-12-12 她要：外面（首頁地圖）和裡面（展廳）換不同色系 */ { const tm=document.querySelector('meta[name="theme-color"]'); if(tm) tm.content=location.hash.slice(1)?"#1E5A66":"#9B2C35"; } { const g=document.getElementById("glb"); if(g) g.hidden=true; } const id=location.hash.slice(1); id?room(id):home(); }
 back.onclick=()=>{ location.hash=""; };
 window.addEventListener("hashchange",route); route();
 </script>
