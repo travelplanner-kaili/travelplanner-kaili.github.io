@@ -31,3 +31,9 @@ open(os.path.join(repo,'vatican','version.json'),'w').write(json.dumps({'updated
 s=s.replace('</body>','<script>if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});</script>\n</body>',1)
 open(os.path.join(repo,'vatican','index.html'),'w',encoding='utf-8').write(s)
 print('vatican/index.html written')
+
+# 2026-12-12 她要：同時產生純文字版 vatican/vatican_guide.md（給 ChatGPT 讀），內容直接從剛建好的頁面資料讀
+import subprocess
+NP=next((d for d in ['/opt/node-tools/node_modules','/opt/npm-tools/node_modules'] if os.path.isdir(os.path.join(d,'playwright'))),None)
+if NP: subprocess.run(['node',os.path.join(here,'make_md.js'),repo],env={**os.environ,'NODE_PATH':NP},check=True)
+else: print('!! 找不到 playwright，vatican_guide.md 沒有更新')
