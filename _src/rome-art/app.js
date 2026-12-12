@@ -107,6 +107,7 @@ function showSec(i, qid) {
     + `<div class="pn">${prev ? `<button data-sec="${i - 1}"><small>← 上一段</small>${esc(prev.title)}</button>` : "<span></span>"}${next ? `<button class="nx" data-sec="${i + 1}"><small>下一段 →</small>${esc(next.title)}</button>` : "<span></span>"}</div>`;
   $$(".ol-grp").forEach(g => g.classList.toggle("cur", +g.dataset.g === i));
   $$("#secs button").forEach(b => b.classList.toggle("on", +b.dataset.sec === i));
+  if (s.era) document.body.style.setProperty("--ec", cvar(s.era)); else document.body.style.removeProperty("--ec");   // 2026-12-12 她要：手機上方選單底色跟著時代變
   const chip = $(`#secs button[data-sec="${i}"]`); if (chip) chip.scrollIntoView({ inline: "center", block: "nearest" });
   if (qid) { const el = $("#qi-" + qid); if (el) el.scrollIntoView({ block: "start" }); } else window.scrollTo(0, 0);
   watch();
@@ -359,6 +360,7 @@ function showG(name) {
 }
 function setView(v, keep) {
   $$("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === v));
+  document.body.dataset.v = v;
   $$("section.view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
   if (!keep) window.scrollTo(0, 0);
   if (v === "spots") { if (!drawn) { drawMini(); drawn = true; } else LM.invalidateSize(); }
