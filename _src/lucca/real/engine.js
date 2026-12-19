@@ -176,13 +176,31 @@ function layoutLabels() {
     const setTab = (s, dx, dy) => { const W = s.tab.offsetWidth, H = s.tab.offsetHeight; s.tab.style.left = dx + "px"; s.tab.style.top = dy + "px";
       s.line.setAttribute("x2", Math.max(dx, Math.min(0, dx + W))); s.line.setAttribute("y2", Math.max(dy, Math.min(0, dy + H))); };
     const gb = vis.map(s => ({ x: s.p.x - 9, y: s.p.y - 9, w: 18, h: 18 })), free = [];   // pins are obstacles for the free ones
-    vis.forEach(s => {
+    /* 2026-12-19 her screenshot (全覽, 週一＋六＋日 picked): the drawn spots were made for one line of hours; with several days the
+       boxes grow and pile on each other. Now each box (important ones first) keeps its drawn spot only if it does not cover a box
+       already placed; otherwise it moves to the nearest free spot around its own pin (pins too stay clear), or, with no free spot,
+       to wherever it covers the least. */
+    const labs = [], ov = (r, list) => list.reduce((t, b) => t + Math.max(0, Math.min(r.x + r.w, b.x + b.w) - Math.max(r.x, b.x)) * Math.max(0, Math.min(r.y + r.h, b.y + b.h) - Math.max(r.y, b.y)), 0);
+    [...vis].sort((a, b) => ORDER(a) - ORDER(b)).forEach(s => {
       const L0 = s.lab || {}, sl = LMODE === "names" || s.compact || (shopOn_ && L0.sh && s.cat !== "base");
       s.g.classList.toggle("slim1", sl);
       const ll = shopOn_ && L0.sh ? L0.sh : LMODE === "names" ? (L0.n || L0.sl || L0.l) : (full && L0.u ? L0.u : L0.l);
       if (!ll) { free.push(s); return; }   // no hand-drawn spot (places added on the real map): placed below where there is room
-      const q = map.latLngToContainerPoint(ll), dx = q.x - s.p.x, dy = q.y - s.p.y; setTab(s, dx, dy);
-      gb.push({ x: s.p.x + dx, y: s.p.y + dy, w: s.tab.offsetWidth, h: s.tab.offsetHeight });
+      const W = s.tab.offsetWidth, H = s.tab.offsetHeight, q = map.latLngToContainerPoint(ll);
+      let dx = q.x - s.p.x, dy = q.y - s.p.y, r = { x: s.p.x + dx, y: s.p.y + dy, w: W, h: H };
+      if (ov(r, labs) > 0) {
+        const pins = gb.slice(0, vis.length).filter(b => !(b.x + 9 === s.p.x && b.y + 9 === s.p.y));
+        let best = [dx, dy, r, ov(r, labs) * 4];
+        outer: for (const d of [10, 24, 42, 66, 96, 130]) {
+          for (const [ex, ey] of [[d, -H / 2], [-d - W, -H / 2], [-W / 2, -d - H], [-W / 2, d], [d, -d - H], [d, d], [-d - W, -d - H], [-d - W, d]]) {
+            const c = { x: s.p.x + ex, y: s.p.y + ey, w: W, h: H }, o = ov(c, labs) * 4 + ov(c, pins) + d * 3;
+            if (!ov(c, labs) && !ov(c, pins)) { best = [ex, ey, c, 0]; break outer; }
+            if (o < best[3]) best = [ex, ey, c, o];
+          }
+        }
+        [dx, dy, r] = best;
+      }
+      setTab(s, dx, dy); labs.push(r); gb.push(r);
     });
     /* 2026-11-27 (her screenshot: Venice's new shops piled up in 簡潔): places without a hand-drawn spot look for a free spot around
        their pin, clear of the drawn boxes, pins, street names and the water-bus lines; no room = just the dot (hover shows a shop's box) */
@@ -384,7 +402,7 @@ function applyDays() {
     if (!s.tw || !WEEK[s.id]) return;
     const lbl = sel.length === 7 ? compactLabel(WEEK[s.id], WEEK_PREFIX[s.id] || "") : weekLabel(s.id, sel), closed = lbl === null;
     s.dayClosed = closed && !WEEK_NODIM.has(s.id);
-    s.tw.textContent = closed ? "你選的日子休館" : lbl;
+    s.tw.textContent = closed ? "你選的日子休館" : lbl.split("｜").join("\n");   // 2026-12-19: one line per group of days, not one very long line
     s.tw.classList.toggle("day-off", closed);
   });
 }
@@ -1489,5 +1507,42 @@ applyStars(true);
 .audio-apps a[href*="spotify"] { background: #1DB954; }
 .audio-apps a[href*="kkbox"] { background: #09CEF6; color: #063540; }
 .audio-note { flex-basis: 100%; margin: .1em 0 0; font-size: .8em; color: var(--muted, #8a8580); }`;
+  document.head.append(st);
+})();
+
+/* 2026-12-19: hours for several picked days stack one group per line (applyDays) instead of one very long line */
+(function () { const st = document.createElement("style"); st.textContent = ".spot .t-wed { white-space: pre; }"; document.head.append(st); })();
+
+/* 2026-12-19 she: the top of a spot card took 9 rows before the content. Squeeze it: the category pill (免費景點…) moves onto the
+   Latin-name line, the × sits beside the name instead of on a row of its own, and the gaps get smaller. All cities. */
+(function () {
+  if (typeof openSpot !== "function") return;
+  const _openC = openSpot;
+  openSpot = function () {
+    const r = _openC.apply(this, arguments);
+    const dr = document.getElementById("drawer"), top = dr && dr.querySelector(".d-top"), cat = top && top.querySelector(".cat"), lat = dr && dr.querySelector(".latin");
+    if (top && cat && lat && !dr.classList.contains("d-tight")) { dr.classList.add("d-tight");
+      const sp = typeof byId === "function" && byId(dr.dataset.spot);
+      if (sp && (sp.shop || sp.tier === "購物")) cat.remove(); else lat.append(cat); }   // shops keep no 「全天開放」 label (2026-11-28 rule)
+    return r;
+  };
+  const st = document.createElement("style");
+  st.textContent = `#drawer.d-tight .d-top { position: relative; height: 0; margin: 0; z-index: 2; }
+#drawer.d-tight .d-top .close { position: absolute; right: 0; top: 0; }
+#drawer.d-tight #d-name { padding-right: 52px; margin-top: 0; }
+#drawer.d-tight .latin { margin: 0 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+#drawer.d-tight .latin .cat { font-family: var(--f-body); font-style: normal; font-size: 12px; padding: 1px 9px; }
+#drawer.d-tight .audio-embed { margin: 0 0 8px; }
+#drawer.d-tight .audio-note { margin: 0; line-height: 1.35; }
+/* 2026-12-19 she: 標記為已去過 stays on one row with the four round icons, also on small phones: the button text may take two
+   lines inside the pill, the icons get a little smaller on narrow screens */
+#drawer.d-tight .d-actions { flex-wrap: nowrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+#drawer.d-tight .d-actions .visit-btn { flex: 0 1 auto; min-width: 0; white-space: normal; line-height: 1.2; text-align: center; justify-content: center; }
+#drawer.d-tight .d-icons { flex: none; flex-wrap: nowrap; }
+@media (max-width: 400px) {
+  #drawer.d-tight .d-actions, #drawer.d-tight .d-icons { gap: 6px; }
+  #drawer.d-tight .d-actions .visit-btn { padding: 6px 11px; font-size: 13px; }
+  #drawer.d-tight .d-icons .icon-act { width: 36px; height: 36px; }
+}`;
   document.head.append(st);
 })();
