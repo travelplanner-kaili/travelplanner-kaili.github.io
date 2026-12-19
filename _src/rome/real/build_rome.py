@@ -42,8 +42,7 @@ SLOGAN = {'s_sordi': '玻璃頂拱廊商場', 's_sermoneta': '手工皮手套', 
 # podcast apps' own download, so the card only links them (small chips). Add more as {spot id: dict(mp3=, len=, apps=[[name, url], ...])}.
 AUDIO = {'ignazio': dict(mp3='audio/ignazio.mp3', len='4:13', apps=[
     ['Spotify', 'https://open.spotify.com/show/4wxneLADvVrkvHSwyK5jm0'],
-    ['KKBOX', 'https://podcast.kkbox.com/tw/channel/Spp4aHn3CDDUl3MeBo'],
-    ['SoundOn', 'https://player.soundon.fm/p/923bbb0e-2fb5-4685-bfa2-e7c947313bb0/episodes/3318f521-a14e-4e78-9391-b3e2d895cc5f']])}
+    ['KKBOX', 'https://podcast.kkbox.com/tw/channel/Spp4aHn3CDDUl3MeBo']])}   # SoundOn link dropped (she: hardly anyone uses it)
 PART_FREE = {'trevi': '免費（水池區 €2）'}
 spots = []
 for s in SPOTS:
