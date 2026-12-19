@@ -38,7 +38,8 @@ SLOGAN = {'s_sordi': '玻璃頂拱廊商場', 's_sermoneta': '手工皮手套', 
           's_mercato': '車站美食市集', 's_boccione': '瑞可塔櫻桃派', 's_testaccio_mkt': '在地市場・熟食', 's_pantheonshops': '手工紙品・封蠟', 's_raku': '絕美時鐘', 's_sorpasso': '在地餐酒館・冷盤', 's_miscele': '隱藏版蝦燉飯', 's_pompi': '提拉米蘇老店', 's_armando': '米其林推薦羅馬菜', 's_peroni': '免訂位不午休小酒館'}
 # 2026-12-19 she: her own audio guides (SoundOn podcast episodes). A spot with one gets a headphones mark after its name on the map
 # and a 「語音導覽」 link in its card (engine.js, last block). Add more as {spot id: [link text, url]}.
-AUDIO = {'ignazio': ['SoundOn', 'https://player.soundon.fm/p/923bbb0e-2fb5-4685-bfa2-e7c947313bb0/episodes/3318f521-a14e-4e78-9391-b3e2d895cc5f']}
+# 3rd item = the same mp3 kept on this site (rome/audio/), so it plays in the card and can be saved for offline listening (she: no roaming data in Italy).
+AUDIO = {'ignazio': ['SoundOn', 'https://player.soundon.fm/p/923bbb0e-2fb5-4685-bfa2-e7c947313bb0/episodes/3318f521-a14e-4e78-9391-b3e2d895cc5f', 'audio/ignazio.mp3', '1 MB']}
 PART_FREE = {'trevi': '免費（水池區 €2）'}
 spots = []
 for s in SPOTS:

@@ -1456,15 +1456,27 @@ applyStars(true);
         if (at) {
           const a = document.createElement("a"); a.className = "audio-act"; a.href = s.audio[1]; a.target = "_blank"; a.rel = "noopener";
           a.innerHTML = HP + "<span>語音導覽（" + s.audio[0].replace(/[<&>]/g, "") + "）↗</span>";
-          // 2026-12-19 she: play it right in the card. A SoundOn episode link becomes SoundOn's own embed player (140px tall);
-          // the link stays under it, small, for opening the full SoundOn page. Other links stay a plain button.
-          const m = /^https:\/\/player\.soundon\.fm\/p\/([0-9a-f-]{36})\/episodes\/([0-9a-f-]{36})/.exec(s.audio[1]);
-          if (m) {
+          // 2026-12-19 she: play it right in the card, and let people save it for offline listening (no roaming data in Italy).
+          // s.audio[2] = the mp3 on this site: a plain <audio> player + 「下載到手機」. Saved files live in the "audio-guides" cache
+          // (the service worker never clears it) and play from there, with or without internet. SoundOn link stays small below.
+          if (s.audio[2]) {
             const w = document.createElement("div"); w.className = "audio-embed";
-            const f = document.createElement("iframe"); f.title = "語音導覽"; f.loading = "lazy"; f.allow = "autoplay; encrypted-media";
-            f.src = "https://player.soundon.fm/embed/?podcast=" + m[1] + "&episode=" + m[2];
+            const au = document.createElement("audio"); au.controls = true; au.preload = "none"; au.src = s.audio[2];
+            const row = document.createElement("div"); row.className = "audio-row";
+            const dl = document.createElement("button"); dl.type = "button"; dl.className = "audio-dl";
+            const ok = document.createElement("span"); ok.className = "audio-ok"; ok.hidden = true; ok.textContent = "✓ 已存在這台裝置，沒網路也能聽";
             a.className = "audio-more"; a.innerHTML = "在 " + s.audio[0].replace(/[<&>]/g, "") + " 打開 ↗";
-            w.append(f, a); at.after(w);
+            const size = s.audio[3] ? "（" + s.audio[3] + "）" : "";
+            dl.textContent = "下載到手機" + size + "，出國不用流量";
+            const useBlob = blob => { const t = au.currentTime, play = !au.paused; au.src = URL.createObjectURL(blob); au.currentTime = t; if (play) au.play(); dl.hidden = true; ok.hidden = false; };
+            if (window.caches) caches.open("audio-guides").then(c => c.match(s.audio[2])).then(r => r && r.blob()).then(b => { if (b) useBlob(b); }).catch(() => {});
+            else dl.hidden = true;
+            dl.addEventListener("click", () => {
+              dl.disabled = true; dl.textContent = "下載中…";
+              fetch(s.audio[2]).then(r => { if (!r.ok) throw 0; return caches.open("audio-guides").then(c => c.put(s.audio[2], r.clone())).then(() => r.blob()); })
+                .then(useBlob).catch(() => { dl.disabled = false; dl.textContent = "下載失敗，有網路時再按一次"; });
+            });
+            row.append(dl, ok, a); w.append(au, row); at.after(w);
           } else at.after(a);
         }
       }
@@ -1476,7 +1488,10 @@ applyStars(true);
 .audio-act { display: inline-flex; align-items: center; gap: .4em; margin: .2em 0 .6em; padding: .35em .9em; border-radius: 999px; border: 1.5px solid currentColor; color: var(--free, #3B82F6); font-weight: 600; text-decoration: none; font-size: .95em; }
 .audio-act svg { font-size: 1.2em; }
 .audio-embed { margin: .3em 0 .8em; }
-.audio-embed iframe { display: block; width: 100%; height: 140px; border: 0; border-radius: 12px; }
-.audio-more { display: inline-block; margin-top: .25em; font-size: .85em; color: var(--muted, #8a8580); text-underline-offset: 3px; }`;
+.audio-embed audio { display: block; width: 100%; height: 44px; }
+.audio-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4em .9em; margin-top: .4em; }
+.audio-dl { padding: .35em .9em; border-radius: 999px; border: 1.5px solid var(--free, #3B82F6); background: none; color: var(--free, #3B82F6); font: inherit; font-size: .9em; font-weight: 600; cursor: pointer; }
+.audio-ok { font-size: .9em; color: var(--open, #3DAA5A); font-weight: 600; }
+.audio-more { font-size: .85em; color: var(--muted, #8a8580); text-underline-offset: 3px; }`;
   document.head.append(st);
 })();
