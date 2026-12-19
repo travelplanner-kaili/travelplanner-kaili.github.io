@@ -1456,7 +1456,16 @@ applyStars(true);
         if (at) {
           const a = document.createElement("a"); a.className = "audio-act"; a.href = s.audio[1]; a.target = "_blank"; a.rel = "noopener";
           a.innerHTML = HP + "<span>語音導覽（" + s.audio[0].replace(/[<&>]/g, "") + "）↗</span>";
-          at.after(a);
+          // 2026-12-19 she: play it right in the card. A SoundOn episode link becomes SoundOn's own embed player (140px tall);
+          // the link stays under it, small, for opening the full SoundOn page. Other links stay a plain button.
+          const m = /^https:\/\/player\.soundon\.fm\/p\/([0-9a-f-]{36})\/episodes\/([0-9a-f-]{36})/.exec(s.audio[1]);
+          if (m) {
+            const w = document.createElement("div"); w.className = "audio-embed";
+            const f = document.createElement("iframe"); f.title = "語音導覽"; f.loading = "lazy"; f.allow = "autoplay; encrypted-media";
+            f.src = "https://player.soundon.fm/embed/?podcast=" + m[1] + "&episode=" + m[2];
+            a.className = "audio-more"; a.innerHTML = "在 " + s.audio[0].replace(/[<&>]/g, "") + " 打開 ↗";
+            w.append(f, a); at.after(w);
+          } else at.after(a);
         }
       }
       return r;
@@ -1465,6 +1474,9 @@ applyStars(true);
   const st = document.createElement("style");
   st.textContent = `.spot .t-name .t-audioic { font-style: normal; margin-left: .3em; display: inline-flex; vertical-align: -.2em; font-size: 1.15em; color: inherit; }
 .audio-act { display: inline-flex; align-items: center; gap: .4em; margin: .2em 0 .6em; padding: .35em .9em; border-radius: 999px; border: 1.5px solid currentColor; color: var(--free, #3B82F6); font-weight: 600; text-decoration: none; font-size: .95em; }
-.audio-act svg { font-size: 1.2em; }`;
+.audio-act svg { font-size: 1.2em; }
+.audio-embed { margin: .3em 0 .8em; }
+.audio-embed iframe { display: block; width: 100%; height: 140px; border: 0; border-radius: 12px; }
+.audio-more { display: inline-block; margin-top: .25em; font-size: .85em; color: var(--muted, #8a8580); text-underline-offset: 3px; }`;
   document.head.append(st);
 })();
