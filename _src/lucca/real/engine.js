@@ -1486,7 +1486,7 @@ applyStars(true);
           pb.addEventListener("click", () => { if (au.paused) au.play().catch(() => {}); else au.pause(); });
           ["play", "pause", "timeupdate", "ended"].forEach(ev => au.addEventListener(ev, show)); show();
           const apps = document.createElement("span"); apps.className = "audio-apps";
-          (s.audio.apps || []).forEach(([n, u]) => { const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.textContent = n; a.textContent = n + " ↗"; a.title = "用 " + n + " 收聽／先下載離線聽"; apps.append(a); });
+          (s.audio.apps || []).forEach(([n, u]) => { const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.textContent = n; a.textContent = n; const ar = document.createElement("span"); ar.className = "ar"; ar.textContent = " ↗"; a.append(ar); a.title = "用 " + n + " 收聽／先下載離線聽"; apps.append(a); });
           // 2026-12-19 she: say it uses data; for the trip, download in a streaming app first
           const note = document.createElement("p"); note.className = "audio-note"; note.textContent = "請注意流量，若要出國使用，建議預先到串流平台下載離線收聽。";
           w.append(pb, au, lab, apps, note); at.after(w);
@@ -1534,6 +1534,18 @@ applyStars(true);
 #drawer.d-tight .latin .cat { font-family: var(--f-body); font-style: normal; font-size: 12px; padding: 1px 9px; }
 #drawer.d-tight .audio-embed { margin: 0 0 8px; }
 #drawer.d-tight .audio-note { margin: 0; line-height: 1.35; }
+/* 2026-12-19 she: 導覽馬上聽, Spotify, KKBOX on one row, small phones too */
+#drawer.d-tight .audio-embed { column-gap: 8px; }
+#drawer.d-tight .audio-apps { flex: none; margin-left: 0; }
+#drawer.d-tight .audio-lab { white-space: nowrap; }
+@media (max-width: 400px) {
+  #drawer.d-tight .audio-embed { column-gap: 6px; }
+  #drawer.d-tight .audio-play { width: 2em; height: 2em; }
+  #drawer.d-tight .audio-lab { font-size: 13px; }
+  #drawer.d-tight .audio-apps { gap: 5px; }
+  #drawer.d-tight .audio-apps a { font-size: 12.5px; padding: .3em .7em; }
+  #drawer.d-tight .audio-apps a .ar { display: none; }
+}
 /* 2026-12-19 she: 標記為已去過 stays on one row with the four round icons, also on small phones: the button text may take two
    lines inside the pill, the icons get a little smaller on narrow screens */
 #drawer.d-tight .d-actions { flex-wrap: nowrap; align-items: center; gap: 8px; margin-bottom: 12px; }
