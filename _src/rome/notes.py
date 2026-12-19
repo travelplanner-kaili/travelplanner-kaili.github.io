@@ -1047,3 +1047,14 @@ EXTRA_REMIND["ghetto"] = [
   "【這趟旅程】1/27 是義大利的「大屠殺紀念日」（Giorno della Memoria），猶太區當天可能有紀念活動。",
 ]
 APPEND_LINKS["ghetto"] = [["猶太區介紹（Rome Authority）", "https://romeauthority.com/zh-tw/articles/ghetto-juif-rome"]]
+
+# 2026-12-19 (her research on Pozzo): the Gesù has two more Pozzo works — the St Ignatius altar (marble, not a painting)
+# and the Rooms of St Ignatius (free, short opening hours). Sant'Ignazio gets a reminder so she doesn't forget to go.
+_gs = next(s for s in NEW if s['id'] == 'gesu')
+_gs['tips'][1] = "左側的聖依納爵祭壇：波佐（Andrea Pozzo）設計的大理石祭壇，不是畫，就在聖依納爵墓上方；鍍金、青金石和大理石堆滿整面牆，聖依納爵的遺骨就安放在祭壇下。聖依納爵教堂的中殿天頂畫是波佐的另一件作品。"
+_gs['tips'].insert(2, "聖依納爵房間（Camere di Sant'Ignazio）：免費，入口在教堂正面右邊的小門，進去爬樓梯上去，約 30 分鐘看完。走廊是波佐畫的透視錯覺：地板上嵌著一朵大理石玫瑰，站在那裡看，畫出來的柱子和拱頂最立體；往走廊另一頭走，柱子就開始變形，和聖依納爵教堂的假圓頂是同一招。")
+_gs['when'] = "從威尼斯廣場往猶太區、萬神殿走時順路進去；想連聖依納爵房間一起看，平日排在 16:00 後、週日排在上午。"
+_gs['stay'] = "約 20～30 分鐘；加聖依納爵房間約 1 小時"
+_gs['hours'].append("聖依納爵房間：大約週一至週六 16:00–18:00、週日 10:00–12:00（時間會變動）")
+EXTRA_REMIND["gesu"].insert(0, "聖依納爵房間開放時間很短（大約週一至六 16:00–18:00、週日 10:00–12:00），而且會變動，出發前再確認。")
+EXTRA_REMIND["ignazio"].insert(0, "別忘了耶穌教堂（耶穌會堂，步行約 5 分鐘）：波佐還有兩件作品在那裡，聖依納爵祭壇和聖依納爵房間的透視走廊（免費，開放時間短）。")
