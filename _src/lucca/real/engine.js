@@ -1451,33 +1451,26 @@ applyStars(true);
     openSpot = function (id) {
       const r = _openA.apply(this, arguments);
       const s = (typeof byId === "function") && byId(id), dr = document.getElementById("drawer");
-      if (s && s.audio && dr && !dr.querySelector(".audio-act")) {
+      if (s && s.audio && dr && !dr.querySelector(".audio-embed")) {
         const at = dr.querySelector(".latin") || dr.querySelector("h2");
         if (at) {
-          const a = document.createElement("a"); a.className = "audio-act"; a.href = s.audio[1]; a.target = "_blank"; a.rel = "noopener";
-          a.innerHTML = HP + "<span>語音導覽（" + s.audio[0].replace(/[<&>]/g, "") + "）↗</span>";
-          // 2026-12-19 she: play it right in the card, and let people save it for offline listening (no roaming data in Italy).
-          // s.audio[2] = the mp3 on this site: a plain <audio> player + 「下載到手機」. Saved files live in the "audio-guides" cache
-          // (the service worker never clears it) and play from there, with or without internet. SoundOn link stays small below.
-          if (s.audio[2]) {
-            const w = document.createElement("div"); w.className = "audio-embed";
-            const au = document.createElement("audio"); au.controls = true; au.preload = "none"; au.src = s.audio[2];
-            const row = document.createElement("div"); row.className = "audio-row";
-            const dl = document.createElement("button"); dl.type = "button"; dl.className = "audio-dl";
-            const ok = document.createElement("span"); ok.className = "audio-ok"; ok.hidden = true; ok.textContent = "✓ 已存在這台裝置，沒網路也能聽";
-            a.className = "audio-more"; a.innerHTML = "在 " + s.audio[0].replace(/[<&>]/g, "") + " 打開 ↗";
-            const size = s.audio[3] ? "（" + s.audio[3] + "）" : "";
-            dl.textContent = "下載到手機" + size + "，出國不用流量";
-            const useBlob = blob => { const t = au.currentTime, play = !au.paused; au.src = URL.createObjectURL(blob); au.currentTime = t; if (play) au.play(); dl.hidden = true; ok.hidden = false; };
-            if (window.caches) caches.open("audio-guides").then(c => c.match(s.audio[2])).then(r => r && r.blob()).then(b => { if (b) useBlob(b); }).catch(() => {});
-            else dl.hidden = true;
-            dl.addEventListener("click", () => {
-              dl.disabled = true; dl.textContent = "下載中…";
-              fetch(s.audio[2]).then(r => { if (!r.ok) throw 0; return caches.open("audio-guides").then(c => c.put(s.audio[2], r.clone())).then(() => r.blob()); })
-                .then(useBlob).catch(() => { dl.disabled = false; dl.textContent = "下載失敗，有網路時再按一次"; });
-            });
-            row.append(dl, ok, a); w.append(au, row); at.after(w);
-          } else at.after(a);
+          // 2026-12-19 she: keep it small. One round play icon plays it right here (tap again = pause); offline listening is left to the
+          // podcast apps' own download, so the apps are small text chips after it. s.audio = { mp3, len, apps: [[name, url], ...] }
+          const w = document.createElement("div"); w.className = "audio-embed";
+          const au = document.createElement("audio"); au.preload = "none"; au.src = s.audio.mp3;
+          const pb = document.createElement("button"); pb.type = "button"; pb.className = "audio-play"; pb.setAttribute("aria-label", "播放語音導覽");
+          const PLAY = "<svg viewBox='0 0 24 24' width='1em' height='1em' aria-hidden='true' fill='currentColor'><path d='M8 5.5v13l10.5-6.5z'/></svg>";
+          const PAUSE = "<svg viewBox='0 0 24 24' width='1em' height='1em' aria-hidden='true' fill='currentColor'><path d='M7 5h3.5v14H7zM13.5 5H17v14h-3.5z'/></svg>";
+          const lab = document.createElement("span"); lab.className = "audio-lab";
+          const fmt = t => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
+          const show = () => { const on = !au.paused; pb.innerHTML = on ? PAUSE : PLAY; pb.setAttribute("aria-label", on ? "暫停" : "播放語音導覽");
+            lab.textContent = (on || au.currentTime > 0) ? fmt(au.currentTime) + (s.audio.len ? " / " + s.audio.len : "") : "語音導覽" + (s.audio.len ? " " + s.audio.len : ""); };
+          pb.addEventListener("click", () => { if (au.paused) au.play().catch(() => {}); else au.pause(); });
+          ["play", "pause", "timeupdate", "ended"].forEach(ev => au.addEventListener(ev, show)); show();
+          const apps = document.createElement("span"); apps.className = "audio-apps";
+          (s.audio.apps || []).forEach(([n, u]) => { const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.textContent = n; a.title = "用 " + n + " 收聽／先下載離線聽"; apps.append(a); });
+          w.append(pb, au, lab, apps); at.after(w);
+          const close = document.getElementById("d-close"); if (close) close.addEventListener("click", () => au.pause());
         }
       }
       return r;
@@ -1485,13 +1478,11 @@ applyStars(true);
   }
   const st = document.createElement("style");
   st.textContent = `.spot .t-name .t-audioic { font-style: normal; margin-left: .3em; display: inline-flex; vertical-align: -.2em; font-size: 1.15em; color: inherit; }
-.audio-act { display: inline-flex; align-items: center; gap: .4em; margin: .2em 0 .6em; padding: .35em .9em; border-radius: 999px; border: 1.5px solid currentColor; color: var(--free, #3B82F6); font-weight: 600; text-decoration: none; font-size: .95em; }
-.audio-act svg { font-size: 1.2em; }
-.audio-embed { margin: .3em 0 .8em; }
-.audio-embed audio { display: block; width: 100%; height: 44px; }
-.audio-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4em .9em; margin-top: .4em; }
-.audio-dl { padding: .35em .9em; border-radius: 999px; border: 1.5px solid var(--free, #3B82F6); background: none; color: var(--free, #3B82F6); font: inherit; font-size: .9em; font-weight: 600; cursor: pointer; }
-.audio-ok { font-size: .9em; color: var(--open, #3DAA5A); font-weight: 600; }
-.audio-more { font-size: .85em; color: var(--muted, #8a8580); text-underline-offset: 3px; }`;
+.audio-embed { display: flex; flex-wrap: wrap; align-items: center; gap: .35em .6em; margin: .2em 0 .7em; }
+.audio-play { width: 2.2em; height: 2.2em; border-radius: 50%; border: 0; background: var(--free, #3B82F6); color: #fff; display: inline-grid; place-items: center; font-size: 1em; cursor: pointer; padding: 0; }
+.audio-play svg { font-size: 1.1em; }
+.audio-lab { font-size: .9em; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--free, #3B82F6); }
+.audio-apps { display: inline-flex; gap: .35em; margin-left: .2em; }
+.audio-apps a { font-size: .78em; padding: .15em .6em; border-radius: 999px; border: 1px solid var(--line, #cfc8bf); color: var(--muted, #8a8580); text-decoration: none; }`;
   document.head.append(st);
 })();
