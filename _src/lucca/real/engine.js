@@ -1435,3 +1435,36 @@ applyStars(true);
 .rt-tab .t-menuic { display: inline-block; vertical-align: -2px; }`;
   document.head.append(st);
 })();
+
+/* 2026-12-19 she: spots with her own audio guide (s.audio = [link text, url], e.g. SoundOn) get a headphones mark after the name
+   on the map box, and a 「語音導覽」 link right under the name in the card. All cities (only Rome has audio so far). */
+(function () {
+  const HP = "<svg viewBox='0 0 24 24' width='1em' height='1em' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'><path d='M4 15v-3a8 8 0 0 1 16 0v3'/><path d='M4 15h3v6H5.5A1.5 1.5 0 0 1 4 19.5z'/><path d='M20 15h-3v6h1.5a1.5 1.5 0 0 0 1.5-1.5z'/></svg>";
+  const mark = () => document.querySelectorAll(".spot").forEach(g => {
+    const s = (typeof byId === "function") && byId(g.dataset.id), tn = g.querySelector(".t-name");
+    if (!s || !s.audio || !tn || tn.querySelector(".t-audioic")) return;
+    const i = document.createElement("i"); i.className = "t-audioic"; i.innerHTML = HP; i.title = "有語音導覽"; tn.append(i);
+  });
+  mark(); new MutationObserver(mark).observe(document.body, { childList: true, subtree: true });
+  if (typeof openSpot === "function") {
+    const _openA = openSpot;
+    openSpot = function (id) {
+      const r = _openA.apply(this, arguments);
+      const s = (typeof byId === "function") && byId(id), dr = document.getElementById("drawer");
+      if (s && s.audio && dr && !dr.querySelector(".audio-act")) {
+        const at = dr.querySelector(".latin") || dr.querySelector("h2");
+        if (at) {
+          const a = document.createElement("a"); a.className = "audio-act"; a.href = s.audio[1]; a.target = "_blank"; a.rel = "noopener";
+          a.innerHTML = HP + "<span>語音導覽（" + s.audio[0].replace(/[<&>]/g, "") + "）↗</span>";
+          at.after(a);
+        }
+      }
+      return r;
+    };
+  }
+  const st = document.createElement("style");
+  st.textContent = `.spot .t-name .t-audioic { font-style: normal; margin-left: .3em; display: inline-flex; vertical-align: -.2em; font-size: 1.15em; color: inherit; }
+.audio-act { display: inline-flex; align-items: center; gap: .4em; margin: .2em 0 .6em; padding: .35em .9em; border-radius: 999px; border: 1.5px solid currentColor; color: var(--free, #3B82F6); font-weight: 600; text-decoration: none; font-size: .95em; }
+.audio-act svg { font-size: 1.2em; }`;
+  document.head.append(st);
+})();

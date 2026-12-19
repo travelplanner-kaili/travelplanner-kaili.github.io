@@ -36,6 +36,9 @@ from menu_peroni import MENU as _PE_MENU, MENU_NOTE as _PE_NOTE
 import menu_blk as _menu_blk
 SLOGAN = {'s_sordi': '玻璃頂拱廊商場', 's_sermoneta': '手工皮手套', 's_castroni': '高級食材伴手禮', 's_castroni_ott': '便宜 Venchi',
           's_mercato': '車站美食市集', 's_boccione': '瑞可塔櫻桃派', 's_testaccio_mkt': '在地市場・熟食', 's_pantheonshops': '手工紙品・封蠟', 's_raku': '絕美時鐘', 's_sorpasso': '在地餐酒館・冷盤', 's_miscele': '隱藏版蝦燉飯', 's_pompi': '提拉米蘇老店', 's_armando': '米其林推薦羅馬菜', 's_peroni': '免訂位不午休小酒館'}
+# 2026-12-19 she: her own audio guides (SoundOn podcast episodes). A spot with one gets a headphones mark after its name on the map
+# and a 「語音導覽」 link in its card (engine.js, last block). Add more as {spot id: [link text, url]}.
+AUDIO = {'ignazio': ['SoundOn', 'https://player.soundon.fm/p/923bbb0e-2fb5-4685-bfa2-e7c947313bb0/episodes/3318f521-a14e-4e78-9391-b3e2d895cc5f']}
 PART_FREE = {'trevi': '免費（水池區 €2）'}
 spots = []
 for s in SPOTS:
@@ -48,6 +51,7 @@ for s in SPOTS:
     t = {k: v for k, v in s.items() if k not in DROP}
     if s['id'] in PART_FREE: t['cat'] = 'free'; t['sPrice'] = PART_FREE[s['id']]   # 2026-12-05 her rule: free entry with some paid parts = free sight
     if s['id'] in SLOGAN: t['slogan'] = SLOGAN[s['id']]
+    if s['id'] in AUDIO: t['audio'] = AUDIO[s['id']]
     if s['id'] in _RATING: t['rating'] = _RATING[s['id']]
     if s['id'] in _KIND: t['kind'] = _KIND[s['id']]
     _mm = {'s_miscele': (_MM.MISCELE, _MM.NOTE), 's_sorpasso': (_MM.SORPASSO, _MM.SORPASSO_NOTE), 's_pompi': (_MM.POMPI, _MM.NOTE), 's_boccione': (_MM.BOCCIONE, _MM.BOCCIONE_NOTE), 's_mercato': (_MM.MERCATO, _MM.MERCATO_NOTE)}.get(s['id'])
