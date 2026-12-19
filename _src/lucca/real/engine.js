@@ -1489,7 +1489,11 @@ applyStars(true);
           (s.audio.apps || []).forEach(([n, u]) => { const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.textContent = n; a.textContent = n; const ar = document.createElement("span"); ar.className = "ar"; ar.textContent = " ↗"; a.append(ar); a.title = "用 " + n + " 收聽／先下載離線聽"; apps.append(a); });
           // 2026-12-19 she: say it uses data; for the trip, download in a streaming app first
           const note = document.createElement("p"); note.className = "audio-note"; note.textContent = "請注意流量，若要出國使用，建議預先到串流平台下載離線收聽。";
-          w.append(pb, au, lab, apps, note); at.after(w);
+          // 2026-12-19 she: no play button any more (the apps play in the background and download for offline); a headphones mark +
+          // 「語音導覽 4:13」 then the episode buttons. The play button only comes back if a spot gives an mp3 again.
+          if (s.audio.mp3) w.append(pb, au, lab, apps, note);
+          else { const hl = document.createElement("span"); hl.className = "audio-lab audio-hl"; hl.innerHTML = HP; hl.append(" 語音導覽" + (s.audio.len ? " " + s.audio.len : "")); w.append(hl, apps, note); }
+          at.after(w);
           const close = document.getElementById("d-close"); if (close) close.addEventListener("click", () => au.pause());
         }
       }
@@ -1540,6 +1544,7 @@ applyStars(true);
 #drawer:has(.d-top.tight) .audio-embed { column-gap: 8px; }
 #drawer:has(.d-top.tight) .audio-apps { flex: none; margin-left: 0; }
 #drawer:has(.d-top.tight) .audio-lab { white-space: nowrap; }
+#drawer:has(.d-top.tight) .audio-hl { display: inline-flex; align-items: center; gap: .25em; }
 @media (max-width: 400px) {
   #drawer:has(.d-top.tight) .audio-embed { column-gap: 6px; }
   #drawer:has(.d-top.tight) .audio-play { width: 2em; height: 2em; }
