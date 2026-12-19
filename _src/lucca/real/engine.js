@@ -1464,12 +1464,14 @@ applyStars(true);
           const lab = document.createElement("span"); lab.className = "audio-lab";
           const fmt = t => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
           const show = () => { const on = !au.paused; pb.innerHTML = on ? PAUSE : PLAY; pb.setAttribute("aria-label", on ? "暫停" : "播放語音導覽");
-            lab.textContent = (on || au.currentTime > 0) ? fmt(au.currentTime) + (s.audio.len ? " / " + s.audio.len : "") : "語音導覽" + (s.audio.len ? " " + s.audio.len : ""); };
+            lab.textContent = (on || au.currentTime > 0) ? fmt(au.currentTime) + (s.audio.len ? " / " + s.audio.len : "") : "導覽馬上聽" + (s.audio.len ? " " + s.audio.len : ""); };
           pb.addEventListener("click", () => { if (au.paused) au.play().catch(() => {}); else au.pause(); });
           ["play", "pause", "timeupdate", "ended"].forEach(ev => au.addEventListener(ev, show)); show();
           const apps = document.createElement("span"); apps.className = "audio-apps";
-          (s.audio.apps || []).forEach(([n, u]) => { const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.textContent = n; a.title = "用 " + n + " 收聽／先下載離線聽"; apps.append(a); });
-          w.append(pb, au, lab, apps); at.after(w);
+          (s.audio.apps || []).forEach(([n, u]) => { const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.textContent = n; a.textContent = n + " ↗"; a.title = "用 " + n + " 收聽／先下載離線聽"; apps.append(a); });
+          // 2026-12-19 she: say it uses data; for the trip, download in a streaming app first
+          const note = document.createElement("p"); note.className = "audio-note"; note.textContent = "請注意流量，若要出國使用，建議預先到串流平台下載離線收聽。";
+          w.append(pb, au, lab, apps, note); at.after(w);
           const close = document.getElementById("d-close"); if (close) close.addEventListener("click", () => au.pause());
         }
       }
@@ -1483,6 +1485,9 @@ applyStars(true);
 .audio-play svg { font-size: 1.1em; }
 .audio-lab { font-size: .9em; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--free, #3B82F6); }
 .audio-apps { display: inline-flex; gap: .35em; margin-left: .2em; }
-.audio-apps a { font-size: .78em; padding: .15em .6em; border-radius: 999px; border: 1px solid var(--line, #cfc8bf); color: var(--muted, #8a8580); text-decoration: none; }`;
+.audio-apps a { font-size: .85em; font-weight: 700; padding: .3em .85em; border-radius: 999px; color: #fff; text-decoration: none; background: #555; }
+.audio-apps a[href*="spotify"] { background: #1DB954; }
+.audio-apps a[href*="kkbox"] { background: #09CEF6; color: #063540; }
+.audio-note { flex-basis: 100%; margin: .1em 0 0; font-size: .8em; color: var(--muted, #8a8580); }`;
   document.head.append(st);
 })();
