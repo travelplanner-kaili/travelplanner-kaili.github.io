@@ -1539,6 +1539,7 @@ applyStars(true);
 #drawer.d-tight .d-actions { flex-wrap: nowrap; align-items: center; gap: 8px; margin-bottom: 12px; }
 #drawer.d-tight .d-actions .visit-btn { flex: 0 1 auto; min-width: 0; white-space: normal; line-height: 1.2; text-align: center; justify-content: center; }
 #drawer.d-tight .d-icons { flex: none; flex-wrap: nowrap; }
+#drawer.d-tight #d-share, #drawer.d-tight #d-share-note { display: none; }   /* 2026-12-19 she: drop the share icon; it only shared the Google Maps link, people can share from Google Maps itself */
 @media (max-width: 400px) {
   #drawer.d-tight .d-actions, #drawer.d-tight .d-icons { gap: 6px; }
   #drawer.d-tight .d-actions .visit-btn { padding: 6px 11px; font-size: 13px; }
