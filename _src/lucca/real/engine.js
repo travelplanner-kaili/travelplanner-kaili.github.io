@@ -1521,41 +1521,43 @@ applyStars(true);
   openSpot = function () {
     const r = _openC.apply(this, arguments);
     const dr = document.getElementById("drawer"), top = dr && dr.querySelector(".d-top"), cat = top && top.querySelector(".cat"), lat = dr && dr.querySelector(".latin");
-    if (top && cat && lat && !dr.classList.contains("d-tight")) { dr.classList.add("d-tight");
+    // 2026-12-19 fix: the mark sits on this card's own top row (the drawer element stays between cards, so a class on it leaked
+    // into the next card, and into City Walk cards); the CSS asks #drawer:has(.d-top.tight)
+    if (top && cat && lat && !top.classList.contains("tight")) { top.classList.add("tight");
       const sp = typeof byId === "function" && byId(dr.dataset.spot);
       if (sp && (sp.shop || sp.tier === "購物")) cat.remove(); else lat.append(cat); }   // shops keep no 「全天開放」 label (2026-11-28 rule)
     return r;
   };
   const st = document.createElement("style");
-  st.textContent = `#drawer.d-tight .d-top { position: relative; height: 0; margin: 0; z-index: 2; }
-#drawer.d-tight .d-top .close { position: absolute; right: 0; top: 0; }
-#drawer.d-tight #d-name { padding-right: 52px; margin-top: 0; }
-#drawer.d-tight .latin { margin: 0 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
-#drawer.d-tight .latin .cat { font-family: var(--f-body); font-style: normal; font-size: 12px; padding: 1px 9px; }
-#drawer.d-tight .audio-embed { margin: 0 0 8px; }
-#drawer.d-tight .audio-note { margin: 0; line-height: 1.35; }
+  st.textContent = `#drawer:has(.d-top.tight) .d-top { position: relative; height: 0; margin: 0; z-index: 2; }
+#drawer:has(.d-top.tight) .d-top .close { position: absolute; right: 0; top: 0; }
+#drawer:has(.d-top.tight) #d-name { padding-right: 52px; margin-top: 0; }
+#drawer:has(.d-top.tight) .latin { margin: 0 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+#drawer:has(.d-top.tight) .latin .cat { font-family: var(--f-body); font-style: normal; font-size: 12px; padding: 1px 9px; }
+#drawer:has(.d-top.tight) .audio-embed { margin: 0 0 8px; }
+#drawer:has(.d-top.tight) .audio-note { margin: 0; line-height: 1.35; }
 /* 2026-12-19 she: 導覽馬上聽, Spotify, KKBOX on one row, small phones too */
-#drawer.d-tight .audio-embed { column-gap: 8px; }
-#drawer.d-tight .audio-apps { flex: none; margin-left: 0; }
-#drawer.d-tight .audio-lab { white-space: nowrap; }
+#drawer:has(.d-top.tight) .audio-embed { column-gap: 8px; }
+#drawer:has(.d-top.tight) .audio-apps { flex: none; margin-left: 0; }
+#drawer:has(.d-top.tight) .audio-lab { white-space: nowrap; }
 @media (max-width: 400px) {
-  #drawer.d-tight .audio-embed { column-gap: 6px; }
-  #drawer.d-tight .audio-play { width: 2em; height: 2em; }
-  #drawer.d-tight .audio-lab { font-size: 13px; }
-  #drawer.d-tight .audio-apps { gap: 5px; }
-  #drawer.d-tight .audio-apps a { font-size: 12.5px; padding: .3em .7em; }
-  #drawer.d-tight .audio-apps a .ar { display: none; }
+  #drawer:has(.d-top.tight) .audio-embed { column-gap: 6px; }
+  #drawer:has(.d-top.tight) .audio-play { width: 2em; height: 2em; }
+  #drawer:has(.d-top.tight) .audio-lab { font-size: 13px; }
+  #drawer:has(.d-top.tight) .audio-apps { gap: 5px; }
+  #drawer:has(.d-top.tight) .audio-apps a { font-size: 12.5px; padding: .3em .7em; }
+  #drawer:has(.d-top.tight) .audio-apps a .ar { display: none; }
 }
 /* 2026-12-19 she: 標記為已去過 stays on one row with the four round icons, also on small phones: the button text may take two
    lines inside the pill, the icons get a little smaller on narrow screens */
-#drawer.d-tight .d-actions { flex-wrap: nowrap; align-items: center; gap: 8px; margin-bottom: 12px; }
-#drawer.d-tight .d-actions .visit-btn { flex: 0 1 auto; min-width: 0; white-space: normal; line-height: 1.2; text-align: center; justify-content: center; }
-#drawer.d-tight .d-icons { flex: none; flex-wrap: nowrap; }
-#drawer.d-tight #d-share, #drawer.d-tight #d-share-note { display: none; }   /* 2026-12-19 she: drop the share icon; it only shared the Google Maps link, people can share from Google Maps itself */
+#drawer:has(.d-top.tight) .d-actions { flex-wrap: nowrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+#drawer:has(.d-top.tight) .d-actions .visit-btn { flex: 0 1 auto; min-width: 0; white-space: normal; line-height: 1.2; text-align: center; justify-content: center; }
+#drawer:has(.d-top.tight) .d-icons { flex: none; flex-wrap: nowrap; }
+#drawer:has(.d-top.tight) #d-share, #drawer:has(.d-top.tight) #d-share-note { display: none; }   /* 2026-12-19 she: drop the share icon; it only shared the Google Maps link, people can share from Google Maps itself */
 @media (max-width: 400px) {
-  #drawer.d-tight .d-actions, #drawer.d-tight .d-icons { gap: 6px; }
-  #drawer.d-tight .d-actions .visit-btn { padding: 6px 11px; font-size: 13px; }
-  #drawer.d-tight .d-icons .icon-act { width: 36px; height: 36px; }
+  #drawer:has(.d-top.tight) .d-actions, #drawer:has(.d-top.tight) .d-icons { gap: 6px; }
+  #drawer:has(.d-top.tight) .d-actions .visit-btn { padding: 6px 11px; font-size: 13px; }
+  #drawer:has(.d-top.tight) .d-icons .icon-act { width: 36px; height: 36px; }
 }`;
   document.head.append(st);
 })();
