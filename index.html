@@ -25,6 +25,14 @@ a.card:hover, a.card:focus-visible { border-color: var(--wall); outline: none; }
 .soon { opacity: .55; }
 .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--wall); flex: none; }
 .soon .dot { background: var(--line); }
+.pod { margin-top: 12px; padding: 16px 18px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); }
+.pod b { font: 700 19px "Noto Serif TC", serif; display: block; }
+.pod small { color: var(--muted); font-size: 13.5px; display: block; }
+.pod .apps { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.pod .apps a { flex: 1 1 120px; text-align: center; padding: 9px 12px; border-radius: 999px; font-weight: 700; text-decoration: none; color: #fff; }
+.pod .sp { background: #1DB954; color: #000 !important; }
+.pod .kk { background: #09CEF6; color: #000 !important; }
+.pod svg { width: 16px; height: 16px; vertical-align: -2px; margin-right: 6px; }
 footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 </style>
 </head>
@@ -40,6 +48,11 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
     <li><a class="card" href="vatican/"><span class="dot"></span><span><b>梵蒂岡博物館 館內導覽</b><small>照實際比例分樓層的展廳地圖、官方路線編號、各館重要作品、西斯汀禮拜堂圖文對照</small></span><span class="arr">打開 →</span></a></li>
     <li><a class="card" href="venice/"><span class="dot"></span><span><b>威尼斯 Venezia</b><small>大運河、水上巴士站、渡船、購物街</small></span><span class="arr">打開 →</span></a></li>
   </ul>
+  <section class="pod" aria-label="語音導覽">
+    <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>語音導覽｜kaili 的自娛自樂</b>
+    <small>羅馬教堂的語音導覽，每集約 4～5 分鐘。請注意流量，若要出國使用，建議預先到串流平台下載離線收聽。</small>
+    <div class="apps"><a class="sp" href="https://open.spotify.com/show/4wxneLADvVrkvHSwyK5jm0" target="_blank" rel="noopener">Spotify</a><a class="kk" href="https://podcast.kkbox.com/tw/channel/Spp4aHn3CDDUl3MeBo" target="_blank" rel="noopener">KKBOX</a></div>
+  </section>
   <footer>行程和自己加的點只存在你自己的手機或電腦裡。</footer>
 </main>
 </body>
