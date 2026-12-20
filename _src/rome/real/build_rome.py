@@ -42,9 +42,10 @@ SLOGAN = {'s_sordi': '玻璃頂拱廊商場', 's_sermoneta': '手工皮手套', 
 # podcast apps' own download, so the card only links them (small chips). Add more as {spot id: dict(mp3=, len=, apps=[[name, url], ...])}.
 # 2026-12-19 she: no in-map player or mp3 on the site any more (listen in the apps: background play, offline download).
 # The app buttons open the episode itself, not the show page (share-tracking ?si= left off). SoundOn link dropped.
-AUDIO = {'ignazio': dict(len='4:13', apps=[['Spotify', 'https://open.spotify.com/episode/5Jii3bSXVevGLGmGKeZCR0'], ['KKBOX', 'https://podcast.kkbox.com/tw/episode/TYURAMWK1Oeg5kOFq9']]),
-         'gesu': dict(len='5:00', apps=[['Spotify', 'https://open.spotify.com/episode/503zjCAyyxCObOXPBTh8OO'], ['KKBOX', 'https://podcast.kkbox.com/tw/episode/HYnqqETqL7KhRL9zvR']]),
-         'gioacchino': dict(len='4:03', apps=[['Spotify', 'https://open.spotify.com/episode/0AWhdJdoSy9yQT7PhfqXwh'], ['KKBOX', 'https://podcast.kkbox.com/tw/episode/TaQIbPoabVAuNNtC7e']])}
+AUDIO = {'ignazio': dict(len='4:21', apps=[['Spotify', 'https://open.spotify.com/episode/5Jii3bSXVevGLGmGKeZCR0'], ['KKBOX', 'https://podcast.kkbox.com/tw/episode/TYURAMWK1Oeg5kOFq9']]),
+         'gesu': dict(len='5:20', apps=[['Spotify', 'https://open.spotify.com/episode/503zjCAyyxCObOXPBTh8OO'], ['KKBOX', 'https://podcast.kkbox.com/tw/episode/HYnqqETqL7KhRL9zvR']]),
+         'gioacchino': dict(len='4:03', apps=[['Spotify', 'https://open.spotify.com/episode/0AWhdJdoSy9yQT7PhfqXwh'], ['KKBOX', 'https://podcast.kkbox.com/tw/episode/TaQIbPoabVAuNNtC7e']]),
+         'minerva': dict(len='5:21', apps=[['Spotify', 'https://open.spotify.com/episode/3x1lrFYzZZiXDJp3Kw0Eve'], ['KKBOX', 'https://podcast.kkbox.com/tw/episode/Wo5nS2lcTmT4q0tsp5']])}
 PART_FREE = {'trevi': '免費（水池區 €2）'}
 spots = []
 for s in SPOTS:
