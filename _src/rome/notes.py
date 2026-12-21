@@ -239,6 +239,8 @@ NEW += [
   warn="平日白天大門緊閉，只有傍晚 17:30–19:30 開；週六不開；週日只開 11:30–13:30（中午 12:00 藝術家彌撒）。",
   feature="人民廣場南側「雙子教堂」中東側的那座：站在廣場面向南方時在左手邊，夾在 Via del Corso 與 Via del Babuino 之間。因為常辦藝術展覽和藝術家彌撒，在羅馬也叫「藝術家教堂」（Chiesa degli Artisti）。",
   tips=["這對「雙子教堂」看起來像雙胞胎，其實是視覺騙術：東側基地較窄，蒙特桑托聖母堂內部是橢圓形平面、十二邊形圓頂；西側基地較寬，奇蹟聖母堂是圓形平面、八角形圓頂。建築師用一樣的門廊、石柱和山牆，讓人站在廣場中央看起來完全對稱。",
+        "主祭壇的《蒙特桑托聖母》：普勞蒂拉・布里奇（Plautilla Bricci）年輕時畫的聖母子像。傳說她怎麼畫都畫不好聖母的臉，累得睡著，醒來臉就完成了，因此被當成神蹟聖像；2016 年修復時在畫背面找到她的簽名。她刻意用古老樸素的聖像畫風格來畫，所以看起來比周圍的裝飾古老。她後來還當上建築師，研究者認為她是當時歐洲唯一的職業女建築師。",
+        "左側最靠近祭壇的蒙蒂奧尼禮拜堂（Cappella Montioni）：馬拉塔（Carlo Maratta）1685–90 年的《聖母子與聖雅各、聖方濟各》。馬拉塔是 17 世紀後半羅馬最重要的畫家，擅長畫聖母，綽號「聖母小卡洛」；這張聖母的臉後來成為許多羅馬畫家的範本。",
         "藝術家彌撒（Messa degli Artisti）：1941 年由 Ennio Francia 蒙席發起、1953 年起固定在這裡舉行，想在天主教信仰和戰後的當代藝術界之間搭起橋樑。每週日中午 12:00 舉行。",
         "彌撒的聖樂常請音樂學院教授、室內樂團、聲樂家或管風琴家現場演出；讀經常由資深電影、劇場演員或知名配音員朗誦。數十年來義大利畫家、雕塑家、作家、導演常固定參加，藝文界名人過世也常在這裡舉行告別式。",
         "堂內除了巴洛克裝飾，還長期輪流展出當代雕塑與畫作。",
@@ -279,10 +281,10 @@ UPDATES['borghese']['tips'] = UPDATES['borghese']['tips'] + [
 # tips (by index in the final tips list) that are practical reminders -> moved to the 小提醒 tab
 REMIND = {
   "vaticani": [0, 5], "sistina": [2], "borghese": [3, 4, 5, 6, 7, 8, 9, 10], "colosseo": [1, 2, 3],
-  "palatino": [2], "trevi": [1, 2], "popolochurch": [2], "luigi": [1], "bocca": [0],
+  "palatino": [2], "trevi": [1, 2], "popolochurch": [3], "luigi": [1], "bocca": [0],
   "villaborghese": [0, 1], "pincio": [1], "popolo": [0, 1, 2], "spagna": [0], "navona": [1],
   "venezia": [0], "gianicolo": [2], "trastevere": [2], "sanpietro": [0], "caracalla": [0],
-  "arapacis": [2], "laterano": [2], "esculapio": [0], "circo": [1], "montesanto": [4],
+  "arapacis": [2], "laterano": [2], "esculapio": [0], "circo": [1], "montesanto": [6],
 }
 REMIND.update({"campo": [0], "marcello": [1]})
 # extra reminders written from each spot's existing hours/price data
@@ -624,8 +626,9 @@ _lt[0] = "三幅畫都是卡拉瓦喬 1600 年左右的作品，一次讀懂：�
 _lt[3] = _lt[3] + "構圖極盡複雜，注意看背景左後方那個探出頭的鬍子男，就是卡拉瓦喬把自己畫進去的「彩蛋」！"
 _lt[1] = _lt[1].replace("《聖馬太蒙召》（左牆）最經典！", "《聖馬太蒙召》（左牆）最經典，教科書級的明暗對照法！右上角打進來的那束光彷彿刺穿時空。")
 _lt[4:4] = ["抬頭看：教堂內部用了大量金箔、大理石與繁複雕花，穹頂濕壁畫色彩飽滿，充滿法蘭西皇室的華麗氣派。",
-            "右側第二間禮拜堂還有另一位早期巴洛克大師多梅尼基諾（Domenichino）的濕壁畫，講述音樂主保聖人聖塞西莉亞的故事，畫風柔美細膩。"]
-REMIND['luigi'] = [7, 8]
+            "右側第二間禮拜堂還有另一位早期巴洛克大師多梅尼基諾（Domenichino）的濕壁畫，講述音樂主保聖人聖塞西莉亞的故事，畫風柔美細膩。",
+            "左側第三間聖路易禮拜堂：由女建築師普勞蒂拉・布里奇（Plautilla Bricci）設計，祭壇畫也是她畫的；她就是人民廣場蒙特桑托聖母堂主祭壇聖母像的畫家。"]
+REMIND['luigi'] = [8, 9]
 
 # Santa Maria sopra Minerva (user-requested 2026-11-11; post content + Google Maps hours)
 NEW += [
