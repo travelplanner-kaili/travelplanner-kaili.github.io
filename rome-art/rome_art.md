@@ -267,7 +267,7 @@
 ![**科斯馬蒂地板**｜天壇聖母堂](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Araceli_-_cosmatesca_2015.jpg/330px-Araceli_-_cosmatesca_2015.jpg "Al Silonov／CC BY-SA 4.0")
 
 #### 市區裡的中世紀房子和高塔
-羅馬市區也留下一些中世紀的民間建築，以下三處從外面就看得到：
+羅馬市區也留下一些中世紀的民間建築。學者估計，當時城裡約有兩、三百座塔，今天還能辨認的有 89 座。以下舉三個從外面就看得到的例子：
 - **克雷申齊之家（Casa dei Crescenzi）：** 在真理之口附近，近年研究認為建於 12 世紀中葉。屋主把古羅馬建築的雕刻殘件嵌進外牆，門上的銘文說，蓋這棟房子是為了重現羅馬昔日的光彩。
 - **民兵塔（Torre delle Milizie）：** 在圖拉真市集旁，13 世紀開始興建的高塔，當時的貴族家族用它來防禦和展現勢力。
 - **瓦拉蒂之家（Casina dei Vallati）：** 在馬切羅劇場與猶太區旁的中世紀房屋，16 世紀曾增建。各家資料寫的年代從 13 到 15 世紀不等，現在是猶太大屠殺博物館的展覽場地。
@@ -292,6 +292,23 @@
 ![**聖母大殿**｜18 世紀外觀](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Basilica_di_Santa_Maria_Maggiore_-_Roma.jpg/330px-Basilica_di_Santa_Maria_Maggiore_-_Roma.jpg "NikonZ7II／CC BY-SA 4.0")
 ![**拉特朗聖若望大殿**｜波羅米尼改建的內部](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/San_Giovanni_in_Laterano_(Rome)_-_Interior_10.jpg/330px-San_Giovanni_in_Laterano_(Rome)_-_Interior_10.jpg "Antoine Taveneaux／CC BY-SA 3.0")
 ![**9 世紀馬賽克**｜聖巴西德聖殿](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Santa_Prassede_-_apse_and_apse_arch.jpg/330px-Santa_Prassede_-_apse_and_apse_arch.jpg "Sibeaster／公有領域")
+
+### Q3-2-2 | 這些中世紀房子為什麼能留下來？跟猶太區有關嗎？
+> 有一部分關係，但不是因為整個猶太區被保留下來。舊猶太區在 19 世紀末大多拆除重建；今天看到的幾棟中世紀房子，多半是後來城市改造時，被挑選保留並整修過的。
+
+#### 猶太區經歷了什麼？
+- **1555 年設立：** 教宗保祿四世下令，把猶太人集中在台伯河邊圍起來的區域。這時已經是文藝復興時期，不是中世紀。
+- **1880 年代開始拆除：** 這裡地勢低、潮濕，居住環境擁擠。1870 年羅馬併入義大利王國後，市府以衛生為由，拆掉大部分舊街區重建。今天的猶太會堂就蓋在這片土地上，1904 年落成。
+- **今天還看得到的：** Via della Reginella 一帶還留有老街的樣子，但老街不等於中世紀建築。
+
+![**Via della Reginella**｜猶太區的老街](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Via_della_Reginella_%28Rome%29.jpg/330px-Via_della_Reginella_%28Rome%29.jpg "Laurel Lodged／公有領域")
+
+#### 那三棟房子怎麼留下來的？
+- **瓦拉蒂之家：** 1920 年代末，市府為了讓馬切羅劇場露出來，拆除周圍的房屋，過程中發現中世紀的建築，決定保留。它在 1927 到 1932 年間經過大幅整修，今天的樣子有一部分是當時重新整理的。
+- **克雷申齊之家：** 1930 年代開闢通往海邊的大道時，附近的房屋幾乎拆光，這棟留了下來，並和旁邊新建的市府辦公樓相連。
+- **民兵塔：** 後來被併入旁邊的修道院，1910 年以後才又獨立出來。
+
+所以現在看到它們孤零零地站在路邊，並不是中世紀原本的樣子。當時四周都是房子，是後來的拆除讓它們變成單獨的一棟。
 
 ### Q3-3 | 為什麼你說的都是建築，畫呢？
 > 中世紀羅馬之所以比較少談「畫」，是因為當時還沒有發明我們今天熟悉的「畫布油畫」，中世紀的「畫」主要是濕壁畫、馬賽克和木板聖像畫。它們沒有全部消失，但很多壁畫在後來的翻修中被刮除或覆蓋，木板畫也常在改建中遺失或被移走；相比之下，嵌在建築上、最耐久的馬賽克留得最完整、也最醒目，所以成了大家對羅馬中世紀圖像的代表印象，但它不是唯一留下來的媒材。
