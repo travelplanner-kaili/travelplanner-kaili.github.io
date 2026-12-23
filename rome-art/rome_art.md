@@ -256,7 +256,7 @@
 教宗回到羅馬、財力恢復後，嫌中世紀教堂又暗又舊，有的整座拆掉重建（例如聖彼得大教堂，16 世紀拆掉舊教堂重蓋），有的換上巴洛克風格的外觀和裝飾。所以常會遇到外觀是 17 世紀巴洛克，走進去祭壇上方卻是中世紀馬賽克的教堂。
 
 #### 留下來的中世紀房子，為什麼多在台伯河彎一帶？
-現存的中世紀房屋，主要集中在台伯河彎內側的老城區，因為中世紀的羅馬人多半就住在那裡：
+現存的中世紀房屋，主要集中在台伯河彎內側的老城區，對岸的越台伯河區也有一些，因為中世紀的羅馬人多半就住在河邊這一帶：
 - **用水方便：** 古羅馬的輸水道逐漸失修，供水不穩，居民便往台伯河邊集中。
 - **朝聖方便，也有生意可做：** 這一帶離聖彼得大教堂近，朝聖者往來的街道聚集人潮，帶動了住宿和商業。
 
@@ -276,16 +276,18 @@
 ![**科斯馬蒂地板**｜天壇聖母堂](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Araceli_-_cosmatesca_2015.jpg/330px-Araceli_-_cosmatesca_2015.jpg "Al Silonov／CC BY-SA 4.0")
 
 #### 市區裡的中世紀房子和高塔
-羅馬市區也留下一些中世紀的民間建築。學者估計，當時城裡約有兩、三百座塔，今天還能辨認的有 89 座。以下舉三個從外面就看得到的例子：
-- **克雷申齊之家（Casa dei Crescenzi）：** 在真理之口附近，近年研究認為建於 12 世紀中葉。屋主把古羅馬建築的雕刻殘件嵌進外牆，門上的銘文說，蓋這棟房子是為了重現羅馬昔日的光彩。
-- **民兵塔（Torre delle Milizie）：** 在圖拉真市集旁，13 世紀開始興建的高塔，當時的貴族家族用它來防禦和展現勢力。
-- **瓦拉蒂之家（Casina dei Vallati）：** 在馬切羅劇場與猶太區旁的中世紀房屋，16 世紀曾增建。各家資料寫的年代從 13 到 15 世紀不等，現在是猶太大屠殺博物館的展覽場地。
+羅馬市區也留下一些中世紀的民間建築。學者估計，當時城裡約有兩、三百座塔，今天還能辨認的有 89 座。以下舉四個從外面就看得到的例子。這不是排名，挑它們是因為各有特色，又都在熱門景點附近，容易順路看到：
+- **克雷申齊之家（Casa dei Crescenzi）：** 在真理之口附近，近年研究認為建於 12 世紀中葉。屋主把古羅馬建築的雕刻殘件嵌進外牆，門上的銘文說，蓋這棟房子是為了重現羅馬昔日的光彩。選它，是因為可以看到中世紀怎麼拆古羅馬的舊建材來用。
+- **民兵塔（Torre delle Milizie）：** 在圖拉真市集旁，13 世紀開始興建的高塔，當時的貴族家族用它來防禦和展現勢力。選它，是因為它代表貴族的高塔，和一般房屋是不同的類型。
+- **瓦拉蒂之家（Casina dei Vallati）：** 在馬切羅劇場與猶太區旁的中世紀房屋，16 世紀曾增建。各家資料寫的年代從 13 到 15 世紀不等，現在是猶太大屠殺博物館的展覽場地。選它，是因為它就在猶太區旁，可以對照 Q3-1 提到的城市拆除與保留。
+- **阿特萊塔巷 14 號（Vicolo dell'Atleta）：** 在河對岸的越台伯河區、聖則濟利亞堂附近，二樓有拱廊的中世紀房屋，有資料寫是 13 到 14 世紀。拱廊的柱子上刻有希伯來文，因此常被認為是中世紀猶太會堂的舊址。選它，是因為猶太區設立之前，越台伯河區就有猶太人居住。
 
-現存的中世紀房屋主要集中在台伯河彎內側的老城區，原因可以看 Q3-1。
+現存的中世紀房屋主要集中在台伯河彎內側的老城區，對岸的越台伯河區也有一些，原因可以看 Q3-1。
 
 ![**克雷申齊之家**｜真理之口附近](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Casa_dei_Crescenzi_-_panoramio.jpg/330px-Casa_dei_Crescenzi_-_panoramio.jpg "Mister No／CC BY 3.0")
 ![**民兵塔**｜圖拉真市集旁](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Roma%2CTorre_delle_Milizie_da_terrazza_Mercati_di_Traiano.jpg/330px-Roma%2CTorre_delle_Milizie_da_terrazza_Mercati_di_Traiano.jpg "Gaux／CC BY-SA 4.0")
 ![**瓦拉蒂之家**｜馬切羅劇場旁](https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/S_Angelo_-_casa_dei_Vallati_1120394.JPG/330px-S_Angelo_-_casa_dei_Vallati_1120394.JPG "Lalupa／CC BY-SA 3.0")
+![**阿特萊塔巷 14 號**｜越台伯河區](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Casa_medievale_del_vicolo_dell%27atleta%2C_xiii-xiv_secolo%2C_con_colonna_da_una_sinagoga_dell%27antica_roma_01.jpg/330px-Casa_medievale_del_vicolo_dell%27atleta%2C_xiii-xiv_secolo%2C_con_colonna_da_una_sinagoga_dell%27antica_roma_01.jpg "Sailko／CC BY 3.0")
 
 #### 想看「純中世紀」要去哪裡？
 如果想看整片老城都保有濃厚的中世紀樣貌，就要離開羅馬，例如托斯卡納的西耶納和聖吉米尼亞諾，開車單程約三小時。盧卡的老城也有中世紀的教堂和塔樓，單程將近四小時，不過現在的城牆是 16 到 17 世紀蓋的。東北部的拉文納，則以 5、6 世紀的馬賽克聞名。
