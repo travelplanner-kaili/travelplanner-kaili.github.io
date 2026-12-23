@@ -272,6 +272,8 @@
 - **民兵塔（Torre delle Milizie）：** 在圖拉真市集旁，13 世紀開始興建的高塔，當時的貴族家族用它來防禦和展現勢力。
 - **瓦拉蒂之家（Casina dei Vallati）：** 在馬切羅劇場與猶太區旁的中世紀房屋，16 世紀曾增建。各家資料寫的年代從 13 到 15 世紀不等，現在是猶太大屠殺博物館的展覽場地。
 
+這三處並不集中在同一區，其中瓦拉蒂之家就在猶太區旁。這些房子為什麼能留下來，和猶太區有什麼關係，見 Q3-2-2。
+
 ![**克雷申齊之家**｜真理之口附近](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Casa_dei_Crescenzi_-_panoramio.jpg/330px-Casa_dei_Crescenzi_-_panoramio.jpg "Mister No／CC BY 3.0")
 ![**民兵塔**｜圖拉真市集旁](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Roma%2CTorre_delle_Milizie_da_terrazza_Mercati_di_Traiano.jpg/330px-Roma%2CTorre_delle_Milizie_da_terrazza_Mercati_di_Traiano.jpg "Gaux／CC BY-SA 4.0")
 ![**瓦拉蒂之家**｜馬切羅劇場旁](https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/S_Angelo_-_casa_dei_Vallati_1120394.JPG/330px-S_Angelo_-_casa_dei_Vallati_1120394.JPG "Lalupa／CC BY-SA 3.0")
