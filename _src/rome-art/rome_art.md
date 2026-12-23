@@ -282,8 +282,6 @@
 - **瓦拉蒂之家（Casina dei Vallati）：** 在馬切羅劇場與猶太區旁的中世紀房屋，16 世紀曾增建。各家資料寫的年代從 13 到 15 世紀不等，現在是猶太大屠殺博物館的展覽場地。選它，是因為它就在猶太區旁，可以對照 Q3-1 提到的城市拆除與保留。
 - **阿特萊塔巷 14 號（Vicolo dell'Atleta）：** 在河對岸的越台伯河區、聖則濟利亞堂附近，二樓有拱廊的中世紀房屋，有資料寫是 13 到 14 世紀。拱廊的柱子上刻有希伯來文，因此常被認為是中世紀猶太會堂的舊址。選它，是因為猶太區設立之前，越台伯河區就有猶太人居住。
 
-現存的中世紀房屋主要集中在台伯河彎內側的老城區，對岸的越台伯河區也有一些，原因可以看 Q3-1。
-
 ![**克雷申齊之家**｜真理之口附近](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Casa_dei_Crescenzi_-_panoramio.jpg/330px-Casa_dei_Crescenzi_-_panoramio.jpg "Mister No／CC BY 3.0")
 ![**民兵塔**｜圖拉真市集旁](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Roma%2CTorre_delle_Milizie_da_terrazza_Mercati_di_Traiano.jpg/330px-Roma%2CTorre_delle_Milizie_da_terrazza_Mercati_di_Traiano.jpg "Gaux／CC BY-SA 4.0")
 ![**瓦拉蒂之家**｜馬切羅劇場旁](https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/S_Angelo_-_casa_dei_Vallati_1120394.JPG/330px-S_Angelo_-_casa_dei_Vallati_1120394.JPG "Lalupa／CC BY-SA 3.0")
