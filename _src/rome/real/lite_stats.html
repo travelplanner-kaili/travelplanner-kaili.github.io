@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="light dark">
+<title>羅馬語音導覽：使用數字</title><link rel="icon" href="../favicon.png">
+<style>
+:root { --bg: #F7F6F2; --ink: #23262A; --muted: #666A66; --line: #D9D6CC; --blue: #1D5FBF; }
+@media (prefers-color-scheme: dark) { :root { --bg: #15171A; --ink: #E9E7E2; --muted: #A3A6A0; --line: #353A3D; --blue: #8DB8F7; } }
+* { box-sizing: border-box; } body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Noto Sans TC", system-ui, sans-serif; }
+main { max-width: 600px; margin: 0 auto; padding: 28px 16px 48px; } h1 { font-size: 24px; margin: 0 0 12px; } h2 { font-size: 18px; margin: 28px 0 4px; } p { margin: 6px 0; color: var(--muted); font-size: 14.5px; }
+.per { display: flex; gap: 8px; } .per button { min-height: 42px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 999px; background: none; color: inherit; font: 700 15px inherit; font-family: inherit; cursor: pointer; } .per button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+table { width: 100%; border-collapse: collapse; } td, th { padding: 10px 4px; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; } thead th { font-size: 13px; color: var(--muted); } td { text-align: right; font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; width: 84px; } thead th + th { text-align: right; }
+.key th, .key td { color: var(--blue); font-weight: 700; } small { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
+</style></head><body><main>
+<h1>有沒有人真的在用？</h1>
+<div class="per" role="group" aria-label="期間"><button data-s="week" aria-pressed="true">最近 7 天</button><button data-s="month" aria-pressed="false">最近 30 天</button><button data-s="" aria-pressed="false">全部</button></div>
+<p id="msg" role="status"></p>
+<table><tbody id="main"></tbody></table>
+<h2>每一集</h2><table><thead><tr><th>景點</th><th>看介紹</th><th>按收聽</th></tr></thead><tbody id="eps"></tbody></table>
+<h2>怎麼看這些數字</h2>
+<p>數字是人次。同一個人短時間內重複按只算一次。</p>
+<p>「在羅馬按收聽」最重要，代表有人真的到現場用。只有按過定位的人，才知道在不在羅馬，所以實際人數會比這裡多。</p>
+<p>「按收聽」是打開 Spotify 或 KKBOX 的次數。有沒有聽完，要到 SoundOn 後台看。</p>
+<p>數字最多會晚 4 小時。打開過這一頁的手機或電腦，不會被算進去。</p>
+</main><script>
+/*DATA*/
+try { localStorage.setItem("rome-audio-nocount", "1"); } catch (e) {}
+const msg = document.getElementById("msg"), cache = {}; let run = 0;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function get(name, start) {
+  const k = name + "|" + start; if (k in cache) return cache[k];
+  const r = await fetch("https://" + USAGE_CODE + ".goatcounter.com/counter/" + encodeURIComponent(name) + ".json" + (start ? "?start=" + start : ""));
+  if (r.status !== 404 && !r.ok) throw new Error(r.status);
+  const n = r.status === 404 ? 0 : +String((await r.json()).count).replace(/\D/g, ""); cache[k] = n; await wait(260); return n;   // a few requests a second at most
+}
+const row = (t, n, key, sub) => `<tr${key ? ' class="key"' : ""}><th scope="row">${t}${sub ? `<small>${sub}</small>` : ""}</th>${[].concat(n).map(x => `<td>${x}</td>`).join("")}</tr>`;
+async function load(start) {
+  const me = ++run, main = document.getElementById("main"), eps = document.getElementById("eps"); main.innerHTML = eps.innerHTML = "";
+  if (!USAGE_CODE) { msg.textContent = "統計還沒開啟。"; return; }
+  msg.textContent = "讀取中…";
+  try {
+    const v = {}; for (const n of ["open", "gps", "place-rome", "place-away", "gps-denied", "homescreen", "app-spotify", "app-kkbox"]) { v[n] = await get(n, start); if (me !== run) return; }
+    let all = 0, rome = 0; const list = [];
+    for (const [id, name] of SPOTS) { const c = await get("card-" + id, start), l = {}; for (const w of ["rome", "away", "unknown"]) { l[w] = await get("listen-" + id + "-" + w, start); if (me !== run) return; }
+      const t = l.rome + l.away + l.unknown; all += t; rome += l.rome; list.push([name, c, t]); }
+    main.innerHTML = row("打開地圖", v.open) + row("按「找離我最近的導覽」", v.gps, false, `沒有允許定位：${v["gps-denied"]}`) + row("人在羅馬", v["place-rome"], false, `不在羅馬：${v["place-away"]}`) + row("按收聽", all, false, `Spotify ${v["app-spotify"]}，KKBOX ${v["app-kkbox"]}`) + row("在羅馬按收聽", rome, true) + row("從手機桌面打開", v.homescreen);
+    eps.innerHTML = list.sort((a, b) => b[2] - a[2]).map(([n, c, l]) => row(n, [c, l])).join(""); msg.textContent = "";
+  } catch (e) { if (me === run) msg.textContent = "現在讀不到數字，請晚一點再打開。"; }
+}
+document.querySelectorAll(".per button").forEach(b => b.addEventListener("click", () => { document.querySelectorAll(".per button").forEach(x => x.setAttribute("aria-pressed", x === b)); load(b.dataset.s); }));
+load("week");
+</script></body></html>

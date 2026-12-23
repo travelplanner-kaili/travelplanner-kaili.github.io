@@ -1,0 +1,90 @@
+[
+ {
+  "id": "gioacchino",
+  "name": "聖若亞敬堂",
+  "latin": "Chiesa di San Gioacchino in Prati",
+  "ll": [
+   41.9097529,
+   12.4652063
+  ],
+  "audio": {
+   "len": "4:03",
+   "apps": [
+    [
+     "Spotify",
+     "https://open.spotify.com/episode/0AWhdJdoSy9yQT7PhfqXwh"
+    ],
+    [
+     "KKBOX",
+     "https://podcast.kkbox.com/tw/episode/TaQIbPoabVAuNNtC7e"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ignazio",
+  "name": "聖依納爵教堂",
+  "latin": "Chiesa di Sant'Ignazio di Loyola",
+  "ll": [
+   41.8991634,
+   12.479708
+  ],
+  "audio": {
+   "len": "4:21",
+   "apps": [
+    [
+     "Spotify",
+     "https://open.spotify.com/episode/5Jii3bSXVevGLGmGKeZCR0"
+    ],
+    [
+     "KKBOX",
+     "https://podcast.kkbox.com/tw/episode/TYURAMWK1Oeg5kOFq9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "minerva",
+  "name": "神廟遺址聖母堂",
+  "latin": "Basilica di Santa Maria sopra Minerva",
+  "ll": [
+   41.8980312,
+   12.4777993
+  ],
+  "audio": {
+   "len": "5:21",
+   "apps": [
+    [
+     "Spotify",
+     "https://open.spotify.com/episode/3x1lrFYzZZiXDJp3Kw0Eve"
+    ],
+    [
+     "KKBOX",
+     "https://podcast.kkbox.com/tw/episode/Wo5nS2lcTmT4q0tsp5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gesu",
+  "name": "耶穌教堂",
+  "latin": "Chiesa del Gesù",
+  "ll": [
+   41.8959072,
+   12.4793644
+  ],
+  "audio": {
+   "len": "5:20",
+   "apps": [
+    [
+     "Spotify",
+     "https://open.spotify.com/episode/503zjCAyyxCObOXPBTh8OO"
+    ],
+    [
+     "KKBOX",
+     "https://podcast.kkbox.com/tw/episode/HYnqqETqL7KhRL9zvR"
+    ]
+   ]
+  }
+ }
+]

@@ -121,3 +121,9 @@
 - 原始檔 `_src/vatican/vatican.html`（工作時複製到 /home/claude/vatican/index.html 改），`python3 _src/vatican/build.py` 產生 vatican/index.html；也發佈成 claude.ai artifact（slug 4cf0b06a-5d2d-45cd-9db9-9750446b0f3d）。
 - **整理展廳內容的固定做法**寫在 `_src/spec.md` 最後一節「梵蒂岡館內導覽：整理展廳內容的固定做法」：畫作解說／背景知識／本廳亮點各放什麼、本廳亮點四段排法（燭台廊 HLX 是範例）、她貼別的 AI 內容時「核實後原文照貼、只改不符藝術史的地方並逐條回報」。她說之後不用再叮嚀，照做。
 - 2026-12-07 晚 改名：本廳亮點→「參觀建議」、畫作解說→「作品解析」、路線→「回到展廳」；頁籤順序 參觀建議｜背景知識｜作品解析｜回到展廳，進展廳預設開參觀建議（程式裡的代號 hl／bg／d／r 沒改）。
+
+## 羅馬語音導覽地圖（rome-audio/，2026-12-23）
+- 她要的精簡版：旅客到現場按 GPS，找到最近的語音導覽來聽。只放有音檔的景點；沒有我的行程、星期幾去、住宿。先做免費網頁版，App 以後再說。設計以「一看就會用」為優先，不要把大地圖的功能搬過來。
+- `_src/rome/real/build_lite.py` 從 rome-real.html 產生（deploy.sh rome 會一起跑）；畫面在同資料夾的 lite.js、lite.css。新的一集只要加進 build_rome.py 的 AUDIO，就會自動出現；景點資料另存 rome-audio/guides.json。
+- 卡片文字提到她的行程、飯店的句子會自動拿掉（TRIP），build 時會印出來。
+- 使用統計：GoatCounter 匿名計數，代碼填在 build_lite.py 的 USAGE_CODE（空白＝不統計）；數字頁是 rome-audio/stats/（lite_stats.html）。只記「在羅馬／不在」，不可以送出座標。

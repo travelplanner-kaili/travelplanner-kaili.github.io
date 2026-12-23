@@ -12,6 +12,7 @@ fi
 if [ "$what" = rome ] || [ "$what" = all ]; then
   python3 "$REPO/_src/rome/real/build_rome.py"
   cp "$REPO/_src/rome/real/rome-real.html" "$REPO/rome/index.html"; cp "$REPO/_src/rome/real/version.json" "$REPO/rome/"
+  python3 "$REPO/_src/rome/real/build_lite.py"   # rome-audio/: the simple audio-guide map, made from the Rome map
 fi
 if [ "$what" = venice ] || [ "$what" = all ]; then
   python3 "$REPO/_src/venice/real/build_venice.py"
