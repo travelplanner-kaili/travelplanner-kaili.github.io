@@ -576,10 +576,10 @@ SIGHTS = [
        links=[['兵工廠水上表演的地點和走法（容易迷路，臉書社團分享）', 'https://www.facebook.com/groups/584408401736023/posts/3462254523951382/'], ['威尼斯狂歡節官網（水上表演購票）', 'https://www.carnevale.venezia.it/'], _ACTV_TT, ['怎麼參觀兵工廠（威尼斯市政府）', 'https://www.comune.venezia.it/it/node/24843']]),
 ]
 # 2026-12-25 her ask (「兩座都加」, add them like the other sights): the two churches that have audio-guide scripts.
-# Positions: approximate (church front on the campo), container can't reach OSM; hours: Chorus map page (Formosa),
+# Positions: OpenStreetMap church buildings (Nominatim via her browser: way 162035005, way 138804512); hours: Chorus map page (Formosa),
 # travel sites for San Zaccaria (no official page found). Names match her scripts.
 SIGHTS += [
-  dict(id='zaccaria', tier='次要', cat='free', ll=[45.43432, 12.34281], name='聖撒迦利亞堂', latin='Chiesa di San Zaccaria', sPrice='免費（禮拜堂 €1.5）',
+  dict(id='zaccaria', tier='次要', cat='free', ll=[45.4347126, 12.3435664], name='聖撒迦利亞堂', latin='Chiesa di San Zaccaria', sPrice='免費（禮拜堂 €1.5）',
        feature='聖馬可廣場東邊幾步路的教堂，原本是貴族女兒修道的修道院。一座教堂裡就看得到威尼斯藝術從哥德式走到文藝復興：正面下半部哥德式、上半部文藝復興，裡面有貝里尼晚年的祭壇畫。',
        tips=['左側第二個祭壇：喬凡尼・貝里尼的祭壇畫（1505 年），聖母和四位聖人站在同一個空間裡，是「神聖對話」的代表作。',
              '右側的門進去是幾間禮拜堂：最裡面的金色禮拜堂（聖塔拉西奧禮拜堂）有 1443 年維瓦里尼的哥德式祭壇屏風，天花板是卡斯塔尼奧 1442 年的壁畫；底下的地下墓室常常淹水。',
@@ -588,7 +588,7 @@ SIGHTS += [
        hours=['週一至週六 10:00–12:00、16:00–18:00', '週日 16:00–18:00', '（旅遊網站資料，沒查到教堂官方頁面；彌撒時不開放參觀）'],
        price='主廳免費；禮拜堂和地下墓室約 €1.5（旅遊網站資料，以現場為準）。',
        remind=['禮拜堂和地下墓室的開放時間，各網站寫法不一，出發前再確認。']),
-  dict(id='formosa', tier='次要', cat='paid', ll=[45.43765, 12.34093], name='聖瑪利亞福摩薩堂', latin='Chiesa di Santa Maria Formosa', sPrice='約 €3.5',
+  dict(id='formosa', tier='次要', cat='paid', ll=[45.4370329, 12.3410358], name='聖瑪利亞福摩薩堂', latin='Chiesa di Santa Maria Formosa', sPrice='約 €3.5',
        feature='聖瑪利亞福摩薩廣場上有圓頂和鐘樓的教堂，「福摩薩」意思是「美麗」，跟台灣的福爾摩沙同一個字。1492 年由科杜西重建，裡面同時看得到 1473 年維瓦里尼的三聯畫和老帕爾瑪約 1523 年的《聖芭芭拉》，威尼斯繪畫五十年的變化放在同一個屋頂下。',
        tips=['右側走道靠運河大門的第一間禮拜堂：維瓦里尼的三聯畫《慈悲聖母》（1473 年），比現在的教堂還老。',
              '右翼的砲兵禮拜堂：老帕爾瑪的《聖芭芭拉》（約 1523 年），常被認為是他最好的作品。',
