@@ -78,7 +78,7 @@ details{border-top:1px solid var(--line);margin-top:12px;padding-top:8px;font-si
 /* 照片和牌子（2026-12-28 kaili 要的）：小圖靠邊放，不另外占一排；點了放大，攝影者和授權寫在放大圖下面 */
 .ph{border:0;padding:0;background:var(--chip);border-radius:9px;overflow:hidden;flex:none;width:120px;height:90px;position:relative;display:block}.ph img{width:100%;height:100%;object-fit:cover;display:block}.ph.s{float:right;width:84px;height:63px;margin:2px 0 4px 8px}
 .id{display:flex;gap:10px;align-items:flex-start;margin:0 0 4px}.sg{font-size:13px;line-height:1.4;min-width:0}.sg em{font-style:normal;display:block;color:var(--mute);font-size:12px}.sg b{display:block;font-size:14px}.sg span{display:block}
-.way li{display:flow-root list-item}.see{display:flow-root}.pre{margin:0 0 10px;padding:7px 12px;border-radius:10px;border:1.5px solid var(--bt);font-size:14px;line-height:1.5}.pre>b{color:var(--bt)}.pre ul{margin:2px 0 0;padding-left:18px}.way li .sg,.see .sg{display:block;color:var(--mute);font-size:12.5px}
+.way li{display:flow-root list-item}.see{display:flow-root}.pre{margin:0 0 10px;padding:7px 12px;border-radius:10px;border:1.5px solid var(--bt);font-size:14px;line-height:1.5}.why[data-w][open]~.pre{display:none}.pre>b{color:var(--bt)}.pre ul{margin:2px 0 0;padding-left:18px}.way li .sg,.see .sg{display:block;color:var(--mute);font-size:12.5px}
 #big{border:0;padding:0;margin:auto;background:var(--card);color:var(--ink);border-radius:14px;overflow:hidden;width:min(720px,calc(100vw - 24px));max-width:none}#big::backdrop{background:rgba(0,0,0,.75)}#big img{display:block;width:100%;max-height:70vh;object-fit:contain;background:#000}#big div{padding:10px 14px 14px;font-size:13px;line-height:1.5}#big div b{font-size:16px;display:block}#big a{color:var(--bt)}#big button{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:18px}
 /* 地圖 */
 .green{fill:var(--green)}.ruin{fill:var(--ruin);stroke:var(--rl);stroke-width:.5}.church{fill:var(--church);stroke:var(--rl);stroke-width:.4}.city{fill:var(--city)}
@@ -162,18 +162,21 @@ const way=([t,how,m])=>`<div class="way"><b>${t}</b><dl><dt>怎麼走到第 1 �
 // 進場前先知道：開頭說明和每個入口卡片的最上面都要直接看得到（2026-12-28 kaili：放最下面，看到時早就來不及了）
 const PRE=`<ul><li>出發前在 Wi-Fi 下按「存起來離線用」，沒網路也能看圖、看照片、定位。語音不包含在內，要另外下載。</li><li>一張票只能進一次，出了園區就不能再進來。</li><li>「SUPER 區」要 Forum Pass SUPER 或 Full Experience 票，09:30 開，關門前一小時停止進入，人多會暫停。</li><li>冬季到 2027/2/28：09:00–16:30，15:30 最後入場。</li><li>路線是照地圖資料畫的，現場如果有圍欄或施工，以現場指標為準。</li></ul>`;
 let seenWhy=true;try{seenWhy=localStorage.getItem("forum-why")==="1";localStorage.setItem("forum-why","1")}catch(e){}
-body.addEventListener("toggle",e=>{if(e.target.classList.contains("why"))seenWhy=!e.target.open},true);
+// 兩個同層級的摺疊區塊（2026-12-28 kaili）：從第 1 站開始的理由／進場前先知道＋哪條路快
+let seenPre=seenWhy;
+body.addEventListener("toggle",e=>{if(e.target.classList.contains("why")){if(e.target.dataset.w)seenPre=!e.target.open;else seenWhy=!e.target.open}},true);
 if(!seenWhy)panel.classList.remove("shut");
 function list(){
  grab.textContent=ent==="salara"?"站點清單":"先走到第 1 站";grab.parentNode.classList.remove("st");
  const why=`<details class="why" ${seenWhy?"":"open"}><summary>不管你在哪個入口，都先進來，從園內小路走回第 1 站</summary><dl>
  <dd>語音是一站接一站講的，每站最後會帶你走到下一站，「左手邊、右手邊」也是照這個方向說的。從中間開始聽，方向會對不上。</dd>
- <dt>進場前先知道</dt><dd>${PRE}</dd>
- <dt>走園內的路快，還是從外面繞快？</dt><dd>三個入口都是<b>走園內比較快</b>，不用從外面繞：<ul>${[["tulliano","西側"],["sacra","東側"],["gregorio","南側"]].map(([e,t])=>`<li><b>${t}入口</b>：走園內約 ${min(M[e])} 分鐘，從外面繞約 ${min(M.round[e])} 分鐘${e==="gregorio"?"。園內前半段要爬坡":""}。</li>`).join("")}<li><b>北側入口</b>（建議）：下坡約 ${min(S[0].m)} 分鐘就到第 1 站。</li></ul>點下面的入口，看每一步怎麼走。</dd>
  <dt>為什麼建議從北側入口進？</dt><dd><b>順路：</b>離第 1 站最近，走完 13 站剛好接上帕拉丁山。<br><b>比較好懂：</b>這樣走會先到廣場西邊，元老院在這裡開會（第 3 站），共和時期的國庫也在這裡（第 5 站），是羅馬人決定國家大事的地方。再沿聖道往東，看皇帝們後來加蓋的大建築，像第 12 站的三個大拱、第 13 站的凱旋門。反過來走，會先看到最壯觀的，最後才知道這座廣場原本是做什麼用的。<br>這是我們的建議，不是官方規定，也不是照年代先後排的。廣場很多建築都重建過，不同年代的混在一起。</dd>
  <dt>廣場是單向的嗎？</dt><dd>不是，進去後可以自由走，也可以跳過不想看的站。1 到 13 是照語音排的建議順序。</dd>
  <dt>現場看得到站號嗎？</dt><dd>看不到，現場沒有號碼牌。站號是我們編的，只用在這張地圖和語音裡。請對照卡片上的${Object.keys(A).length?"照片和":""}牌子文字來找。<br>牌子是義大利文和英文並列，沒有中文。文字抄自 <a href="https://www.hmdb.org/" target="_blank" rel="noopener">HMDB</a> 上 2013 到 2025 年拍的現場照片紀錄，牌子可能換過，所以先認建築，再看牌子。</dd>
- <dt>在園區裡可以用 Google 地圖導航嗎？</dt><dd>不建議。園區有圍牆，Google 地圖可能叫你走出園區再繞回來，但一張票只能進一次，出去就不能再進來。請按地圖上的定位鈕，看著藍點沿線走。Google 地圖適合進場前用，帶你走到入口。</dd></dl></details>`;
+ <dt>在園區裡可以用 Google 地圖導航嗎？</dt><dd>不建議。園區有圍牆，Google 地圖可能叫你走出園區再繞回來，但一張票只能進一次，出去就不能再進來。請按地圖上的定位鈕，看著藍點沿線走。Google 地圖適合進場前用，帶你走到入口。</dd></dl></details>
+ <details class="why" data-w="1" ${seenPre?"":"open"}><summary>進場前先知道：票只能進一次，走園內比較快</summary><dl>
+ <dd>${PRE}</dd>
+ <dt>走園內的路快，還是從外面繞快？</dt><dd>三個入口都是<b>走園內比較快</b>，不用從外面繞：<ul>${[["tulliano","西側"],["sacra","東側"],["gregorio","南側"]].map(([e,t])=>`<li><b>${t}入口</b>：走園內約 ${min(M[e])} 分鐘，從外面繞約 ${min(M.round[e])} 分鐘${e==="gregorio"?"。園內前半段要爬坡":""}。</li>`).join("")}<li><b>北側入口</b>（建議）：下坡約 ${min(S[0].m)} 分鐘就到第 1 站。</li></ul>點下面的入口，看每一步怎麼走。</dd></dl></details>`;
  const far=m=>`約 ${r10(m)} 公尺、${min(m)} 分鐘`;
  body.innerHTML=why+`<div class="ent" role="group" aria-label="從哪個入口進來">${[["salara","北側","建議"],["tulliano","西側","卡比托利歐"],["sacra","東側","競技場"],["gregorio","南側","帕拉丁山"]].map(([e,a,c])=>`<button data-e="${e}" class="${ent===e?"on":""}" aria-pressed="${ent===e}">${a}<small>${c}</small></button>`).join("")}</div>
  <div class="pre"><b>進場前先知道</b>${PRE}</div>
@@ -204,8 +207,8 @@ document.addEventListener("click",e=>{
  const v=e.target.closest("[data-v]"),z=e.target.closest("[data-z]"),en=e.target.closest("[data-e]"),n=e.target.closest("[data-n]");
  if(v){sel=null;list();if(phone())panel.classList.add("shut");document.querySelectorAll(".ar.on").forEach(a=>a.classList.remove("on"));setView(v.dataset.v)}
  else if(z)zoom(+z.dataset.z);
- else if(e.target.closest("#go1")){ent="salara";seenWhy=true;pick(1)}
- else if(en){if(moved)return;ent=en.dataset.e;sel=null;seenWhy=true;list();body.scrollTop=0;panel.classList.remove("shut");document.querySelectorAll(".ar.on").forEach(a=>a.classList.remove("on"));fit(BOX[ent]||BOX[view])}
+ else if(e.target.closest("#go1")){ent="salara";seenWhy=seenPre=true;pick(1)}
+ else if(en){if(moved)return;ent=en.dataset.e;sel=null;seenWhy=seenPre=true;list();body.scrollTop=0;panel.classList.remove("shut");document.querySelectorAll(".ar.on").forEach(a=>a.classList.remove("on"));fit(BOX[ent]||BOX[view])}
  else if(e.target.closest("#grab")){panel.classList.toggle("shut");if(!sel)fit(BOX[view])}
  else if(n&&!moved&&n.dataset.n!=="e"&&n.dataset.n!=="")pick(+n.dataset.n);
 });
@@ -256,7 +259,7 @@ else{
   }catch(e){off.textContent="沒存成功，請再按一次"}off.disabled=false};
 }
 // 有更新就跳提醒：跟其他地圖一樣，回到頁面時（或每 30 分鐘）看 version.json
-const BUILT="2026-12-28 19:49:30";let shown=false;
+const BUILT="2026-12-28 20:07:13";let shown=false;
 if(!DEMO&&location.protocol==="https:"){
  const check=()=>{if(shown||document.hidden)return;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
   if(!v||!v.built||v.built<=BUILT||shown)return;shown=true;const b=document.createElement("div");b.className="upd-bar";b.setAttribute("role","status");
