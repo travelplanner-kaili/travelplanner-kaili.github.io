@@ -152,7 +152,7 @@ function list(){
  const why=`<details class="why" ${seenWhy?"":"open"}><summary>不管從哪個入口進來，都從第 1 站開始</summary><dl>
  <dd>語音是一站接一站講的，每站最後會帶你走到下一站，「左手邊、右手邊」也是照這個方向說的。從中間開始聽，方向會對不上。</dd>
  <dt>走園內的路快，還是從外面繞快？</dt><dd>三個入口都是<b>走園內比較快</b>，直接進去就好：<ul>${[["tulliano","西側"],["sacra","東側"],["gregorio","南側"]].map(([e,t])=>`<li><b>${t}入口</b>：走園內約 ${min(M[e])} 分鐘，從外面繞約 ${min(M.round[e])} 分鐘${e==="gregorio"?"。園內要爬坡，不想爬的話，走外面也只多幾分鐘":""}。</li>`).join("")}<li><b>北側入口</b>（建議）：下坡約 ${min(S[0].m)} 分鐘就到第 1 站。</li></ul>點下面的入口，看每一步怎麼走。</dd>
- <dt>為什麼建議從北側入口進？</dt><dd>離第 1 站最近，從這裡走完 13 站，剛好接上帕拉丁山，最順。</dd>
+ <dt>為什麼建議從北側入口進？</dt><dd><b>順路：</b>離第 1 站最近，走完 13 站剛好接上帕拉丁山。<br><b>比較好懂：</b>這樣走會先到廣場西邊，元老院在這裡開會（第 3 站），共和時期的國庫也在這裡（第 5 站），是羅馬人決定國家大事的地方。再沿聖道往東，看皇帝們後來加蓋的大建築，像第 12 站的三個大拱、第 13 站的凱旋門。反過來走，會先看到最壯觀的，最後才知道這座廣場原本是做什麼用的。<br>這是我們的建議，不是官方規定，也不是照年代先後排的。廣場很多建築都重建過，不同年代的混在一起。</dd>
  <dt>廣場是單向的嗎？</dt><dd>不是，進去後可以自由走，也可以跳過不想看的站。1 到 13 是照語音排的建議順序。</dd>
  <dt>現場看得到站號嗎？</dt><dd>看不到，現場沒有號碼牌。站號是我們編的，只用在這張地圖和語音裡，請照卡片寫的建築樣子來找。</dd>
  <dt>在園區裡可以用 Google 地圖導航嗎？</dt><dd>不建議。園區有圍牆，Google 地圖可能叫你走出園區再繞回來，但一張票只能進一次，出去就不能再進來。請按地圖上的定位鈕，看著藍點沿線走。Google 地圖適合進場前用，帶你走到入口。</dd></dl></details>`;
@@ -235,7 +235,7 @@ else{
   }catch(e){off.textContent="沒存成功，請再按一次"}off.disabled=false};
 }
 // 有更新就跳提醒：跟其他地圖一樣，回到頁面時（或每 30 分鐘）看 version.json
-const BUILT="2026-12-28 16:45:57";let shown=false;
+const BUILT="2026-12-28 16:47:28";let shown=false;
 if(!DEMO&&location.protocol==="https:"){
  const check=()=>{if(shown||document.hidden)return;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
   if(!v||!v.built||v.built<=BUILT||shown)return;shown=true;const b=document.createElement("div");b.className="upd-bar";b.setAttribute("role","status");
