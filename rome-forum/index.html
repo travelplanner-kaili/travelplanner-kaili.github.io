@@ -49,6 +49,7 @@ h2{font-size:14px;margin:14px 2px 4px;color:var(--bt)}
 .li{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;text-align:left;padding:5px 4px;min-height:44px;border-radius:9px;line-height:1.3}
 .li:hover{background:var(--chip)}
 .li .m{margin-left:auto;flex:none;font-size:12.5px;color:var(--mute)}
+.li .in{margin-left:auto;flex:none;font-size:13px;font-weight:700;color:var(--bt);background:var(--card);border:1.5px solid var(--bt);border-radius:999px;padding:3px 10px;white-space:nowrap}.li .m+.in{margin-left:0}.li:hover .in{background:var(--brand);border-color:var(--brand);color:#fff}
 .no{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--pin);color:#fff;font-size:13px;font-weight:800}
 .no.p{background:var(--card);color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--mute)}
 .tg{display:inline-block;font-size:12px;font-weight:700;background:var(--hl);color:var(--bt);border-radius:8px;padding:1px 7px;margin:0 4px 4px 0}
@@ -154,10 +155,10 @@ const id=s=>`<div class="id">${pic(s.n)}<div class="sg">${(s.tags||[]).map(t=>`<
 function big(k){const a=A[k],d=$("#big");d.innerHTML=`<img src="img/${k}.jpg" alt="${nm(k).zh}"><button aria-label="關閉">✕</button><div><b>${nm(k).zh}</b>攝影：${a.by||"未註明"}｜授權：${a.lu?`<a href="${a.lu}" target="_blank" rel="noopener">${a.lic}</a>`:a.lic}｜<a href="${a.src}" target="_blank" rel="noopener">原圖（維基共享資源）</a>，已縮小</div>`;d.showModal()}
 $("#big").onclick=e=>{if(!e.target.closest("div"))$("#big").close()};
 const no=s=>`<span class="no${s.pal?" p":""}">${s.n}</span>`;
-const row=s=>`<button class="li" data-n="${s.n}">${no(s)}<span>${s.zh}</span>${s.tags?`<span class="m">${s.tags[0]}</span>`:""}</button>`;
+const row=s=>`<button class="li" data-n="${s.n}">${no(s)}<span>${s.zh}</span>${s.tags?`<span class="m">${s.tags[0]}</span>`:""}<span class="in">進入 ›</span></button>`;
 // 北側以外的入口（2026-12-28 kaili 要的）：怎麼走到第 1 站、多遠、路上先聽簡介、為什麼從第 1 站開始。理由都對照過配音稿
 const way=([t,how,m])=>`<div class="way"><b>${t}</b><dl><dt>怎麼走到第 1 站</dt><dd><ol>${how.map(x=>`<li>${Array.isArray(x)?mark(...x):x}</li>`).join("")}</ol><div class="see">${mark(1,"<b>第 1 站長這樣：</b>高台階上有一排六根很高的大理石柱，柱子後面嵌著一座教堂，教堂的門開在半空中。")}</div>地圖上的橘色虛線就是這段路，括號裡的站號用來對照地圖。</dd><dt>多遠</dt><dd>${m}</dd><dt>路上先聽簡介</dt><dd>語音第一集約 4 分鐘，講廣場的背景和整條路線，邊走邊聽就不無聊。簡介是站在北側入口講的，裡面說的左右邊先不用對。</dd></dl></div>`;
-// 站點清單只在選北側入口時出現（2026-12-28 kaili：要大家都從第 1 站開始）；其他入口走到第 1 站後按「我到第 1 站了」就接上
+// 站點清單只在選北側入口時出現（2026-12-28 kaili：要大家都從第 1 站開始）；其他入口走到後按「我到北側入口了」就跳到這一頁
 // 「先看這裡」第一次打開時展開（手機的清單也一起打開），之後收成一行
 let seenWhy=true;try{seenWhy=localStorage.getItem("forum-why")==="1";localStorage.setItem("forum-why","1")}catch(e){}
 // 兩個同層級的摺疊區塊（2026-12-28 kaili）：從第 1 站開始的理由／進場前先知道＋哪條路快
@@ -186,7 +187,7 @@ function list(){
   sacra:["從競技場這頭的 Via Sacra 進來",[[13,"背對競技場，沿石板路上坡，走到一座只有一個門洞的白色凱旋門（第 13 站）。"],[12,"從凱旋門旁邊過去，沿著大石板路一直<b>往下坡</b>走，不用轉彎。右手邊會看到三個很大的磚造拱（第 12 站）。"],[11,"繼續往下，<b>右手邊</b>會經過一棟圓形的磚造小神廟，有一扇古老的青銅大門，兩旁各有一根暗紅色柱子（第 11 站）。"],"再走約 70 公尺，<b>右手邊</b>就是第 1 站。"],`${far(M.sacra)}，不遠。先上一小段坡到凱旋門，之後都是下坡。`],
   gregorio:["從 Via di San Gregorio 30 號進來",["進門後先爬坡、上幾段樓梯，穿過帕拉丁山的紅磚遺址。這段岔路多，請跟著往 Foro Romano（古羅馬廣場）的指標，或按地圖上的定位鈕，對著橘色虛線走。",[13,"接上往下坡的寬路，一直走到一座只有一個門洞的白色凱旋門（第 13 站）。"],"在凱旋門前<b>左轉</b>，讓競技場在你背後，沿著大石板路<b>往下坡</b>走。",[11,"<b>右手邊</b>會經過一棟圓形的磚造小神廟，有一扇古老的青銅大門，兩旁各有一根暗紅色柱子（第 11 站）。"],"再走約 70 公尺，<b>右手邊</b>就是第 1 站。"],`${far(M.gregorio)}，前半段要爬坡。`]}[ent])}
  ${ent==="salara"?`<h2>古羅馬廣場</h2>${F.map(row).join("")}<h2>接著上帕拉丁山（目前沒有語音）</h2>${PL.map(row).join("")}`:""}
- ${ent==="salara"?"":`<button class="go" id="go1">我到第 1 站了，開始 →</button>`}`;
+ ${ent==="salara"?"":`<button class="go" id="go1">我到北側入口了，開始 →</button>`}`;
 }
 function detail(s){
  const i=S.indexOf(s),p=S[i-1],q=S[i+1];
@@ -207,7 +208,7 @@ document.addEventListener("click",e=>{
  const v=e.target.closest("[data-v]"),z=e.target.closest("[data-z]"),en=e.target.closest("[data-e]"),n=e.target.closest("[data-n]");
  if(v){sel=null;list();if(phone())panel.classList.add("shut");document.querySelectorAll(".ar.on").forEach(a=>a.classList.remove("on"));setView(v.dataset.v)}
  else if(z)zoom(+z.dataset.z);
- else if(e.target.closest("#go1")){ent="salara";seenWhy=seenPre=true;pick(1)}
+ else if(e.target.closest("#go1")){ent="salara";seenWhy=seenPre=true;view="all";pick(0)} // 2026-12-28 kaili：跳到北側那一頁（不直接進第 1 站），要讓大家都看到站點清單
  else if(en){if(moved)return;ent=en.dataset.e;sel=null;seenWhy=seenPre=true;list();body.scrollTop=0;panel.classList.remove("shut");document.querySelectorAll(".ar.on").forEach(a=>a.classList.remove("on"));fit(BOX[ent]||BOX[view])}
  else if(e.target.closest("#grab")){panel.classList.toggle("shut");if(!sel)fit(BOX[view])}
  else if(n&&!moved&&n.dataset.n!=="e"&&n.dataset.n!=="")pick(+n.dataset.n);
@@ -259,7 +260,7 @@ else{
   }catch(e){off.textContent="沒存成功，請再按一次"}off.disabled=false};
 }
 // 有更新就跳提醒：跟其他地圖一樣，回到頁面時（或每 30 分鐘）看 version.json
-const BUILT="2026-12-28 20:28:14";let shown=false;
+const BUILT="2026-12-28 20:30:47";let shown=false;
 if(!DEMO&&location.protocol==="https:"){
  const check=()=>{if(shown||document.hidden)return;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
   if(!v||!v.built||v.built<=BUILT||shown)return;shown=true;const b=document.createElement("div");b.className="upd-bar";b.setAttribute("role","status");
