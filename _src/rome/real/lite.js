@@ -18,7 +18,7 @@
   }
   function countListen(id, app) { const s = byId(id); if (!s) return; count("listen-" + id + "-" + place, "收聽：" + s.name); count("app-" + app.toLowerCase(), "用 " + app + " 聽"); }
   const START = `共 ${GUIDES.length} 集，點名稱看介紹。`;
-  let watch = null, me = null, inCity = false, dot = null, acc = null, drawn = "";
+  let halt = null, me = null, inCity = false, dot = null, acc = null, drawn = "";
 
   function render() {
     const rows = GUIDES.map(s => ({ s, d: inCity ? hav(me, s.ll) : null }));
@@ -36,32 +36,33 @@
   const all = () => view(GUIDES.map(s => s.ll), 16.5);
   const near = rows => view([me, rows[0].s.ll], 16.75);
 
-  function off(text) {
-    if (watch !== null) navigator.geolocation.clearWatch(watch);
-    watch = null; me = null; inCity = false; if (dot) dot.remove(); if (acc) acc.remove(); dot = acc = null;
+  /* finding, messages and 再試一次: shared/gps.js. The message stays under the blue button until the next tap */
+  function off(html) {
+    if (halt) halt(); halt = null; me = null; inCity = false; if (dot) dot.remove(); if (acc) acc.remove(); dot = acc = null;
     gps.classList.remove("wait"); zme.classList.remove("wait"); zme.setAttribute("aria-pressed", "false");
-    msg.textContent = text || START; render();
+    msg.innerHTML = html || START; render();
   }
   function locate() {
-    if (watch !== null) { if (inCity) near(render()); return; }   // already on: back to me and the nearest one
-    if (!navigator.geolocation) { msg.textContent = "這個瀏覽器不能定位，請用 Safari 或 Chrome 打開。"; return; }
-    count("gps", "按了找最近的導覽"); gps.classList.add("wait"); zme.classList.add("wait"); msg.textContent = "正在找你的位置…"; let first = true;
-    watch = navigator.geolocation.watchPosition(p => {
-      me = [p.coords.latitude, p.coords.longitude]; const km = hav(me, CITY.center) / 1000; inCity = km < CITY.farKm;
-      place = inCity ? "rome" : "away"; count("place-" + place, inCity ? "人在羅馬" : "人不在羅馬");
-      gps.classList.remove("wait"); zme.classList.remove("wait"); zme.setAttribute("aria-pressed", "true");
-      if (!inCity) { off(`你現在離羅馬約 ${Math.round(km).toLocaleString()} 公里。到了羅馬再按一次，就會依距離排列。`); return; }
-      if (!dot) { acc = L.circle(me, { radius: p.coords.accuracy, className: "me-acc", interactive: false }).addTo(map);
-        dot = L.marker(me, { icon: L.divIcon({ className: "me-dot", iconSize: [18, 18] }), interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(map); }
-      else { dot.setLatLng(me); acc.setLatLng(me).setRadius(p.coords.accuracy); }
-      msg.textContent = "由近到遠排列，距離是估算。"; const rows = render();
-      if (first) { first = false; ul.scrollTop = 0; near(rows); }
-    }, e => {
-      if (me && e.code !== 1) return;   // a short gap in the signal: keep the last place
-      if (e.code === 1) count("gps-denied", "沒有允許定位");
-      off(e.code === 1 ? "沒有拿到定位權限。請在瀏覽器設定裡允許「位置」，再按一次。" : "暫時抓不到位置，請到空曠一點的地方再試一次。");
-    }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
+    if (inCity) { near(render()); return; }   // already on: back to me and the nearest one
+    off(); count("gps", "按了找最近的導覽"); gps.classList.add("wait"); zme.classList.add("wait"); let first = true;
+    halt = seekMe({
+      say(html, retry) { msg.innerHTML = html + (retry ? GPS_AGAIN : ""); render(); },
+      fail(code) { if (code === 1) count("gps-denied", "沒有允許定位"); off(); },
+      ok(p) {
+        me = [p.coords.latitude, p.coords.longitude]; const km = hav(me, CITY.center) / 1000; inCity = km < CITY.farKm;
+        place = inCity ? "rome" : "away"; count("place-" + place, inCity ? "人在羅馬" : "人不在羅馬");
+        gps.classList.remove("wait"); zme.classList.remove("wait"); zme.setAttribute("aria-pressed", "true");
+        if (!inCity) { off(gpsAway(km, "羅馬").replace("就會看到藍點", "就會依距離排列") + GPS_AGAIN); return; }
+        if (!dot) { acc = L.circle(me, { radius: p.coords.accuracy, className: "me-acc", interactive: false }).addTo(map);
+          dot = L.marker(me, { icon: L.divIcon({ className: "me-dot", iconSize: [18, 18] }), interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(map); }
+        else { dot.setLatLng(me); acc.setLatLng(me).setRadius(p.coords.accuracy); }
+        msg.textContent = "由近到遠排列，距離是估算。"; const rows = render();
+        if (first) { first = false; ul.scrollTop = 0; near(rows); }
+      }
+    });
   }
+  const againCss = document.createElement("style"); againCss.textContent = GPS_AGAIN_CSS; document.head.append(againCss);
+  msg.addEventListener("click", e => { if (e.target.closest(".gps-again")) locate(); });
   gps.addEventListener("click", locate); zme.addEventListener("click", locate);
   zme.setAttribute("aria-label", "找離我最近的導覽"); zme.title = "找離我最近的導覽";
   ul.addEventListener("click", e => { const b = e.target.closest(".aud-open"); if (!b) return; view([byId(b.dataset.id).ll], 16.5); openSpot(b.dataset.id); });

@@ -228,16 +228,26 @@ function drawMini() {
   });
   allB = L.latLngBounds(all.map(id => [SPOTS[id].lat, SPOTS[id].lon]));
   LM.fitBounds(allB, { paddingTopLeft: [16, 16], paddingBottomRight: [90, 16], animate: false });
+  /* 我的位置：找、提示、再試一次都用 shared/gps.js；找到一次就停，不一直追蹤 */
+  let halt = null; const gpsBtn = on => $(".mctl .gps").classList.toggle("wait", on), endGps = () => { if (halt) halt(); halt = null; gpsBtn(false); };
+  const say = gpsBox(() => findIt(), endGps);
+  function findIt() {
+    endGps(); gpsBtn(true);
+    halt = seekMe({ say, fail: endGps, ok(p) {
+      endGps(); const ll = L.latLng(p.coords.latitude, p.coords.longitude), km = ll.distanceTo([41.8986, 12.4769]) / 1000;
+      if (km > 25) { say(gpsAway(km, "羅馬"), true); return; }
+      say(""); if (gpsL) gpsL.remove();
+      gpsL = L.layerGroup([L.circle(ll, { radius: p.coords.accuracy, color: "#2F7DE1", weight: 1, fillOpacity: .12, interactive: false }), L.circleMarker(ll, { radius: 7, color: "#fff", weight: 2.5, fillColor: "#2F7DE1", fillOpacity: 1, interactive: false })]).addTo(LM);
+      LM.setView(ll, 16);
+    } });
+  }
   const Ctl = L.Control.extend({ options: { position: "bottomright" }, onAdd() {
     const d = L.DomUtil.create("div", "mctl");
     d.innerHTML = `<button type="button" data-z="1" aria-label="放大" title="放大">＋</button><button type="button" data-z="-1" aria-label="縮小" title="縮小">－</button><button type="button" class="gps" aria-label="我的位置" title="我的位置"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5" stroke="currentColor" stroke-width="2"/></svg></button>`;
     L.DomEvent.disableClickPropagation(d);
-    d.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.z) LM.setZoom(LM.getZoom() + +b.dataset.z); else { b.classList.add("wait"); LM.locate({ setView: true, maxZoom: 16 }); } });
+    d.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.z) LM.setZoom(LM.getZoom() + +b.dataset.z); else findIt(); });
     return d; } });
   new Ctl().addTo(LM);
-  LM.on("locationfound", e => { $(".mctl .gps").classList.remove("wait"); if (gpsL) gpsL.remove();
-    gpsL = L.layerGroup([L.circle(e.latlng, { radius: e.accuracy, color: "#2F7DE1", weight: 1, fillOpacity: .12, interactive: false }), L.circleMarker(e.latlng, { radius: 7, color: "#fff", weight: 2.5, fillColor: "#2F7DE1", fillOpacity: 1, interactive: false })]).addTo(LM); });
-  LM.on("locationerror", () => { const b = $(".mctl .gps"); b.classList.remove("wait"); b.title = "無法取得你的位置（請允許定位）"; b.classList.add("err"); setTimeout(() => b.classList.remove("err"), 2500); });
   LM.on("zoomend moveend", declutter);
   LM.on("click", () => spClose());   // 點地圖空白處關掉景點選單
   dimDots(false); romeData();

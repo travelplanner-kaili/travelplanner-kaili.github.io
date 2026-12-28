@@ -1187,29 +1187,26 @@ offlineSave({ store: CITY.key.split("-")[0] + "-offline", files: [OFFMAP], fonts
 })();
 /* ---- 我在哪: blue dot from the phone's location (asks permission the first time; works once the map is on https or opened as a file) ---- */
 (() => {
-  const btn = document.getElementById("z-me"); let watch = null, dot = null, acc = null, first = true;
+  const btn = document.getElementById("z-me"); let halt = null, dot = null, acc = null, first = true;   // finding, messages and 再試一次: shared/gps.js
   const CENTER = CITY.center, FAR = CITY.farKm;
-  const say = msg => { const t = toastEl(); t.hidden = false; t.textContent = msg; setTimeout(() => { t.hidden = true; }, 6000); };
-  const stop = () => { if (watch !== null) navigator.geolocation.clearWatch(watch); watch = null; if (dot) dot.remove(); if (acc) acc.remove(); dot = acc = null; btn.setAttribute("aria-pressed", "false"); btn.classList.remove("wait"); };
-  btn.addEventListener("click", () => {
-    // already on: tap = bring the dot back to the middle; if it is already there (or you are far from Lucca), tap = turn off
-    if (watch !== null) {
-      if (dot) { const me = dot.getLatLng(), c = map.getCenter(), here = [me.lat, me.lng];
-        if (hav(here, CENTER) < FAR * 1000 && hav(here, [c.lat, c.lng]) > 30) { map.setView(me, Math.max(map.getZoom(), 17)); return; } }
-      stop(); return;
-    }
-    if (!navigator.geolocation) { say("這個瀏覽器不能定位。"); return; }
-    first = true; btn.classList.add("wait"); btn.setAttribute("aria-pressed", "true");
-    watch = navigator.geolocation.watchPosition(p => {
-      const ll = [p.coords.latitude, p.coords.longitude]; btn.classList.remove("wait");
+  const off = () => { if (halt) halt(); halt = null; if (dot) dot.remove(); if (acc) acc.remove(); dot = acc = null; btn.setAttribute("aria-pressed", "false"); btn.classList.remove("wait"); };
+  const say = gpsBox(() => start(), () => { if (!dot) off(); });
+  function start() {
+    off(); first = true; btn.classList.add("wait"); btn.setAttribute("aria-pressed", "true");
+    halt = seekMe({ say, fail: off, ok(p) {
+      const ll = [p.coords.latitude, p.coords.longitude], km = hav(ll, CENTER) / 1000; btn.classList.remove("wait");
+      if (first && km >= FAR) { off(); say(gpsAway(km, CITY.name), true); return; }
       if (!dot) { acc = L.circle(ll, { radius: p.coords.accuracy, className: "me-acc", interactive: false }).addTo(map);
         dot = L.marker(ll, { icon: L.divIcon({ className: "me-dot", iconSize: [18, 18] }), interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(map); }
       else { dot.setLatLng(ll); acc.setLatLng(ll).setRadius(p.coords.accuracy); }
-      if (first) { first = false; const km = hav(ll, CENTER) / 1000;
-        if (km < FAR) map.setView(ll, Math.max(map.getZoom(), 17));
-        else say("已開啟定位：你現在離" + CITY.name + "約 " + Math.round(km).toLocaleString() + " 公里，到了" + CITY.name + "就會在地圖上看到藍點。再按一次可以關掉。"); }
-    }, err => { stop(); say(err.code === 1 ? "沒有拿到定位權限：請在瀏覽器網址列左邊的設定裡允許「位置」，再按一次。" : "暫時抓不到位置，請到空曠一點的地方再試一次。"); },
-    { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
+      if (first) { first = false; say(""); map.setView(ll, Math.max(map.getZoom(), 17)); }
+    } });
+  }
+  btn.addEventListener("click", () => {
+    // already on: tap = bring the dot back to the middle; if it is already there, tap = turn off. Still looking: tap = start again
+    if (!dot) { start(); return; }
+    const me = dot.getLatLng(), c = map.getCenter(), here = [me.lat, me.lng];
+    if (hav(here, CENTER) < FAR * 1000 && hav(here, [c.lat, c.lng]) > 30) map.setView(me, Math.max(map.getZoom(), 17)); else { off(); say(""); }
   });
 })();
 /* ---- zoom buttons, full screen, names-only ---- */

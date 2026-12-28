@@ -1657,7 +1657,7 @@ function compactLabel(vals, prefix) {   // vals: the 7 day values, Monday first
   return prefix + main.v + (merged.length ? "（" + merged.map(x => dayRuns(x.days.sort((p, q) => p - q)) + x.t).join("；") + "）" : "");
 }
 
-const MAP_UPDATED = "2026-12-28 16:12";   // shown in the paste box; links carry it so an older map can warn
+const MAP_UPDATED = "2026-12-28 21:18";   // shown in the paste box; links carry it so an older map can warn
 const OFFMAP_VER = {"rome": "8067a3ee", "lucca": "fd0f06a1", "venice": "f6ac8596"};
 /* ==== 離線（2026-12-28 她定的規則：每張地圖都要有「存起來離線用」）====
    底圖的圖磚（Esri）規定不能整批預先下載，所以離線的街道圖是自己畫的：<城市>/offline-map.json（shared/make_offline.py 用開放圖資做的），
@@ -1760,6 +1760,50 @@ function offlineSave(o) {
     say(fail ? (total > 3 ? "有 " + fail + " 個沒下載到，請再按一次" : "沒有下載成功，請確認網路後再按一次") : DONE, !fail); lock(false); setTimeout(() => says.forEach(x => x.parentNode.classList.remove("off-on")), 5000);   // rome-art on a phone: the message lies over the tabs, so take it away again
   }));
 }
+/* ==== 我在哪：找位置的共用做法（2026-12-28 她：「GPS說正在找我就關掉了」）====
+   找的時候提示一直留著；GPS 找不到就改用 Wi-Fi／基地台再找一次；還是不行就寫出原因、怎麼做，附「再試一次」。
+   位置只在這支手機裡計算，不會送出去。
+   seekMe({ say(html, retry), ok(position), fail(code) }) → 回傳 stop()。fail 的 code：1 沒權限、2／3 找不到、0 瀏覽器沒回應或不能定位 */
+function seekMe(o) {
+  const UA = navigator.userAgent, ios = /iPhone|iPad/.test(UA), droid = /Android/.test(UA);
+  const inApp = /Line\/|FBAN|FBAV|Instagram/i.test(UA) ? "<br>你是從 LINE、臉書這類 App 裡打開的，那裡常常不能定位，請改用 Safari 或 Chrome 打開。" : "";
+  const how = ios ? "iPhone：打開「設定 → 隱私權與安全性 → 定位服務」，確認有開，再找到你用的瀏覽器（Safari 是「Safari 網站」），選「使用 App 期間」。"
+    : droid ? "Android：先確認手機的「定位」有開，再點網址列左邊的圖示 → 權限 → 位置 → 允許。"
+    : "電腦：點網址列左邊的圖示，把「位置」改成允許。Windows 還要打開「設定 → 隱私權與安全性 → 位置」。";
+  let id = null, turn = 0, timer = 0, found = false;
+  const stop = () => { turn++; clearTimeout(timer); if (id !== null) navigator.geolocation.clearWatch(id); id = null; };
+  const fail = (code, html) => { stop(); o.fail(code); o.say(html + inApp, true); };
+  if (!navigator.geolocation) { fail(0, "<b>這個瀏覽器不能定位。</b><br>請用 Safari 或 Chrome 打開這個網頁。"); return stop; }
+  const look = precise => {
+    stop(); const mine = turn;
+    timer = setTimeout(() => {
+      o.say("<b>還在找你的位置…</b><br>如果有跳出詢問，請按「允許」。在室內或高牆旁會比較慢。");
+      timer = setTimeout(() => fail(0, "<b>還是沒有找到你的位置。</b><br>瀏覽器一直沒有回應。" + how), 50000);
+    }, 10000);
+    id = navigator.geolocation.watchPosition(p => { if (mine !== turn) return; clearTimeout(timer); found = true; o.ok(p); }, e => {
+      if (mine !== turn || (found && e.code !== 1)) return;   // a short gap in the signal: keep the last place
+      if (e.code === 1) fail(1, "<b>沒有定位權限，所以找不到你。</b><br>" + how);
+      else if (precise) { o.say("<b>還在找你的位置…</b><br>GPS 訊號弱，換另一種方式再找一次。"); look(false); }
+      else fail(e.code, "<b>這次沒有找到你的位置。</b><br>請走到空曠一點、離高牆遠一點的地方再試。" + (ios || droid ? "也請確認手機的定位有打開。" : how));
+    }, { enableHighAccuracy: precise, maximumAge: precise ? 10000 : 120000, timeout: precise ? 25000 : 20000 });
+  };
+  o.say("<b>正在找你的位置…</b><br>如果跳出詢問，請按「允許」。");
+  look(true);
+  return stop;
+}
+/* 人不在這座城市時的說明 */
+const gpsAway = (km, name) => "<b>有找到你，但你現在不在" + name + "。</b><br>你離" + name + "約 " + Math.round(km).toLocaleString() + " 公里。定位功能是正常的，到了" + name + "再按一次，就會看到藍點。";
+/* 畫面下方的定位提示：不會自己消失，按 ✕ 才關。box(html, retry) 顯示、box("") 收起 */
+function gpsBox(again, close) {
+  const el = document.createElement("div"); el.hidden = true; el.setAttribute("role", "status"); el.id = "gps-say";
+  const st = document.createElement("style");
+  st.textContent = "#gps-say{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3001;box-sizing:border-box;width:max-content;max-width:min(92vw,480px);display:flex;align-items:flex-start;gap:6px;background:#fff;color:#222;border:1.5px solid #1D5FBF;border-radius:12px;padding:10px 4px 10px 14px;font-size:15px;line-height:1.55;box-shadow:0 6px 20px rgba(0,0,0,.28)}#gps-say[hidden]{display:none}#gps-say>div{flex:1}#gps-say>button{flex:none;border:0;background:none;color:inherit;width:44px;height:40px;margin-top:-6px;font-size:16px;cursor:pointer}@media(prefers-color-scheme:dark){#gps-say{background:#262421;color:#f0ece6;border-color:#7FB0F5}}" + GPS_AGAIN_CSS;
+  document.head.append(st); el.innerHTML = '<div></div><button type="button" aria-label="關閉">✕</button>'; document.body.append(el);
+  el.addEventListener("click", e => { if (e.target.closest(".gps-again")) again(); else if (e.target.closest("[aria-label]")) { el.hidden = true; close(); } });
+  return (html, retry) => { el.hidden = !html; el.firstChild.innerHTML = html ? html + (retry ? GPS_AGAIN : "") : ""; };
+}
+const GPS_AGAIN = '<br><button type="button" class="gps-again">再試一次</button>';
+const GPS_AGAIN_CSS = ".gps-again{margin:7px 0 1px;border:0;border-radius:999px;background:#1D5FBF;color:#fff;font-family:inherit;font-size:15px;font-weight:700;padding:6px 16px;min-height:40px;cursor:pointer}";
 const CITY = {"key": "rome-audio", "name": "羅馬", "title": "羅馬語音導覽", "center": [41.8986, 12.4823], "farKm": 30, "bounds": [[41.889, 12.462], [41.91, 12.5]], "homeSpot": "gioacchino", "homeZoom": 15.25, "unitM": 2.1993, "river": [[41.923, 12.466801], [41.918, 12.468999], [41.914, 12.470499], [41.910001, 12.4724], [41.906501, 12.4741], [41.904001, 12.472801], [41.9024, 12.470499], [41.901599, 12.466801], [41.900501, 12.464801], [41.8985, 12.463399], [41.8955, 12.465701], [41.8925, 12.470499], [41.8913, 12.473999], [41.890499, 12.476999], [41.8893, 12.479301], [41.8862, 12.4795], [41.883, 12.477801], [41.8805, 12.474201], [41.877999, 12.4718], [41.876, 12.47], [41.8735, 12.468999]], "riverLabel": {"ll": [41.8975, 12.46], "text": "台伯河 Tevere"}, "wall": null, "streets": [], "days": [{"k": "d1", "date": "", "wd": 0}], "tourSpots": [], "hideSpot": "", "demo": []};
 CITY.unWalk = true;   // 待選景點 lists the City Walks (rome_extra.js); the 我的行程 tour says so
 CITY.tourExtra = [
@@ -3670,7 +3714,7 @@ const USAGE_CODE = "";
   }
   function countListen(id, app) { const s = byId(id); if (!s) return; count("listen-" + id + "-" + place, "收聽：" + s.name); count("app-" + app.toLowerCase(), "用 " + app + " 聽"); }
   const START = `共 ${GUIDES.length} 集，點名稱看介紹。`;
-  let watch = null, me = null, inCity = false, dot = null, acc = null, drawn = "";
+  let halt = null, me = null, inCity = false, dot = null, acc = null, drawn = "";
 
   function render() {
     const rows = GUIDES.map(s => ({ s, d: inCity ? hav(me, s.ll) : null }));
@@ -3688,32 +3732,33 @@ const USAGE_CODE = "";
   const all = () => view(GUIDES.map(s => s.ll), 16.5);
   const near = rows => view([me, rows[0].s.ll], 16.75);
 
-  function off(text) {
-    if (watch !== null) navigator.geolocation.clearWatch(watch);
-    watch = null; me = null; inCity = false; if (dot) dot.remove(); if (acc) acc.remove(); dot = acc = null;
+  /* finding, messages and 再試一次: shared/gps.js. The message stays under the blue button until the next tap */
+  function off(html) {
+    if (halt) halt(); halt = null; me = null; inCity = false; if (dot) dot.remove(); if (acc) acc.remove(); dot = acc = null;
     gps.classList.remove("wait"); zme.classList.remove("wait"); zme.setAttribute("aria-pressed", "false");
-    msg.textContent = text || START; render();
+    msg.innerHTML = html || START; render();
   }
   function locate() {
-    if (watch !== null) { if (inCity) near(render()); return; }   // already on: back to me and the nearest one
-    if (!navigator.geolocation) { msg.textContent = "這個瀏覽器不能定位，請用 Safari 或 Chrome 打開。"; return; }
-    count("gps", "按了找最近的導覽"); gps.classList.add("wait"); zme.classList.add("wait"); msg.textContent = "正在找你的位置…"; let first = true;
-    watch = navigator.geolocation.watchPosition(p => {
-      me = [p.coords.latitude, p.coords.longitude]; const km = hav(me, CITY.center) / 1000; inCity = km < CITY.farKm;
-      place = inCity ? "rome" : "away"; count("place-" + place, inCity ? "人在羅馬" : "人不在羅馬");
-      gps.classList.remove("wait"); zme.classList.remove("wait"); zme.setAttribute("aria-pressed", "true");
-      if (!inCity) { off(`你現在離羅馬約 ${Math.round(km).toLocaleString()} 公里。到了羅馬再按一次，就會依距離排列。`); return; }
-      if (!dot) { acc = L.circle(me, { radius: p.coords.accuracy, className: "me-acc", interactive: false }).addTo(map);
-        dot = L.marker(me, { icon: L.divIcon({ className: "me-dot", iconSize: [18, 18] }), interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(map); }
-      else { dot.setLatLng(me); acc.setLatLng(me).setRadius(p.coords.accuracy); }
-      msg.textContent = "由近到遠排列，距離是估算。"; const rows = render();
-      if (first) { first = false; ul.scrollTop = 0; near(rows); }
-    }, e => {
-      if (me && e.code !== 1) return;   // a short gap in the signal: keep the last place
-      if (e.code === 1) count("gps-denied", "沒有允許定位");
-      off(e.code === 1 ? "沒有拿到定位權限。請在瀏覽器設定裡允許「位置」，再按一次。" : "暫時抓不到位置，請到空曠一點的地方再試一次。");
-    }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
+    if (inCity) { near(render()); return; }   // already on: back to me and the nearest one
+    off(); count("gps", "按了找最近的導覽"); gps.classList.add("wait"); zme.classList.add("wait"); let first = true;
+    halt = seekMe({
+      say(html, retry) { msg.innerHTML = html + (retry ? GPS_AGAIN : ""); render(); },
+      fail(code) { if (code === 1) count("gps-denied", "沒有允許定位"); off(); },
+      ok(p) {
+        me = [p.coords.latitude, p.coords.longitude]; const km = hav(me, CITY.center) / 1000; inCity = km < CITY.farKm;
+        place = inCity ? "rome" : "away"; count("place-" + place, inCity ? "人在羅馬" : "人不在羅馬");
+        gps.classList.remove("wait"); zme.classList.remove("wait"); zme.setAttribute("aria-pressed", "true");
+        if (!inCity) { off(gpsAway(km, "羅馬").replace("就會看到藍點", "就會依距離排列") + GPS_AGAIN); return; }
+        if (!dot) { acc = L.circle(me, { radius: p.coords.accuracy, className: "me-acc", interactive: false }).addTo(map);
+          dot = L.marker(me, { icon: L.divIcon({ className: "me-dot", iconSize: [18, 18] }), interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(map); }
+        else { dot.setLatLng(me); acc.setLatLng(me).setRadius(p.coords.accuracy); }
+        msg.textContent = "由近到遠排列，距離是估算。"; const rows = render();
+        if (first) { first = false; ul.scrollTop = 0; near(rows); }
+      }
+    });
   }
+  const againCss = document.createElement("style"); againCss.textContent = GPS_AGAIN_CSS; document.head.append(againCss);
+  msg.addEventListener("click", e => { if (e.target.closest(".gps-again")) locate(); });
   gps.addEventListener("click", locate); zme.addEventListener("click", locate);
   zme.setAttribute("aria-label", "找離我最近的導覽"); zme.title = "找離我最近的導覽";
   ul.addEventListener("click", e => { const b = e.target.closest(".aud-open"); if (!b) return; view([byId(b.dataset.id).ll], 16.5); openSpot(b.dataset.id); });

@@ -579,7 +579,7 @@ import os
 _repo = os.path.normpath(os.path.join(os.path.dirname(os.path.realpath(__file__)), '..', '..', '..')) + '/'
 # 離線街道圖的版本：檔案有換，按鈕旁會請人再存一次
 OFFMAP_VER = {c: _hl.md5(open(_repo + c + '/offline-map.json', 'rb').read()).hexdigest()[:8] for c in ('rome', 'lucca', 'venice')}
-engine = 'const OFFMAP_VER = ' + json.dumps(OFFMAP_VER) + ';\n' + open(_repo + '_src/shared/offline.js', encoding='utf8').read() + engine
+engine = 'const OFFMAP_VER = ' + json.dumps(OFFMAP_VER) + ';\n' + open(_repo + '_src/shared/offline.js', encoding='utf8').read() + open(_repo + '_src/shared/gps.js', encoding='utf8').read() + engine
 engine = 'const MAP_UPDATED = "' + MAP_UPDATED + '";   // shown in the paste box; links carry it so an older map can warn\n' + engine
 out = f'''<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark">
 <title>盧卡古城景點地圖（真地圖版）</title>
