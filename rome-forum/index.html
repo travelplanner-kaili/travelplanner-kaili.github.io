@@ -168,15 +168,15 @@ function list(){
  grab.textContent=ent==="salara"?"站點清單":"先走到第 1 站";grab.parentNode.classList.remove("st");
  // 歸類（2026-12-28 kaili：看內容自己歸類）：第 1 個＝進來之後怎麼走，第 2 個＝還沒進門要知道、要準備的。同一件事只寫一次，入口卡片不重複
  const why=`<details class="why" ${seenWhy?"":"open"}><summary>不管你在哪個入口，都先進來，從園內小路走回第 1 站</summary><dl>
- <dt>為什麼要從第 1 站開始？</dt><dd>語音是一站接一站講的，每站最後會帶你走到下一站，「左手邊、右手邊」也是照這個方向說的。從中間開始聽，方向會對不上。第 1 站也會先教你看懂以前的地面有多高，後面幾站會用到。</dd>
+ <dt>可以從中間的站開始聽嗎？</dt><dd>不建議。語音是一站接一站講的，每站最後會帶你走到下一站，「左手邊、右手邊」也是照這個方向說的。從中間開始聽，方向會對不上。第 1 站也會先教你看懂以前的地面有多高，後面幾站會用到。</dd>
  <dt>走園內的路快，還是從外面繞快？</dt><dd>三個入口都是<b>走園內比較快</b>，不用從外面繞：<ul>${[["tulliano","西側"],["sacra","東側"],["gregorio","南側"]].map(([e,t])=>`<li><b>${t}入口</b>：走園內約 ${min(M[e])} 分鐘，從外面繞約 ${min(M.round[e])} 分鐘${e==="gregorio"?"。園內前半段要爬坡":""}。</li>`).join("")}<li><b>北側入口</b>（建議）：下坡約 ${min(S[0].m)} 分鐘就到第 1 站。</li></ul>點下面的入口，看每一步怎麼走。</dd>
- <dt>在園區裡可以用 Google 地圖導航嗎？</dt><dd>不建議。園區有圍牆，Google 地圖可能叫你走出園區再繞回來，但一張票只能進一次，出去就不能再進來。請按地圖上的定位鈕，看著藍點沿線走。Google 地圖適合進場前用，帶你走到入口。</dd>
+ <dt>在園區裡可以用 Google 地圖導航嗎？</dt><dd>不建議。園區有圍牆，Google 地圖可能叫你走出園區再繞回來，出去後不一定能再進來。請按地圖上的定位鈕，看著藍點沿線走。Google 地圖適合進場前用，帶你走到入口。</dd>
  <dt>現場看得到站號嗎？</dt><dd>看不到，現場沒有號碼牌。站號是我們編的，只用在這張地圖和語音裡。請對照卡片上的${Object.keys(A).length?"照片和":""}牌子文字來找。<br>牌子是義大利文和英文並列，沒有中文。文字抄自 <a href="https://www.hmdb.org/" target="_blank" rel="noopener">HMDB</a> 上 2013 到 2025 年拍的現場照片紀錄，牌子可能換過，所以先認建築，再看牌子。</dd>
  <dt>圖上的路走不通怎麼辦？</dt><dd>路線是照地圖資料畫的，現場如果有圍欄或施工，以現場指標為準。</dd></dl></details>
- <details class="why" data-w="1" ${seenPre?"":"open"}><summary>進場前先知道：票只能進一次、開放時間</summary><dl>
- <dt>票和開放時間</dt><dd><ul><li>一張票只能進一次，出了園區就不能再進來。</li><li>冬季到 2027/2/28：09:00–16:30，15:30 最後入場。</li><li>「SUPER 區」要 Forum Pass SUPER 或 Full Experience 票，09:30 開，關門前一小時停止進入，人多會暫停。</li></ul></dd>
+ <details class="why" data-w="1" ${seenPre?"":"open"}><summary>進場前先知道：最後入場時間、票能進幾次</summary><dl>
+ <dt>時間和票</dt><dd><ul><li><b>最後入場比關門早。</b>開放到幾點，不代表那時候還進得去。不同季節的開放和最後入場時間也不一樣。</li><li><b>票能進幾次，看票種和當時的規定。</b>出園前先確認你的票還能不能再進來。</li><li><b>「SUPER 區」要買含 SUPER 的票</b>，開放時間比較短，人多會暫停進入。</li></ul>義大利的規定常常改，出發前請上官網確認：<a href="https://colosseo.it/en/opening-times-and-tickets/" target="_blank" rel="noopener">競技場考古公園官網（英文）↗</a></dd>
  <dt>出發前先存好</dt><dd>在 Wi-Fi 下按「存起來離線用」，沒網路也能看圖、看照片、定位。語音不包含在內，要另外下載。</dd>
- <dt>為什麼建議從北側入口進？</dt><dd><b>順路：</b>離第 1 站最近，走完 13 站剛好接上帕拉丁山。<br><b>比較好懂：</b>這樣走會先到廣場西邊，元老院在這裡開會（第 3 站），共和時期的國庫也在這裡（第 5 站），是羅馬人決定國家大事的地方。再沿聖道往東，看皇帝們後來加蓋的大建築，像第 12 站的三個大拱、第 13 站的凱旋門。反過來走，會先看到最壯觀的，最後才知道這座廣場原本是做什麼用的。<br>這是我們的建議，不是官方規定，也不是照年代先後排的。廣場很多建築都重建過，不同年代的混在一起。</dd>
+ <dt>四個入口，選哪一個？</dt><dd>建議選<b>北側</b>。<br><b>順路：</b>離第 1 站最近，走完廣場剛好接上帕拉丁山。<br><b>比較好懂：</b>先看廣場原本的用途，羅馬人在這裡開會、決定國家大事；再看皇帝們後來怎麼把它蓋成展示功績的地方；最後上帕拉丁山，看皇帝住的地方。反過來走，會先看到結果，最後才知道這座廣場原本是做什麼用的。<br>這是我們的建議，不是官方規定，也不是照年代先後排的。廣場很多建築都重建過，不同年代的混在一起。</dd>
  <dt>廣場是單向的嗎？</dt><dd>不是，進去後可以自由走，也可以跳過不想看的站。1 到 13 是照語音排的建議順序。</dd></dl></details>`;
  const far=m=>`約 ${r10(m)} 公尺、${min(m)} 分鐘`;
  body.innerHTML=why+`<div class="ent" role="group" aria-label="從哪個入口進來">${[["salara","北側","建議"],["tulliano","西側","卡比托利歐"],["sacra","東側","競技場"],["gregorio","南側","帕拉丁山"]].map(([e,a,c])=>`<button data-e="${e}" class="${ent===e?"on":""}" aria-pressed="${ent===e}">${a}<small>${c}</small></button>`).join("")}</div>
@@ -259,7 +259,7 @@ else{
   }catch(e){off.textContent="沒存成功，請再按一次"}off.disabled=false};
 }
 // 有更新就跳提醒：跟其他地圖一樣，回到頁面時（或每 30 分鐘）看 version.json
-const BUILT="2026-12-28 20:18:17";let shown=false;
+const BUILT="2026-12-28 20:28:14";let shown=false;
 if(!DEMO&&location.protocol==="https:"){
  const check=()=>{if(shown||document.hidden)return;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
   if(!v||!v.built||v.built<=BUILT||shown)return;shown=true;const b=document.createElement("div");b.className="upd-bar";b.setAttribute("role","status");
