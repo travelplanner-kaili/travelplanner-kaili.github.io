@@ -26,8 +26,8 @@ h1{font-size:17px;margin:0;flex:1;white-space:nowrap}
 main{flex:1;min-height:0;position:relative;display:flex}
 #map{flex:1;min-width:0;position:relative;overflow:hidden;background:var(--gnd);touch-action:none;user-select:none;-webkit-user-select:none}
 #map svg{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
-#panel{background:var(--card);border-right:1px solid var(--line);width:380px;flex:none;display:flex;flex-direction:column;min-height:0;order:-1}
-#grab{display:none}#bar{flex:none;display:flex;align-items:center;justify-content:flex-end;padding:8px 12px 0}
+#panel{background:var(--card);border-right:1px solid var(--line);width:clamp(380px,42vw,580px);flex:none;display:flex;flex-direction:column;min-height:0;order:-1}
+#grab{display:none}@media(min-width:761px){#foot:not(:has(.go)){display:none}}#bar{flex:none;display:flex;align-items:center;justify-content:flex-end;padding:8px 12px 0}
 #off{border:1.5px solid var(--bt);background:none;color:var(--bt);border-radius:999px;font-size:13px;font-weight:700;padding:4px 12px;white-space:nowrap}#off:disabled{opacity:.7;cursor:default}
 .upd-bar{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:10px;background:#2b2620;color:#fbf8f2;padding:8px 10px 8px 16px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.35)}.upd-bar button{border:0;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;background:#c0562f;color:#fff}.upd-bar .upd-x{background:none;padding:6px 8px}
 #body{overflow:auto;flex:1;padding:10px 12px 24px;overscroll-behavior:contain}
@@ -44,8 +44,8 @@ main{flex:1;min-height:0;position:relative;display:flex}
 .way{margin:0 2px 10px;font-size:14px}.way>b{font-size:15px}.way dl{margin:2px 0}.way dt{margin-top:6px}
 .way ol{margin:2px 0 6px;padding-left:22px}.way li{margin:3px 0}.see{margin:0 0 6px;padding:7px 10px;border-radius:9px;background:var(--hl)}
 /* 最下面的大按鈕放在捲動區外面，才不會蓋住字（2026-12-28） */
-#foot{flex:none;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
-.go{display:block;width:100%;min-height:48px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-size:16px;font-weight:800}
+#foot{flex:none;display:flex;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.go{display:block;flex:1;min-height:48px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-size:16px;font-weight:800}
 .why{border:0;margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--hl)}.why summary{min-height:0;font-size:15px;color:var(--bt)}.why ul{margin:2px 0;padding-left:20px}.why dl{margin:4px 0 2px}.why dt{margin-top:8px;color:var(--ink)}.why a{color:var(--bt)}.gm{display:inline-block;margin:4px 0;color:var(--bt);font-weight:700}
 .tip{font-size:14px;margin:0 2px 10px;color:var(--mute)}.tip b{color:var(--ink)}
 h2{font-size:14px;margin:14px 2px 4px;color:var(--bt)}
@@ -65,11 +65,12 @@ dd ul{margin:0;padding-left:20px}
 .nx b{color:var(--bt);display:block;font-size:13px}
 details{border-top:1px solid var(--line);margin-top:12px;padding-top:8px;font-size:14px}summary{cursor:pointer;font-weight:700;min-height:32px}details ul{margin:4px 0;padding-left:20px}
 @media(max-width:760px){
- header{padding:6px 10px}h1{font-size:16px}.seg button{padding:0 9px}
- #panel{position:absolute;left:0;right:0;bottom:0;width:auto;z-index:5;border:0;border-radius:16px 16px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.25);max-height:62%}
- #bar{padding:0 12px}#grab{display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;min-height:44px;font-weight:700;font-size:15px;flex:1;min-width:0}#bar.st #off{display:none}
- #panel.shut #body,#panel.shut #foot{display:none}
- #body{padding:0 12px 18px}
+ header{padding:6px 10px;min-height:48px}h1{font-size:16px}.seg button{padding:0 9px}
+ #panel{position:absolute;left:0;right:0;top:0;bottom:0;width:auto;z-index:5;border:0}#panel.shut{top:auto}
+ #bar{padding:8px 14px 0}#bar.st{display:none}
+ #grab{display:block;flex:1;min-height:48px;border:1.5px solid var(--bt);border-radius:12px;background:none;color:var(--bt);font-size:16px;font-weight:800;white-space:nowrap}.go{flex:1.5}
+ #panel.shut #body,#panel.shut #bar,#panel.shut .go{display:none}#panel.shut #grab{background:var(--brand);border-color:var(--brand);color:#fff}
+ body:has(#panel:not(.shut)) .seg{display:none}
  .zoom{bottom:auto;top:10px}.cr{bottom:auto;top:4px;right:auto;left:4px}.north{bottom:auto;top:28px}
 }
 #map .zoom svg{position:static;inset:auto;width:24px;height:24px;margin:auto;cursor:inherit}
@@ -83,6 +84,19 @@ details{border-top:1px solid var(--line);margin-top:12px;padding-top:8px;font-si
 .id{display:flex;gap:10px;align-items:flex-start;margin:0 0 4px}.sg{font-size:13px;line-height:1.4;min-width:0}.sg em{font-style:normal;display:block;color:var(--mute);font-size:12px}.sg b{display:block;font-size:14px}.sg span{display:block}
 .way li{display:flow-root list-item}.see{display:flow-root}.way li .sg,.see .sg{display:block;color:var(--mute);font-size:12.5px}
 #big{border:0;padding:0;margin:auto;background:var(--card);color:var(--ink);border-radius:14px;overflow:hidden;width:min(720px,calc(100vw - 24px));max-width:none}#big::backdrop{background:rgba(0,0,0,.75)}#big img{display:block;width:100%;max-height:70vh;object-fit:contain;background:#000}#big div{padding:10px 14px 14px;font-size:13px;line-height:1.5}#big div b{font-size:16px;display:block}#big a{color:var(--bt)}#big button{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:18px}
+/* 選單放大（2026-12-28 kaili：到定點後地圖沒什麼好看，站點和景點卡要大） */
+#body{font-size:17px;padding:12px 18px 24px}
+.top b{font-size:22px}.top i{font-size:15.5px}dt{font-size:15.5px;margin-top:12px}h2{font-size:17px}
+.id .ph{width:44%;max-width:240px;height:auto;aspect-ratio:4/3}.id{gap:14px}.sg{font-size:16px}.sg em{font-size:14px}.sg b{font-size:18px}.tg{font-size:14px}
+.why,.why summary,.way,.tip,.way>b{font-size:16.5px}.way>b{font-size:18px}.ent button{font-size:16px}.ent small{font-size:13px}
+.ph.s{width:128px;height:96px}.way li .sg,.see .sg{font-size:14.5px}.nx{font-size:17px}.nx b{font-size:15px}
+.li{min-height:50px}.li .no{width:30px;height:30px;font-size:15px}.li .m{font-size:14px}.li .in{font-size:14.5px;padding:4px 12px}
+@media(max-width:760px){
+ #body{font-size:16px;padding:10px 14px 18px}.top b{font-size:19px}.top i{font-size:14px}dt{font-size:14.5px}
+ .id{gap:12px}.sg{font-size:14.5px}.sg em{font-size:13px}.sg b{font-size:16px}.tg{font-size:13px}
+ .why,.why summary,.way,.tip{font-size:15.5px}.way>b{font-size:17px}.ph.s{width:100px;height:75px}.way li .sg,.see .sg{font-size:13.5px}.nx{font-size:16px}
+ .ent button{font-size:15px}.ent small{font-size:12px}.li .in{font-size:13.5px;padding:3px 10px}
+}
 /* 地圖 */
 .green{fill:var(--green)}.ruin{fill:var(--ruin);stroke:var(--rl);stroke-width:.5}.church{fill:var(--church);stroke:var(--rl);stroke-width:.4}.city{fill:var(--city)}
 .road{fill:none;stroke:var(--road);stroke-width:6}.path{fill:none;stroke:var(--path);stroke-width:3}.steps{fill:none;stroke:var(--path);stroke-width:3;stroke-dasharray:1 .7}
@@ -105,7 +119,7 @@ details{border-top:1px solid var(--line);margin-top:12px;padding-top:8px;font-si
 <div class="north">▲<br>北</div><div class="zoom"><button data-z=".7" aria-label="放大">＋</button><button data-z="1.43" aria-label="縮小">－</button><button id="gps" aria-label="我在哪裡" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg></button></div>
 <div id="gm" role="status" hidden><span></span><button aria-label="關閉定位">✕</button></div>
 <div class="cr">底圖 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 貢獻者、Overture Maps</div></section>
-<aside id="panel" class="shut"><div id="bar"><button id="grab"></button><button id="off">⬇ 存起來離線用</button></div><div id="body"></div><div id="foot" hidden></div></aside>
+<aside id="panel" class="shut"><div id="bar"><button id="off">⬇ 存起來離線用</button></div><div id="body"></div><div id="foot"><button id="grab"></button></div></aside>
 </main>
 <dialog id="big" aria-label="地標照片"></dialog>
 <script>
@@ -145,7 +159,7 @@ function draw(){
  ov.innerHTML=o;
  $("#dt").style.display=sel===4?"":"none";FROM.forEach(e=>$("#r-"+e).style.display=ent===e&&!sel?"":"none");
 }
-const vis=()=>{const H=svg.clientHeight;return phone()?Math.max(160,H-(panel.classList.contains("shut")?52:panel.offsetHeight)):H};
+const vis=()=>{const H=svg.clientHeight;return phone()?H-67:H};
 // 把範圍放進面板沒蓋到的地方
 function fit(b){const W=svg.clientWidth,H=svg.clientHeight,v=vis(),k=Math.max(b[2]/W,b[3]/v);vb=[b[0]+b[2]/2-W*k/2,b[1]+b[3]/2-v*k/2,W*k,H*k];draw()}
 function setView(v){view=v;document.querySelectorAll(".seg button").forEach(b=>{b.classList.toggle("on",b.dataset.v===v);b.setAttribute("aria-pressed",b.dataset.v===v)});fit(BOX[v])}
@@ -166,9 +180,12 @@ let seenWhy=true;try{seenWhy=localStorage.getItem("forum-why")==="1";localStorag
 // 兩個同層級的摺疊區塊（2026-12-28 kaili）：從第 1 站開始的理由／進場前先知道＋哪條路快
 let seenPre=seenWhy;
 body.addEventListener("toggle",e=>{if(e.target.classList.contains("why")){if(e.target.dataset.w)seenPre=!e.target.open;else seenWhy=!e.target.open}},true);
-if(!seenWhy)panel.classList.remove("shut");
+// 手機：清單和景點卡占滿螢幕，最下面的按鈕切換「看地圖／回來」，回來時停在原本捲到的地方
+let keep=0,listTop=0;
+function open(o){const was=!panel.classList.contains("shut");if(was&&!o)keep=body.scrollTop;panel.classList.toggle("shut",!o);if(o&&!was)body.scrollTop=keep;
+ grab.textContent=o?"看地圖":sel?`‹ 回第 ${sel} 站`:ent==="salara"?"‹ 回站點清單":"‹ 回走法說明"}
 function list(){
- grab.textContent=ent==="salara"?"站點清單":"先走到第 1 站";grab.parentNode.classList.remove("st");
+ $("#bar").classList.remove("st");
  // 歸類（2026-12-28 kaili：看內容自己歸類）：第 1 個＝進來之後怎麼走，第 2 個＝還沒進門要知道、要準備的。同一件事只寫一次，入口卡片不重複
  const why=`<details class="why" ${seenWhy?"":"open"}><summary>不管你在哪個入口，都先進來，從園內小路走回第 1 站</summary><dl>
  <dt>可以從中間的站開始聽嗎？</dt><dd>不建議。語音是一站接一站講的，每站最後會帶你走到下一站，「左手邊、右手邊」也是照這個方向說的。從中間開始聽，方向會對不上。第 1 站也會先教你看懂以前的地面有多高，後面幾站會用到。</dd>
@@ -192,30 +209,30 @@ function list(){
  `;foot(ent==="salara"?"":"我到北側入口了，開始 →");
 }
 // 兩種大按鈕都回到北側的站點清單（2026-12-28 kaili：景點卡的返回仿照「我到北側入口了」）
-function foot(t){const f=$("#foot");f.hidden=!t;f.innerHTML=t?`<button class="go" id="go1">${t}</button>`:""}
+function foot(t){const g=$("#go1");g&&g.remove();if(t)$("#foot").insertAdjacentHTML("beforeend",`<button class="go" id="go1">${t}</button>`)}
 function detail(s){
  const i=S.indexOf(s),p=S[i-1],q=S[i+1];
- grab.textContent=`第 ${s.n} 站　${s.short}`;grab.parentNode.classList.add("st");
+ $("#bar").classList.add("st");
  body.innerHTML=`<div class="top"><button class="ib" data-n="${p?p.n:""}" ${p?"":"disabled"} aria-label="上一站">‹</button><div class="t"><b>${s.n}　${s.zh}</b><i>${s.it}</i></div><button class="ib" data-n="${q?q.n:""}" ${q?"":"disabled"} aria-label="下一站">›</button></div>
  ${id(s)}
  <dl><dt>站在哪</dt><dd>${s.where}</dd><dt>看什麼</dt><dd>${s.look.length>1?`<ul>${s.look.map(l=>`<li>${l}</li>`).join("")}</ul>`:s.look[0]}</dd><dt>為什麼值得看</dt><dd>${s.why}</dd></dl>
  <button class="nx" ${q?`data-n="${q.n}"`:"disabled"}><b>${q?`往第 ${q.n} 站`:"離開"}</b>${s.next}</button>`;foot("← 回站點清單");
 }
 function pick(n){
- sel=n||null;const s=S.find(x=>x.n===sel);
- s?detail(s):list();body.scrollTop=0;panel.classList.remove("shut");
+ if(!sel&&ent==="salara"&&n)listTop=panel.classList.contains("shut")?keep:body.scrollTop;const back=sel&&!n;sel=n||null;const s=S.find(x=>x.n===sel);
+ s?detail(s):list();open(true);body.scrollTop=back?listTop:0;
  document.querySelectorAll(".ar").forEach(a=>a.classList.toggle("on",+a.dataset.n===sel));
  if(s){const w=Math.min(Math.max(vb[2],190),phone()?260:420),b=[s.pin[0]-w/2,s.pin[1]-w/2,w,phone()?w*.6:w*.75];b[1]=s.pin[1]-b[3]/2;fit(b)}else fit(BOX[view]);
 }
 document.addEventListener("click",e=>{
  const ph=e.target.closest("[data-ph]");if(ph){big(ph.dataset.ph);return}
  const v=e.target.closest("[data-v]"),z=e.target.closest("[data-z]"),en=e.target.closest("[data-e]"),n=e.target.closest("[data-n]");
- if(v){sel=null;list();if(phone())panel.classList.add("shut");document.querySelectorAll(".ar.on").forEach(a=>a.classList.remove("on"));setView(v.dataset.v)}
+ if(v){if(!phone()){sel=null;list();document.querySelectorAll(".ar.on").forEach(a=>a.classList.remove("on"))}setView(v.dataset.v)}
  else if(z)zoom(+z.dataset.z);
- else if(e.target.closest("#loc")){fromList=true;locate()}
- else if(e.target.closest("#go1")){ent="salara";seenWhy=seenPre=true;view="all";pick(0)} // 2026-12-28 kaili：跳到北側那一頁（不直接進第 1 站），要讓大家都看到站點清單
- else if(en){if(moved)return;ent=en.dataset.e;sel=null;seenWhy=seenPre=true;list();body.scrollTop=0;panel.classList.remove("shut");document.querySelectorAll(".ar.on").forEach(a=>a.classList.remove("on"));fit(BOX[ent]||BOX[view])}
- else if(e.target.closest("#grab")){panel.classList.toggle("shut");if(!sel)fit(BOX[view])}
+ else if(e.target.closest("#loc")){if(phone())open(false);fromList=true;locate()}
+ else if(e.target.closest("#go1")){if(ent!=="salara")listTop=0;ent="salara";seenWhy=seenPre=true;view="all";pick(0)} // 2026-12-28 kaili：跳到北側那一頁（不直接進第 1 站），要讓大家都看到站點清單
+ else if(en){if(moved)return;ent=en.dataset.e;sel=null;seenWhy=seenPre=true;list();open(true);body.scrollTop=0;document.querySelectorAll(".ar.on").forEach(a=>a.classList.remove("on"));fit(BOX[ent]||BOX[view])}
+ else if(e.target.closest("#grab"))open(panel.classList.contains("shut"))
  else if(n&&!moved&&n.dataset.n!=="e"&&n.dataset.n!=="")pick(+n.dataset.n);
 });
 function zoom(f,x,y){const W=svg.clientWidth,H=svg.clientHeight,k=vb[2]/W;x??=W/2;y??=vis()/2;const nk=Math.min(2.4,Math.max(.12,k*f)),mx=vb[0]+x*k,my=vb[1]+y*k;vb=[mx-x*nk,my-y*nk,W*nk,H*nk];draw()}
@@ -235,13 +252,13 @@ function here(x,y,acc,demo){
  const seen=m=>m&&m.x>vb[0]&&m.x<vb[0]+vb[2]&&m.y>vb[1]&&m.y<vb[1]+vb[3]*vis()/svg.clientHeight,was=seen(me); me={x,y,acc:Math.min(acc,200)};gps.classList.remove("wait");gps.setAttribute("aria-pressed","true");
  const[d,s]=S.map(s=>[Math.hypot(s.pin[0]-x,s.pin[1]-y),s]).sort((a,b)=>a[0]-b[0])[0];
  say(`${demo?"示範位置（預覽頁不能定位）。":""}藍點是你。離你最近：<a data-n="${s.n}" role="button" tabindex="0">第 ${s.n} 站 ${s.short}</a>，約 ${Math.max(10,r10(d))} 公尺${acc>40?"。目前定位不太準，誤差約 "+r10(acc)+" 公尺":""}`);
- if(fromList){fromList=false;first=false;if(phone())panel.classList.add("shut");center()}else if(first||was&&!seen(me)){first=false;center()}else draw();
+ if(fromList){fromList=false;first=false;center()}else if(first||was&&!seen(me)){first=false;center()}else draw();
 }
-// 清單上的「我在哪裡」（2026-12-28 kaili：這裡很容易迷路）：跟地圖上的準星同一個功能；手機定位成功後把清單收起來，讓藍點看得到
+// 清單上的「我在哪裡」（2026-12-28 kaili：這裡很容易迷路）：跟地圖上的準星同一個功能；手機先切到地圖，藍點和提示才看得到
 let fromList=false;
 gps.onclick=()=>{fromList=false;locate()};
 function locate(){
- if(me){if(fromList&&phone())panel.classList.add("shut");fromList=false;center();return}
+ if(me){fromList=false;center();return}
  if(DEMO){here(-150,-184,12,true);return}
  if(watch!==null)return;
  if(!navigator.geolocation){say("這個瀏覽器不能定位，請用 Safari 或 Chrome 打開。");return}
@@ -253,7 +270,7 @@ function locate(){
  },e=>{if(me&&e.code!==1)return;stop(e.code===1?"沒有定位權限。請在手機或瀏覽器的設定裡允許使用位置，再按一次。":"暫時抓不到位置，請到空曠一點的地方再按一次。")},{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
 }
 gm.lastChild.onclick=()=>stop("");
-list();setView("all");
+list();open(true);setView("all");
 let lw=innerWidth;const ro=new ResizeObserver(()=>{if(innerWidth!==lw){lw=innerWidth;setView(view)}else if(vb){const W=svg.clientWidth,H=svg.clientHeight,k=vb[2]/W;vb[3]=H*k;draw()}});ro.observe(svg);
 self.pick=pick;
 // 存起來離線用：網頁本身＋所有地標照片，按一次重抓最新的一份存好（sw.js 沒網路時拿它出來）
@@ -268,7 +285,7 @@ else{
   }catch(e){off.textContent="沒存成功，請再按一次"}off.disabled=false};
 }
 // 有更新就跳提醒：跟其他地圖一樣，回到頁面時（或每 30 分鐘）看 version.json
-const BUILT="2026-12-28 20:54:05";let shown=false;
+const BUILT="2026-12-28 20:58:44";let shown=false;
 if(!DEMO&&location.protocol==="https:"){
  const check=()=>{if(shown||document.hidden)return;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
   if(!v||!v.built||v.built<=BUILT||shown)return;shown=true;const b=document.createElement("div");b.className="upd-bar";b.setAttribute("role","status");
