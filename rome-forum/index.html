@@ -41,6 +41,7 @@ main{flex:1;min-height:0;position:relative;display:flex}
 .ent small{display:block;font-size:11.5px;font-weight:500}
 .ent button:not([data-e=salara]).on{background:#B85A0C;border-color:#B85A0C}
 .way{margin:0 2px 10px;font-size:14px}.way>b{font-size:15px}.way dl{margin:2px 0}.way dt{margin-top:6px}
+.way ol{margin:2px 0 6px;padding-left:22px}.way li{margin:3px 0}.see{margin:0 0 6px;padding:7px 10px;border-radius:9px;background:var(--hl)}
 .tip{font-size:14px;margin:0 2px 10px;color:var(--mute)}.tip b{color:var(--ink)}
 h2{font-size:14px;margin:14px 2px 4px;color:var(--bt)}
 .li{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;text-align:left;padding:5px 4px;min-height:44px;border-radius:9px;line-height:1.3}
@@ -140,15 +141,15 @@ function setView(v){view=v;document.querySelectorAll(".seg button").forEach(b=>{
 const no=s=>`<span class="no${s.pal?" p":""}">${s.n}</span>`;
 const row=s=>`<button class="li" data-n="${s.n}">${no(s)}<span>${s.zh}</span>${s.tags?`<span class="m">${s.tags[0]}</span>`:""}</button>`;
 // 北側以外的入口（2026-12-28 kaili 要的）：怎麼走到第 1 站、多遠、路上先聽簡介、為什麼從第 1 站開始。理由都對照過配音稿
-const way=([t,how,m,alt])=>`<div class="way"><b>${t}</b><dl><dt>怎麼走到第 1 站</dt><dd>${how}地圖上的橘色虛線就是這段路。</dd><dt>多遠</dt><dd>${m}${alt?`<br>${alt}`:""}</dd><dt>路上先聽簡介</dt><dd>語音第一集約 4 分鐘，講廣場的背景和整條路線，邊走邊聽就不無聊。簡介是站在北側入口講的，裡面說的左右邊先不用對。</dd><dt>為什麼要從第 1 站開始</dt><dd>每一站的語音最後都會帶你走到下一站，「左手邊、右手邊」都是照 1 到 13 的方向說的，倒著走會對不上。第 1 站也會先教你看懂以前的地面有多高，後面幾站會用到。</dd></dl></div>`;
+const way=([t,how,m,alt])=>`<div class="way"><b>${t}</b><dl><dt>怎麼走到第 1 站</dt><dd><ol>${how.map(x=>`<li>${x}</li>`).join("")}</ol><p class="see"><b>第 1 站長這樣：</b>高台階上有一排六根很高的大理石柱，柱子後面嵌著一座教堂，教堂的門開在半空中。</p>地圖上的橘色虛線就是這段路。括號裡的站號是給你對照地圖的，現場沒有號碼牌。</dd><dt>多遠</dt><dd>${m}${alt?`<br>${alt}`:""}</dd><dt>路上先聽簡介</dt><dd>語音第一集約 4 分鐘，講廣場的背景和整條路線，邊走邊聽就不無聊。簡介是站在北側入口講的，裡面說的左右邊先不用對。</dd><dt>為什麼要從第 1 站開始</dt><dd>每一站的語音最後都會帶你走到下一站，「左手邊、右手邊」都是照 1 到 13 的方向說的，倒著走會對不上。第 1 站也會先教你看懂以前的地面有多高，後面幾站會用到。</dd></dl></div>`;
 function list(){
  grab.textContent="站點清單";grab.parentNode.classList.remove("st");
  const far=m=>`約 ${r10(m)} 公尺、${min(m)} 分鐘`;
  body.innerHTML=`<div class="ent" role="group" aria-label="從哪個入口進來">${[["salara","北側","建議"],["tulliano","西側","卡比托利歐"],["sacra","東側","競技場"],["gregorio","南側","帕拉丁山"]].map(([e,a,c])=>`<button data-e="${e}" class="${ent===e?"on":""}" aria-pressed="${ent===e}">${a}<small>${c}</small></button>`).join("")}</div>
  ${ent==="salara"?`<p class="tip"><b>從 Largo della Salara Vecchia 進來</b>，下坡就是第 1 站（${far(S[0].m)}）。照 1 到 13 走，約 ${(M.forum/1000).toFixed(1)} 公里，最後接到帕拉丁山。</p>`:way({
-  tulliano:["從 Via del Tulliano 進來（馬梅爾定監獄旁）","下坡經過塞維魯凱旋門旁邊，到農神廟前左轉，沿尤利烏斯大會堂走到底，左轉穿過廣場再右轉，就到第 1 站。",`${far(M.tulliano)}，不遠。`],
-  sacra:["從競技場這頭的 Via Sacra 進來","過提圖斯凱旋門後，沿聖道往下走，經過第 12、11 站，再往前，右手邊門口有六根大柱子的就是第 1 站。",`${far(M.sacra)}，不遠。先上一小段坡到凱旋門，之後都是下坡。`,`還沒入園的話，也可以沿帝國廣場大道走到北側入口，約 ${min(M.outside)} 分鐘。`],
-  gregorio:["從 Via di San Gregorio 30 號進來","先上坡穿過帕拉丁山，再往北下到提圖斯凱旋門，左轉沿聖道下坡，右手邊門口有六根大柱子的就是第 1 站。",`${far(M.gregorio)}，前半段要爬坡。`,`還沒入園的話，沿馬路走到北側入口比較不用爬坡，約 ${min(M.south)} 分鐘。`]}[ent])}
+  tulliano:["從 Via del Tulliano 進來（馬梅爾定監獄旁）",["進門下幾階樓梯，沿路往下坡走。<b>左手邊</b>會經過一座有三個門洞的大凱旋門（第 4 站）。","走到看見一排八根高柱子的神廟（第 5 站）前面，<b>左轉</b>。","沿著平坦的路直走約 120 公尺。<b>右手邊</b>是一大片長長的平台，只剩台階和矮柱墩（第 7 站）。","平台走完，右前方有三根並排的白色高柱子。在這裡<b>左轉</b>，穿過廣場，走約 40 公尺。","碰到石板路<b>右轉</b>，正前方就看得到第 1 站。"],`${far(M.tulliano)}，不遠。`],
+  sacra:["從競技場這頭的 Via Sacra 進來",["背對競技場，沿石板路上坡，走到一座只有一個門洞的白色凱旋門（第 13 站）。","從凱旋門旁邊過去，沿著大石板路一直<b>往下坡</b>走，不用轉彎。右手邊會看到三個很大的磚造拱（第 12 站）。","繼續往下，<b>右手邊</b>會經過一棟圓形的磚造小神廟，有一扇古老的青銅大門，兩旁各有一根暗紅色柱子（第 11 站）。","再走約 70 公尺，<b>右手邊</b>就是第 1 站。"],`${far(M.sacra)}，不遠。先上一小段坡到凱旋門，之後都是下坡。`,`還沒入園的話，也可以沿帝國廣場大道走到北側入口，約 ${min(M.outside)} 分鐘。`],
+  gregorio:["從 Via di San Gregorio 30 號進來",["進門後先爬坡、上幾段樓梯，穿過帕拉丁山的紅磚遺址。這段岔路多，請跟著往 Foro Romano（古羅馬廣場）的指標，或按地圖上的定位鈕，對著橘色虛線走。","接上往下坡的寬路，一直走到一座只有一個門洞的白色凱旋門（第 13 站）。","在凱旋門前<b>左轉</b>，讓競技場在你背後，沿著大石板路<b>往下坡</b>走。","<b>右手邊</b>會經過一棟圓形的磚造小神廟，有一扇古老的青銅大門，兩旁各有一根暗紅色柱子（第 11 站）。","再走約 70 公尺，<b>右手邊</b>就是第 1 站。"],`${far(M.gregorio)}，前半段要爬坡。`,`還沒入園的話，沿馬路走到北側入口比較不用爬坡，約 ${min(M.south)} 分鐘。`]}[ent])}
  <h2>古羅馬廣場</h2>${F.map(row).join("")}<h2>接著上帕拉丁山（目前沒有語音）</h2>${PL.map(row).join("")}
  <details><summary>進場前先知道</summary><ul><li>出發前在 Wi-Fi 下按「存起來離線用」，沒網路也能看圖、定位。語音不包含在內，要另外下載。</li><li>園區沒有規定單向，這是建議路線，可以跳站。</li><li>一張票只能進一次，出了園區就不能再進來。</li><li>「SUPER 區」要 Forum Pass SUPER 或 Full Experience 票，09:30 開，關門前一小時停止進入，人多會暫停。</li><li>冬季到 2027/2/28：09:00–16:30，15:30 最後入場。</li><li>路線是照地圖資料畫的，現場如果有圍欄或施工，以現場指標為準。</li></ul></details>`;
 }
@@ -221,7 +222,7 @@ else{
   }catch(e){off.textContent="沒存成功，請再按一次"}off.disabled=false};
 }
 // 有更新就跳提醒：跟其他地圖一樣，回到頁面時（或每 30 分鐘）看 version.json
-const BUILT="2026-12-28 16:14:22";let shown=false;
+const BUILT="2026-12-28 16:41:35";let shown=false;
 if(!DEMO&&location.protocol==="https:"){
  const check=()=>{if(shown||document.hidden)return;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
   if(!v||!v.built||v.built<=BUILT||shown)return;shown=true;const b=document.createElement("div");b.className="upd-bar";b.setAttribute("role","status");
