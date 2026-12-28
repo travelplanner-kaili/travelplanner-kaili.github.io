@@ -76,7 +76,7 @@ details{border-top:1px solid var(--line);margin-top:12px;padding-top:8px;font-si
 #map .zoom svg{position:static;inset:auto;width:24px;height:24px;margin:auto;cursor:inherit}
 #gps[aria-pressed=true]{background:#1A73E8;color:#fff}#gps.wait{opacity:.55}
 #gm{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(440px,calc(100% - 130px));display:flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 4px 4px 12px;font-size:14px;line-height:1.45;box-shadow:0 2px 10px rgba(0,0,0,.2)}
-#gm span{flex:1}#gm button{border:0;background:none;min-width:40px;min-height:40px;color:var(--mute)}#gm a{color:var(--bt);font-weight:700;cursor:pointer;text-decoration:underline}
+#gm span{flex:1}#locs:not(:empty){margin:0 0 10px;padding:9px 12px;border:1.5px solid #1A73E8;border-radius:10px;font-size:15.5px;line-height:1.5}#locs a{color:var(--bt);font-weight:700;cursor:pointer;text-decoration:underline}button.again{margin:6px 0 3px;border:0;border-radius:999px;background:#1A73E8;color:#fff;font-weight:800;padding:5px 16px;min-height:38px}#gm>button{border:0;background:none;min-width:40px;min-height:40px;color:var(--mute)}#gm a{color:var(--bt);font-weight:700;cursor:pointer;text-decoration:underline}
 @media(max-width:760px){#gm{top:28px;left:44px;right:62px;transform:none;width:auto;max-width:none}}
 .me{pointer-events:none}.me .a{fill:#1A73E8;fill-opacity:.14;stroke:#1A73E8;stroke-opacity:.5;stroke-width:1px;vector-effect:non-scaling-stroke}.me .d{fill:#1A73E8;stroke:#fff;stroke-width:3}
 /* 照片和牌子（2026-12-28 kaili 要的）：小圖靠邊放，不另外占一排；點了放大，攝影者和授權寫在放大圖下面 */
@@ -84,6 +84,9 @@ details{border-top:1px solid var(--line);margin-top:12px;padding-top:8px;font-si
 .id{display:flex;gap:10px;align-items:flex-start;margin:0 0 4px}.sg{font-size:13px;line-height:1.4;min-width:0}.sg em{font-style:normal;display:block;color:var(--mute);font-size:12px}.sg b{display:block;font-size:14px}.sg span{display:block}
 .way li{display:flow-root list-item}.see{display:flow-root}.way li .sg,.see .sg{display:block;color:var(--mute);font-size:12.5px}
 #big{border:0;padding:0;margin:auto;background:var(--card);color:var(--ink);border-radius:14px;overflow:hidden;width:min(720px,calc(100vw - 24px));max-width:none}#big::backdrop{background:rgba(0,0,0,.75)}#big img{display:block;width:100%;max-height:70vh;object-fit:contain;background:#000}#big div{padding:10px 14px 14px;font-size:13px;line-height:1.5}#big div b{font-size:16px;display:block}#big a{color:var(--bt)}#big button{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:18px}
+.sw{display:none;margin:10px 0 0;text-align:center;font-size:13px;color:var(--mute)}@media(pointer:coarse){.sw{display:block}}
+#body{touch-action:pan-y pinch-zoom}
+.sl{animation:sl .18s ease-out}@keyframes sl{from{transform:translateX(var(--dx));opacity:.3}}@media(prefers-reduced-motion:reduce){.sl{animation:none}}
 /* 選單放大（2026-12-28 kaili：到定點後地圖沒什麼好看，站點和景點卡要大） */
 #body{font-size:17px;padding:12px 18px 24px}
 .top b{font-size:22px}.top i{font-size:15.5px}dt{font-size:15.5px;margin-top:12px}h2{font-size:17px}
@@ -199,7 +202,7 @@ function list(){
  <dt>四個入口，選哪一個？</dt><dd>建議選<b>北側</b>。<br><b>順路：</b>離第 1 站最近，走完廣場剛好接上帕拉丁山。<br><b>比較好懂：</b>先看廣場原本的用途，羅馬人在這裡開會、決定國家大事；再看皇帝們後來怎麼把它蓋成展示功績的地方；最後上帕拉丁山，看皇帝住的地方。反過來走，會先看到結果，最後才知道這座廣場原本是做什麼用的。<br>這是我們的建議，不是官方規定，也不是照年代先後排的。廣場很多建築都重建過，不同年代的混在一起。</dd>
  <dt>廣場是單向的嗎？</dt><dd>不是，進去後可以自由走，也可以跳過不想看的站。1 到 13 是照語音排的建議順序。</dd></dl></details>`;
  const far=m=>`約 ${r10(m)} 公尺、${min(m)} 分鐘`;
- body.innerHTML=why+`<button class="loc" id="loc">${gps.querySelector("svg").outerHTML}我在哪裡？按這裡定位</button><div class="ent" role="group" aria-label="從哪個入口進來">${[["salara","北側","建議"],["tulliano","西側","卡比托利歐"],["sacra","東側","競技場"],["gregorio","南側","帕拉丁山"]].map(([e,a,c])=>`<button data-e="${e}" class="${ent===e?"on":""}" aria-pressed="${ent===e}">${a}<small>${c}</small></button>`).join("")}</div>
+ body.innerHTML=why+`<button class="loc" id="loc">${gps.querySelector("svg").outerHTML}我在哪裡？按這裡定位</button><div id="locs" role="status">${locMsg}</div><div class="ent" role="group" aria-label="從哪個入口進來">${[["salara","北側","建議"],["tulliano","西側","卡比托利歐"],["sacra","東側","競技場"],["gregorio","南側","帕拉丁山"]].map(([e,a,c])=>`<button data-e="${e}" class="${ent===e?"on":""}" aria-pressed="${ent===e}">${a}<small>${c}</small></button>`).join("")}</div>
  ${ent==="salara"?`<p class="tip"><b>從 Largo della Salara Vecchia 進來</b>，下坡就是第 1 站（${far(S[0].m)}）。照 1 到 13 走，約 ${(M.forum/1000).toFixed(1)} 公里，最後接到帕拉丁山。</p>
  <p class="tip"><b>還沒到廣場？</b><a class="gm" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent("Largo della Salara Vecchia 5, 00186 Roma")}">用 Google 地圖導航到北側入口 ↗</a><br>進場後請改看這張地圖上的藍點和線。</p>`:way({
   tulliano:["從 Via del Tulliano 進來（馬梅爾定監獄旁）",[[4,"進門下幾階樓梯，沿路往下坡走。<b>左手邊</b>會經過一座有三個門洞的大凱旋門（第 4 站）。"],[5,"走到看見一排八根高柱子的神廟（第 5 站）前面，<b>左轉</b>。"],[7,"沿著平坦的路直走約 120 公尺。<b>右手邊</b>是一大片長長的平台，只剩台階和矮柱墩（第 7 站）。"],["castor","平台走完，右前方有三根並排的白色高柱子。在這裡<b>左轉</b>，穿過廣場，走約 40 公尺。"],"碰到石板路<b>右轉</b>，正前方就看得到第 1 站。"],`${far(M.tulliano)}，不遠。`],
@@ -216,7 +219,7 @@ function detail(s){
  body.innerHTML=`<div class="top"><button class="ib" data-n="${p?p.n:""}" ${p?"":"disabled"} aria-label="上一站">‹</button><div class="t"><b>${s.n}　${s.zh}</b><i>${s.it}</i></div><button class="ib" data-n="${q?q.n:""}" ${q?"":"disabled"} aria-label="下一站">›</button></div>
  ${id(s)}
  <dl><dt>站在哪</dt><dd>${s.where}</dd><dt>看什麼</dt><dd>${s.look.length>1?`<ul>${s.look.map(l=>`<li>${l}</li>`).join("")}</ul>`:s.look[0]}</dd><dt>為什麼值得看</dt><dd>${s.why}</dd></dl>
- <button class="nx" ${q?`data-n="${q.n}"`:"disabled"}><b>${q?`往第 ${q.n} 站`:"離開"}</b>${s.next}</button>`;foot("← 回站點清單");
+ <button class="nx" ${q?`data-n="${q.n}"`:"disabled"}><b>${q?`往第 ${q.n} 站`:"離開"}</b>${s.next}</button><p class="sw">左右滑也可以換站</p>`;foot("← 回站點清單");
 }
 function pick(n){
  if(!sel&&ent==="salara"&&n)listTop=panel.classList.contains("shut")?keep:body.scrollTop;const back=sel&&!n;sel=n||null;const s=S.find(x=>x.n===sel);
@@ -225,6 +228,7 @@ function pick(n){
  if(s){const w=Math.min(Math.max(vb[2],190),phone()?260:420),b=[s.pin[0]-w/2,s.pin[1]-w/2,w,phone()?w*.6:w*.75];b[1]=s.pin[1]-b[3]/2;fit(b)}else fit(BOX[view]);
 }
 document.addEventListener("click",e=>{
+ if(e.target.closest("[data-retry]")){stop("");locate();return}
  const ph=e.target.closest("[data-ph]");if(ph){big(ph.dataset.ph);return}
  const v=e.target.closest("[data-v]"),z=e.target.closest("[data-z]"),en=e.target.closest("[data-e]"),n=e.target.closest("[data-n]");
  if(v){if(!phone()){sel=null;list();document.querySelectorAll(".ar.on").forEach(a=>a.classList.remove("on"))}setView(v.dataset.v)}
@@ -235,6 +239,13 @@ document.addEventListener("click",e=>{
  else if(e.target.closest("#grab"))open(panel.classList.contains("shut"))
  else if(n&&!moved&&n.dataset.n!=="e"&&n.dataset.n!=="")pick(+n.dataset.n);
 });
+// 景點卡左右滑換站（2026-12-28 kaili）：往左滑＝下一站。離螢幕邊 24px 內不算，留給手機系統的「滑動返回」
+let sw=null;
+body.addEventListener("touchstart",e=>{const t=e.touches[0];sw=sel&&e.touches.length===1&&t.clientX>24&&t.clientX<innerWidth-24?[t.clientX,t.clientY,Date.now()]:null},{passive:true});
+body.addEventListener("touchcancel",()=>sw=null);
+body.addEventListener("touchend",e=>{if(!sw)return;const t=e.changedTouches[0],dx=t.clientX-sw[0],dy=t.clientY-sw[1],ms=Date.now()-sw[2];sw=null;
+ if(Math.abs(dx)<60||Math.abs(dx)<2*Math.abs(dy)||ms>900)return;const q=S[S.findIndex(s=>s.n===sel)+(dx<0?1:-1)];if(!q)return;
+ pick(q.n);body.style.setProperty("--dx",dx<0?"60px":"-60px");body.classList.remove("sl");void body.offsetWidth;body.classList.add("sl")});
 function zoom(f,x,y){const W=svg.clientWidth,H=svg.clientHeight,k=vb[2]/W;x??=W/2;y??=vis()/2;const nk=Math.min(2.4,Math.max(.12,k*f)),mx=vb[0]+x*k,my=vb[1]+y*k;vb=[mx-x*nk,my-y*nk,W*nk,H*nk];draw()}
 const pts=new Map();let moved=false,pd=0,sx=0,sy=0,raf=0;const map=$("#map");
 map.addEventListener("pointerdown",e=>{if(e.target.closest(".zoom,.cr,#gm"))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1){moved=false;sx=e.clientX;sy=e.clientY}pd=0});
@@ -245,8 +256,10 @@ addEventListener("pointermove",e=>{const o=pts.get(e.pointerId);if(!o)return;con
 for(const t of["pointerup","pointercancel"])addEventListener(t,e=>{pts.delete(e.pointerId);pd=0;if(!pts.size)setTimeout(()=>moved=false,0)});
 map.addEventListener("wheel",e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoom(e.deltaY>0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
 // GPS：位置只在這支手機裡計算，不會送出去。claude.ai 的預覽頁不給定位，所以那裡改成示範位置
-const DEMO=self!==top||/claude/.test(location.hostname),gm=$("#gm"),say=t=>{gm.hidden=!t;gm.firstChild.innerHTML=t||""};let watch=null,first=true;
-function stop(t){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;me=null;first=true;gps.classList.remove("wait");gps.setAttribute("aria-pressed","false");say(t);draw()}
+const DEMO=self!==top||/claude/.test(location.hostname),gm=$("#gm"),TRY=`<br><button class="again" data-retry>再試一次</button>`;let watch=null,first=true,slow=0,locMsg="";
+// 提示同時寫在地圖上和清單的藍色按鈕下面。找不到位置一定要留下原因和下一步，不能無聲消失（2026-12-28 kaili：「說正在找我就關掉了」）
+function say(t){locMsg=t||"";gm.hidden=!t;gm.firstChild.innerHTML=locMsg;const l=$("#locs");if(l)l.innerHTML=locMsg}
+function stop(t){clearTimeout(slow);if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;me=null;first=true;gps.classList.remove("wait");gps.setAttribute("aria-pressed","false");say(t);draw()}
 function center(){const w=Math.min(vb[2],phone()?240:380);fit([me.x-w/2,me.y-w/2,w,w])}
 function here(x,y,acc,demo){
  const seen=m=>m&&m.x>vb[0]&&m.x<vb[0]+vb[2]&&m.y>vb[1]&&m.y<vb[1]+vb[3]*vis()/svg.clientHeight,was=seen(me); me={x,y,acc:Math.min(acc,200)};gps.classList.remove("wait");gps.setAttribute("aria-pressed","true");
@@ -260,14 +273,28 @@ gps.onclick=()=>{fromList=false;locate()};
 function locate(){
  if(me){fromList=false;center();return}
  if(DEMO){here(-150,-184,12,true);return}
- if(watch!==null)return;
- if(!navigator.geolocation){say("這個瀏覽器不能定位，請用 Safari 或 Chrome 打開。");return}
- gps.classList.add("wait");say("正在找你的位置…");
- watch=navigator.geolocation.watchPosition(p=>{
+ if(watch!==null)stop("");
+ if(!navigator.geolocation){say("這個瀏覽器不能定位，請用 Safari 或 Chrome 打開這個網頁。");return}
+ gps.classList.add("wait");say("<b>正在找你的位置…</b><br>如果跳出詢問，請按「允許」。");
+ seek(true);
+}
+const UA=navigator.userAgent,IOS=/iPhone|iPad/.test(UA),AND=/Android/.test(UA),INAPP=/Line\/|FBAN|FBAV|Instagram/i.test(UA)?"<br>你是從 LINE、臉書這類 App 裡打開的，那裡常常不能定位，請改用 Safari 或 Chrome 打開。":"";
+const HOW=IOS?"iPhone：打開「設定 → 隱私權與安全性 → 定位服務」，確認有開，再找到你用的瀏覽器（Safari 是「Safari 網站」），選「使用 App 期間」。":AND?"Android：先確認手機的「定位」有開，再點網址列左邊的圖示 → 權限 → 位置 → 允許。":"電腦：點網址列左邊的圖示，把「位置」改成允許。Windows 還要打開「設定 → 隱私權與安全性 → 位置」。";
+// 先用 GPS 找（25 秒），找不到再改用 Wi-Fi 和基地台找（20 秒）；瀏覽器完全沒回應時，60 秒後也會說明
+function seek(hi){
+ if(watch!==null)navigator.geolocation.clearWatch(watch);clearTimeout(slow);
+ slow=setTimeout(()=>{if(me||watch===null)return;say("<b>還在找你的位置…</b><br>如果有跳出詢問，請按「允許」。在室內或高牆旁會比較慢。");slow=setTimeout(()=>{if(!me&&watch!==null)stop("<b>還是沒有找到你的位置。</b><br>瀏覽器一直沒有回應。"+HOW+INAPP+TRY)},50000)},10000);
+ const id=watch=navigator.geolocation.watchPosition(p=>{
+  if(id!==undefined&&watch!==id)return;clearTimeout(slow);
   const x=(p.coords.longitude-12.487)*D.k[0],y=-(p.coords.latitude-41.8905)*D.k[1],far=Math.hypot(x,y);
-  if(far>900){stop(`你離古羅馬廣場約 ${far<10000?(far/1000).toFixed(1):Math.round(far/1000).toLocaleString()} 公里，到了附近再按一次。`);return}
+  if(far>900){stop(`<b>有找到你，但你現在不在古羅馬廣場。</b><br>你離廣場約 ${far<10000?(far/1000).toFixed(1):Math.round(far/1000).toLocaleString()} 公里，這張圖畫不到那麼遠。定位功能是正常的，到了廣場再按一次，就會看到藍點。${TRY}`);return}
   here(x,y,p.coords.accuracy);
- },e=>{if(me&&e.code!==1)return;stop(e.code===1?"沒有定位權限。請在手機或瀏覽器的設定裡允許使用位置，再按一次。":"暫時抓不到位置，請到空曠一點的地方再按一次。")},{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
+ },e=>{
+  if(watch!==id||me&&e.code!==1)return;
+  if(e.code===1)stop("<b>沒有定位權限，所以找不到你。</b><br>"+HOW+INAPP+TRY);
+  else if(hi){say("<b>還在找你的位置…</b><br>GPS 訊號弱，換另一種方式再找一次。");seek(false)}
+  else stop("<b>這次沒有找到你的位置。</b><br>請走到空曠一點、離高牆遠一點的地方再試。"+(IOS||AND?"也請確認手機的定位有打開。":HOW)+INAPP+TRY);
+ },{enableHighAccuracy:hi,maximumAge:hi?5000:120000,timeout:hi?25000:20000});
 }
 gm.lastChild.onclick=()=>stop("");
 list();open(true);setView("all");
@@ -285,7 +312,7 @@ else{
   }catch(e){off.textContent="沒存成功，請再按一次"}off.disabled=false};
 }
 // 有更新就跳提醒：跟其他地圖一樣，回到頁面時（或每 30 分鐘）看 version.json
-const BUILT="2026-12-28 20:58:44";let shown=false;
+const BUILT="2026-12-28 21:12:58";let shown=false;
 if(!DEMO&&location.protocol==="https:"){
  const check=()=>{if(shown||document.hidden)return;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
   if(!v||!v.built||v.built<=BUILT||shown)return;shown=true;const b=document.createElement("div");b.className="upd-bar";b.setAttribute("role","status");
