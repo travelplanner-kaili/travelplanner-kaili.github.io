@@ -78,7 +78,7 @@ details{border-top:1px solid var(--line);margin-top:12px;padding-top:8px;font-si
 /* 照片和牌子（2026-12-28 kaili 要的）：小圖靠邊放，不另外占一排；點了放大，攝影者和授權寫在放大圖下面 */
 .ph{border:0;padding:0;background:var(--chip);border-radius:9px;overflow:hidden;flex:none;width:120px;height:90px;position:relative;display:block}.ph img{width:100%;height:100%;object-fit:cover;display:block}.ph.s{float:right;width:84px;height:63px;margin:2px 0 4px 8px}
 .id{display:flex;gap:10px;align-items:flex-start;margin:0 0 4px}.sg{font-size:13px;line-height:1.4;min-width:0}.sg em{font-style:normal;display:block;color:var(--mute);font-size:12px}.sg b{display:block;font-size:14px}.sg span{display:block}
-.way li{display:flow-root list-item}.see{display:flow-root}.pre{margin:0 0 10px;padding:7px 12px;border-radius:10px;border:1.5px solid var(--bt);font-size:14px;line-height:1.5}.why[data-w][open]~.pre{display:none}.pre>b{color:var(--bt)}.pre ul{margin:2px 0 0;padding-left:18px}.way li .sg,.see .sg{display:block;color:var(--mute);font-size:12.5px}
+.way li{display:flow-root list-item}.see{display:flow-root}.way li .sg,.see .sg{display:block;color:var(--mute);font-size:12.5px}
 #big{border:0;padding:0;margin:auto;background:var(--card);color:var(--ink);border-radius:14px;overflow:hidden;width:min(720px,calc(100vw - 24px));max-width:none}#big::backdrop{background:rgba(0,0,0,.75)}#big img{display:block;width:100%;max-height:70vh;object-fit:contain;background:#000}#big div{padding:10px 14px 14px;font-size:13px;line-height:1.5}#big div b{font-size:16px;display:block}#big a{color:var(--bt)}#big button{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:18px}
 /* 地圖 */
 .green{fill:var(--green)}.ruin{fill:var(--ruin);stroke:var(--rl);stroke-width:.5}.church{fill:var(--church);stroke:var(--rl);stroke-width:.4}.city{fill:var(--city)}
@@ -159,7 +159,7 @@ const row=s=>`<button class="li" data-n="${s.n}">${no(s)}<span>${s.zh}</span>${s
 const way=([t,how,m])=>`<div class="way"><b>${t}</b><dl><dt>怎麼走到第 1 站</dt><dd><ol>${how.map(x=>`<li>${Array.isArray(x)?mark(...x):x}</li>`).join("")}</ol><div class="see">${mark(1,"<b>第 1 站長這樣：</b>高台階上有一排六根很高的大理石柱，柱子後面嵌著一座教堂，教堂的門開在半空中。")}</div>地圖上的橘色虛線就是這段路。括號裡的站號是給你對照地圖的，現場沒有號碼牌。</dd><dt>多遠</dt><dd>${m}<br>不用特地從外面繞到北側入口：走園內約 ${min(M[ent])} 分鐘，從外面繞約 ${min(M.round[ent])} 分鐘。</dd><dt>路上先聽簡介</dt><dd>語音第一集約 4 分鐘，講廣場的背景和整條路線，邊走邊聽就不無聊。簡介是站在北側入口講的，裡面說的左右邊先不用對。</dd><dt>為什麼要從第 1 站開始</dt><dd>每一站的語音最後都會帶你走到下一站，「左手邊、右手邊」都是照 1 到 13 的方向說的，倒著走會對不上。第 1 站也會先教你看懂以前的地面有多高，後面幾站會用到。</dd></dl></div>`;
 // 站點清單只在選北側入口時出現（2026-12-28 kaili：要大家都從第 1 站開始）；其他入口走到第 1 站後按「我到第 1 站了」就接上
 // 「先看這裡」第一次打開時展開（手機的清單也一起打開），之後收成一行
-// 進場前先知道：開頭說明和每個入口卡片的最上面都要直接看得到（2026-12-28 kaili：放最下面，看到時早就來不及了）
+// 進場前先知道：只放在開頭第 2 個摺疊（2026-12-28 kaili：放最下面會來不及看；入口卡片上的那一框重複了，拿掉）
 const PRE=`<ul><li>出發前在 Wi-Fi 下按「存起來離線用」，沒網路也能看圖、看照片、定位。語音不包含在內，要另外下載。</li><li>一張票只能進一次，出了園區就不能再進來。</li><li>「SUPER 區」要 Forum Pass SUPER 或 Full Experience 票，09:30 開，關門前一小時停止進入，人多會暫停。</li><li>冬季到 2027/2/28：09:00–16:30，15:30 最後入場。</li><li>路線是照地圖資料畫的，現場如果有圍欄或施工，以現場指標為準。</li></ul>`;
 let seenWhy=true;try{seenWhy=localStorage.getItem("forum-why")==="1";localStorage.setItem("forum-why","1")}catch(e){}
 // 兩個同層級的摺疊區塊（2026-12-28 kaili）：從第 1 站開始的理由／進場前先知道＋哪條路快
@@ -179,7 +179,6 @@ function list(){
  <dt>走園內的路快，還是從外面繞快？</dt><dd>三個入口都是<b>走園內比較快</b>，不用從外面繞：<ul>${[["tulliano","西側"],["sacra","東側"],["gregorio","南側"]].map(([e,t])=>`<li><b>${t}入口</b>：走園內約 ${min(M[e])} 分鐘，從外面繞約 ${min(M.round[e])} 分鐘${e==="gregorio"?"。園內前半段要爬坡":""}。</li>`).join("")}<li><b>北側入口</b>（建議）：下坡約 ${min(S[0].m)} 分鐘就到第 1 站。</li></ul>點下面的入口，看每一步怎麼走。</dd></dl></details>`;
  const far=m=>`約 ${r10(m)} 公尺、${min(m)} 分鐘`;
  body.innerHTML=why+`<div class="ent" role="group" aria-label="從哪個入口進來">${[["salara","北側","建議"],["tulliano","西側","卡比托利歐"],["sacra","東側","競技場"],["gregorio","南側","帕拉丁山"]].map(([e,a,c])=>`<button data-e="${e}" class="${ent===e?"on":""}" aria-pressed="${ent===e}">${a}<small>${c}</small></button>`).join("")}</div>
- <div class="pre"><b>進場前先知道</b>${PRE}</div>
  ${ent==="salara"?`<p class="tip"><b>從 Largo della Salara Vecchia 進來</b>，下坡就是第 1 站（${far(S[0].m)}）。照 1 到 13 走，約 ${(M.forum/1000).toFixed(1)} 公里，最後接到帕拉丁山。</p>
  <p class="tip"><b>還沒到廣場？</b><a class="gm" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent("Largo della Salara Vecchia 5, 00186 Roma")}">用 Google 地圖導航到北側入口 ↗</a><br>這是給還沒進場的人用的。已經在園區裡面，就看地圖上的藍點和線走。</p>`:way({
   tulliano:["從 Via del Tulliano 進來（馬梅爾定監獄旁）",[[4,"進門下幾階樓梯，沿路往下坡走。<b>左手邊</b>會經過一座有三個門洞的大凱旋門（第 4 站）。"],[5,"走到看見一排八根高柱子的神廟（第 5 站）前面，<b>左轉</b>。"],[7,"沿著平坦的路直走約 120 公尺。<b>右手邊</b>是一大片長長的平台，只剩台階和矮柱墩（第 7 站）。"],["castor","平台走完，右前方有三根並排的白色高柱子。在這裡<b>左轉</b>，穿過廣場，走約 40 公尺。"],"碰到石板路<b>右轉</b>，正前方就看得到第 1 站。"],`${far(M.tulliano)}，不遠。`],
@@ -259,7 +258,7 @@ else{
   }catch(e){off.textContent="沒存成功，請再按一次"}off.disabled=false};
 }
 // 有更新就跳提醒：跟其他地圖一樣，回到頁面時（或每 30 分鐘）看 version.json
-const BUILT="2026-12-28 20:07:13";let shown=false;
+const BUILT="2026-12-28 20:14:29";let shown=false;
 if(!DEMO&&location.protocol==="https:"){
  const check=()=>{if(shown||document.hidden)return;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
   if(!v||!v.built||v.built<=BUILT||shown)return;shown=true;const b=document.createElement("div");b.className="upd-bar";b.setAttribute("role","status");
