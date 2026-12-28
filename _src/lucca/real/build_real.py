@@ -36,11 +36,11 @@ ICON_CAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" widt
 
 # header: title + plan button (main bar and full-screen bar)
 mapbox_rest = mapbox_rest.replace('<span class="p2p-dist" id="p2p-dist"></span>', '<span class="p2p-dist" id="p2p-dist"></span><a class="p2p-go" id="p2p-go" target="_blank" rel="noopener">用 Google 地圖導航 ↗</a>')
-head_html = head_html.replace('<h1>盧卡古城景點地圖</h1>', '<h1>盧卡古城景點地圖</h1>\n      <p class="sub"><button type="button" class="plan-all tour-again">▶ 功能導覽</button><span class="sub-sep">・</span><button type="button" id="plan-all" class="plan-all">匯出整份地圖</button><span class="sub-sep">・</span><button type="button" class="plan-all imp-open">匯入地圖</button><span class="all-note" id="all-note" hidden></span></p>')
+head_html = head_html.replace('<h1>盧卡古城景點地圖</h1>', '<h1>盧卡古城景點地圖</h1>\n      <p class="sub"><button type="button" class="plan-all tour-again">▶ 功能導覽</button><span class="sub-sep">・</span><button type="button" id="plan-all" class="plan-all">匯出整份地圖</button><span class="sub-sep">・</span><button type="button" class="plan-all imp-open">匯入地圖</button><button type="button" class="off-save">⬇ 存起來離線用</button><span class="off-say" role="status" hidden></span><span class="all-note" id="all-note" hidden></span></p>')
 plan_btn = f'<button class="icon-btn plan-btn" type="button" aria-pressed="false" aria-label="我的行程：按日期排景點" data-tip="我的行程">{ICON_CAL}</button>'
 head_html = head_html.replace('<span class="dot"></span>免費景點</button>', '<span class="dot"></span>免費景點</button><button class="chip" id="f-mine" data-cat="mine" aria-pressed="true" style="--c:#7B3C8C"><span class="dot"></span>私人景點</button>', 1)
 assert 'f-mine' in head_html
-head_html = head_html.replace('<span class="view-btns">', '<button type="button" class="plan-all plan-all-fs tour-again">▶ 功能導覽</button><button type="button" class="plan-all plan-all-fs">匯出整份地圖</button><button type="button" class="plan-all plan-all-fs imp-open">匯入地圖</button><span class="view-btns">', 1)
+head_html = head_html.replace('<span class="view-btns">', '<button type="button" class="plan-all plan-all-fs tour-again">▶ 功能導覽</button><button type="button" class="plan-all plan-all-fs">匯出整份地圖</button><button type="button" class="plan-all plan-all-fs imp-open">匯入地圖</button><span class="off-fs"><button type="button" class="off-save">⬇ 存起來離線用</button><span class="off-say" role="status" hidden></span></span><span class="view-btns">', 1)
 # 我的行程 = a small tab on the map (computer: left edge; phone: bottom-left 「▲ 我的行程」); the panel slides out from it
 mapbox_rest, _n = re.subn(r'\n?\s*<button id="z-full".*?</button>', '', mapbox_rest, count=1, flags=re.S); assert _n == 1
 mapbox_rest = mapbox_rest.replace('<div class="zoom">', '<button type="button" class="plan-tab plan-btn" aria-expanded="false" aria-controls="plan" aria-label="打開我的行程"><span class="pt-ar" aria-hidden="true"></span>我的行程</button>\n    <div class="zoom">', 1)
@@ -280,7 +280,7 @@ extra_css = '''
 .base-btn::before { content: ""; position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%); width: 14px; height: 3px; border-radius: 2px; background: currentColor; opacity: 0; }
 .base-btn[data-lv="1"]::before { opacity: .6; width: 14px; } .base-btn[data-lv="2"]::before { opacity: .6; width: 8px; }
 #lmap.no-base { background: var(--bg); }
-#lmap.no-base .leaflet-tile-pane { display: none; }
+#lmap.no-base .leaflet-tile-pane, #lmap.no-base .leaflet-offbase-pane { display: none; }
 /* phone: the fullscreen bar on one slim row; the plan sheet scrolls as a whole so the day's spots are always there */
 @media (max-width: 640px) {
   .mapbox.fs .fs-bar { gap: 5px; padding-top: calc(5px + env(safe-area-inset-top, 0px)); padding-bottom: 5px; }
@@ -304,7 +304,8 @@ extra_css = '''
 .spot.pulse .plan-no, .spot.pulse .pin { animation: spot-pulse .7s ease-in-out 3; }
 @keyframes spot-pulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(217,119,6,.6); } 50% { transform: scale(1.35); box-shadow: 0 0 0 10px rgba(217,119,6,0); } }
 .upd-bar { position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); z-index: 3000; display: flex; align-items: center; gap: 10px; max-width: min(94vw, 520px); background: var(--ink); color: var(--paper); padding: 8px 10px 8px 14px; border-radius: 999px; font: 600 13.5px var(--f-body); box-shadow: 0 6px 20px rgba(0,0,0,.3); }
-.upd-bar button { border: 0; border-radius: 999px; padding: 5px 12px; font: 700 13px var(--f-body); cursor: pointer; background: var(--route); color: #fff; }
+.upd-bar { width: max-content; }
+.upd-bar button { flex: none; white-space: nowrap; border: 0; border-radius: 999px; padding: 5px 12px; font: 700 13px var(--f-body); cursor: pointer; background: var(--route); color: #fff; }
 .upd-bar .upd-x { background: transparent; color: var(--paper); padding: 4px 6px; }
 .upd-bar small { font-size: 11.5px; font-weight: 500; opacity: .85; }
 .sub-sep { color: var(--muted); margin: 0 6px; }
@@ -382,8 +383,15 @@ extra_css = '''
 .plan-unlist .un-add { flex: none; font: 700 12px var(--f-body); border: 1.5px solid var(--route); color: var(--route); background: var(--paper); border-radius: 999px; padding: 2px 9px; cursor: pointer; }
 .plan.un-mode .plan-list, .plan.un-mode .plan-empty, .plan.un-mode .plan-dayedit, .plan.un-mode .plan-addbtn, .plan.un-mode .plan-add, .plan.un-mode .plan-foot, .plan.un-mode .plan-share-note { display: none !important; }
 .plan-all { border: 0; background: none; color: var(--route); font: 700 14px var(--f-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 0; }
-.plan-all-fs { display: none; }
+.plan-all-fs, .off-fs { display: none; }
 .mapbox.fs .plan-all-fs { display: inline-block; font-size: 13px; margin: 2px 4px; }
+.mapbox.fs .off-fs { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin: 2px 4px; }
+.off-save { border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font: 700 13px var(--f-body); border-radius: 999px; padding: 4px 12px; cursor: pointer; white-space: nowrap; }
+.sub .off-save { margin-left: 14px; }
+.off-save:disabled { opacity: .55; cursor: default; }
+.off-say { font-size: 12.5px; color: var(--muted); }
+.sub .off-say { margin-left: 8px; }
+.off-say.ok { color: var(--open); font-weight: 700; }
 .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 3000; max-width: min(92vw, 520px); background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 10px; font: 600 13.5px/1.5 var(--f-body); box-shadow: 0 6px 20px rgba(0,0,0,.25); }
 .all-note { display: block; margin-top: 4px; font-size: 13px; color: var(--open); font-weight: 700; }
 .all-note textarea { display: block; width: 100%; max-width: 560px; box-sizing: border-box; margin-top: 4px; font: 12px var(--f-body); }
@@ -566,6 +574,12 @@ UNIT_M = _m.hypot((_p1[0] - _p0[0]) * 111320, (_p1[1] - _p0[1]) * 111320 * _m.co
 engine = open(R + 'city_lucca.js').read() + 'CITY.unitM = %.4f;\n' % UNIT_M + engine
 import datetime as _dt
 MAP_UPDATED = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=8))).strftime('%Y-%m-%d %H:%M')
+import hashlib as _hl
+import os
+_repo = os.path.normpath(os.path.join(os.path.dirname(os.path.realpath(__file__)), '..', '..', '..')) + '/'
+# 離線街道圖的版本：檔案有換，按鈕旁會請人再存一次
+OFFMAP_VER = {c: _hl.md5(open(_repo + c + '/offline-map.json', 'rb').read()).hexdigest()[:8] for c in ('rome', 'lucca', 'venice')}
+engine = 'const OFFMAP_VER = ' + json.dumps(OFFMAP_VER) + ';\n' + open(_repo + '_src/shared/offline.js', encoding='utf8').read() + engine
 engine = 'const MAP_UPDATED = "' + MAP_UPDATED + '";   // shown in the paste box; links carry it so an older map can warn\n' + engine
 out = f'''<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark">
 <title>盧卡古城景點地圖（真地圖版）</title>

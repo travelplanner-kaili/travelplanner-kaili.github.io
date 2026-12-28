@@ -3,7 +3,7 @@
   const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>';
   const box = document.querySelector(".mapbox"), GUIDES = SPOTS.filter(s => s.audio), zme = document.getElementById("z-me");
   const sheet = document.createElement("section"); sheet.className = "aud-sheet"; sheet.id = "aud-sheet"; sheet.setAttribute("aria-label", "語音導覽清單");
-  sheet.innerHTML = `<div class="aud-top"><button type="button" class="aud-gps">${PIN}<span>找離我最近的導覽</span></button><p class="aud-msg" role="status"></p></div><ul class="aud-list"></ul>`;
+  sheet.innerHTML = `<div class="aud-top"><button type="button" class="aud-gps">${PIN}<span>找離我最近的導覽</span></button><p class="aud-msg" role="status"></p><p class="aud-offsay off-say" role="status" hidden></p></div><ul class="aud-list"></ul>`;
   box.append(sheet); L.DomEvent.disableClickPropagation(sheet); L.DomEvent.disableScrollPropagation(sheet);
   const gps = sheet.querySelector(".aud-gps"), msg = sheet.querySelector(".aud-msg"), ul = sheet.querySelector(".aud-list");
   /* 有沒有人在用: anonymous counts only (GoatCounter, no cookies). Never sends a position, only 「在羅馬／不在」 after GPS was used.
@@ -75,11 +75,14 @@
     <h3>怎麼找附近的導覽？</h3><p>按「找離我最近的導覽」，允許使用位置，清單就會由近到遠排列。</p>
     <h3>怎麼聽？</h3><p>按 Spotify 或 KKBOX，會打開那一集。想先看文字介紹，點景點名稱。</p>
     <h3>不想用國外的網路流量？</h3><p>出國前先在 Spotify 或 KKBOX 把節目下載好，到現場就能離線聽。</p>
+    <h3>地圖可以離線看嗎？</h3><p>可以。出發前在 Wi-Fi 下按上面的「⬇ 存起來離線用」，街道圖和景點介紹就會存在手機裡，沒網路也能打開、也能定位。語音不包含在內，要另外在 Spotify 或 KKBOX 下載。</p>
     <h3>怎麼放到手機桌面？</h3><p>iPhone 用 Safari 打開，按分享 →「加入主畫面」。Android 用 Chrome 打開，按「⋮」→「加到主畫面」。</p>
     <p class="src">你的位置只在這台裝置上用來算距離，不會傳出去。${USAGE_CODE ? "這個網頁會匿名統計使用次數（例如有沒有按收聽、人在不在羅馬），不記錄你是誰。" : ""}<br>底圖 © Esri，資料含 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 貢獻者。<br><a id="foot-report" href="#" target="_blank" rel="noopener">發現錯誤？匿名回報給作者</a></p>
     <button type="button" class="aud-close">關閉</button></div>`;
   document.body.append(help);
   const hb = document.createElement("button"); hb.type = "button"; hb.className = "aud-help-btn"; hb.textContent = "使用說明"; document.getElementById("fs-bar").append(hb);
+  /* 存起來離線用：上面的列一顆按鈕，說明和狀態在「使用說明」裡和清單上方 */
+  const ob = document.createElement("button"); ob.type = "button"; ob.className = "aud-help-btn aud-off off-save"; ob.innerHTML = "⬇ 存起來離線用"; hb.before(ob); OFFSAVE();
   const shut = () => { help.hidden = true; hb.focus(); };
   hb.addEventListener("click", () => { help.hidden = false; help.querySelector(".aud-close").focus({ preventScroll: true }); });
   help.addEventListener("click", e => { if (e.target === help || e.target.closest(".aud-close")) shut(); });

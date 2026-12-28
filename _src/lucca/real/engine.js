@@ -30,6 +30,9 @@ const FILE_MODE = location.protocol === "file:";
 const BASE = (L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 20, maxNativeZoom: 19,
       attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' })
 ).addTo(map);
+/* 沒網路時的街道圖（shared/offline.js）；羅馬語音導覽用羅馬那份 */
+const OFFMAP = (CITY.key === "rome-audio" ? "../rome/" : "") + "offline-map.json?h=" + OFFMAP_VER[CITY.key.split("-")[0]];
+offlineBase(map, BASE, OFFMAP);
 map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
 map.createPane("planRoute").style.zIndex = 640; map.getPane("planRoute").style.pointerEvents = "none";
 map.createPane("planSpots").style.zIndex = 660;
@@ -1166,13 +1169,15 @@ if (/[?&]v=/.test(location.search)) history.replaceState(null, "", location.path
     }).catch(() => {}); };
   document.addEventListener("visibilitychange", check); setInterval(check, 30 * 60 * 1000); setTimeout(check, 5000);
 })();
+/* ---- 存起來離線用 (2026-12-28 her rule: every map has it) ---- */
+offlineSave({ store: CITY.key.split("-")[0] + "-offline", files: [OFFMAP], fonts: CITY.key.split("-")[0] + "-fonts", more: SPOTS.some(s => s.audio) ? "語音請在 Spotify／KKBOX 另外下載" : "" });
 /* ---- 底圖濃淡: each tap fades the street map one step — 100% → 60% → 30% → hidden → back to 100%; remembered ---- */
 (() => {
   const KEY = "trip-nobase-" + CITY.key, STEPS = [1, .6, .3, 0], NAMES = ["底圖：清楚", "底圖：淡一點", "底圖：很淡", "底圖：隱藏"];
   let lv = 1;   // first visit: 淡一點 (60%); after that, whatever this browser chose last
   try { const v = localStorage.getItem(KEY); if (v !== null) { lv = v === "1" ? 3 : Math.max(0, Math.min(3, +(v || 0) || 0)); if (v.startsWith("lv")) lv = +v.slice(2) || 0; } } catch (e) {}
   const apply = () => {
-    map.getPane("tilePane").style.opacity = STEPS[lv];
+    map.getPane("tilePane").style.opacity = map.getPane("offbase").style.opacity = STEPS[lv];
     mapEl.classList.toggle("no-base", lv === 3);
     mapEl.classList.toggle("base-faded", lv > 0);
     document.querySelectorAll(".base-btn").forEach(b => { b.setAttribute("aria-pressed", lv > 0); b.dataset.lv = lv; b.dataset.tip = NAMES[lv] + "（再按一次" + (lv === 3 ? "恢復" : "更淡") + "）"; b.setAttribute("aria-label", b.dataset.tip); });

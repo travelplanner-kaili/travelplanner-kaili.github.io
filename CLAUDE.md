@@ -127,3 +127,11 @@
 - `_src/rome/real/build_lite.py` 從 rome-real.html 產生（deploy.sh rome 會一起跑）；畫面在同資料夾的 lite.js、lite.css。新的一集只要加進 build_rome.py 的 AUDIO，就會自動出現；景點資料另存 rome-audio/guides.json。
 - 卡片文字提到她的行程、飯店的句子會自動拿掉（TRIP），build 時會印出來。
 - 使用統計：GoatCounter 匿名計數，代碼填在 build_lite.py 的 USAGE_CODE（空白＝不統計）；數字頁是 rome-audio/stats/（lite_stats.html）。只記「在羅馬／不在」，不可以送出座標。
+
+## 每張地圖必備的三個功能（她 2026-12-28 定的規則）
+- 現有的和以後新做的每張地圖都要有：**離線下載按鈕**（⬇ 存起來離線用）、**有更新時跳出提醒**（version.json）、**GPS 定位**。只有梵蒂岡導覽不做 GPS（館內沒有收訊）。
+- 共用程式 `_src/shared/offline.js`，離線街道圖 `<城市>/offline-map.json`；做法和「為什麼不能直接下載底圖」見 `_src/spec.md` 最後「2026-12-28 地圖必備功能」。改了 sw.js 的存檔方式要把 VERSION 加一。
+- 測離線：用 localhost 開網頁（把頁面裡 `location.protocol === "https:"` 的判斷放行），按按鈕、`context.setOffline(true)`、重新打開。
+
+## 古羅馬廣場遊園圖（rome-forum/，2026-12-28）
+- 原始檔不在這個 repo，在 Project 檔案 `rome-forum-map/src/`（stations.json 改站點、入口和文字，build.py 產生）。改完把 `rome-forum-map/web/*` 複製到 `rome-forum/` 再推，同時更新 claude.ai 的預覽頁。目錄頁還沒放連結（她要等語音稿完成再放）。

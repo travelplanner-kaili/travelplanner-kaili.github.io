@@ -210,13 +210,14 @@ function dimDots(fit) {
   setTimeout(declutter, 350);
 }
 let allB = null;
+const OFFMAP = "../rome/offline-map.json?h=/*OFFVER*/";
 const TIBER = [[[41.9347,12.48694],[41.93401,12.48661],[41.93341,12.48602],[41.93302,12.48532],[41.93283,12.48425],[41.93287,12.48369],[41.93302,12.48323]],[[41.93428,12.46413],[41.93295,12.46232],[41.93153,12.46094],[41.93031,12.46017],[41.92949,12.4598],[41.92829,12.45953],[41.92739,12.45952],[41.9266,12.45971],[41.92543,12.46024],[41.92434,12.46132],[41.92361,12.4623],[41.92306,12.46322],[41.92264,12.46448],[41.9218,12.46837],[41.92126,12.46934],[41.92081,12.4698],[41.92027,12.47018],[41.91977,12.47046],[41.91873,12.4708],[41.91817,12.47085],[41.91642,12.47059],[41.91597,12.47059],[41.91389,12.47087],[41.91015,12.47218],[41.90902,12.47278],[41.90794,12.47371],[41.90682,12.47433],[41.90538,12.47437],[41.90449,12.47396],[41.9034,12.47296],[41.90289,12.47206],[41.90232,12.47016],[41.90205,12.46822],[41.90179,12.46544],[41.90148,12.46478],[41.90108,12.46416],[41.90051,12.4637],[41.89985,12.46351],[41.89909,12.46362],[41.89648,12.46558],[41.8937,12.46903],[41.89159,12.47183],[41.89137,12.47245],[41.89074,12.47496],[41.88978,12.47796],[41.88946,12.47854],[41.88856,12.47963],[41.88785,12.47961],[41.88706,12.47935],[41.88591,12.47834],[41.88434,12.47662],[41.88076,12.47152],[41.87998,12.47077],[41.87869,12.47002],[41.87741,12.46986],[41.87595,12.47026],[41.87158,12.4721],[41.86869,12.47358],[41.86794,12.47404],[41.8672,12.47471],[41.8659,12.47634],[41.86537,12.47677],[41.86481,12.47704],[41.86378,12.47729],[41.86337,12.47723],[41.86296,12.47703],[41.86261,12.47673],[41.86201,12.476]],[[41.89124,12.47303],[41.89148,12.47637],[41.89141,12.47724],[41.89129,12.47759],[41.89053,12.47894],[41.88978,12.47957],[41.8892,12.47983],[41.88856,12.47963]]];  // 台伯河（OpenStreetMap 實際河道，2026-12-10 取自 Nominatim）
 function drawMini() {
   const all = [...new Set(Object.keys(SPOTINFO).concat(RTS.flatMap(w => w.stops)))].filter(id => SPOTS[id]);
   LM = L.map("mini", { zoomControl: false, zoomSnap: .5 });
   // 2026-12-10 底圖改 CARTO（她說地圖載很久：OSM 官方圖磚伺服器有限流，一張要等 10～17 秒；CARTO 走 CDN，約 0.05～0.25 秒）
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 20, maxNativeZoom: 19, attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' }).addTo(LM);
-  LM.attributionControl.setPrefix(false);
+  const base = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 20, maxNativeZoom: 19, attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' }).addTo(LM);
+  LM.attributionControl.setPrefix(false); offlineBase(LM, base, OFFMAP);   // 沒網路時的街道圖，跟羅馬地圖共用一份
   L.polyline(TIBER, { color: "#3F7FC0", weight: 4, opacity: .6, interactive: false }).addTo(LM);   // 台伯河
   all.forEach(id => {
     const s = SPOTS[id], es = spotEras(id), main = !!SPOTINFO[id], c = main ? cvar(es[0]) : "var(--mute)";
@@ -411,6 +412,9 @@ try { const v = localStorage.getItem("art-rome-view2"); if (v && v !== "flow") s
     pane.classList.remove("sw-l", "sw-r"); void pane.offsetWidth; pane.classList.add(dx < 0 ? "sw-l" : "sw-r");
   }, { passive: true });
 })();
+/* ---- 存起來離線用（2026-12-28）：文章裡的圖片、景點介紹、羅馬街道圖；文章本身打開過就存好了（sw.js） ---- */
+offlineSave({ store: "romeoff-art", files: ["../rome/index.html", OFFMAP], imageStore: "romeart-img",
+  images: () => [...new Set(JSON.stringify(SECS_ALL, (k, v) => k === "sec" ? undefined : v).match(/https:\/\/[a-z]+\.wikimedia\.org\/[^"\\\s]+/g) || [])] });
 })();
 
 /* ---- 頁面有更新：跟地圖一樣，回到頁面時（或每 30 分鐘）檢查 rome_art.md 和 index.html 有沒有改過；有就提示一鍵更新 ---- */

@@ -71,6 +71,7 @@ sub('const growRad = id => {', 'const growRad = id => { return;')               
 sub('if (!/^#(share|all)=/.test(location.hash)) return;', 'return;')                     # no imported plans
 sub('if (matchMedia("(max-width: 640px)").matches) enter();', 'enter();')                # the map always fills the screen
 sub('["plan", "route-pick", "shop-pick"]', '["aud-sheet", "plan", "route-pick", "shop-pick"]')
+sub('offlineSave({ store:', 'const OFFSAVE = () => offlineSave({ store:')                              # lite.js calls it, after it has made the button
 # its own GPS part (lite.js) instead of the big map's
 a = src.index('/* ---- 我在哪: blue dot'); b = src.index('/* ---- zoom buttons, full screen')
 src = src[:a] + src[b:]
@@ -99,8 +100,8 @@ mf = json.load(open(ROME + 'manifest.webmanifest', encoding='utf8')); mf.update(
 json.dump(mf, open(OUT + 'manifest.webmanifest', 'w', encoding='utf8'), ensure_ascii=False, indent=2)
 # offline copy: a name of its own that does not start with "rome-", or the big map's clean-up would delete it
 sw = open(ROME + 'sw.js', encoding='utf8').read()
-assert '"rome-v1"' in sw and 'k.startsWith("rome-")' in sw
-sw = sw.replace('"rome-v1"', '"audiorome-v1"').replace('k.startsWith("rome-")', 'k.startsWith("audiorome-")').replace('羅馬地圖 offline', '羅馬語音導覽地圖 offline')
+assert '"rome-v2"' in sw and 'k.startsWith("rome-")' in sw
+sw = sw.replace('"rome-v2"', '"audiorome-v2"').replace('k.startsWith("rome-")', 'k.startsWith("audiorome-")').replace('羅馬地圖 offline', '羅馬語音導覽地圖 offline')
 open(OUT + 'sw.js', 'w', encoding='utf8').write(sw)
 # the guides as plain data, apart from the page (for a later app)
 json.dump([dict(id=s['id'], name=s['name'], latin=s['latin'], ll=LLS[s['id']], audio=s['audio']) for s in SPOTS], open(OUT + 'guides.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
