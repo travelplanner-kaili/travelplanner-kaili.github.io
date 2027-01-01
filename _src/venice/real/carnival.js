@@ -64,7 +64,8 @@
   L.DomEvent.disableClickPropagation(pane); L.DomEvent.disableScrollPropagation(pane);
   const daySel = pane.querySelector(".cp-day"), tIn = pane.querySelector(".cp-time"), tLab = pane.querySelector(".cp-tlab"), nowBtn = pane.querySelector(".cp-now");
   daySel.innerHTML = DAYS.map(k => `<option value="${k}">${dLabel(k)}${planDayOf(k) ? "・我的行程" : ""}</option>`).join("");
-  pane.querySelector(".cp-fold").addEventListener("click", e => { const f = pane.classList.toggle("folded"); e.currentTarget.textContent = f ? "▸" : "▾"; e.currentTarget.setAttribute("aria-expanded", !f); e.currentTarget.setAttribute("aria-label", f ? "展開" : "收起"); layoutLabels(); });
+  const foldBtn = pane.querySelector(".cp-fold");
+  foldBtn.addEventListener("click", () => setMode(mode === 2 ? 1 : 2));
 
   function pickDefault() {
     const n = veniceNow();
@@ -118,6 +119,7 @@
       s.g.classList.toggle("carn-other", on && otherIds.has(s.id));
       s.g.classList.toggle("carn-soon", on && soonIds.has(s.id));
       s.g.classList.toggle("carn-dim", on && !all.has(s.id) && s.cat !== "base");
+      s.g.classList.toggle("carn-nolab", on && s.cat !== "base"); if (on && s.cat !== "base") s.g.classList.add("nolab"); else if (s.carnNolab) s.g.classList.remove("nolab"); s.carnNolab = on && s.cat !== "base" && !NOLAB0.has(s.id);
       if (s.carn) { const c = freeIds.has(s.id) ? "var(--carn)" : "var(--carn-other)"; s.g.style.setProperty("--c", c); s.g.style.setProperty("--pc", c); }
     });
     areaLayer.clearLayers();
@@ -127,8 +129,49 @@
         const o = { pane: "carnArea", className: "carn-area" };
         (a.c ? L.circle(a.c, { ...o, radius: a.r }) : L.polygon(a, o)).on("click", () => openSpot(id)).addTo(areaLayer); });
     }
-    layoutLabels();
+    /* what the map's own labels say: free places first (★ before the rest), then the paid ones */
+    tagList = [];
+    timed.filter(e => on && !e.off && live(e, day, min)).sort(order).forEach(e => e.where.forEach(id => {
+      if (freeIds.has(id) && !e.free) return;
+      let t = tagList.find(x => x.id === id); if (!t) tagList.push(t = { id, free: freeIds.has(id), star: false, ev: [], rank: 0 });
+      if (e.star) t.star = true; t.ev.push([e, e.slots.find(sl => min >= toMin(sl[0]) && min < endMin(sl))]);
+    }));
+    tagList.forEach(t => { t.rank = (t.free ? 0 : 10) + (t.star ? 0 : 2) + (t.id === "piazza" ? -1 : 0) + (t.ev.every(x => x[0].every) ? 5 : 0); });
+    tagList.sort((a, b) => a.rank - b.rank);
+    placeTags(); layoutLabels();
   }
+  /* 2027-01-01 she: on the phone she could not match the list with the map, so the purple places carry their own label: place + what is on.
+     These labels replace the normal name boxes while 面具節 is on; no room = first the short form, then just the purple area. */
+  const NOLAB0 = new Set(SPOTS.filter(s => s.g.classList.contains("nolab")).map(s => s.id));
+  const tagLayer = L.layerGroup().addTo(map); let tagList = [];
+  map.createPane("carnTag").style.zIndex = 665;
+  const SHORT = { "聖馬可廣場舞台": "舞台表演", "最美面具比賽": "面具比賽", "最美面具決賽": "面具決賽", "最美面具遊行（不計分）": "面具遊行", "威尼斯節：水上遊行": "水上遊行", "瑪麗亞節：水上遊行": "水上遊行",
+    "尼科洛蒂的瑪麗亞：水上遊行": "水上遊行", "尼科洛蒂的瑪麗亞：12 位瑪麗亞登台": "瑪麗亞登台", "華服面具玩家拍照": "華服面具拍照", "卡薩諾瓦：時光嘉年華（互動演出）": "卡薩諾瓦演出", "官方晚宴秀 Carnevalarium": "官方晚宴秀" };
+  const shortT = e => SHORT[e.title] || e.title.replace(/（.*?）/g, "").replace(/^(大殿主題導覽|音樂會 Incroci|Cefala Cefania 的冒險)：.*/, "$1").trim();
+  const nameOf = id => (C.label || {})[id] || (byId(id) || {}).name || id;
+  function placeTags() {
+    tagLayer.clearLayers(); if (!on || !tagList.length) return;
+    const mr = mapEl.getBoundingClientRect(), mw = mapEl.clientWidth, mh = mapEl.clientHeight;
+    const pr = pane.getBoundingClientRect(), boxes = coverBoxes(mr).slice(); boxes.push({ x: pr.left - mr.left, y: pr.top - mr.top, w: pr.width, h: pr.height });
+    const P = tagList.map(t => ({ t, s: byId(t.id) })).filter(o => o.s).map(o => ({ ...o, p: map.latLngToContainerPoint(o.s.ll) })).filter(o => o.p.x > 0 && o.p.y > 0 && o.p.x < mw && o.p.y < mh);
+    P.forEach(o => boxes.push({ x: o.p.x - 11, y: o.p.y - 11, w: 22, h: 22, pin: o.s.id }));
+    const hit = (r, id) => r.x < 3 || r.y < 3 || r.x + r.w > mw - 3 || r.y + r.h > mh - 3 || boxes.some(b => b.pin !== id && r.x < b.x + b.w && r.x + r.w > b.x && r.y < b.y + b.h && r.y + r.h > b.y);
+    P.forEach(({ t, s, p }) => {
+      const line = ([e, sl]) => `<span>${e.star ? "★" : ""}${shortT(e)} <em>${sl[1] ? "到 " + (sl[1] === "24:00" ? "深夜" : sl[1]) : sl[0] + " 開始"}</em></span>`;
+      const forms = [`<b>${nameOf(t.id)}</b>${t.ev.slice(0, 2).map(line).join("")}`, `<b>${nameOf(t.id)}</b><span>${t.ev[0][0].star ? "★" : ""}${shortT(t.ev[0][0])}</span>`, `<span>${t.ev[0][0].star ? "★" : ""}${shortT(t.ev[0][0])}</span>`];
+      for (const html of forms) {
+        const el = document.createElement("div"); el.className = "carn-tag lbl-obst" + (t.free ? "" : " other"); el.innerHTML = html; el.style.visibility = "hidden"; mapEl.appendChild(el);
+        const W = el.offsetWidth, H = el.offsetHeight; el.remove(); el.style.visibility = "";
+        let at = null;
+        for (const d of [13, 22, 34]) { for (const [dx, dy] of [[d, -H / 2], [-d - W, -H / 2], [-W / 2, -d - H], [-W / 2, d], [d - 3, -d - H + 6], [d - 3, d - 6], [-d - W + 3, -d - H + 6], [-d - W + 3, d - 6]]) { const r = { x: p.x + dx, y: p.y + dy, w: W, h: H }; if (!hit(r, t.id)) { at = [dx, dy, r]; break; } } if (at) break; }
+        if (!at) continue;
+        boxes.push(at[2]);
+        L.marker(s.ll, { pane: "carnTag", keyboard: false, icon: L.divIcon({ className: "carn-tagwrap", html: el.outerHTML, iconSize: [W, H], iconAnchor: [-at[0], -at[1]] }) }).on("click", () => openSpot(t.id)).addTo(tagLayer);
+        break;
+      }
+    });
+  }
+  let tagT = 0; map.on("zoomend moveend resize", () => { if (!on) return; clearTimeout(tagT); tagT = setTimeout(() => { placeTags(); layoutLabels(); }, 60); });
   pane.addEventListener("click", e => {
     const p = e.target.closest(".cp-place"); if (p) { const s = byId(p.dataset.id); if (s) { map.panTo(s.ll); openSpot(s.id); } return; }
   });
@@ -197,14 +240,27 @@
     layoutLabels();
   };
   let setOn = function (v) {
-    on = v; window.CARN_ON = on;
+    on = v; window.CARN_ON = on; if (!v && mode) { mode = 0; syncMode(); }
     document.querySelectorAll(".carn-btn").forEach(b => b.setAttribute("aria-pressed", on));
     pane.hidden = !on; mapEl.classList.toggle("carn-on", on);
     if (window.applyVap) window.applyVap();   // the water-show boat stretch shows only in 面具節
     if (on) { followNow = true; const d = pickDefault(); setSel(d.day, d.min); } else paint("", 0);
     applySup();
   };
-  document.querySelectorAll(".carn-btn").forEach(b => b.addEventListener("click", () => setOn(!on)));
+  /* 2027-01-01 she: the mask button has three steps, mostly for her phone on site: 1 = map only (a slim date + time bar stays),
+     2 = programme open, 0 = off. Phone: 1 → 2 → off. Computer: 2 → 1 → off. ▾ / ▸ switches between 1 and 2. */
+  let mode = 0; const small = () => innerWidth <= 640;
+  const nextMode = () => mode === 0 ? (small() ? 1 : 2) : small() ? (mode === 1 ? 2 : 0) : (mode === 2 ? 1 : 0);
+  const TIP = ["關閉面具節", "面具節：只看地圖", "面具節：展開節目"];
+  function syncMode() {
+    pane.classList.toggle("folded", mode === 1); foldBtn.textContent = mode === 1 ? "▸" : "▾";
+    foldBtn.setAttribute("aria-expanded", mode === 2); foldBtn.setAttribute("aria-label", mode === 1 ? "展開節目" : "收起，只看地圖");
+    const tip = mode === 0 ? "面具節" : TIP[nextMode()];
+    document.querySelectorAll(".carn-btn").forEach(b => { b.dataset.tip = tip; b.dataset.mode = mode; b.setAttribute("aria-label", mode === 0 ? "2027 面具節：活動時間軸和活動表" : tip); });
+  }
+  function setMode(m) { const was = on; mode = m; syncMode(); if (!!m !== was) setOn(!!m); else { placeTags(); layoutLabels(); } }
+  document.querySelectorAll(".carn-btn").forEach(b => b.addEventListener("click", () => setMode(nextMode())));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && on && followNow) { const d = pickDefault(); if (d.live) setSel(d.day, d.min); } });   // phone woken up: back to the present moment
   /* 面具節 and 購物 both put a row on the map's top-left: one at a time */
   const _setOn = setOn;
   setOn = function (v) { if (v && window.SHOP_ON) document.querySelector(".shop-btn").click(); _setOn(v); };
@@ -214,6 +270,6 @@
   setOn = function (v) { if (v && window.ROUTE_ON) document.querySelector(".icon-btn.route").click(); _setOn2(v); };
   document.querySelectorAll(".icon-btn.route").forEach(b => b.addEventListener("click", () => { if (window.ROUTE_ON && on) _setOn2(false); }));
   window.carnSet = (day, min) => setSel(day, min);   // tests
-  if (qs.has("carn")) setOn(true);   // a shared link can open straight into 面具節
+  if (qs.has("carn")) setMode(nextMode());   // a shared link can open straight into 面具節
   applySup();
 })();

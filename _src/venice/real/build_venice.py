@@ -1065,7 +1065,18 @@ css = '''<style>
 .carn-pane .cp-range { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .carn-pane .cp-table { margin-left: auto; font: 700 13px var(--f-body); padding: 4px 10px; border-radius: 999px; border: 2px solid var(--carn); background: var(--paper); color: var(--carn); cursor: pointer; white-space: nowrap; }
 .carn-pane .cp-fold { border: 0; background: none; font-size: 16px; color: var(--carn); cursor: pointer; padding: 2px 4px; }
-.carn-pane.folded .cp-body { display: none; }
+.carn-pane.folded .cp-body > :not(.cp-row) { display: none; }
+.carn-pane.folded .cp-body { padding: 6px 8px; }
+.carn-pane.folded .cp-head { position: absolute; right: 6px; top: 6px; padding: 0; background: none; gap: 4px; }
+.carn-pane.folded .cp-head b, .carn-pane.folded .cp-range { display: none; }
+.carn-pane.folded .cp-row:first-child { padding-right: 104px; gap: 6px; }
+.carn-pane.folded .cp-day { min-width: 0; } .carn-pane.folded .cp-trow { margin-top: 3px; }
+.carn-pane .cp-fold { min-width: 32px; min-height: 32px; }
+.spot.carn-nolab .tab, .spot.carn-nolab .leader { display: none !important; }
+.carn-tagwrap { background: none; border: 0; }
+.carn-tag { display: inline-block; white-space: nowrap; padding: 3px 7px; border-radius: 7px; border: 2px solid var(--carn); background: var(--carn); color: var(--paper); font: 700 12.5px/1.35 var(--f-body); cursor: pointer; box-shadow: 0 1px 5px rgba(0,0,0,.3); position: static; }
+.carn-tag b { display: block; font-weight: 800; } .carn-tag span { display: block; font-weight: 600; font-size: 12px; } .carn-tag em { font-style: normal; opacity: .9; }
+.carn-tag.other { background: var(--paper); color: var(--ink); border-color: var(--carn-other); }
 .carn-pane .cp-body { padding: 8px 10px 10px; }
 .carn-pane .cp-row { display: flex; gap: 8px; align-items: center; }
 .carn-pane .cp-day { flex: 1; font: 600 14px var(--f-body); padding: 5px 6px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); }
@@ -1150,6 +1161,7 @@ css = '''<style>
 .fold-blk ol li { margin: 3px 0; }
 .mapbox.fs .carn-pane { top: calc(var(--fsbar, 56px) + 6px); max-height: calc(100% - var(--fsbar, 56px) - 80px); }
 @media (max-width: 640px) { .carn-pane { width: calc(100% - 20px); max-height: 46%; font-size: 13.5px; } .carn-table { padding: 0; } .carn-table .ct-box { border-radius: 0; min-height: 100%; padding: 14px 14px 22px; } .carn-table th:nth-child(3), .carn-table td:nth-child(3) { min-width: 120px; } }
+@media (max-width: 640px) { .mapbox.fs .carn-pane { max-height: 52%; } }
 /* 2026-12-06 her phone screenshot: in three narrow columns the gray notes wrapped one or two characters a line and the table got very long.
    On a phone each row is stacked: time on top, then the activity and its note, then the places — each at full width. */
 @media (max-width: 640px) {
