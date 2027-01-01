@@ -123,19 +123,21 @@
   document.body.appendChild(tbl);
   function renderTable() {
     const day = sel ? sel.day : DAYS[0];
-    const rows = timed.filter(e => onDay(e, day)).flatMap(e => e.slots.map(sl => ({ e, sl }))).sort((a, b) => (a.e.every ? 1 : 0) - (b.e.every ? 1 : 0) || toMin(a.sl[0]) - toMin(b.sl[0]) || (b.e.star ? 1 : 0) - (a.e.star ? 1 : 0));
+    const rows = timed.filter(e => onDay(e, day)).flatMap(e => e.slots.map(sl => ({ e, sl }))).sort((a, b) => toMin(a.sl[0]) - toMin(b.sl[0]) || (b.e.star ? 1 : 0) - (a.e.star ? 1 : 0));
     const tba = C.events.filter(e => e.tba && onDay(e, day));
     const tr = ({ e, sl }) => `<tr><td>${sl === "all" ? e.slots.map(x => `<span class="ct-sl">${slotTxt(x)}</span>`).join("") : sl ? slotTxt(sl) : "時間未公布"}</td><td><b>${tags(e)}${e.title}</b>${e.note ? `<small>${e.note}</small>` : ""}</td><td>${e.where.length > 3 ? placesHtml(e) : e.where.map(id => placeBtn(id) + addBtn(id, day)).join("") + (e.at ? `<span class="cp-at">${e.at}</span>` : "")}</td></tr>`;
     const table = rs => `<table><thead><tr><th>時間</th><th>活動</th><th>地點</th></tr></thead><tbody>${rs.map(tr).join("")}</tbody></table>`;
-    const street = timed.filter(e => onDay(e, day) && !e.off && isStreet(e)).map(e => ({ e, sl: "all" }));
-    const inIsle = rows.filter(r => !r.e.off && !isStreet(r.e)).concat(tba.filter(e => !e.off).map(e => ({ e }))), outIsle = rows.filter(r => r.e.off).concat(tba.filter(e => e.off).map(e => ({ e })));
+    const street = timed.filter(e => onDay(e, day) && !e.off && isStreet(e)).sort((a, b) => toMin(a.slots[0][0]) - toMin(b.slots[0][0])).map(e => ({ e, sl: "all" }));
+    const daily = rows.filter(r => r.e.every).concat(tba.filter(e => e.every).map(e => ({ e })));   // 2027-01-01 she: morning things after the evening ones looked wrong, so what runs every day has its own heading
+    const inIsle = rows.filter(r => !r.e.off && !isStreet(r.e) && !r.e.every).concat(tba.filter(e => !e.off && !e.every).map(e => ({ e }))), outIsle = rows.filter(r => r.e.off).concat(tba.filter(e => e.off).map(e => ({ e })));
     tbl.innerHTML = `<div class="ct-box"><button type="button" class="ct-x" aria-label="關閉">×</button>
       <h3>2027 威尼斯面具節　${dLabel(DAYS[0])}～${dLabel(DAYS[DAYS.length - 1])}</h3>
       <p class="ct-src">${C.srcNote}</p>
       <h4>每天的活動　<select class="ct-day" aria-label="哪一天">${DAYS.map(k => `<option value="${k}"${k === day ? " selected" : ""}>${dLabel(k)}${planDayOf(k) ? "・我的行程" : ""}</option>`).join("")}</select></h4>
       <p class="ct-src">★ 重點節目。點地點可以看介紹。</p>
-      ${table(inIsle)}
+      ${inIsle.length ? table(inIsle) : `<p class="ct-src">這天沒有當日節目，只有下面每天都有的活動。</p>`}
       ${street.length ? `<h5 class="ct-h5">街頭表演</h5>${table(street)}` : ""}
+      ${daily.length ? `<h5 class="ct-h5">每天都有的活動</h5>${table(daily)}` : ""}
       ${outIsle.length ? `<details class="cp-off"><summary>不在威尼斯本島的活動（${outIsle.length}）：梅斯特雷等陸地區、麗都和其他離島</summary>${table(outIsle)}</details>` : ""}
       <h4>一天大致怎麼過</h4>
       <div class="ct-phases">${C.phases.map(p => `<section><b>${p.from}～${p.to === "24:00" ? "深夜" : p.to}｜${p.title}</b><ul>${p.points.map(x => `<li>${x}</li>`).join("")}</ul></section>`).join("")}</div>

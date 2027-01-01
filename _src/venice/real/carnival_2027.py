@@ -87,11 +87,11 @@ add('蟬與螞蟻之舞（說故事＋現場音樂）', '2/4', '17:10', ['piazza
 add('Arlecchino & Felicity（喜劇）', '2/5', '18:00', ['piazza'], note='地點：' + HSN + '。')
 add('杜絲的一夜（戲劇）', '2/4', '18:00 20:00', ['c_laneri'])
 add('Cefala Cefania 的冒險：水下嘉年華（音樂劇場）', '2/5 2/6', '18:00', ['c_evang'])
-add('卡薩諾瓦：時光嘉年華（互動演出）', ALLD, '10:30-19:30', ['c_soranzo'], fee=True, every=True, note='每天都有。')
+add('卡薩諾瓦：時光嘉年華（互動演出）', ALLD, '10:30-19:30', ['c_soranzo'], fee=True, every=True)
 add('嘉年華的歷史（講座）', '2/3', '', ['c_ateneo'])
-add('Carnivalia：從蒙特維多到威尼斯（攝影展）', '2/2 2/3 2/4 2/5 2/6 2/7 2/8 2/9', '', ['c_ateneo'], note='每天都有。')
-add('國際兒童嘉年華', '2/1 2/2 2/3 2/4 2/5 2/6 2/7', '', at="Ca' Giustinian（San Marco 1364/a）", note='每天都有；免費，要先預約。')
-add('歷年嘉年華展覽海報展', ALLD, '', at='Fabbrica del Vedere（Calle del Forno 3857）', note='每天都有；免費。')
+add('Carnivalia：從蒙特維多到威尼斯（攝影展）', '2/2 2/3 2/4 2/5 2/6 2/7 2/8 2/9', '', ['c_ateneo'], every=True, note='2/2～2/9 每天。')
+add('國際兒童嘉年華', '2/1 2/2 2/3 2/4 2/5 2/6 2/7', '', at="Ca' Giustinian（San Marco 1364/a）", every=True, note='2/1～2/7 每天；免費，要先預約。')
+add('歷年嘉年華展覽海報展', ALLD, '', at='Fabbrica del Vedere（Calle del Forno 3857）', every=True, note='免費。')
 
 # --- not on the main island
 def off(*a, **k): add(*a, off=True, **k)
