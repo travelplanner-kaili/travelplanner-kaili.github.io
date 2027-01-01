@@ -569,7 +569,7 @@ SIGHTS = [
              '從 Arsenale 水上巴士站沿運河走過去，可以看到兩座塔守著的水門。'],
        hours=['大門和門前廣場全天可看', '北區公共空間：週一至五 08:00–15:00（市政府網站）', '南區是雙年展場地，只有展期（約 5～11 月）買票才能進'],
        when='白天經過看大門；狂歡節期間晚上有水上表演。', stay='約 15～30 分鐘（只看大門）', price='看大門免費；狂歡節水上表演要買票。',
-       remind=['狂歡節期間，兵工廠的大水池（Darsena Grande）晚上有水上表演（Arsenale Water Show：噴泉、燈光、火、音樂），要在狂歡節官網買票。2027 年的場次和票價出發前到官網查。',
+       remind=['狂歡節期間，兵工廠的大水池（Darsena Grande）晚上有水上表演（Arsenale Water Show：噴泉、燈光、火、音樂），要在狂歡節官網買票。2027 年是 1/29–1/31、2/4–2/9，每晚 18:30 和 21:00 兩場。',
                '大部分區域平常不開放（海軍和雙年展用地），沒有展覽時主要就是看大門和外面的運河。',
                '搭 1 號或 4.1 號水上巴士到 Arsenale 站，或從聖馬可沿斯拉夫人堤岸往東走約 15 分鐘。',
                '去看狂歡節水上表演不要在 Arsenale 站下船：表演入口在兵工廠北側，要搭 4.1、4.2、5.1、5.2 號線到「Bacini – Arsenale Nord」站，班次看 ACTV 官方時刻表。'],
@@ -612,7 +612,7 @@ for e in SIGHTS:
     spots.append(t); LL[e['id']] = e['ll']; GQ[e['id']] = e['latin'] + ', Venezia'
 
 # ---- 2026-12-05 she: 2027 面具節 (Carnevale di Venezia). Official dates from carnevale.venezia.it (2027-01-23 … 02-09);
-# the 2027 programme is not out yet, so the day pattern and the times below are her research (web, general pattern), worded
+# 2027-01-01: official programme is out, all events now come from carnival_2027.py. The day pattern (phases) is her research, worded
 # without anything personal. carnival.js draws the button / time bar / 活動表 and removes it all from 2027-02-10 00:00 Venice time.
 _CARN_OFF = '2027 完整節目表（威尼斯面具節官網）'; _CARN_URL = 'https://carnevale.venezia.it/programma-completo/'   # 2026-12-05 her link (was the home page)
 _CARN_GUIDE = ['第一次看威尼斯嘉年華必讀（venicewalk 中文攻略）', 'https://venicewalk.com/2025/12/14/first-time-venice-carnival-what-changed-and-what-to-see/']   # 2026-12-05 her link
@@ -622,47 +622,44 @@ CARN_SPOTS = [
   dict(id='c_paglia', name='麥稈橋', latin='Ponte della Paglia', ll=[45.4336381, 12.3410121],
        feature='總督宮旁的石橋，站在橋上可以看嘆息橋。面具節清晨是華服面具玩家常拍照的地方。'),
   dict(id='c_cassiano', name='聖卡西亞諾廣場', latin='Campo San Cassiano', ll=[45.4396017, 12.3319135],
-       feature='里亞托市場附近的小廣場，面具節期間是街頭表演的廣場之一（2027 年以官網節目表為準）。'),
+       feature='里亞托市場附近的小廣場，面具節期間是街頭表演的廣場之一。'),
   dict(id='c_darsena', name='兵工廠大水池（水上表演）', latin='Arsenale – Darsena Grande', ll=[45.4359252, 12.3539721],
-       feature='兵工廠北側的大水池（Darsena Grande）。面具節晚上的水上表演（Arsenale Water Show）在這裡：每場約 45 分鐘，以潟湖水面當舞台，水上藝術家、舞者搭配高空水柱、雷射光雕和火焰特效說故事（2026 年主題是向奧林匹亞致敬的《Echoes of Olympia》）。',
+       feature='兵工廠北側的大水池（Darsena Grande）。面具節晚上的水上表演（Arsenale Water Show）在這裡：每場約 40 分鐘，以水面當舞台，有演員、投影、漂浮布景和燈光。2027 年的故事是《Wearing the World – 阿萊基諾與遺失的名字》：忘了自己名字的小丑走遍各大洲的嘉年華，最後想起自己是誰。',
        tips=['水上浮台（Floating Platforms）：蓋在水面上的看台，離表演最近、臨場感最強。', '岸邊階梯看台（Grandstands）：碼頭邊的高架座位，視野開闊，不容易被前排擋住。',
              '選位建議：Pontile B 的階梯看台、中間走道旁的位置。'],
-       hours=['2026 年：2/6–2/8、2/12–2/17 每晚 18:45、21:00 兩場（各約 45 分鐘）', '2027 年日期和場次還沒公布'],
-       when='晚上；21:00 場建議 20:15 左右到步行入口，或搭 20:00 的專屬接駁船。', stay='約 45 分鐘（加上進出場約 1.5～2 小時）',
-       price='2026 年官網全票：18:45 場浮台第一區 €50、第二區 €40、第三區 €20，看台第一區 €45、第二區 €40；21:00 場浮台第一區 €45、第二區 €40，看台第一區 €40、第二區 €35。未滿 18 歲、家庭票另有優惠。',
-       warn='全部對號入座、實名、不能退換，現場不賣票；2027 年的日期和場次還沒公布',
-       remind=['官網沒寫幾點開放入場，只說遲到可能不能進場，或被安排到別的位置（可能要站著），而且不退費。21:00 場建議 20:15 左右到步行入口。',
-               '視野好的區域越接近演出越容易賣完，開賣後盡早買。除了官網，也可以帶證件到 Venezia Unica 售票點買（羅馬廣場、Tronchetto、里亞托、聖馬可廣場 IAT Correr 等）。',
+       hours=['2027 年 1/29–1/31、2/4–2/9，每晚兩場：18:30–19:10、21:00–21:40'],
+       when='晚上；官網沒寫幾點開放入場，建議開演前 45 分鐘左右到入口。', stay='約 40 分鐘（加上進出場約 1.5～2 小時）',
+       price='€14 起，依場次和座位不同，以官網購票頁為準。3 歲以下不占位免費。',
+       warn='全部對號入座、不能退換，現場不賣票',
+       remind=['官網沒寫幾點開放入場，只說遲到可能不能進場，或被安排到別的位置（可能要站著），而且不退費。',
+               '視野好的區域越接近演出越容易賣完，門票已經在官網開賣。官網說之後也可以帶證件到 Venezia Unica 售票點買。',
                '晚上潟湖水邊風很冷，要穿防風保暖的衣服；大型嘉年華禮服或蓬裙會占位子、不好走動，最好不要穿去。',
                '小雨、霧、風照常演出；天氣太差可能延後、修改或取消，取消時官網會公布退票方式。',
-               '有火焰和巨響，官網強烈建議不要帶狗（包括裝在包包裡的小狗）。'],
-       fold=dict(title='怎麼去水上表演：水上巴士、接駁船、走路',
-                 intro='一般水上巴士和專屬接駁船下船的地方不一樣：水上巴士停「Bacini – Arsenale Nord」站，接駁船開到兵工廠北側的 Porta Nuova 塔（Torre di Porta Nuova）。兩個都在表演場地附近。',
-                 cards_title='三種去法', cards=[
+               '2026 年官網提醒：有火焰和巨響，強烈建議不要帶狗。'],
+       fold=dict(title='怎麼去水上表演：水上巴士、走路',
+                 intro='入口在兵工廠北區的 Tesa 105，離「Bacini – Arsenale Nord」站很近。',
+                 cards_title='兩種去法', cards=[
                    ['一般水上巴士（ACTV）', [['搭', '4.1、4.2、5.1、5.2 號線'], ['下船', 'Bacini – Arsenale Nord 站'], ['注意', '不要在名字很像的「Arsenale」站下船：那站在南邊的斯拉夫人堤岸，離會場要走約 30 分鐘。散場時 Bacini 碼頭常要排隊。']]],
-                   ['專屬接駁船（CA 線）', [['上船', '聖撒迦利亞（San Zaccaria）A 碼頭；18:45 場 17:45 開、21:00 場 20:00 開'], ['下船', 'Torre di Porta Nuova（兵工廠北側大塔）'], ['票', '只限有表演門票的人，還要 ACTV 船票（CA 來回 €5、時段票或 Rete Unica 票）'], ['回程', '散場後有回程船回聖撒迦利亞，官網推薦搭這個']]],
                    ['走路', [['時間', '從聖馬可約 30 分鐘'], ['進場', 'Celestia 人行橋 → 兵工廠北區 Tesa 105 入口'], ['注意', '只有持票的人能進，現場不賣票']]]],
-                 note='2026 年面具節官網資料；2027 年出發前再到官網確認。',
+                 note='2027 年面具節官網資料。2026 年有專屬接駁船（CA 線），2027 年官網目前沒有提到。',
                  steps=None),
        links=[['兵工廠水上表演的地點和走法（容易迷路，臉書社團分享）', 'https://www.facebook.com/groups/584408401736023/posts/3462254523951382/'], ['水上表演購票與交通（面具節官網）', 'https://carnevale.venezia.it/en/arsenale-water-show/'], _ACTV_TT]),
   dict(id='c_bacini', name='Bacini 水上巴士站（水上表演入口）', latin='Bacini – Arsenale Nord', ll=[45.439226, 12.3573109],
        feature='兵工廠北區的水上巴士站（4.1、4.2、5.1、5.2 號線），離水上表演的入口最近。注意不是「Arsenale」站，那站要再走約 30 分鐘。',
-       remind=['散場時這裡的碼頭常要排隊，官網建議搭專屬接駁船回聖撒迦利亞。', '班次看 ACTV 官方時刻表（4.1、4.2、5.1、5.2 號線）。'], links=[_ACTV_TT, ['兵工廠水上表演的地點和走法（容易迷路，臉書社團分享）', 'https://www.facebook.com/groups/584408401736023/posts/3462254523951382/']]),
-  dict(id='c_portanuova', name='Porta Nuova 塔（接駁船下船處）', latin='Torre di Porta Nuova – Arsenale', ll=[45.436315, 12.359146],
-       feature='兵工廠北側的大塔。水上表演的專屬接駁船（CA 線）從聖撒迦利亞 A 碼頭開到這裡下船，散場後也從這裡搭回程船回聖撒迦利亞。一般水上巴士不停這裡（一般水上巴士停 Bacini 站）。（2026 年官網資料）'),
-  dict(id='c_zacc_ca', name='聖撒迦利亞 A 碼頭（水上表演接駁船）', latin='San Zaccaria – pontile A', ll=[45.43335, 12.34300],
-       feature='水上表演的專屬接駁船（CA 線）從這裡出發，只限有水上表演門票的人：18:45 場 17:45 開、21:00 場 20:00 開，散場後回到這裡。上船要水上表演門票，再加 ACTV 船票（例如 CA 來回票 €5）。（2026 年官網資料）',
-       remind=['聖撒迦利亞有好幾個碼頭，接駁船是 A 碼頭，到了看碼頭上的字母。']),
+       remind=['散場時這裡的碼頭常要排隊，回程時間抓鬆一點。', '班次看 ACTV 官方時刻表（4.1、4.2、5.1、5.2 號線）。'], links=[_ACTV_TT, ['兵工廠水上表演的地點和走法（容易迷路，臉書社團分享）', 'https://www.facebook.com/groups/584408401736023/posts/3462254523951382/']]),
 ]
+import importlib.util as _iu   # 2027-01-01 official programme
+_cs = _iu.spec_from_file_location('carnival_2027', OUT + 'carnival_2027.py'); _C27 = _iu.module_from_spec(_cs); _cs.loader.exec_module(_C27)
+CARN_SPOTS += [dict(id=i, name=n, latin=la, ll=ll, feature=f) for i, n, la, ll, f in _C27.SPOTS_]
 for e in CARN_SPOTS:
     t = {k: v for k, v in e.items() if k != 'll'}
     t.update(tier='面具節', cat='open', carn=True); t['links'] = t.get('links', []) + [[_CARN_OFF, _CARN_URL], _CARN_GUIDE]
     t.setdefault('hours', ['面具節期間（2027/1/23～2/9），活動時間看「面具節」的時間軸和活動表'])
-    t.setdefault('price', '免費。')
+    t.setdefault('price', '戶外活動免費；室內演出的票價看官網。')
     spots.append(t); LL[e['id']] = e['ll']; GQ[e['id']] = e['latin'] + ', Venezia'
 CARN = dict(start='2027-01-23', last='2027-02-09', end='2027-02-10T00:00:00+01:00',
-  short={'c_zacc_ca': '聖撒迦利亞 A 碼頭', 'c_portanuova': 'Porta Nuova 塔', 'c_bacini': 'Bacini 站', 'c_darsena': '兵工廠大水池'},
-  srcNote='時間是網路整理的一般情況，不是 2027 官方節目表；官網公布後會更新。',
+  label=_C27.LABEL,
+  srcNote='照面具節官網 2027/1/1 的節目表整理，當天請再看一次官網。遇壞天氣，戶外活動可能取消或改時間。沒標「收費」的不一定免費，有些官網沒註明。',
   links=[[_CARN_OFF, _CARN_URL], _CARN_GUIDE],
   phases=[
     dict(**{'from': '06:00', 'to': '10:00'}, title='安靜的華服時段', short='華服面具玩家趁人少出來拍照，可以近距離看服裝細節。', points=[
@@ -671,50 +668,26 @@ CARN = dict(start='2027-01-23', last='2027-02-09', end='2027-02-10T00:00:00+01:0
       '集中在聖馬可廣場、總督宮一樓柱廊、聖馬可小廣場靠潟湖的水岸（貢多拉停靠處），以及嘆息橋旁的麥稈橋。',
       '09:30～10:00 觀光人潮湧入後，這批華服玩家通常就陸續離開休息。']),
     dict(**{'from': '10:00', 'to': '14:00'}, title='廣場暖場與街頭表演', short='各廣場街頭表演第一波開始，人潮增加但還走得動。', points=[
-      '各廣場（例如聖斯德望廣場、聖瑪格麗特廣場、聖卡西亞諾廣場）的街頭劇場、音樂、雜耍，多半在 10:30～13:00 上演第一波；聖馬可廣場也有面具和服裝展示。',
-      '官網會在節慶前公布每天的街頭表演（Venice Carnival Street Show）時間和廣場；節目之外，也有很多人自己戴面具走動、拍照。',
+      '各廣場（例如聖斯德望廣場、聖瑪格麗特廣場、聖卡西亞諾廣場）的街頭劇場、音樂、雜耍，從 11:00 開始第一波，多半到 12:30；聖馬可廣場也有舞台表演。',
+      '街頭表演（Venice Carnival Street Show）主要在 1/30、1/31 和 2/4～2/9，每天的廣場和時間不同，看上面的活動表；節目之外，也有很多人自己戴面具走動、拍照。',
       '人潮明顯增加，但還算走得動，適合邊走邊看，找個廣場坐一下。']),
     dict(**{'from': '14:00', 'to': '19:00'}, title='全天最高峰', short='節目最密、人最多；主幹道和里亞托橋一帶很擠。', points=[
-      '聖馬可廣場主舞台通常在 14:30～17:30 有最美面具服裝競賽（Concorso della Maschera più Bella）和主題巡遊。',
-      '各廣場的街頭表演在 15:00～18:30 最密集，照官方時刻表輪流上演。',
-      '週末常有大型傳統活動（例如瑪麗亞節 Festa delle Marie 的遊行），日期看官網節目表。',
+      '聖馬可廣場舞台有最美面具比賽，下午場多半是 16:00 和 18:00，決賽在 2/7。',
+      '各廣場的街頭表演第二波從 14:30 左右到 18:00～18:30。',
+      '大型傳統活動：1/30 瑪麗亞節水上遊行、2/4 斬牛頭儀式、2/8 傳統嘉年華、2/9 年度瑪麗亞公布。',
       '主幹道、里亞托橋和熱門碼頭會非常擠；不想人擠人可以往巷子走，或先回住處休息。']),
     dict(**{'from': '19:00', 'to': '24:00'}, title='街頭收場，換成定點大秀與舞會', short='街頭表演結束；晚上的重心是要買票的水上表演、歌劇和面具舞會。', points=[
-      '戶外廣場的街頭表演多半在傍晚到 19:00 左右結束；一日遊旅客離開後，街道比下午安靜很多。',
+      '各廣場的街頭表演 18:00～18:30 結束，聖馬可廣場到 19:00～20:00；一日遊旅客離開後，街道比下午安靜很多。',
       '聖馬可廣場和主幹道（Mercerie、新街 Strada Nova）還有餐廳、酒吧客人，不會變成空城；沒有餐廳的住宅小巷，20:30～21:00 以後就很安靜。',
       '晚上的重心是要買票的活動：兵工廠水上表演、鳳凰歌劇院、宮殿面具舞會；散場時人潮會集中往特定碼頭或出口，回程路線可以先看熟。',
       '晚上沿著燈光亮的主要道路走，或搭水上巴士回住處。']),
   ],
-  events=[
-    dict(id='dawn', title='華服面具玩家拍照', slots=[['07:00', '09:30']], where=['piazza', 'ducale', 'c_piazzetta', 'c_paglia'],
-         note='天剛亮、觀光客還沒進島時最多，可以近距離看服裝細節。'),
-    dict(id='piazza_show', title='聖馬可廣場面具與服裝展示', slots=[['10:00', '13:00']], where=['piazza'], note=''),
-    dict(id='street_am', title='廣場街頭表演（上午場）', slots=[['10:30', '13:00']], where=['stefano', 'margherita', 'c_cassiano'],
-         note='雜技、喜劇、音樂、偶戲輪流上演；2027 年的廣場和時間以官網節目表為準。'),
-    dict(id='contest', title='最美面具服裝競賽與主題巡遊', slots=[['14:30', '17:30']], where=['piazza'],
-         note='Concorso della Maschera più Bella，在聖馬可廣場主舞台。'),
-    dict(id='street_pm', title='廣場街頭表演（下午場）', slots=[['15:00', '18:30']], where=['stefano', 'margherita', 'c_cassiano'],
-         note='一天中表演最密集的時段。'),
-    dict(id='water_e_go', tent=True, days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='水上表演 18:45 場：怎麼去', slots=[['17:45', '18:45']], where=['c_zacc_ca', 'c_portanuova', 'c_bacini'],
-         legs=[['接駁船（CA 線）', '17:45 開船', 'c_zacc_ca', 'c_portanuova', '下船後走到大水池'], ['水上巴士 4.1／4.2／5.1／5.2', '', '各站', 'c_bacini', '下船後走到入口；不要在「Arsenale」站下']],
-         note='18:45 開演。官網沒寫幾點開放入場，遲到可能不能進場，建議 18:00 前後到。接駁船只限有表演門票的人，另要 ACTV 船票。'),
-    dict(id='water_e', tent=True, days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='兵工廠水上表演（18:45 場，約 45 分鐘）', slots=[['18:45', '19:30']], where=['c_darsena'],
-         note='要買票、對號入座。2027 年還沒公布：先照 2026 年的排法推估（面具節第一個週末和最後一週，每晚兩場）。'),
-    dict(id='water_l_go', tent=True, days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='水上表演 21:00 場：怎麼去', slots=[['20:00', '21:00']], where=['c_zacc_ca', 'c_portanuova', 'c_bacini'],
-         legs=[['接駁船（CA 線）', '20:00 開船', 'c_zacc_ca', 'c_portanuova', '下船後走到大水池'], ['水上巴士 4.1／4.2／5.1／5.2', '', '各站', 'c_bacini', '下船後走到入口；不要在「Arsenale」站下']],
-         note='21:00 開演。官網沒寫幾點開放入場，建議 20:15 前後到。接駁船只限有表演門票的人，另要 ACTV 船票。'),
-    dict(id='water_l', tent=True, days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='兵工廠水上表演（21:00 場，約 45 分鐘）', slots=[['21:00', '21:45']], where=['c_darsena'],
-         note='要買票、對號入座。2027 年還沒公布：先照 2026 年的排法推估。'),
-    dict(id='water_back', tent=True, days=['2027-01-29', '2027-01-30', '2027-01-31', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'], title='水上表演散場：怎麼回去', slots=[['19:30', '20:00'], ['21:45', '22:15']], where=['c_portanuova', 'c_zacc_ca', 'c_bacini'],
-         legs=[['接駁船（CA 線）', '散場後開', 'c_portanuova', 'c_zacc_ca', '官網推薦搭這個'], ['水上巴士 4.1／4.2／5.1／5.2', '', 'c_bacini', '各站', 'Bacini 碼頭常要排隊']],
-         note='官網推薦搭接駁船回去。'),
-    dict(id='weekend', tba=True, title='週末大型傳統活動（例如瑪麗亞節遊行）', slots=[], where=['piazza'], note='日期和路線看官網節目表。'),
-  ],
+  events=_C27.EV,
   tips=[
     '一般商店、服飾店、工藝品和面具店多半 19:00～19:30 打烊；聖馬可、里亞托主幹道的部分觀光商店，面具節期間可能開到 20:00 左右。',
     '超市（Coop、Conad、Despar）大型門市通常開到 20:00～20:30，週日部分分店 19:30～20:00 就關。',
     '餐廳和小酒館（bacari）晚餐多從 19:00 開到 22:00～23:00；紀念品和日用品最好在 19:00 前買好。',
-    '出發前 2～3 週上面具節官網，下載當天的 PDF 節目表存在手機裡。'])
+    '官網的總表沒有列全，點日期旁的「Programma del giorno」（當日節目）才看得到當天全部節目。'])
 for _e in CARN['events']:
     for _w in _e['where']: assert _w in LL, _w
 
@@ -861,7 +834,7 @@ for ref, nm, latin, feat, hrs, rem in (
     ('CA', '面具節：水上表演怎麼搭船', 'Carnevale – Arsenale water show boats',
      '水上巴士 4.1／4.2／5.1／5.2 都會停 Bacini 站（水上表演入口）。地圖上的紫色虛線：聖撒迦利亞 → Arsenale → Giardini → Sant\'Elena → Bacini → Celestia → Ospedale → 新堤岸，兩個方向都有船。',
      ['表演日傍晚', '班次以 ACTV 官方時刻表為準'],
-     ['不要在「Arsenale」站下，那邊不是表演入口。', '接駁船（CA 線）：聖撒迦利亞 A 碼頭 → Porta Nuova 塔，只限有表演門票的人；船走哪條水路官方沒公布，地圖只標上下船點。', '散場時 Bacini 站常要排隊。'])):
+     ['不要在「Arsenale」站下，那邊不是表演入口。', '散場時 Bacini 站常要排隊。'])):
     spots.append(dict(id='vline' + ref, cat='base', name=nm, latin=latin, feature=feat, hours=hrs, price=_vr['price'],
                       remind=rem + [_tip_pass], site=_site, isLine=True, links=[_ACTV_TT] + ([[_CARN_OFF, _CARN_URL]] if ref == 'CA' else [])))
     LL['vline' + ref] = _S['Murano Colonna'] if ref != 'CA' else _S['Celestia']; GQ['vline' + ref] = 'ACTV ' + latin.split(' –')[0] + ', Venezia'
@@ -1103,18 +1076,7 @@ css = '''<style>
 .carn-pane ul { list-style: none; margin: 0; padding: 0; }
 .carn-pane li { padding: 5px 0; border-bottom: 1px dashed var(--line); }
 .carn-pane li.is-live b { color: var(--carn); }
-.cp-legs { margin-top: 4px; display: grid; gap: 6px; }
-.cp-legrow { border-left: 3px solid var(--carn); padding: 2px 0 2px 8px; }
-.cp-legrow > b { display: block; font-size: 13px; color: var(--ink); }
-.cp-legrow > b i { font-style: normal; color: var(--carn); margin-left: 6px; }
-.cp-legafter { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
-.cp-legline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 2px; }
-.cp-legline .cp-arrow { font-weight: 800; color: var(--carn); }
-.cp-legline small { display: block; width: 100%; color: var(--muted); font-size: 12px; }
-.cp-legtxt { font-size: 12.5px; font-weight: 700; color: var(--muted); }
-.cp-se { font-size: 11px; font-weight: 800; color: var(--paper); background: var(--carn); border-radius: 4px; padding: 0 4px; margin-right: 3px; align-self: center; }
 .cp-enote { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
-.cp-tent { font-style: normal; font-size: 11px; font-weight: 700; padding: 0 6px; margin-right: 4px; border-radius: 999px; border: 1.5px dashed var(--carn); color: var(--carn); vertical-align: 1px; white-space: nowrap; }
 .carn-pane .cp-when { display: block; font-size: 12px; color: var(--muted); }
 .carn-pane .cp-where { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
 .cp-place { font: 600 12.5px var(--f-body); padding: 2px 8px; border-radius: 999px; border: 1.5px solid var(--carn); background: var(--paper); color: var(--carn); cursor: pointer; }
@@ -1143,6 +1105,15 @@ css = '''<style>
 .d-carn h4 { margin: 0 0 4px; color: var(--carn); font-size: 14px; }
 .d-carn ul { margin: 0; padding-left: 18px; font-size: 14px; }
 .d-carn small { display: block; color: var(--muted); }
+.d-carn .d-when { display: block; font-size: 13px; }
+.d-carn li { margin-bottom: 5px; }
+.ct-sl { display: block; }
+.carn-table .ct-h5 { margin: 16px 0 2px; font-size: 14.5px; }
+.cp-star { font-style: normal; color: var(--carn); margin-right: 3px; }
+.cp-fee { font-style: normal; font-size: 11px; font-weight: 700; padding: 0 6px; margin-right: 4px; border-radius: 999px; border: 1.5px solid var(--line); color: var(--muted); vertical-align: 1px; white-space: nowrap; }
+.cp-at { display: inline-block; font-size: 13px; color: var(--muted); align-self: center; }
+.cp-off { margin-top: 10px; border: 1.5px solid var(--line); border-radius: 8px; padding: 0 10px; }
+.cp-off > summary { cursor: pointer; padding: 8px 0; font-weight: 700; font-size: 13.5px; color: var(--muted); }
 .fold-blk { margin: 14px 0 4px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--paper); }
 .fold-blk > summary { cursor: pointer; padding: 10px 12px; font-weight: 700; color: var(--route, #B5541C); list-style: none; display: flex; justify-content: space-between; gap: 8px; }
 .fold-blk > summary::-webkit-details-marker { display: none; }
