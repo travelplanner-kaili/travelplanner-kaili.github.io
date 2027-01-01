@@ -38,11 +38,13 @@
   const slotsTxt = ss => ss.every(x => !x[1]) ? ss.map(x => x[0]).join("、") + " 開始" : ss.map(slotTxt).join("、");
   const isStreet = e => e.title.startsWith("街頭表演");
   const order = (a, b) => (a.every ? 1 : 0) - (b.every ? 1 : 0) || (b.star ? 1 : 0) - (a.star ? 1 : 0) || isStreet(a) - isStreet(b) || toMin(a.slots[0][0]) - toMin(b.slots[0][0]);
-  const tags = e => (e.star ? '<i class="cp-star" title="重點節目">★</i>' : "") + (e.fee ? '<i class="cp-fee">收費</i>' : "");
+  const tags = e => (e.star ? '<i class="cp-star" title="重點節目">★</i>' : "") + (e.fee ? '<i class="cp-fee">收費</i>' : e.free ? '<i class="cp-free">免費</i>' : "");
   const live = (e, k, m) => onDay(e, k) && e.slots.some(sl => m >= toMin(sl[0]) && m < endMin(sl));
   const soon = (e, k, m) => onDay(e, k) && !live(e, k, m) && e.slots.some(([a]) => toMin(a) > m && toMin(a) - m <= 60);
   const phaseOf = m => C.phases.find(p => m >= toMin(p.from) && m < toMin(p.to)) || C.phases[C.phases.length - 1];
 
+  map.createPane("carnArea").style.zIndex = 395;   // above the water-bus lines, under the place pins
+  const areaLayer = L.layerGroup().addTo(map);
   let on = false, sel = null, followNow = true;
   /* ---- panel on the map ---- */
   const mapbox = document.querySelector(".mapbox") || document.getElementById("map").parentElement;
@@ -53,6 +55,7 @@
       <div class="cp-row"><select class="cp-day" aria-label="哪一天"></select><button type="button" class="cp-now" aria-pressed="true">現在</button></div>
       <div class="cp-row cp-trow"><input type="range" class="cp-time" min="${6 * 60}" max="${24 * 60 - 15}" step="15" aria-label="時間"><output class="cp-tlab"></output></div>
       <p class="cp-note" hidden></p>
+      <p class="cp-key"><i></i>免費活動進行中<i class="o"></i>要買票，或官網沒寫是否免費</p>
       <div class="cp-phase"></div>
       <div class="cp-list"></div>
       <p class="cp-src">${C.srcNote}</p>
@@ -102,15 +105,28 @@
   }
   /* map: the carnival places show; the ones on now glow, the ones starting soon get a ring; everything else steps back */
   function paint(day, min) {
-    const liveIds = new Set(), soonIds = new Set(), all = new Set();
+    /* 2027-01-01 she: purple = a free event is on here right now (the whole square / street / canal stretch); paid or unknown = a grey ring */
+    const freeIds = new Set(), otherIds = new Set(), soonIds = new Set(), all = new Set(), canal = new Set();
     C.events.filter(e => onDay(e, day)).forEach(e => e.where.forEach(id => all.add(id)));
-    timed.forEach(e => { if (live(e, day, min)) e.where.forEach(id => liveIds.add(id)); else if (soon(e, day, min)) e.where.forEach(id => soonIds.add(id)); });
-    liveIds.forEach(id => soonIds.delete(id));
+    timed.forEach(e => {
+      if (live(e, day, min)) { e.where.forEach(id => (e.free ? freeIds : otherIds).add(id)); if (e.canal) canal.add(e.canal.join()); }
+      else if (e.free && soon(e, day, min)) e.where.forEach(id => soonIds.add(id));
+    });
+    freeIds.forEach(id => { soonIds.delete(id); otherIds.delete(id); });
     SPOTS.forEach(s => {
-      s.g.classList.toggle("carn-live", on && liveIds.has(s.id));
+      s.g.classList.toggle("carn-live", on && freeIds.has(s.id));
+      s.g.classList.toggle("carn-other", on && otherIds.has(s.id));
       s.g.classList.toggle("carn-soon", on && soonIds.has(s.id));
       s.g.classList.toggle("carn-dim", on && !all.has(s.id) && s.cat !== "base");
+      if (s.carn) { const c = freeIds.has(s.id) ? "var(--carn)" : "var(--carn-other)"; s.g.style.setProperty("--c", c); s.g.style.setProperty("--pc", c); }
     });
+    areaLayer.clearLayers();
+    if (on) {
+      canal.forEach(k => { const [a, b] = k.split(",").map(Number); L.polyline(C.canal.slice(a, b + 1), { pane: "carnArea", className: "carn-canal", interactive: false }).addTo(areaLayer); });
+      freeIds.forEach(id => { const a = C.areas[id]; if (!a) return;
+        const o = { pane: "carnArea", className: "carn-area" };
+        (a.c ? L.circle(a.c, { ...o, radius: a.r }) : L.polygon(a, o)).on("click", () => openSpot(id)).addTo(areaLayer); });
+    }
     layoutLabels();
   }
   pane.addEventListener("click", e => {
@@ -197,7 +213,6 @@
   const _setOn2 = setOn;
   setOn = function (v) { if (v && window.ROUTE_ON) document.querySelector(".icon-btn.route").click(); _setOn2(v); };
   document.querySelectorAll(".icon-btn.route").forEach(b => b.addEventListener("click", () => { if (window.ROUTE_ON && on) _setOn2(false); }));
-  carnSpots.forEach(s => { s.g.style.setProperty("--c", "var(--carn)"); s.g.style.setProperty("--pc", "var(--carn)"); });
   window.carnSet = (day, min) => setSel(day, min);   // tests
   if (qs.has("carn")) setOn(true);   // a shared link can open straight into 面具節
   applySup();

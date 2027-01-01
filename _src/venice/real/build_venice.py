@@ -682,7 +682,7 @@ CARN = dict(start='2027-01-23', last='2027-02-09', end='2027-02-10T00:00:00+01:0
       '晚上的重心是要買票的活動：兵工廠水上表演、鳳凰歌劇院、宮殿面具舞會；散場時人潮會集中往特定碼頭或出口，回程路線可以先看熟。',
       '晚上沿著燈光亮的主要道路走，或搭水上巴士回住處。']),
   ],
-  events=_C27.EV,
+  events=_C27.EV, areas=_C27.AREAS, canal=json.load(open(OUT + 'canal.json')) + [[45.43315, 12.33935]],
   tips=[
     '一般商店、服飾店、工藝品和面具店多半 19:00～19:30 打烊；聖馬可、里亞托主幹道的部分觀光商店，面具節期間可能開到 20:00 左右。',
     '超市（Coop、Conad、Despar）大型門市通常開到 20:00～20:30，週日部分分店 19:30～20:00 就關。',
@@ -832,7 +832,7 @@ for ref, nm, latin, feat, hrs, rem in (
      '從新堤岸出發，停穆拉諾 Faro → 馬佐博（Mazzorbo）→ 布拉諾（Burano），再往托切洛（Torcello）、Treporti。地圖畫到布拉諾。',
      ['約每 30 分～1 小時一班', '班次以 ACTV 官方時刻表為準'], ['去托切洛：有些班次直接停，或在布拉諾轉 9 號短程船；以官方時刻表為準。', '外島線預設不顯示：篩選列「水路交通」旁的「外島」打開。']),
     ('CA', '面具節：水上表演怎麼搭船', 'Carnevale – Arsenale water show boats',
-     '水上巴士 4.1／4.2／5.1／5.2 都會停 Bacini 站（水上表演入口）。地圖上的紫色虛線：聖撒迦利亞 → Arsenale → Giardini → Sant\'Elena → Bacini → Celestia → Ospedale → 新堤岸，兩個方向都有船。',
+     '水上巴士 4.1／4.2／5.1／5.2 都會停 Bacini 站（水上表演入口）。地圖上的灰色虛線：聖撒迦利亞 → Arsenale → Giardini → Sant\'Elena → Bacini → Celestia → Ospedale → 新堤岸，兩個方向都有船。',
      ['表演日傍晚', '班次以 ACTV 官方時刻表為準'],
      ['不要在「Arsenale」站下，那邊不是表演入口。', '散場時 Bacini 站常要排隊。'])):
     spots.append(dict(id='vline' + ref, cat='base', name=nm, latin=latin, feature=feat, hours=hrs, price=_vr['price'],
@@ -1049,9 +1049,15 @@ css = '''<style>
 .spot.carn-dim { opacity: .3; }
 .spot.carn-live .tab { border-color: var(--carn); border-width: 3px; }
 .spot.carn-live .pin { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--carn), 0 2px 8px rgba(0,0,0,.45); }
-.spot.carn-live .pin::after { content: ""; position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; box-sizing: border-box; border-radius: 50%; border: 3px solid var(--carn); pointer-events: none; animation: pin-glow 1.3s ease-out infinite; }
-@media (prefers-reduced-motion: reduce) { .spot.carn-live .pin::after { animation: none; opacity: .8; } }
 .spot.carn-soon .pin { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px color-mix(in srgb, var(--carn) 55%, transparent); }
+.spot.carn-other .pin { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--carn-other), 0 2px 8px rgba(0,0,0,.45); }
+:root { --carn-other: #6F6A63; } :root[data-theme="dark"] { --carn-other: #B5AFA6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --carn-other: #B5AFA6; } }
+.leaflet-pane path.carn-area { fill: var(--carn); fill-opacity: .5; stroke: var(--carn); stroke-width: 3; stroke-linejoin: round; }
+.leaflet-pane path.carn-canal { fill: none; stroke: var(--carn); stroke-width: 14; stroke-opacity: .55; stroke-linecap: round; stroke-linejoin: round; }
+.cp-key { margin: 8px 0 0; font-size: 12.5px; color: var(--ink); } .cp-key i { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 5px; box-sizing: border-box; border-radius: 3px; background: color-mix(in srgb, var(--carn) 50%, transparent); border: 2px solid var(--carn); }
+.cp-key i.o { margin-left: 10px; border-radius: 50%; background: none; border: 3px solid var(--carn-other); }
+.cp-free { font-style: normal; font-size: 11px; font-weight: 700; padding: 0 6px; margin-right: 4px; border-radius: 999px; background: var(--carn); color: var(--paper); vertical-align: 1px; white-space: nowrap; }
 .carn-pane { position: absolute; left: max(10px, env(safe-area-inset-left, 0px)); top: 10px; z-index: 730; width: min(360px, calc(100% - 80px)); max-height: calc(100% - 90px); overflow: auto; background: var(--paper); color: var(--ink); border: 2px solid var(--carn); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.22); font: 14px/1.5 var(--f-body); }
 .carn-pane[hidden] { display: none !important; }
 .carn-pane .cp-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: color-mix(in srgb, var(--carn) 12%, var(--paper)); position: sticky; top: 0; }
@@ -1194,11 +1200,11 @@ css = '''<style>
 .leaflet-pane path.vap-r3 { stroke: var(--vapI); stroke-width: 4; stroke-dasharray: 0 8; }
 .leaflet-pane path.vap-r4 { stroke: var(--vapI); stroke-width: 3; stroke-dasharray: 9 6; stroke-linecap: butt; }
 .leaflet-pane path.vap-r12 { stroke: var(--vapI); stroke-width: 3; stroke-dasharray: 14 5 3 5; stroke-linecap: butt; }
-.leaflet-pane path.vap-rCarn { stroke: var(--carn); stroke-width: 3.5; stroke-dasharray: 9 6; stroke-linecap: butt; }
+.leaflet-pane path.vap-rCarn { stroke: var(--carn-other); stroke-width: 3.5; stroke-dasharray: 9 6; stroke-linecap: butt; }
 .isle-mark .d { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; background: var(--paper); border: 3px solid var(--vapI); cursor: pointer; }
-.isle-mark.carn .d { border-color: var(--carn); }
+.isle-mark.carn .d { border-color: var(--carn-other); }
 .isle-mark .n { position: absolute; left: 9px; top: 0; transform: translateY(-50%); white-space: nowrap; font: 700 11.5px/1.2 var(--f-body); color: var(--ink); background: var(--paper); border: 1.5px solid var(--vapI); border-radius: 999px; padding: 1px 6px; cursor: pointer; }
-.isle-mark.carn .n { border-color: var(--carn); }
+.isle-mark.carn .n { border-color: var(--carn-other); }
 #lmap.vap-small .isle-mark .n { display: none; }
 /* traghetto boxes: dashed, lightly teal, so they read as a different set from the places (2026-11-27) */
 .spot.is-ferry .tab { border-style: dashed; background: color-mix(in srgb, var(--ferry) 10%, var(--paper)); }
